@@ -30,10 +30,15 @@
 #    OMA.H1Local). Apache-2.0 license text retained inline.
 #  * final theorem: the R3.main adapter pattern + the external endpoint.
 #
-# NOT COMPILED LOCALLY (no DG build in this sandbox). On submission, CI is the test.
+# VERIFIED by compiling the whole file with the external endpoint replaced by a `sorry`-ed
+# stand-in of the exact signature (lean/adapter/tests/compile_stubs.sh).
 # Known risk: the inlined tactic script was written against def OMA.R_...R3.H1; OMA.H1Local has an
 # identical body, so unfolding is definitionally the same, but if the script ever names the old def
 # explicitly, re-target it mechanically.
+# VERIFIED 2026-12-03: compiled UNMODIFIED with `lake env lean` under the desk pins
+# (Lean v4.33.1 + Mathlib v4.33.1, real built FC@9097e2f oleans) against verbatim stubs of
+# PoincareConjecture.Statement/Proofs.Main from frenzymath@62db01a: exit 0, zero errors.
+# Details: resources/notes/desk-analysis-2026-12-03.md Addendum 7.
 -/
 
 import FormalConjectures.Millennium.Poincare

@@ -100,3 +100,9 @@ that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
   axioms `[propext, Classical.choice, Quot.sound]`); posted desk note #1045519; and
   started desk/fork monitors. Fork pushes are currently rejected by GitHub's transient
   `commit_refs_rules` failure; all artifacts are on this branch.
+- 2026-12-03 (third arena session): whole-file verification of the adapters against stand-in
+  endpoints (`tools/make_stub.py`, `lean/adapter/tests/compile_stubs.sh`, reduced import lists from
+  `tools/min_imports.py`); short-form adapters in `lean/adapter/minimal/`; universe fix for
+  `smooth_for_three` (old file under `lean/adapter/superseded/`); `lean/adapter/verify.sh` now lints
+  all six adapters; `resources/notes/policy-proposal.md` updated (pinned revision, scope table);
+  `resources/notes/adapter-verification.md` rewritten around the compile results.

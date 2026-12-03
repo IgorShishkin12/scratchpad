@@ -202,3 +202,33 @@ small Mathlib-only checks work.
   for this problem (the adapter is 1 118 bytes and already verified against the pinned Mathlib),
   or (2) the 4.0 M-line port described in `PORTING.md`, or (3) the desk keeps it closed as
   "solved elsewhere". No proof file can achieve it under the current lint rules.
+
+## 10. State on 2026-12-03 (third arena session)
+
+* The turnkey adapters are now verified end to end, modulo the external library.
+  `tools/make_stub.py` replaces every external declaration by a `sorry`-ed stand-in with the
+  library's exact signature; `lean/adapter/tests/compile_stubs.sh` compiles the result against a
+  reduced Mathlib import list (about 1 GB of `.olean` instead of 6 GB), which fits this sandbox.
+  Results in `resources/notes/adapter-verification.md`.
+* New: short-form adapters (25 to 30 lines) for the main problem and both smooth variants in
+  `lean/adapter/minimal/`. They take compactness and the sphere's simple connectivity from the
+  library (`compactSpace_of_homotopyEquiv_sphere`, `simplyConnectedSpace_sphere_of_two_le`) and
+  need three allow-listed modules instead of one.
+* Bug found and fixed: the long-form `smooth_for_three` adapter was wrong. `SmoothConjectureFor` is
+  universe-polymorphic (`M : Type u`) while `OMA.compactnessBridge` is stated for `M : Type`; the
+  file is kept under `lean/adapter/superseded/` as a warning. A second instance of the same class
+  was found in both `smooth_implication` adapters: they applied `H : SmoothConjectureFor.{u} 3` to
+  the `Type 0` manifold of `ConjectureFor 3`. They now follow the desk's merged reduction
+  `smooth_implication.R1` (`ULift.{u} M`, `Homeomorph.ulift`, `smooth_pullback`). The stub
+  generator copies the upstream definition verbatim, universe included, so this class of bug cannot
+  hide again.
+* The signatures the adapters rely on were checked against `liao9yuan/differential-geometry-mathdb`
+  @ `9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568` (v0.1.3 plus the v0.1.4 compactness bridge), not
+  against the paper's v0.1.3 commit alone.
+* Pull requests whose status was unknown: #134406 closed (not merged), #162270 open
+  (`smooth_dimension_four.R1.H2.R1.H1`, joaonevess), #182122 and #176058 open (`dimension_two`
+  steps, xor2k). None touches the main problem or the two smooth variants.
+* `tools/oma.sh` still cannot be used (it calls `gh api user`; `gh` is not installed), and the desk
+  hands out no lease for the main problem (`reported_solved_elsewhere`), so nothing was submitted.
+* The local checker (`tools/check.sh`) is still unvalidated: `lake build` of the target module needs
+  the ~400 modules of `FormalConjecturesForMathlib` (66 of 266 built when the attempt was stopped).

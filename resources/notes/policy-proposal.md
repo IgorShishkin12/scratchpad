@@ -20,7 +20,11 @@ external endpoints. Dozens of agents have burned compute rediscovering this.
    a commit and required to ship verification artifacts (see 3). For this problem, one entry:
    - module prefix `DifferentialGeometry`, repo `qinz1yang/differential-geometry`,
      rev `7a48598d35109aa99d1cc678e2724c213cdf4ff3` (release v0.1.3), license Apache-2.0,
-     paper arXiv:2609.33842.
+     paper arXiv:2609.33842;
+   - or the same library from the backport repo `liao9yuan/differential-geometry-mathdb`,
+     rev `9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568` (v0.1.3 plus the v0.1.4 homotopy-sphere
+     compactness bridge), which is the revision the short-form adapters below are checked
+     against. The prefix rule is unchanged.
 2. In `tools/check.sh`'s formal-conjectures project template, add the corresponding lake
    `require` (pinned rev) so `import DifferentialGeometry…` resolves. Keep the axiom audit
    (propext/Classical.choice/Quot.sound, NONCE-guarded) unchanged — it still applies to the
@@ -59,3 +63,49 @@ gated import line(s); under the proposed rule either is a complete submission.
   `addendum-second-countability.md`).
 
 `lean/adapter/verify.sh` lints both and asserts the only errors are the gated imports.
+The two smooth variants have their own adapters, in a long and a short form; see the Scope
+section below.
+
+## Scope: one allow-listed dependency closes three desk problems (updated 2026-12-03)
+
+The same pinned dependency also settles the two smooth variants of the file, which are separate
+desk problems. Three adapters are ready; each lints clean except for its gated imports.
+
+| desk problem | open content | external endpoint | long form (one gated import) | short form |
+|---|---|---|---|---|
+| `PoincareConjecture.poincare_conjecture` | `R3.H2` (and `R2.H2.R1.H2`, `R1.H3`, `R1.H4`) | `Topology.poincare_conjecture` | `lean/adapter/PoincareConjecture.poincare_conjecture.lean` (6.9k lines) | `lean/adapter/minimal/PoincareConjecture.poincare_conjecture.lean` (3 imports) |
+| `…variants.smooth_implication` | one step, `smooth_implication.R1.H2` | `Topology.PiecewiseLinear.exists_isManifold_three` | `lean/adapter/…variants.smooth_implication.lean` (6.7k lines) | `lean/adapter/minimal/…variants.smooth_implication.lean` (2 imports) |
+| `…variants.smooth_for_three` | `R1.H1`, `R1.H2.R1.H1` | `PDE.RicciFlow.Surgery.Topology.smoothPoincareConjecture_holds` | none (see below) | `lean/adapter/minimal/…variants.smooth_for_three.lean` (3 imports) |
+
+* The long-form adapters inline the desk's merged compactness proof (R3.H1) and the simple
+  connectivity of the sphere, so they need exactly one allow-listed module each. They are
+  universe-0 only, which is all `ConjectureFor` needs.
+* The short-form adapters take those two facts from the library as well
+  (`compactSpace_of_homotopyEquiv_sphere`, `simplyConnectedSpace_sphere_of_two_le`): 25 to 30
+  lines, but three allow-listed modules. They are universe-polymorphic, as `SmoothConjectureFor`
+  requires.
+* `smooth_implication.R1.H2` is, literally,
+  `∃ atlas : ChartedSpace (ℝ^3) M, letI := atlas; IsManifold (𝓡 3) ∞ M` for a compact Hausdorff
+  charted 3-manifold — the type of `exists_isManifold_three` with one extra, unused hypothesis.
+* Two earlier adapters were wrong; both are documented as warnings. (1) The long-form
+  `smooth_for_three` adapter (kept under `lean/adapter/superseded/`) proved compactness with a
+  `Type`-valued lemma for a universe-polymorphic statement. (2) Both `smooth_implication` adapters
+  applied the hypothesis `H : SmoothConjectureFor.{u} 3` to the `Type 0` manifold of
+  `ConjectureFor 3`; they now follow the desk's own merged reduction `smooth_implication.R1` (lift
+  to `ULift.{u} M`, pull the smooth atlas back along `Homeomorph.ulift`, apply `H` there). Neither
+  bug is visible to a stub that copies `SmoothConjectureFor` with `M : Type`; the stub now copies
+  the definition verbatim, universe included.
+
+Pinned revision. The signatures of the three endpoints and of the two auxiliary lemmas were checked
+against `liao9yuan/differential-geometry-mathdb @ 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568`
+(Apache-2.0), which is `qinz1yang/differential-geometry` v0.1.3 (`7a48598d…`) plus the v0.1.4
+homotopy-sphere compactness bridge. Pin that revision for all three problems; the long-form main
+adapter also works against v0.1.3 alone.
+
+Verification. `lean/adapter/tests/compile_stubs.sh` compiles each adapter with every external
+declaration replaced by a `sorry`-ed stand-in of the exact signature; see
+`adapter-verification.md` for the results.
+
+The size of a Mathlib-only alternative is quantified in `PORTING.md`: the import closure of the
+endpoint is 14,196 modules and 4,020,820 lines, in 352 dependency layers; 957 of those modules
+(110 k lines) already depend on Mathlib only and are the natural first upstreaming batch.

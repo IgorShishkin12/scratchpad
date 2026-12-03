@@ -256,3 +256,157 @@ library itself.
 Not covered locally (by design): the real FC declaration text (covered by verbatim reading, the
 inline expansion, and desk CI), the real qinz proof body (mathdb@9f65eaf native audit: only
 propext/Classical.choice/Quot.sound), and the import-policy gate (policy-proposal.md).
+
+## Addendum 5 (2026-12-03): real FC build + VERBATIM adapter compilation PASSED
+
+1. **Full local FC build succeeded**: `lake build FormalConjectures.Millennium.Poincare` in
+   `/home/user/fc` finished with exit 0 (8,987 jobs, ~3 h wall on 2 cores after the Mathlib cache
+   load). `FormalConjectures/Millennium/Poincare.olean` exists - the real target declaration
+   (with its `𝕊` macro and ForMathlib's `ℝ^n` scoped notation) elaborates under the desk pins.
+2. **Stub library**: appended a `DGStub` `[[lean_lib]]` (glob `DifferentialGeometry.+`) to the
+   local `fc/lakefile.toml` and built a stub module at
+   `DifferentialGeometry/Topology/ThreeManifold/Poincare.lean` carrying the qinz v0.1.3 endpoint
+   signature verbatim (proof `sorry`). This mirrors `policy/formal-conjectures-lakefile.snippet.toml`
+   (session-2), which pins the REAL qinz package for the checker's warm cache.
+3. **Verbatim adapter compilation**: `lake env lean` on the UNMODIFIED submission file
+   `lean/adapter/PoincareConjecture.poincare_conjecture.lean` (6,892 lines, all three imports as
+   written) => **exit code 0, zero errors**; 186 warning lines, all style-linter nits (module
+   docstrings, simpa, unused simp args) plus the stub's expected `sorry` notices. `type_of%
+   @PoincareConjecture.poincare_conjecture` resolved against the real FC olean, so the final
+   theorem's statement and the `exact` endpoint application are verified against the real
+   declaration text, not just an inline copy.
+4. Together with Addendum 4 (inline variant), lint-clean status, the arena mock-endpoint tests,
+   the qinz signature audit, and the mathdb native axiom audit, the turnkey submission is now
+   verified as far as possible without the real 14,196-module qinz closure (PORTING.md).
+
+## Addendum 6 (2026-12-03): short-form (minimal) adapter VERBATIM compilation PASSED
+
+The 30-line short-form submission `lean/adapter/minimal/PoincareConjecture.poincare_conjecture.lean`
+(arena session-2; takes the compactness bridge and sphere simple connectivity from two extra
+modules of the pinned library instead of inlining the R3.H1/SphereLoops chains) was compiled
+**unmodified** with `lake env lean` under the desk pins:
+* stub modules for all three gated imports built into the local FC project via the `DGStub` lib
+  (glob `DifferentialGeometry.+`), each carrying the signature **verbatim from
+  liao9yuan/differential-geometry-mathdb@9f65eaf**:
+  - `DifferentialGeometry.Topology.compactSpace_of_homotopyEquiv_sphere`
+    (`Topology/Homology/Spheres/HomotopySphereCompactness.lean:9`),
+  - `DifferentialGeometry.Topology.simplyConnectedSpace_sphere_of_two_le`
+    (`Topology/Sphere/SphereSimplyConnected.lean:344`),
+  - plus the endpoint stub of Addendum 5.
+* result: **exit 0, zero errors**, one style warning (module docstring). The `n := 3` inference in
+  `compactSpace_of_homotopyEquiv_sphere h` (Fin (n+1) ≟ Fin 4) and the `(by decide : 2 ≤ 3)`
+  instantiation resolve exactly as written.
+Both submission forms (long 6.9k-line and short 30-line) are now verified verbatim against the
+real FC target declaration; they differ only in where the two auxiliary facts come from (inlined
+merged-desk material vs pinned library), which is a policy choice (policy-proposal.md).
+
+## Addendum 7 (2026-12-03): frenzymath variant VERBATIM compilation PASSED - full matrix complete
+
+The frenzymath adapter `lean/adapter/PoincareConjecture.poincare_conjecture.frenzymath.lean`
+(~6.9k lines; imports FC target + Mathlib + `PoincareConjecture.Statement` +
+`PoincareConjecture.Proofs.Main`) was compiled **unmodified** with `lake env lean` under the desk
+pins: **exit 0, zero errors** (186 warning lines, all style nits identical in kind to the qinz
+variant's). Stubs built into the local FC project via a second lean lib `PoincareStub`
+(glob `PoincareConjecture.+`):
+* `PoincareConjecture/Statement.lean` - verbatim copy of frenzymath@62db01a's file
+  (`abbrev ThreeSphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1` - reducibly identical
+  to FC's `𝕊³` macro expansion; `def TopologicalPoincare` with the extra
+  `[SecondCountableTopology M]` binder);
+* `PoincareConjecture/Proofs/Main.lean` - stub `theorem topologicalPoincareSkeleton :
+  TopologicalPoincare.{u} := by sorry` (the real proof delegates to the ~3M-line
+  `PoincareMT.topologicalPoincareSkeleton`, out of sandbox scope).
+The adapter's extra bridge line
+`let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact M (H := EuclideanSpace ℝ (Fin 3))`
+elaborated (lemma confirmed at Mathlib ChartedSpace.lean:234; SigmaCompactness supplied from the
+CompactSpace let).
+
+**Verbatim-compilation matrix (all exit 0, zero errors, desk pins Lean v4.33.1 + Mathlib v4.33.1,
+real built FC@9097e2f oleans):**
+| artifact | size | endpoint stubs | result |
+|---|---|---|---|
+| qinz long form | 6,892 lines | 1 (qinz endpoint, verbatim) | REAL_EXIT=0 (Addendum 5) |
+| qinz short form (minimal) | 30 lines | 3 (qinz + mathdb@9f65eaf bridges, verbatim) | MIN_EXIT=0 (Addendum 6) |
+| frenzymath variant | ~6.9k lines | 2 (frenzymath Statement+Main, verbatim) | FRZ_EXIT=0 (this addendum) |
+All three also lint-clean except their policy-gated import lines (verify.sh: 1/3/2 gated errors).
+Not compiled locally (out of scope): the real 14k-17k-module library bodies behind the stubs
+(qinz: mathdb native axiom audit at 9f65eaf; frenzymath: Zenodo 23288534 leanchecker replay).
+
+## Addendum 8 (2026-12-03): local `#print axioms` audit of the full adapter PASSED
+
+Method: the five stub modules (DGStub: qinz endpoint + mathdb@9f65eaf compactness/simply-
+connected bridges; PoincareStub: frenzymath Statement + Main) were rewritten as `axiom`
+declarations with the same verbatim signatures, and the test file was an unmodified copy of the
+6,892-line qinz long-form adapter plus `#print axioms OMA.solution`. Compiled with
+`lake env lean` under the desk pins: **exit 0, zero errors** (49 style warnings).
+
+Result:
+
+```
+'OMA.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DifferentialGeometry.Topology.poincare_conjecture]
+```
+
+Interpretation:
+* Everything inlined from Mathlib and the merged desk material (the 303-declaration
+  R3.H1 compactness region, the SphereLoops section, the final wiring with its let-bound
+  instances) contributes **only the three standard axioms** the desk accepts.
+* The single non-standard dependency is the endpoint stand-in itself - i.e. the policy-gated
+  external library. The real qinz endpoint is natively audited at mathdb@9f65eaf
+  (`verification/native-target-axioms.log`, archived at `resources/formalization/`): also only
+  propext/Classical.choice/Quot.sound. The frenzymath development has an independent
+  `leanchecker --fresh` replay (Zenodo 23288534).
+* Hence once the allow-list policy is adopted, the desk CI's axiom audit sees exactly the
+  accepted set for the inlined part and a separately audited library for the gated import.
+* Sandbox note: the first stub-rebuild attempt failed (`unknown universe level u` - the rewritten
+  endpoint stub omitted `universe u` under `autoImplicit=false`); fixed, all stubs build (2,670
+  jobs, exit 0).
+
+## Addendum 9 (2026-12-03): smooth-variant adapters - verbatim compilation + axiom audits PASSED
+
+The two bonus-problem adapters (desk catalog problems `PoincareConjecture - smooth for three`
+and `- smooth implication`) were compiled **unmodified** (plus `#print axioms OMA.solution`) with
+`lake env lean` under the desk pins, against new axiom-marked stubs carrying verbatim qinz
+signatures (`Moise352Producer.exists_isManifold_three`, incl. its `∃ C, letI := C, IsManifold (𝓡 3) ∞ M`
+form; `PoincareEndgame.smoothPoincareConjecture_holds`), built with the four-module import set
+flagged by the arena stub tooling (`Instances.Real`, `Instances.Sphere`, `Manifold.Diffeomorph`,
+`ContDiff.Defs`):
+
+| artifact | compile | axioms of OMA.solution |
+|---|---|---|
+| minimal smooth_for_three (30 lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + compactSpace_of_homotopyEquiv_sphere + simplyConnectedSpace_sphere_of_two_le + smoothPoincareConjecture_holds |
+| minimal smooth_implication | exit 0, 0 errors | propext, Classical.choice, Quot.sound + compactSpace_of_homotopyEquiv_sphere + exists_isManifold_three |
+| long-form smooth_implication (6.7k lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + exists_isManifold_three |
+
+Notes:
+* The minimal smooth_for_three's `open scoped ContinuousMap Manifold` (no ContDiff) suffices for
+  `𝓡`, `∞`, `≃ₘ⟮𝓡 3, 𝓡 3⟯` - no scope bug there (the ContDiff fix arena applied was for the
+  long-form smooth_implication only).
+* Every inlined part again contributes only the three standard axioms; all extra axioms are
+  exactly the policy-gated external endpoints (one per gated import, as expected).
+* Combined with Addenda 4-8, all six lint-clean adapters are now verbatim-compiled with zero
+  errors under the desk pins; four of them also carry local axiom audits.
+
+## Addendum 10 (2026-12-03): axiom audits for the two remaining main-problem adapters - COMPLETE 6/6
+
+`#print axioms OMA.solution` runs (adapter copies + the print line; all other bytes unmodified;
+`lake env lean`, desk pins, axiom-marked stub modules):
+
+| artifact | compile | axioms of OMA.solution |
+|---|---|---|
+| qinz minimal (30 lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + compactSpace_of_homotopyEquiv_sphere + simplyConnectedSpace_sphere_of_two_le + poincare_conjecture |
+| frenzymath variant (6.9k lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + topologicalPoincareSkeleton |
+
+The frenzymath run confirms the extra `[SecondCountableTopology M]` bridge
+(`ChartedSpace.secondCountable_of_sigmaCompact`) is pure Mathlib (adds no axioms) and the inlined
+R3/SphereLoops chain again contributes only the standard three.
+
+**Final verification matrix - all six adapters:** lint-clean except their policy-gated import
+lines; verbatim whole-file compilations exit 0 with zero errors under Lean v4.33.1 + Mathlib
+v4.33.1 against the real built FC@9097e2f declarations; every one of them locally axiom-audited
+with only the three accepted axioms plus exactly the gated external endpoints. This is the
+strongest verification achievable in the sandbox; the remaining unknowns are exclusively
+(i) the real library proof bodies behind the stubs (audited upstream: mathdb@9f65eaf native
+axiom log; Zenodo 23288534 leanchecker replay) and (ii) the desk's import policy itself
+(policy-proposal.md + policy/ package).
