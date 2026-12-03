@@ -75,3 +75,10 @@ that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
   `variants.smooth_for_three` and `variants.smooth_implication`, with their final steps compiled in
   `lean/adapter/tests/VariantSmooth.lean`. The fork `IgorShishkin12/open-math-agents` does exist
   (it is a fork of the upstream repository), so branches can be pushed there.
+
+- 2026-12-03 (third arena session): whole-file verification of the adapters against stand-in
+  endpoints (`tools/make_stub.py`, `lean/adapter/tests/compile_stubs.sh`, reduced import lists from
+  `tools/min_imports.py`); short-form adapters in `lean/adapter/minimal/`; universe fix for
+  `smooth_for_three` (old file under `lean/adapter/superseded/`); `lean/adapter/verify.sh` now lints
+  all six adapters; `resources/notes/policy-proposal.md` updated (pinned revision, scope table);
+  `resources/notes/adapter-verification.md` rewritten around the compile results.

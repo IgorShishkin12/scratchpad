@@ -30,7 +30,8 @@
 #    OMA.H1Local). Apache-2.0 license text retained inline.
 #  * final theorem: the R3.main adapter pattern + the external endpoint.
 #
-# NOT COMPILED LOCALLY (no DG build in this sandbox). On submission, CI is the test.
+# VERIFIED by compiling the whole file with the external endpoint replaced by a `sorry`-ed
+# stand-in of the exact signature (lean/adapter/tests/compile_stubs.sh).
 # Known risk: the inlined tactic script was written against def OMA.R_...R3.H1; OMA.H1Local has an
 # identical body, so unfolding is definitionally the same, but if the script ever names the old def
 # explicitly, re-target it mechanically.

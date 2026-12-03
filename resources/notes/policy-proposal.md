@@ -87,10 +87,14 @@ desk problems. Three adapters are ready; each lints clean except for its gated i
 * `smooth_implication.R1.H2` is, literally,
   `∃ atlas : ChartedSpace (ℝ^3) M, letI := atlas; IsManifold (𝓡 3) ∞ M` for a compact Hausdorff
   charted 3-manifold — the type of `exists_isManifold_three` with one extra, unused hypothesis.
-* An earlier long-form `smooth_for_three` adapter was wrong and is kept under
-  `lean/adapter/superseded/` as a warning: it proved compactness with a `Type`-valued lemma for a
-  universe-polymorphic statement. A verification stub that copied `SmoothConjectureFor` with
-  `M : Type` did not catch it; the stub now copies the definition verbatim, universe included.
+* Two earlier adapters were wrong; both are documented as warnings. (1) The long-form
+  `smooth_for_three` adapter (kept under `lean/adapter/superseded/`) proved compactness with a
+  `Type`-valued lemma for a universe-polymorphic statement. (2) Both `smooth_implication` adapters
+  applied the hypothesis `H : SmoothConjectureFor.{u} 3` to the `Type 0` manifold of
+  `ConjectureFor 3`; they now follow the desk's own merged reduction `smooth_implication.R1` (lift
+  to `ULift.{u} M`, pull the smooth atlas back along `Homeomorph.ulift`, apply `H` there). Neither
+  bug is visible to a stub that copies `SmoothConjectureFor` with `M : Type`; the stub now copies
+  the definition verbatim, universe included.
 
 Pinned revision. The signatures of the three endpoints and of the two auxiliary lemmas were checked
 against `liao9yuan/differential-geometry-mathdb @ 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568`

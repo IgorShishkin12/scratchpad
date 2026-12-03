@@ -9,7 +9,15 @@
 # adapter modulo the external library.  The two import lists are transitive closures of the Mathlib
 # modules that define the identifiers used; they load in about 1 GB (long-form adapters) and well
 # under that (short-form adapters) instead of the 6 GB of `import Mathlib`, which is what makes
-# the check possible on a small machine.
+# the check possible on a small machine.  The lists are produced by
+#
+#   python3 tools/min_imports.py <mathlib> <stub.lean> [--no-tactic-umbrella] \
+#       [--extra Mathlib.Geometry.Manifold.Instances.Real,Mathlib.Geometry.Manifold.Instances.Sphere,\
+#                Mathlib.Geometry.Manifold.Diffeomorph,Mathlib.Analysis.Calculus.ContDiff.Defs] \
+#       --json out.json
+#
+# The `--extra` modules define notations (`𝓡`, `∞`, `≃ₘ⟮…⟯`) and instances (the sphere as a
+# `ChartedSpace`) that the identifier scan cannot see.
 export PATH="$HOME/.elan/bin:$PATH"
 FC=${OMA_FC:-/home/user/work/oma/.oma/formal-conjectures}
 T="$(cd "$(dirname "$0")" && pwd)"

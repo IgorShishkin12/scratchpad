@@ -6719,12 +6719,62 @@ Apache License, Version 2.0, as distributed at that source revision:
 
 /- ================= END VERBATIM: merged step proof R3.H1 ================= -/
 
+/- ================= BEGIN: merged reduction smooth_implication.R1 (verbatim, ℝ^3 expanded) ================= -/
+
+namespace OMA
+
+universe u
+
+/-- Pulling the atlas back along a homeomorphism preserves its transition maps. -/
+lemma smooth_pullback {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] (e : N ≃ₜ M) :
+    ∃ c : ChartedSpace (EuclideanSpace ℝ (Fin 3)) N, letI := c; IsManifold (𝓡 3) ∞ N := by
+  let chart (x : N) := e.transOpenPartialHomeomorph (chartAt (EuclideanSpace ℝ (Fin 3)) (e x))
+  let c : ChartedSpace (EuclideanSpace ℝ (Fin 3)) N := {
+    atlas := Set.range chart
+    chartAt := chart
+    mem_chart_source := fun x => ChartedSpace.mem_chart_source (e x)
+    chart_mem_atlas := fun x => ⟨x, rfl⟩ }
+  refine ⟨c, ?_⟩
+  letI := c
+  refine { compatible := ?_ }
+  intro f g hf hg
+  obtain ⟨x, rfl⟩ := hf
+  obtain ⟨y, rfl⟩ := hg
+  change (chart x).symm.trans (chart y) ∈ _
+  have cancel : e.toOpenPartialHomeomorph.symm.trans e.toOpenPartialHomeomorph =
+      OpenPartialHomeomorph.refl M := by
+    rw [←Homeomorph.symm_toOpenPartialHomeomorph, ←Homeomorph.trans_toOpenPartialHomeomorph]
+    simp
+  dsimp only [chart]
+  rw [Homeomorph.transOpenPartialHomeomorph_eq_trans, Homeomorph.transOpenPartialHomeomorph_eq_trans,
+    OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.trans_assoc,
+    ←OpenPartialHomeomorph.trans_assoc e.toOpenPartialHomeomorph.symm, cancel,
+    OpenPartialHomeomorph.refl_trans]
+  exact HasGroupoid.compatible (ChartedSpace.chart_mem_atlas _) (ChartedSpace.chart_mem_atlas _)
+
+/-- The smooth Poincare conjecture at any universe implies the topological one in `Type`: lift the
+manifold to `ULift.{u} M`, pull the smooth atlas back, and apply the hypothesis there.  Compactness
+is the inlined merged proof `OMA.compactnessBridge`; Moise's theorem is the gated endpoint. -/
+theorem apply_smoothing (H : PoincareConjecture.SmoothConjectureFor.{u} 3) :
+    PoincareConjecture.ConjectureFor 3 := by
+  intro M _ _ _ h
+  let e : ULift.{u} M ≃ₜ M := Homeomorph.ulift
+  letI : CompactSpace M := OMA.compactnessBridge M h
+  obtain ⟨atlas, compat⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_isManifold_three (M := M)
+  letI : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M := atlas
+  letI : IsManifold (𝓡 3) ∞ M := compat
+  obtain ⟨lifted, liftedCompat⟩ := smooth_pullback e
+  letI : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ULift.{u} M) := lifted
+  letI : IsManifold (𝓡 3) ∞ (ULift.{u} M) := liftedCompat
+  obtain ⟨d⟩ := H (ULift.{u} M) (e.toHomotopyEquiv.trans h)
+  exact ⟨e.symm.trans d.toHomeomorph⟩
+
+end OMA
+
+/- ================= END: merged reduction smooth_implication.R1 ================= -/
+
 /-- The desk target: the smooth Poincare conjecture implies the topological one (Moise). -/
 theorem OMA.solution : PoincareConjecture.SmoothConjectureFor 3 → PoincareConjecture.ConjectureFor 3 := by
-  intro H M _ _ _ h
-  let : CompactSpace M := OMA.compactnessBridge M h
-  obtain ⟨C, hC⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_isManifold_three (M := M)
-  let := C
-  let : IsManifold (𝓡 3) ∞ M := hC
-  obtain ⟨f⟩ := H M h
-  exact ⟨f.toHomeomorph⟩
+  intro H
+  exact OMA.apply_smoothing H
