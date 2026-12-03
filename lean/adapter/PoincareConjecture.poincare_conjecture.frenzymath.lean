@@ -41,6 +41,8 @@ import Mathlib
 import PoincareConjecture.Statement
 import PoincareConjecture.Proofs.Main
 
+open scoped ContinuousMap Manifold
+
 namespace OMA
 
 /-- Local copy of reduction R3's compactness hypothesis (verbatim statement). -/

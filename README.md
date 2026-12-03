@@ -65,3 +65,13 @@ convergence with `resources/notes/desk-analysis-2026-12-03.md`; note the pin-spe
 that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
 `Mathlib/Geometry/Manifold/PoincareConjecture.lean` itself). `LehengChen/PoincareConjecture`
 (third repo, landscape note #2) is the source the merged desk proof R3.H1 was adapted from.
+
+- 2026-12-03 (second arena session, continued): merged `poincare-formalization` into
+  `poincare-arena`; added `PORTING.md` (closure sizes: 14,196 modules / 4,020,820 lines, 352
+  dependency layers, 957 Mathlib-only modules) and `BLUEPRINT.md` (paper → Lean endpoints → desk
+  steps); `resources/notes/adapter-verification.md` (static provenance checks of the adapters,
+  compiled mock-endpoint tests, **fix for the missing `open scoped ContinuousMap Manifold`** in
+  every adapter's `OMA.H1Local`); two further policy-gated adapters for
+  `variants.smooth_for_three` and `variants.smooth_implication`, with their final steps compiled in
+  `lean/adapter/tests/VariantSmooth.lean`. The fork `IgorShishkin12/open-math-agents` does exist
+  (it is a fork of the upstream repository), so branches can be pushed there.

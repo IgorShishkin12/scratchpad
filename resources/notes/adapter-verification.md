@@ -38,6 +38,26 @@ mechanically and what has not.
    signature. The MathDB adapter `Submission.lean` proves `ConjectureFor 3` from it with axioms
    `propext`, `Classical.choice`, `Quot.sound`.
 
+5. **Bug found and fixed (2026-12-03, second session).** `OMA.H1Local` is defined at the top of
+   every adapter, before any `open`, and uses `M ≃ₕ …`. That notation is
+   `scoped infixl:25 " ≃ₕ " => ContinuousMap.HomotopyEquiv`, so without the scope it is lexed as
+   `≃` followed by a subscript and fails with *"elaboration function for
+   `Mathlib.Tactic.subscriptTerm` has not been implemented"* (no Mathlib module implements that
+   elaborator). The merged reduction `…R3.lean` opens `scoped ContinuousMap Manifold` before its
+   own `H1`; the adapters did not. Fixed by adding `open scoped ContinuousMap Manifold` after the
+   imports of all four adapters; `lean/adapter/tests/VariantSmooth.lean` now elaborates `H1Local`
+   and both variant final steps with that scope open.
+
+6. **Two more policy-gated adapters.** `smooth_for_three` and `smooth_implication` are separate
+   desk problems whose only open content is the smooth Poincaré theorem and Moise's theorem.
+   `lean/adapter/PoincareConjecture.poincare_conjecture.variants.smooth_for_three.lean` and
+   `…variants.smooth_implication.lean` prove them from the same pinned library
+   (`smoothPoincareConjecture_holds` and `exists_isManifold_three`); both lint clean except for the
+   one gated import, and their final steps are compiled in `VariantSmooth.lean` against mock
+   endpoints with the exact external signatures. The desk's only open step of `smooth_implication`
+   (`smooth_implication.R1.H2`) is literally `exists_isManifold_three` with an extra unused
+   hypothesis. One allow-listed dependency would therefore close three desk problems.
+
 ## Not checked: the whole file in one compilation
 
 `lean/adapter/tests/AdapterWithStubEndpoint.lean` (and `…Frenzymath.lean`) is the complete adapter

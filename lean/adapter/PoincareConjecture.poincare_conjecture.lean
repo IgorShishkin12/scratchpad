@@ -40,6 +40,8 @@ import FormalConjectures.Millennium.Poincare
 import Mathlib
 import DifferentialGeometry.Topology.ThreeManifold.Poincare
 
+open scoped ContinuousMap Manifold
+
 namespace OMA
 
 /-- Local copy of reduction R3's compactness hypothesis (verbatim statement). -/
