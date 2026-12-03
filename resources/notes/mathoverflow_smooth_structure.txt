@@ -1,0 +1,324 @@
+reference request - Unique smooth structure on 3-manifolds - MathOverflow 
+
+ Skip to main content 
+
+ 184 communities for the curious 
+
+ MathOverflow is part of Stack Overflow’s open communities: specialist spaces where curiosity is welcome, knowledge is shared freely, and the best answers rise to the top.
+
+ Find your community 
+
+ s-popover#show"
+ data-s-popover-placement="bottom-start" />
+
+ Search supports filters by tag, author, exact phrase, answer count, score, or accepted status. 
+
+ Loading&#x2026; 
+
+ Tour
+
+ Start here for a quick overview of the site
+
+ Help Center
+
+ Detailed answers to any questions you might have
+
+ Meta
+
+ Discuss the workings and policies of this site
+
+ About Us
+
+ Learn more about Stack Overflow the company, and our products
+
+ current community 
+
+ MathOverflow
+
+ help 
+ chat 
+
+ MathOverflow Meta
+
+your communities 
+
+ Sign up or log in to customize your list. 
+
+ More communities 
+
+ company blog 
+
+ Log in 
+
+ Sign up 
+
+ Home 
+
+ Questions 
+
+ Unanswered 
+
+ AI Assist 
+
+ Tags 
+
+ Chat 
+
+ Users 
+
+ Unique smooth structure on 3-manifolds 
+
+ Ask Question
+
+ Asked 
+ 8 years, 8 months ago 
+
+ Modified 
+ 2 years, 4 months ago 
+
+ Viewed 
+ 2k times
+
+20 
+
+ $\begingroup$ 
+
+ Do you know a good reference for the existence and uniqueness of a smooth structure on $3$-manifolds? 
+
+ As far as I understand topological $3$-manifolds admit a unique smooth structure.
+I could find the following references for this result: 
+
+ It follows from Hauptvermutung for $3$-manifolds (Theorems 3 and 4 in [2]) and from the fact that a combinatorial $3$-manifold has a unique smoothing (see Theorem 4.2 in [1]). 
+
+ However, I am not quite satisfied with this answer since it requires a good understanding of what is written in these papers. For someone like me, who does not know geometric topology well, it would be better to have a reference to an explicit statement. 
+
+ [1] M. W. Hirsch, B. Mazur,
+ Smoothings of piecewise linear manifolds. 
+Annals of Mathematics Studies, No. 80. 
+Princeton University Press, Princeton, N. J.; University of Tokyo Press, Tokyo, 1974. 
+
+ [2] E. E. Moise,
+Affine structures in 3-manifolds. V. 
+The triangulation theorem and Hauptvermutung. 
+ Ann. of Math. 56 (1952), 96-114. 
+
+ There is a related post, but I do not find the answer posted there satisfactory. Smooth structures on closed $3$-manifolds are unique up to diffeomorphism? 
+I think Moise does not talk about smooth structures only about triangulations. 
+
+ reference-request gt.geometric-topology smooth-structures 
+
+ Share 
+
+ Cite 
+
+ Follow
+
+ edited Mar 25, 2018 at 19:48 
+
+ asked Mar 25, 2018 at 18:53 
+
+ Piotr Hajlasz 
+
+ 29.7k 5 5 gold badges 98 98 silver badges 210 210 bronze badges 
+
+ $\endgroup$ 
+
+ Add a comment
+
+ | 
+
+1 Answer 1 
+
+ Sorted by:
+
+ Reset to default
+
+ Highest score (default)
+
+ Date modified (newest first)
+
+ Date created (oldest first)
+
+29 
+
+ $\begingroup$ 
+
+ An alternative to Moise's paper for the existence and uniqueness of piecewise linear (PL) structures on topological 3-manifolds is the paper The triangulation of 3-manifolds by A.J.S. Hamilton in Quart. J. Math. Oxford (2), 27 (1976), 63-70. The result is stated as Theorem 2 there and proved in the rest of the paper using the famous Kirby torus trick together with several basic results about PL 3-manifolds. 
+ For the existence and uniqueness of smooth structures on PL 3-manifolds there is a nice exposition in section 3.10 of Thurston's book Three-Dimensional Geometry and Topology . 
+ Added in 2024: Since writing the above (in 2018) I have looked again at Hamilton's paper and there is one point in the proof where I find that I am unable to fill in the omitted details. In fact, I am not sure that I fully understood this step when I first looked at the paper long ago. This was when I was presenting the proof in a class around 1983. I still have my class notes for the course but they seem to stumble at this point. 
+ The point in question occurs in the middle of page 67 of Hamilton's paper where the author says it is not difficult to see that ... . Hamilton wrote the paper as an undergraduate working with Peter Scott, but then he left mathematics so it is unlikely he would remember the argument 50 years later, even if he could be located. I asked Peter Scott about this in 2023 but he was too ill to provide any assistance and died not long after. If anyone reading this posting has read and understood this step of Hamilton's proof I would greatly appreciate hearing about it. (I should post this as a separate question.) 
+
+ Share 
+
+ Cite 
+
+ Follow
+
+ edited Jul 11, 2024 at 19:04 
+
+ answered Mar 26, 2018 at 1:01 
+
+ Allen Hatcher 
+
+ 20.6k 3 3 gold badges 84 84 silver badges 84 84 bronze badges 
+
+ $\endgroup$ 
+
+ 3 
+
+ 7 
+
+ $\begingroup$ 
+ I suggest asking this as a separate question. Otherwise, I suspect that most people won t notice it. 
+ $\endgroup$ 
+
+ Andy Putman - no longer active 
+
+ Andy Putman - no longer active 
+
+ 2024-07-11 19:12:09 &#x2B;00:00 
+
+ Commented 
+ Jul 11, 2024 at 19:12 
+
+ $\begingroup$ 
+ Another source is Moises book on 3-manifolds. I think the whole point of the book was to give a clean proof of the triangulation theorem. 
+ $\endgroup$ 
+
+ Moishe Kohan 
+
+ Moishe Kohan 
+
+ 2024-07-11 19:28:31 &#x2B;00:00 
+
+ Commented 
+ Jul 11, 2024 at 19:28 
+
+ 1 
+
+ $\begingroup$ 
+ @MoisheKohan: Yes, but Hamilton s proof is much shorter and more efficient (at least as I understand it, which is only in outline). 
+ $\endgroup$ 
+
+ Andy Putman - no longer active 
+
+ Andy Putman - no longer active 
+
+ 2024-07-11 19:34:26 &#x2B;00:00 
+
+ Commented 
+ Jul 11, 2024 at 19:34 
+
+ Add a comment
+
+ | 
+
+ You must log in to answer this question.
+
+ Start asking to get answers 
+ Find the answer to your question by asking. 
+ Ask question 
+
+ Explore related questions 
+ reference-request gt.geometric-topology smooth-structures 
+ See similar questions with these tags. 
+
+ Linked 
+
+ 2 
+
+ Smooth structures on closed $3$-manifolds are unique up to diffeomorphism? 
+
+ 2 
+
+ Existence of smooth structures on topological $3$-manifolds with boundary 
+
+ Related 
+
+ 3 
+
+ Moise s Theorem and the Fundamental Domain of a $3$-Manifold 
+
+ 44 
+
+ Classification of surfaces and the TOP, DIFF and PL categories for manifolds 
+
+ 14 
+
+ Does every dimension $n\geq4$ admit a manifold with an exotic smooth structure? 
+
+ 14 
+
+ The Freedman Dichotomies 
+
+ 13 
+
+ Can triangulations (or some related combinatorial structure) distinguish smooth structures on $RP^4$? 
+
+ 11 
+
+ Properties a triangulation must have in order to describe a manifold 
+
+ Question feed
+
+ Subscribe to RSS
+
+ Question feed
+ To subscribe to this RSS feed, copy and paste this URL into your RSS reader. 
+
+ Business 
+
+ Stack Internal 
+
+ MathOverflow 
+
+ Questions 
+ Tour 
+ Help 
+ Chat 
+ Contact 
+ Feedback 
+
+ Company 
+
+ Stack Overflow 
+ Stack Data Licensing 
+ Stack Ads 
+ About 
+ Press 
+ Legal 
+ Privacy Policy 
+ Terms of Service 
+ cookie-settings#toggle" class="s-btn s-btn__link py4 js-gps-track -link" data-gps-track="footer.click({ location: 2, link: 38 })" data-consent-popup-loader="footer">
+Your Privacy Choices 
+ Cookie Policy 
+
+ Stack Overflow&#x2019;s open communities 
+
+ Technology
+
+ Culture & recreation
+
+ Life & arts
+
+ Science
+
+ Professional
+
+ Business
+
+ API
+
+ Data
+
+ Blog 
+ Facebook 
+ Twitter 
+ LinkedIn 
+ Instagram 
+
+ Site design / logo © 2026 Stack Exchange Inc; 
+ user contributions licensed under 
+ CC BY-SA 
+ . 
+ rev 2026.12.1.48052
