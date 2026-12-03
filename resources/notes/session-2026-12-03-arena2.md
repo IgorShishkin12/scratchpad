@@ -60,3 +60,20 @@ while the desk reports `not_found_or_solved`.
   `'Submission.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`.
 - `lean/adapter/verify.sh` (both qinz and frenzymath adapters + variant adapters)
   reports only the policy-gated imports; every other lint rule passes.
+
+## Coordination and RAG tooling (later in session)
+
+- Posted desk note #1045519 on leaseable step `R1.H4` summarizing the external-endpoint
+  route, the adapters, and the fork push failure; released the lease immediately.
+- `rag/ask.py` added: BM25 retrieval + OpenRouter chat, hard-refuses any model id not
+  ending in `:free`. Default `nvidia/nemotron-3-ultra-550b-a55b:free` (works);
+  `google/gemma-4-31b-it:free` returned HTTP 429 on this key. Sample output:
+  `resources/notes/rag_briefing.md`. Both RAG indexes rebuilt.
+- Background monitors: `desk-monitor.log` (desk/next + step count every 30 min) and
+  `push-monitor.log` (fork push retry every 15 min). Fork push still fails with the
+  GitHub-side `fatal error in commit_refs_rules`; no rulesets exist on the fork and
+  GitHub status shows no incident, so this is the transient ruleset-engine failure
+  documented in other repositories; retries continue.
+- Whole-file adapter stub compiles (`AdapterWithStubEndpoint.lean`, then the
+  frenzymath variant) are running sequentially in the background; results will be
+  appended.
