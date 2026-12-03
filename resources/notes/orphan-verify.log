@@ -1,0 +1,8 @@
+OMAReductions/R_PoincareConjecture_poincare_conjecture_R1_H1_R1_H3_R2_H2_R1_H2_R1.lean:16:36: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+proof.lean:24:66: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+verify exit=0

@@ -199,3 +199,13 @@ external import replaced by the exact-signature `sorry` stub, `ConjectureFor` in
 warnings from the verbatim merged regions. This checks the entire 6,909-line assembly
 (imports, `SphereLoops`, R3.H1 compactness bridge, final `OMA.solution`) end to end.
 The frenzymath full-file stub compile is running; result to be appended.
+
+## Addendum (arena session 2, timer complete): frenzymath full compile + orphan audit
+
+* `AdapterWithStubEndpointFrenzymath.lean` (complete 6,909-line adapter with the exact
+  `topologicalPoincareSkeleton` signature stubbed) compiled with `lake env lean`:
+  **exit 0**, no errors, only expected `sorry`/style warnings. Both full adapter assemblies
+  are now end-to-end checked in this session.
+* `lean/orphan/verify.sh` (self-contained stub reduction module + `#print axioms`) completed:
+  the orphan five-lemma step's `OMA.solution` depends on exactly
+  `[propext, Classical.choice, Quot.sound]` (log: `resources/notes/orphan-verify.log`).
