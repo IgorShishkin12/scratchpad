@@ -34,3 +34,10 @@ Consequence: **both** external formalizations now have a turnkey adapter:
 | `PoincareConjecture.poincare_conjecture.frenzymath.lean` (Zhang et al., arXiv:2610.08329) | 2 (`PoincareConjecture.Statement`, `PoincareConjecture.Proofs.Main`) | one line, verified above |
 
 `lean/adapter/verify.sh` lints both: the only errors are the gated imports.
+
+## Size / checker-fit check
+
+Both adapters are ≈316 KiB (323,742 / 324,004 bytes), under the 512 KiB proof cap
+(`tools/lint.py`; the id is not in `tools/large_proofs.txt`). `verify.sh` confirms
+no other lint errors, so under an external-import allowlist both are immediately
+submittable as `proofs/PoincareConjecture.poincare_conjecture.lean`.
