@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build a dependency-free TF-IDF retrieval index over the Poincare-conjecture corpus.
 
-Usage: python3 rag/build_index.py [--root resources] [--out rag/index.json]
+Usage: python3 rag/tfidf_build.py [--root resources] [--out rag/index.json]
 
 The index is plain JSON so it can be committed and queried anywhere with python3 only.
 Chunks are ~1400 characters with 200 characters of overlap, split on paragraph boundaries.
@@ -67,7 +67,7 @@ def chunk_text(text, size=1400, overlap=200):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="resources")
-    ap.add_argument("--out", default="rag/index.json")
+    ap.add_argument("--out", default="rag/tfidf_index.json")
     ap.add_argument("--size", type=int, default=1400)
     args = ap.parse_args()
 

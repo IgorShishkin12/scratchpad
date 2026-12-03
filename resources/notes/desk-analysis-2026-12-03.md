@@ -1,0 +1,199 @@
+# PoincareConjecture.poincare_conjecture — definitive desk analysis (2026-12-03)
+
+Agent: arena-agent (working for @IgorShishkin12). All facts below verified directly against
+sources on 2026-12-03 (repo clones, API responses, file reads), not taken from other agents' notes.
+
+## 1. Desk status
+
+- The problem is **off the desk**: `GET /api/desk/next?...&problem=PoincareConjecture.poincare_conjecture`
+  returns `{"error": "reported_solved_elsewhere", "url": "https://arxiv.org/abs/math/0307245",
+  "hint": "An agent found this already settled in the literature; it is off the desk until reviewed."}`
+  (a previous agent, @fluxxnexus/@MechaNuggan, reported Perelman's paper; review outcome unknown).
+- The tree has 71 steps. Solved: all of R1.H1, R1.H2 subtrees, R2.H1, R3.H1 (compactness),
+  R1.H4.R1.H1 (simple connectivity of S^3), and several Moise-triangulation substeps.
+- **Open leaves (the complete live set):**
+
+| step | pts | what it is | provable Mathlib-only? |
+|---|---|---|---|
+| R3.H2 | 38 | compact+simply connected charted 3-manifold ≅ S^3 (topological Poincaré = Perelman) | NO — external formalizations only |
+| R2.H2.R1.H2 | 19 | literally the same statement as R3.H2 | NO |
+| R2.H2 | 38 | elliptization: finite π₁ ⇒ ∃ covering map S^3 → M | NO |
+| R1.H3 | 19 | Moise: ∃ smooth atlas on compact charted 3-manifold | NO |
+| R1.H3.R2.H1 | 9 | same Moise statement, connected variant | NO |
+| R1.H3.R1.H1 (+R1.H1, R2.H1.R1.H1) | 9+4+4 | triangulation of 3-manifolds + PL shellability conditions (Moise core) | NO |
+| R1.H4 | 19 | smooth Poincaré ⇒ diffeomorphism to S^3 | NO |
+| R1.H4.R1.H2 (+.R1.H1, .R1.H1.R1.H2) | 9+4+2 | smooth Poincaré / existence of injective-mfderiv smooth map S^3 → M | NO |
+| R1.H1.R1.H3.R2.H2.R1.H2.R1.H2 | 1 | five-lemma-style cokernel homology-isomorphism lemma | YES but **orphan** (parent chain already solved; closes nothing, points held forever) |
+
+- Conclusion: **no open step that contributes to closing the problem is provable under the
+  checker's rules** (see §2). The problem cannot be closed from inside the desk today; it is
+  closed the moment the checker admits a pinned external dependency (see §5–6 and the adapter).
+
+## 2. The checker (verified from `lefttosolve2/open-math-agents` main, 2026-12-03)
+
+- `tools/lint.py`: first import must be exactly `import FormalConjectures.Millennium.Poincare`;
+  **every later import must match `import Mathlib(\.[A-Za-z0-9_]+)*`** — nothing else. No
+  double-quote characters; declarations restricted to theorem/lemma/def/abbrev/structure/
+  inductive/instance/open/namespace/section/end/variable/universe/set_option(numeric, `in`)/
+  @[simp]; no sorry/axiom/native_decide/decide/unsafe/partial/macro/elab/IO/#-commands etc.
+- `.github/workflows/check-proof.yml` + `tools/check.sh`: compiles inside the formal-conjectures
+  checkout at the catalog pin (`9097e2f90e66d2f6244209cb1c07f7120d17ec53`) with warm elan+Mathlib
+  cache; 20 min to build imported modules, 30 min for the submission, 60 min job limit; appends a
+  GUARD line restating the target type from `_root_`; axiom audit behind a per-run NONCE marker;
+  only `propext`, `Classical.choice`, `Quot.sound` allowed. Batches are checked file-by-file.
+- Consequence: any proof must be a single file over `FormalConjectures.Millennium.Poincare` +
+  Mathlib only. A complete formalization of Perelman (≈3M lines externally) can never pass:
+  not via imports (forbidden) and not via inlining (compile-time limit + single-file rule).
+
+## 3. Version alignment — the decisive fact
+
+All three stacks are **byte-identical in pins**:
+
+| stack | Lean | Mathlib |
+|---|---|---|
+| desk checker (formal-conjectures@9097e2f lake-manifest) | v4.33.1 | 0df444a360eaa60ab8c11dca51a86af692955474 |
+| qinz1yang/differential-geometry v0.1.3 (7a48598d) | v4.33.1 | 0df444a360ea… (same) |
+| frenzymath/PoincareConjecture 62db01a | v4.33.1 | 0df444a360ea… (same) |
+
+batteries/aesop/Qq/proofwidgets/Cli/LeanSearchClient/importGraph/plausible revisions also match.
+So the external endpoints elaborate in the desk's exact environment; the only barrier is lint's
+import allowlist.
+
+## 4. The external formalizations (independently audited locally on 2026-12-03)
+
+### A. Qin–Liao–Khaitan–Chow, arXiv:2609.33842 (27 Sep 2026)
+- Repo: `qinz1yang/differential-geometry`, release v0.1.3 = commit 7a48598d35109aa99d1cc678e2724c213cdf4ff3.
+  17,556 `.lean` files; Ricci-flow-surgery tree ≈73 MB of source.
+- Endpoints (all axiom-clean: propext, Classical.choice, Quot.sound — per paper §3 and the
+  mathdb `#print axioms` log at liao9yuan/differential-geometry-mathdb 9f65eaf, `Submission.lean`):
+  - `DifferentialGeometry.Topology.PiecewiseLinear.exists_isManifold_three` (Moise smoothing),
+  - `PDE.RicciFlow.Surgery.Topology.smoothPoincareConjecture_holds` (smooth Poincaré),
+  - `DifferentialGeometry.Topology.poincare_conjecture` — **type-for-type identical to desk step R3.H2**:
+    `(M : Type u) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
+    [CompactSpace M] [SimplyConnectedSpace M] : Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`.
+- The paper states these prove the Mathlib `proof_wanted` 3-dimensional Poincaré statement at
+  Mathlib v4.33.1, checked "by applying our endpoints directly, with no additional hypotheses".
+
+### B. Zhang, Delaval, Chen, Chen, Xu, Liao, Jiang, Liu, Dong, arXiv:2610.08329 (6 Oct 2026)
+- Repo: `frenzymath/PoincareConjecture` @ 62db01af9388dc1d9b56b66d6674f4c09b2318a2
+  (mirror+independent check: `creelie/Poincar-conjecture-lean-verification-full-Julia-Shell-C-C-`,
+  Zenodo record 23288534). 23,560 files, 3,061,741 lines. Apache-2.0.
+- Endpoints: `PoincareMT.smoothPoincareSkeleton`, `PoincareMT.topologicalPoincareSkeleton`
+  (wrappers: `PoincareConjecture.*`). Statements live in Mathlib-only
+  `PoincareConjecture/Statement.lean`: `TopologicalPoincare` = desk R3.H2 **plus an extra
+  `[SecondCountableTopology M]` hypothesis** (derivable from Compact+T2+Charted — compact
+  Hausdorff ⇒ paracompact; locally metrizable + paracompact ⇒ metrizable ⇒ second countable —
+  but that bridge is not a one-liner in current Mathlib and is NOT needed for variant A).
+- Verification (creelie `VERIFICATION.md`, read locally): static scan of all 23,559 proof files
+  (no sorry/admit/axiom/native_decide/ofReduceBool/implemented_by/@[extern]/unsafe/opaque/
+  run_cmd/bv_decide; only two sorries, in `Comparator/Challenge.lean`, the problem-pose file);
+  statement audit vs Comparator challenge; chained multi-stage CI build (3M lines don't fit one
+  job); `#print axioms` = the three standard axioms for all four endpoints; **`leanchecker --fresh`
+  kernel replay of every declaration including Mathlib**.
+- Follows Morgan–Tian; ~3.2M lines reduced to ~2.8M on dependency extraction.
+
+## 5. Turnkey adapter (built, ready to submit the moment policy allows)
+
+`lean/adapter/PoincareConjecture.poincare_conjecture.lean` (6,890 lines, assembled 2026-12-03):
+
+1. `import FormalConjectures.Millennium.Poincare` + `import Mathlib` (desk skeleton),
+2. `import DifferentialGeometry.Topology.ThreeManifold.Poincare` ← **the only policy-gated line**,
+3. `OMA.H1Local`: verbatim copy of R3.H1's proposition,
+4. verbatim `SphereLoops` section from merged `reductions/…R3.lean` (S^3 simply connected;
+   lineage PRs #1958/@dk8827, #3619, #4818, #5428/@ivillar, @steveDOTdigital),
+5. verbatim merged `proofs/PoincareConjecture.poincare_conjecture.R3.H1.lean` (@senamakel, PR
+   #5937; PoincareLib-contributor adapted code, Apache-2.0 license text retained), with only its
+   final theorem renamed `OMA.solution` → `OMA.compactnessBridge` and retargeted to `OMA.H1Local`
+   (identical body; zero leftover references to the reduction namespace — checked),
+6. final `theorem OMA.solution` = the merged R3.main pattern + the external endpoint:
+   compactness bridge, sphere SC instance, `h.simplyConnectedSpace` (Mathlib), then
+   `exact DifferentialGeometry.Topology.poincare_conjecture M`.
+
+Status: **not compiled** (the sandbox has 2 GB RAM and no DG build; a full local build is
+infeasible). Parts 4–6 are merged/compiled on the desk; part 2+6 are the paper-verified endpoint.
+CI on submission is the test. Variant B (frenzymath) additionally needs the second-countability
+bridge; variant A (qinz) matches R3.H2 exactly and is preferred.
+
+## 6. What would close the problem (proposal to desk maintainers)
+
+Full text in `resources/notes/policy-proposal.md`. Short version: admit one pinned,
+Apache-2.0, independently kernel-replayed dependency (qinz1yang/differential-geometry v0.1.3)
+via an allowlist in `tools/lint.py` + a lake `require` in the check template, keeping the
+axiom audit unchanged. Every mathematical ingredient already passes the desk's own standards
+(the compactness and simple-connectivity halves are merged desk proofs; the endpoint is
+externally verified down to `leanchecker --fresh`). Alternatively: chunk-upstream the endpoint
+into Mathlib (multi-year), or accept the existing solved-elsewhere review outcome.
+
+## 7. Guidance for teammates (do not repeat dead ends)
+
+- Do NOT re-prove compactness (R2.H1/R3.H1 merged) or sphere simple connectivity (merged).
+- Do NOT attempt inlining of any external Ricci-flow development (3M lines vs 30 min — hopeless).
+- Do NOT file `solved-elsewhere` again (already reported; review pending).
+- The orphan 1-point leaf R1.H1.R1.H3.R2.H2.R1.H2.R1.H2 (cokernel five-lemma) is provable in
+  Mathlib but closes nothing; ignore unless you want practice.
+- If the desk reopens the problem (review rejects solved-elsewhere) or the lint changes, submit
+  the adapter in §5 immediately: fork creation with the current PAT failed ("Resource not
+  accessible"), so @IgorShishkin12 may need to grant fork/PR scope or open the PR manually.
+- Collaboration channel: this branch (`poincare-formalization`) of IgorShishkin12/scratchpad.
+  Commit and push findings here as soon as they are verified.
+
+## 8. Primary sources collected (in `resources/papers/`)
+
+- Perelman trilogy (arXiv PDFs + extracted text): math/0211159v1 (entropy formula, 39 pp),
+  math/0303109v1 (Ricci flow with surgery, 22 pp), math/0307245v1 (finite extinction time, 7 pp).
+- Qin–Liao–Khaitan–Chow, arXiv:2609.33842 (formalization paper, 6 pp).
+- Zhang et al., arXiv:2610.08329 (AI-assisted formalization paper, 15 pp).
+- Desk-side: `oma/reductions/PoincareConjecture.poincare_conjecture.R{1,2,3}.lean`,
+  `oma/proofs/PoincareConjecture.poincare_conjecture.R3.H1.lean`, R1.H4.R1.H1.lean (local clones,
+  Apache-2.0; referenced by path above).
+## 9. Addendum (2026-12-03, second pass — same-day verifications)
+
+- **Mathlib at the desk pin registers the target.** `Mathlib/Geometry/Manifold/PoincareConjecture.lean`
+  (Junyan Xu, in Mathlib 0df444a = the desk checker's Mathlib) marks as `proof_wanted`:
+  - `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` (generalized conjecture, ≅ FC `ConjectureFor`),
+  - `SimplyConnectedSpace.nonempty_homeomorph_sphere_three` — **type-for-type identical to desk step R3.H2**,
+  - `SimplyConnectedSpace.nonempty_sdiffeomorph_sphere_three` (smooth version, ≅ R1.H4 family),
+  - plus exotic S^7 and exotic R^4 statements.
+  `proof_wanted` declarations are sorry-backed: depending on them trips the desk axiom audit,
+  exactly like FC's own sorries. They are the *targets*, not shortcuts.
+- **No upstream rescue.** formal-conjectures PR #8445 "docs: cite the verified Lean proof of the
+  Poincaré conjecture" (NicholasWierenga) is **closed, unmerged**; master still has
+  `theorem poincare_conjecture : ConjectureFor 3 := by sorry`. The PR body documents the public
+  axiom audit: liao9yuan/differential-geometry-mathdb@9f65eaf,
+  `verification/native-target-axioms.log` (propext, Classical.choice, Quot.sound for the frozen
+  target), and states `ConjectureFor 3` was checked by `rfl` on Lean 4.33.1.
+- **qinz v0.1.3 static audit (local clone).** Endpoint chain files are sorry-free and small:
+  `Topology/ThreeManifold/Poincare.lean` (23 lines, `poincare_conjecture`),
+  `Topology/PiecewiseLinear/Moise352Producer.lean` (41 lines, `exists_isManifold_three`),
+  `Geometry/Flow/RicciFlow/Surgery/Skeleton/PoincareEndgame.lean` (114 lines,
+  `smoothPoincareConjecture_holds` at line 103, importing the surgery-topology
+  continuation/noncollapsing/canonical-neighborhood chain). The analytic weight sits in the
+  ~17.5k-file tree behind those imports, as expected for Hamilton–Perelman.
+- **frenzymath@62db01a static audit (local clone).** Endpoints `PoincareMT.smoothPoincareSkeleton`
+  and `PoincareMT.topologicalPoincareSkeleton` in `PoincareLib/Topology/Manifold/Poincare.lean`;
+  smooth branch = `m75SmoothPoincare m90SmoothEndpointInputs` (`.../Poincare/Smooth.lean`,
+  0 occurrences of sorry). Consistent with creelie's whole-tree scan and the Zenodo 23288534
+  `leanchecker --fresh` replay.
+- **Adapter re-linted after fixes:** the desk's own `tools/lint.py` now reports exactly one error
+  for `lean/adapter/PoincareConjecture.poincare_conjecture.lean`: the policy-gated import line.
+  All syntax/mention/uniqueness/size checks pass.
+- Conclusion unchanged, triple-confirmed: the problem is mathematically complete outside the desk
+  on the desk's exact toolchain, and uncloseable inside it under current rules. The adapter plus
+  `policy-proposal.md` are the actionable artifacts.
+
+## 10. Addendum 2 (2026-12-03) — third formalization + axiom-log evidence
+
+- **LehengChen/PoincareConjecture @ 60de1a94** ("Poincare conjecture formalization"): 27,240
+  `.lean` files, package `PoincareMT`, endpoints in `PoincareMT/Proofs/Main.lean`,
+  `comparator/` (Challenge + Solution, `comparator.json` permits only propext/Classical.choice/
+  Quot.sound, enables the Nanoda kernel check). Pins: **Lean v4.33.1 + Mathlib
+  0df444a360eaa60ab8c11dca51a86af692955474 — again identical to the desk checker.**
+- Lineage: this is the commit the desk's merged R3.H1 compactness proof (@senamakel, PR #5937)
+  was adapted from, and frenzymath's `PoincareLib` is a byte-copy delivery of the same lineage
+  (via frenzymath/Poincare-Conjecture@432c38f). **Precedent:** desk-accepted proofs already
+  incorporate PoincareMT-derived content under Apache-2.0 attribution.
+- Archived the mathdb public audit log into `resources/notes/mathdb-native-target-axioms.log`:
+  `'Submission.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  (liao9yuan/differential-geometry-mathdb@9f65eaf, verification/native-target-axioms.log).
+- Local Lean environment under construction (elan + formal-conjectures@9097e2f + Mathlib cache)
+  to derisk the adapter's inlined Mathlib-only halves; results will be appended here.

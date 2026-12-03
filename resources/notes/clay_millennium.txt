@@ -1,0 +1,175 @@
+Poincaré Conjecture - Clay Mathematics Institute 
+
+ Search Clay Mathematics Institute 
+
+ Search Clay Mathematics Institute 
+
+ About 
+
+ About 
+
+ About History 
+ Principal Activities 
+ Who’s Who 
+ CMI Logo 
+ Policies 
+
+ Programs Awards 
+
+ Programs & Awards 
+
+ Programs & Awards Funded programs 
+ Fellowship Nominations 
+ Clay Research Award 
+ Dissemination Award 
+
+ People 
+ The Millennium Prize Problems 
+
+ The Millennium Prize Problems 
+
+ The Millennium Prize Problems Rules for the Millennium Prize Problems 
+ Birch and Swinnerton-Dyer Conjecture 
+ Hodge Conjecture 
+ Navier-Stokes Equation 
+ P vs NP 
+ Poincaré Conjecture 
+ Riemann Hypothesis 
+ Yang-Mills the Mass Gap 
+
+ Online resources 
+
+ Online resources 
+
+ Online resources Books 
+ Video Library 
+ Lecture notes 
+ Collections 
+
+ Collections 
+
+ Collections Euclid s Elements 
+ Ada Lovelace’s Mathematical Papers 
+ Collected Works of James G. Arthur 
+ Klein Protokolle 
+ Notes of the talks at the I.M.Gelfand Seminar 
+ Quillen Notebooks 
+ Riemann’s 1859 Manuscript 
+
+ Events 
+ News 
+
+ -->
+
+ Home — Millennium Problems — Poincaré Conjecture 
+ Solved 
+ Poincaré Conjecture 
+ In 1904 the French mathematician Henri Poincaré asked if the three dimensional sphere is characterized as the unique simply connected three manifold. This question, the Poincaré conjecture, was a special case of Thurston s geometrization conjecture. Perelman s proof tells us that every three manifold is built from a set of standard pieces, each with one of eight well-understood geometries. 
+
+ Overview 
+ Advanced 
+ Experts -->
+
+ If we stretch a rubber band around the surface of an apple, then we can shrink it down to a point by moving it slowly, without tearing it and without allowing it to leave the surface. On the other hand, if we imagine that the same rubber band has somehow been stretched in the appropriate direction around a doughnut, then there is no way of shrinking it to a point without breaking either the rubber band or the doughnut. We say the surface of the apple is simply connected, but that the surface of the doughnut is not. Poincaré, almost a hundred years ago, knew that a two dimensional sphere is essentially characterized by this property of simple connectivity, and asked the corresponding question for the three dimensional sphere. 
+ This question turned out to be extraordinarily difficult. Nearly a century passed between its formulation in 1904 by Henri Poincaré and its solution by Grigoriy Perelman, announced in preprints posted on ArXiv.org in 2002 and 2003. Perelman s solution was based on Richard Hamilton s theory of Ricci flow, and made use of results on spaces of metrics due to Cheeger, Gromov, and Perelman himself. In these papers Perelman also proved William Thurston s Geometrization Conjecture, a special case of which is the Poincaré conjecture. See the press release of March 18, 2010 . 
+
+ Related videos 
+ Watch more Clay Lectures 
+
+ Michael Atiyah (Edinburgh) 
+
+ The millennium prize problems II 
+
+ 24 May 2000 
+
+ Read more 
+
+ Timothy Gowers (Cambridge) 
+
+ The importance of mathematics 
+
+ 25 May 2000 
+
+ Read more 
+
+ Watch more Clay Lectures 
+
+ Further resources 
+
+ Press release: Prize for Resolution of the Poincaré Conjecture a Awarded to Dr. Grigoriy Perelman 
+
+ More information can be found in the Official Problem Description by John Milnor . 
+
+ Nearly a century passed between the problem s formulation in 1904 by Henri Poincaré and its solution by Grigoriy Perelman, announced in preprints posted on ArXiv.org in 2002 and 2003. Perelman’s solution was based on Richard Hamilton’s theory of Ricci flow, and made use of results on spaces of metrics due to Cheeger, Gromov, and Perelman himself. In these papers Perelman also proved William Thurston’s Geometrization Conjecture, a special case of which is the Poincaré conjecture. See the press release of  March 18, 2010 . 
+ In 2025 the Clay Research Conference celebrated a quarter century since the release of the Millennium Prize Problems. See 3-manifolds after Perelman: topology, geometry, and effective rigidity for an update by Jeff Brock, and Ricci flow after Perelman for an update by Bruce Kleiner. 
+
+ Articles by Grigoriy Perelman 
+ The entropy formula for the Ricci flow and its geometric applications 
+ Ricci flow with surgery on three-manifolds 
+ Finite extinction time for the solutions to the Ricci flow on certain three-manifolds 
+
+ Related videos 
+
+ John Morgan (Stony Brook) 
+
+ History of the Poincaré conjecture 
+
+ 08 June 2010 
+
+ Read more 
+
+ John Morgan (Stony Brook) 
+
+ Perelman s work on the Poincaré conjecture and geometrization of 3-manifolds 
+
+ 24 September 2018 
+
+ Read more 
+
+ Jeff Brock (Yale) 
+
+ 3-manifolds after Perelman: topology, geometry, and effective rigidity 
+
+ 02 October 2025 
+
+ Read more 
+
+ Bruce Kleiner (NYU) 
+
+ Ricci flow after Perelman 
+
+ 02 October 2025 
+
+ Read more 
+
+ Further resources 
+
+ Official Problem Description by John Milnor 
+
+ Recent progress on the Poincaré conjecture and the classification of 3-manifolds, by John Morgan 
+
+ Notes on Perelman's papers, by Bruce Kleiner 
+
+ Hamilton-Perelman's proof of the Poincaré Conjecture and the Geometrization Conjecture, by Huai-Dong Cao and Xi-Ping Zhu 
+
+ Ricci Flow and the Poincaré Conjecture, by John Morgan and Gang Tian 
+
+ The Poincaré Conjecture, James Carlson ed. 
+
+ Perelman's proof of the Poincaré conjecture -- a nonlinear PDE perspective, by Terry Tao 
+
+ tab hidden for go live check git logs add back in
+
+ -->
+
+ Rules for the Millennium Prize 
+
+ Read the rules 
+
+ Privacy Policy 
+ Contact CMI 
+
+ 2026 Clay Mathematics Institute 
+ Site by One 
+
+ We value your privacy We use some essential cookies to make this site work. With your consent, we also set analytics cookies to understand how you use this site, and we may display videos from YouTube which also uses cookies. Accept All Cookies Reject Non-Essential Customize Customize Consent Preferences We use some essential cookies to make this site work. With your consent, we also set analytics cookies to understand how you use this site, and we may display videos from YouTube which also uses cookies. Please choose the services you we would like to enable. To learn more, please read our Cookie Policy . Essential Cookies Always Active Required to enable the core features of this site, such as allowing users to log in and remembering your consent preferences. They are not used for advertising or to track you across other sites. The consent cookie stores a random identifier that lets us keep a record of the choice you made. Functional Always Active Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features. Analytics Always Active We use Google Analytics to measure website use for statistical purposes and inform improvements. Cookies are used to recognize returning visitors, distinguish sessions and provide more detailed usage statistics. Performance Always Active Performance cookies are used to understand and analyse the key performance indexes of the website which helps in delivering a better user experience for the visitors. Uncategorized Always Active Cookies that have not yet been categorized. Embedded Videos Always Active Some pages include videos hosted on YouTube. If you enable this setting, they may collect information about your viewing for analytics and advertising purposes. Accept All Cookies Save My Preferences Reject Non-Essential

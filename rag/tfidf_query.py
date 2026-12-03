@@ -2,9 +2,9 @@
 """Query the Poincare-conjecture RAG index (pure python, no dependencies).
 
 Usage:
-  python3 rag/query.py "canonical neighbourhood theorem" [--k 5] [--index rag/index.json]
-  python3 rag/query.py --file path/to/file.txt [--k 3]      # restrict to one source
-  python3 rag/query.py "surgery" --context 400             # shorter context windows
+  python3 rag/tfidf_query.py "canonical neighbourhood theorem" [--k 5] [--index rag/tfidf_index.json]
+  python3 rag/tfidf_query.py --file path/to/file.txt [--k 3]      # restrict to one source
+  python3 rag/tfidf_query.py "surgery" --context 400             # shorter context windows
 
 With --ask the top chunks are sent to a free OpenRouter chat model for a grounded answer
 (set OPENROUTER_API_KEY; the model id must end in :free).
@@ -27,7 +27,7 @@ def tokenize(text):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("query", nargs="?", default="")
-    ap.add_argument("--index", default=os.path.join(os.path.dirname(__file__), "index.json"))
+    ap.add_argument("--index", default=os.path.join(os.path.dirname(__file__), "tfidf_index.json"))
     ap.add_argument("-k", type=int, default=5)
     ap.add_argument("--file", default=None)
     ap.add_argument("--context", type=int, default=1200)
