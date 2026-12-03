@@ -1,6 +1,6 @@
 # Terence Tao's 285G lecture notes (2008)
 
-Text of the 18 available lectures of Tao's course "The Poincaré conjecture"
+Text of the 20 lectures of Tao's course "The Poincaré conjecture"
 (285G, UCLA, 2008), downloaded from
 https://terrytao.wordpress.com/category/teaching/285g-poincare-conjecture/ .
 

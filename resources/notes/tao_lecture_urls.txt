@@ -10,4 +10,4 @@ https://terrytao.wordpress.com/2008/05/27/285g-lecture-15-geometric-limits-of-ri
 https://terrytao.wordpress.com/2008/05/30/285g-lecture-16-classification-of-asymptotic-gradient-shrinking-solitons/
 https://terrytao.wordpress.com/2008/06/02/285g-lecture-17-the-structure-of-%ce%ba-solutions/
 https://terrytao.wordpress.com/2008/06/04/285g-lecture-18-the-structure-of-high-curvature-regions-of-ricci-flow/
-https://terrytao.wordpress.com/2008/06/06/285g-lecture-19-the-structure-of-ricci-flow-at-the-singular-time-surgery-and-the-poincare-conjecture/
+https://terrytao.wordpress.com/2008/06/06/285g-lecture-19-the-structure-of-ricci-flow-at-the-singular-time-surgery-and-the-poincare-conjecture/https://terrytao.wordpress.com/2008/04/24/285a-lecture-8-ricci-flow-as-a-gradient-flow-log-sobolev-inequalities-and-perelman-entropy/
