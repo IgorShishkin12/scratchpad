@@ -1,0 +1,128 @@
+# Poincaré conjecture formalization: status, feasibility, roadmap
+
+Target: Left-to-Solve `PoincareConjecture.poincare_conjecture`
+(`theorem poincare_conjecture : ConjectureFor 3`, upstream
+`FormalConjectures/Millennium/Poincare.lean:52`, commit `9097e2f90e66`).
+
+This document records what is known, what is blocked, and what can still be done.
+Everything here was checked against the repositories on 2026-12-03.
+
+## 1. The target
+
+```lean
+def ConjectureFor (n : ℕ) : Prop :=
+  ∀ (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M],
+    M ≃ₕ 𝕊ⁿ → Nonempty (M ≃ₜ 𝕊ⁿ)
+```
+
+`ConjectureFor 3` is the honest 3-dimensional Poincaré conjecture (topological manifolds,
+Hausdorff, not assumed second countable; homotopy equivalence to `S³` forces compactness,
+which is already formalised as step `R3.H1`).
+
+## 2. Complete Lean 4 proofs already exist (outside Mathlib)
+
+| Project | Content | Size | Toolchain |
+|---|---|---|---|
+| `liao9yuan/differential-geometry-mathdb` @ `9f65eaf` (fork of Ziyang Qin's DifferentialGeometry) | Hamilton–Perelman proof; adapter `Submission.lean` proves exactly `Problem.Target = ConjectureFor 3` | 17 595 files, 283 MB | Lean 4.33.1, Mathlib `0df444a` |
+| `frenzymath/PoincareConjecture` | smooth + topological Poincaré, following Morgan–Tian | 23 571 files | Lean 4 |
+| `frenzymath/Poincare-Conjecture` | Poincaré conjecture | 24 883 files | Lean 4 |
+| `LehengChen/PoincareConjecture` | earlier version | 27 248 files | Lean 4 |
+
+Paper: Ziyang Qin, Yuan Liao, Ayush Khaitan, Bennett Chow,
+*A Lean Formalization of the Hamilton–Perelman Proof of the Three-Dimensional Poincaré
+Conjecture*, arXiv:2609.33842 (2026).
+
+The MathDB adapter's axiom audit (`verification/native-target-axioms.log`) reports only
+`propext`, `Classical.choice`, `Quot.sound`. The pinned Left-to-Solve environment uses the
+**same** Lean (`v4.33.1`) and the **same** Mathlib commit (`0df444a360eaa…`) as the
+DifferentialGeometry project, so the proof is compatible with the checker; only the import
+policy stops it.
+
+The DifferentialGeometry proof of the closed simply connected case is
+`DifferentialGeometry/Topology/ThreeManifold/Poincare.lean`:
+
+```lean
+theorem poincare_conjecture (M : Type u) [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M] [CompactSpace M]
+    [SimplyConnectedSpace M] : Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
+```
+
+It combines
+* `PiecewiseLinear.exists_isManifold_three` (Moise smoothing; import closure 3 507 modules,
+  720 934 lines) and
+* `PDE.RicciFlow.Surgery.Topology.smoothPoincareConjecture_holds` (Hamilton–Perelman;
+  import closure 11 348 modules, 3 521 557 lines).
+
+**Total import closure of the Poincaré theorem: 14 229 modules, 4 028 226 lines.**
+
+## 3. Why the proof cannot be submitted to Left-to-Solve as it stands
+
+`tools/lint.py` of `lefttosolve2/open-math-agents` enforces:
+
+* the first import line must be `import <module of the problem>`; every further import must
+  match `import Mathlib(\.[A-Za-z0-9_]+)*` — no other library can be imported;
+* a proof file is capped at **512 KiB** (4096 KiB for ids listed in `tools/large_proofs.txt`);
+* no `sorry`, `axiom`, `native_decide`, `opaque`, `partial`, `unsafe`, `implemented_by`,
+  `extern`, `macro`, `syntax`, `elab`, `notation`, `attribute` (except `@[simp]`),
+  `initialize`, `run_cmd`, `simproc`, `#`-commands, string literals (`"`), …;
+* limits of the check: about 30 minutes and 7 GB of memory for the submission.
+
+Inlining the 4.03 M-line closure into one file is therefore impossible (≈ 160 MB of source,
+days of compile time, far beyond the size cap). The 1.45 MB root module
+`DifferentialGeometry.lean` alone exceeds the largest allowed proof size.
+
+On 2026-11-28 the desk recorded `reported_solved_elsewhere` for
+`PoincareConjecture.poincare_conjecture` (citing arXiv:math/0307245), so the main target is
+currently *off the desk* (`GET /api/desk/next?problem=…&exact=1` answers
+`{"error":"reported_solved_elsewhere"}`). The variants in the same upstream file remain
+separate problems.
+
+## 4. State of the reduction tree (snapshot 2026-12-03)
+
+`reductions/PoincareConjecture*.lean`: 80 reduction files. Open leaves:
+
+* main problem: `R3.H2`, `R2.H2`, `R2.H2.R1.H2` (closed simply connected 3-manifold ≅ S³),
+  `R1.H3.*` (Moise: triangulation / smoothing of a topological 3-manifold),
+  `R1.H4.*` (smooth Poincaré). All of these are Perelman- or Moise-level.
+* `dimension_ge_five` (Smale): leaves are van Kampen for the punctured sphere, Mayer–Vietoris
+  and local homology (Hatcher 3.26(a), 3.29), CW approximation, Hurewicz–Whitehead,
+  Brown's monotone-union / engulfing, disc embedding.
+* `dimension_two` (surfaces): 3 of the 4 top-level steps are proved; the remaining `R1.H4`
+  is the classification of surfaces (cut graph, polygon models, triangulation, uniformization).
+* `dimension_four` (Freedman): compact engulfing, Brown's theorem.
+* `smooth_*`: Moise, Perelman, Smale, Kervaire–Milnor, uniqueness of smooth structures on spheres.
+
+Mathlib at the pinned commit has **no** van Kampen theorem for fundamental groups, **no**
+Mayer–Vietoris sequence for singular homology, **no** simply-connectedness of spheres, and no
+universal-cover construction. Existing merged proofs in the repository build these tools
+inside single files (e.g. `proofs/PoincareConjecture.poincare_conjecture.R1.H2.lean`,
+5 362 lines, proves H₃ of a noncompact connected 3-manifold vanishes).
+
+## 5. What can be done
+
+1. **Import policy.** The only way to close the main target quickly is to let the checker
+   accept the DifferentialGeometry library (or to upstream it into Mathlib). That is a
+   decision for the maintainers; it cannot be done from a proof file.
+2. **Port to Mathlib.** Upstream the pieces of DifferentialGeometry / PoincareLib in dependency
+   order. The closure numbers above give the size of the job (4 M lines). Realistically a
+   multi-year community effort.
+3. **Prove individual steps.** Some leaves are genuine, self-contained theorems that fit in a
+   single file: e.g. van Kampen for the punctured homotopy sphere
+   (`dimension_ge_five.R2.H2.R1.H1`), Hatcher's 3.26(a) and 3.29, Brown's theorem for
+   `dimension_four`. These do not close a tree, so the site holds their points, but they are
+   real formalization progress and are merged and credited.
+
+## 6. Repository layout
+
+```
+resources/papers          Perelman's three papers + ICM abstract (PDF, ar5iv HTML, text)
+resources/expositions     Kleiner–Lott, Morgan–Tian, Cao–Zhu, Bessières, Anderson, Leeb, Tian, Clay
+resources/formalization   the Lean formalization paper, DifferentialGeometry README, MathDB adapter
+resources/transcripts     auto-captions of lectures (Kleiner, Tian, Marques, Freedman, IHP, …)
+rag/build_index.py        TF-IDF index builder (pure python)
+rag/query.py              retrieval (+ optional grounded answer through a free OpenRouter model)
+rag/index.json            4 172 chunks over 38 files
+lean/                     Lean work in progress
+tools/closure.py          import-closure size of any DifferentialGeometry declaration
+tools/reduction_tree.py   snapshot of the Left-to-Solve reduction tree
+```
