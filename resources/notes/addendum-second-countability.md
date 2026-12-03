@@ -21,6 +21,10 @@ Verified locally on the desk toolchain (Lean v4.33.1 / Mathlib 0df444a):
   `exact PoincareConjecture.topologicalPoincareSkeleton M` typechecks against a
   faithful local copy of `TopologicalPoincare` (only the mock endpoint's
   `sorry`).
+- `lean/adapter/tests/VariantAEndpoint.lean` — the exact final-step pattern of
+  the qinz adapter (`exact DifferentialGeometry.Topology.poincare_conjecture M`,
+  including `h.simplyConnectedSpace`) typechecks against a faithful local copy
+  of the qinz endpoint type (only the mock `sorry`s).
 
 Consequence: **both** external formalizations now have a turnkey adapter:
 
