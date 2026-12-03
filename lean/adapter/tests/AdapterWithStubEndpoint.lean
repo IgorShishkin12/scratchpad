@@ -36,12 +36,14 @@
 # explicitly, re-target it mechanically.
 -/
 
+/- STUB COPY for local verification: every external declaration is a `sorry`-ed stand-in. -/
 import Mathlib
 
 open scoped ContinuousMap Manifold
 
 namespace PoincareConjecture
-open scoped Manifold ContDiff EuclideanGeometry ContinuousMap
+open scoped ContDiff
+universe u
 
 /-- Verbatim copy of the upstream definition (FormalConjectures/Millennium/Poincare.lean). -/
 def ConjectureFor (n : ℕ) : Prop :=
@@ -49,15 +51,22 @@ def ConjectureFor (n : ℕ) : Prop :=
     M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
     Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 
-/-- Stand-in for the external endpoint `DifferentialGeometry.Topology.poincare_conjecture`
-(Qin–Liao–Khaitan–Chow, arXiv:2609.33842), with its exact signature. Only this declaration is
-`sorry`; everything else in this file is checked by the kernel. -/
+/-- Verbatim copy of the upstream definition (FormalConjectures/Millennium/Poincare.lean), including
+its universe polymorphism. -/
+def SmoothConjectureFor (n : ℕ) : Prop :=
+  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+    [IsManifold (𝓡 n) ∞ M], M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
+    Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
+
+end PoincareConjecture
+namespace PoincareConjecture
+
+/-- Stand-in for `DifferentialGeometry.Topology.poincare_conjecture` (arXiv:2609.33842). -/
 theorem poincare_conjecture_stub (M : Type) [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M] [CompactSpace M]
     [SimplyConnectedSpace M] :
     Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by
   sorry
-
 end PoincareConjecture
 
 
