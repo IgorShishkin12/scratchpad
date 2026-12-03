@@ -1,0 +1,1516 @@
+285G, Lecture 3: The maximum principle, and the pinching phenomenon | What's new
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+285G, Lecture 3: The maximum principle, and the pinching phenomenon
+4 April, 2008 in
+285G - poincare conjecture
+,
+math.AP
+,
+math.DG
+| Tags:
+convexity
+,
+maximum principle
+,
+pinching phenomenon
+,
+Ricci flow
+,
+Riemann curvature
+,
+tensor bundles
+| by
+Terence Tao
+We now begin the study of (smooth) solutions
+to the Ricci flow equation
+, (1)
+particularly for compact manifolds in three dimensions.  Our first basic tool will be the
+maximum principle
+for parabolic equations, which we will use to bound (sub-)solutions to nonlinear parabolic PDE by (super-)solutions, and vice versa.  Because the various curvatures
+,
+, R of a manifold undergoing Ricci flow do indeed obey nonlinear parabolic PDE (see   equations (31) from
+Lecture 1
+), we will be able to obtain some important lower bounds on curvature, and in particular establishes that the curvature is either bounded, or else that the positive components of the curvature dominate the negative components.  This latter phenomenon, known as the
+Hamilton-Ivey pinching phenomenon
+, is particularly important when studying singularities of Ricci flow, as it means that the geometry of such singularities is almost completely dominated by regions of non-negative (and often quite high) curvature.
+— The maximum principle —
+In freshman calculus, one learns that if a smooth function
+has a local minimum at an interior point
+, then the first derivative
+vanishes and the second derivative
+is non-negative.  This implies a higher-dimensional version: if U is an open domain in
+and
+has a local minimum at some
+, then
+and
+.  Geometrically, the Laplacian
+measures the extent to which u at
+dips below the average value of u near
+, which explains why the Laplacian is non-negative at local minima.
+The same phenomenon occurs for Riemannian manifolds.
+Lemma 1.
+Let
+be a d-dimensional Riemannian manifold, and let
+be a
+function that has a local minimum at a point
+.  Then
+and
+.
+Proof.
+The vanishing
+of the first derivative is clear, so we turn to the second derivative estimate.  We let
+be a (local) orthonormal frame of M.  Then (by the Leibniz rule)
+. (2)
+Since u has vanishing first derivative at
+, we conclude that
+. (3)
+But as u has a local minimum at
+, it also has a local minimum on the geodesic through
+with velocity
+.  From one-dimensional calculus we conclude that
+is non-negative for each a, and the claim follows.
+For applications to nonlinear parabolic PDE, we need a time-dependent version of this fact, in which the function u and the metric g also vary with time.  It is also convenient to consider work not with one function u, but with a pair u, v, and to consider relative local minima of u with respect to v (i.e. local minima of u-v).
+Lemma 2.
+(Dichotomy)  Let
+be a smooth flow of compact Riemannian manifolds on a time interval
+.  Let
+be
+functions such that
+for all
+.  Let
+. Then exactly one of the following is true:
+for all
+.
+There exists
+such that
+(1′)
+where
+is the Laplacian with respect to the metric
+.
+Proof.
+By replacing u, v with u-v,0 respectively we may assume that v=0.  If we then replace u(t,x) by
+we may also assume that A=0.
+Clearly 1 and 2 cannot both hold.  If 1 fails, then there exists
+such that
+for some
+.  Let t be the first time for which this occurs, and let
+be a point such that
+.  Then
+.  Also x is a local minimum of u(t) and thus
+and
+by Lemma 1.  Also, since
+for all
+we have
+.  The claim follows.
+This gives us our first version of the parabolic maximum principle.
+Corollary 1.
+(Supersolutions dominate subsolutions)  Let the assumptions be as in Lemma 2.  Suppose also that we have the supersolution property
+(2′)
+and the subsolution property
+(3′)
+for all
+where for each time t,
+is a vector field, and
+is a Lipschitz function of constant less than A.  Then
+for all
+.
+Proof.
+If we subtract (2′) from (3′) and use the Lipschitz nature of F we obtain
+(4)
+for some
+.  But this is inconsistent with the set of equations (1′). The claim then follows immediately from Lemma 2.
+In our applications, the subsolution
+will in fact be independent of x, and so is really an ODE subsolution rather than a PDE subsolution:
+(5)
+Thus the parabolic maximum principle allows us to lower bound PDE supersolutions by ODE subsolutions, as long as we have a bound at time zero.
+The above maximum principle is already very useful for scalar solutions (or supersolutions)
+to scalar nonlinear parabolic PDE, but we will in fact need a more general version of this principle for vector-valued solutions
+to nonlinear parabolic PDE, where V is a vector bundle over M, equipped with some connection
+.  (In practice, V will be derived from the tangent bundle, and
+will be derived from the Levi-Civita connection.)
+We will need some more notation.  Let us say that a subset K of a tensor bundle V is
+fibrewise convex
+if the fiber
+over each point
+is a convex subset of the vector space
+.  We say that a subset K of a vector bundle V is
+parallel
+to the connection
+if for any vector field
+on M, the induced vector field
+preserves K (i.e. K is preserved by parallel transport).
+To avoid some technical issues we shall refer vaguely to terms such as “tangent vector”, “inward-pointing vector”, and “outward-pointing vector” to a convex body at a boundary point.  These terms can be made more precise, but an intuitive understanding of these concepts will have to suffice for now.  [I may return to clean up these issues later, when I have a bit more time.]
+We have a tensor variant of Lemma 1:
+Lemma 3.
+Let
+be a d-dimensional Riemannian manifold, let V be a vector bundle over M with a connection
+, and let K be a closed, fibrewise convex subset of V which is parallel with respect to the connection.  Let
+be a section such that
+at some point
+, and
+for all y in a neighbourhood of x (thus u in some sense “attains a local maximum” at x with respect to K).  Then every directional derivative
+u at x is a tangent vector to
+at u(x), and the Laplacian
+is an inward or tangential pointing vector to
+at
+(i.e. it lives in the closed
+convex cone
+of
+).  Here the space
+that
+is a section of is equipped with the direct sum of the Levi-Civita connection and the connection on V; by abuse of notation, we refer to all of these connections as
+.
+Note that Lemma 1 corresponds to the special case when
+and
+for some a.
+Proof.
+We begin with the claim concerning the first derivatives
+.  One can restrict attention from M to (a local piece of) the one-dimensional geodesic through x with velocity
+, thus essentially reducing matters to the case d=1.  Any one-dimensional connection can be locally trivialised (this is essentially the
+Picard existence theorem for ODE
+) and so we may take M to be a small interval
+(with x now being identified with 0), take V to be the trivial bundle
+, and take
+to be the trivial connection.  The set K can then be identified with
+, and u can be viewed as a smooth function from
+to
+that attains the boundary of
+at 0.  It is then clear that the first derivative of u at 0 is tangent to
+at u(0).
+Now we turn to the second derivatives.  As in the proof of Lemma 1, we introduce an orthonormal frame
+and express the Laplacian in terms of this frame via the Leibniz rule as in (2).  The first derivative terms are already tangential, so it suffices by convexity to show that
+is tangential or inward pointing for each
+separately.  But for fixed a, we can reduce to the one-dimensional setting considered previously by restricting to the geodesic through x with velocity
+as before, so that once again
+is now a smooth function from
+to
+which attains a boundary value of
+at 0.  In particular, if
+is a
+supporting halfspace
+for
+at
+for some linear functional
+, then the scalar function
+attains a maximum at 0 and thus has non-negative second derivative.  The claim follows.
+As a consequence we can establish a rather general and powerful tensor maximum principle of Hamilton:
+Proposition 1
+(Hamilton’s maximum principle) Let
+be a smooth flow of compact Riemannian manifolds on a time interval
+.  Let V be a vector bundle over M with connection
+, and let
+be a smoothly varying family of sections that obeys the nonlinear PDE
+(6)
+where for each
+,
+is a locally Lipschitz function (using the metric on
+induced by g) which is continuous in t,x with uniformly bounded Lipschitz constant in the 1-neighbourhood (say) of
+.  For each time
+, let
+a closed fibrewise convex parallel set varying continuously in t.  We assume that K is preserved by F in the sense that for each
+and each boundary point
+, the spacetime vector
+is an inward or tangential vector to the spacetime body
+at the boundary point (t,v).  Suppose also that
+for all
+. Then
+for all
+.
+Proof.
+By continuity in time, it suffices to prove the claim in
+rather than
+.
+Let us first give an “almost proof” of the claim, and then explain how to modify this to an actual proof.  Suppose the claim failed; then
+must exit
+for some
+.  If we let t be the first time at which this occurs, then
+and there exists
+such that
+, and
+for all other
+.  By Lemma 3, this implies that
+is a tangential or inward pointing vector to
+at
+.  Also, since
+for all
+, we see that
+is a tangential or outward pointing vector of
+at
+.  From (6) we conclude that
+is also a tangential or outward pointing vector.  This
+almost
+contradicts the hypothesis, except that it is still possible that
+is tangential.
+To modify this, what we do is that we enlarge the set K slightly.  Let A be a large number (essentially this is the bound on the local Lipschitz constant on F)
+be small.  For each
+, let
+be the
+-neighbourhood of
+in
+.  If
+is small enough compared to A, this new set
+lives in the 1-neighbourhood of the old set
+. If A is sufficiently large compared to the local Lipschitz constant of F, then (by the growth of the exponential function
+, and the hypotheses on F) the vector
+will now always be inward pointing, and not just tangential or inward pointing, to the spacetime body
+whenever
+is at a boundary point of this body.  This allows us to use the previous arguments with
+replaced by
+throughout,  to show that
+cannot escape
+if A is large enough. Sending
+we obtain the claim.
+Remark 1.
+One can easily also add a drift term
+to (6), as in Corollary 1, though we will not need to do so here.  With some more effort, one could start defining notions of “tensor supersolutions” and “tensor subsolutions”, which take values as fibrewise convex sets rather than sections, to try to obtain a true tensor generalisation of Corollary 1, but this becomes very technical and we will not need to use such generalisations here.
+Remark 2.
+The above maximum principles are known as
+weak
+maximum principles: starting from an assumption of non-negativity (or similar closed bounds) at time zero, they ensure non-negativity (or closed bounds) at later times.  Later on we shall also need
+strong
+maximum principles, in which one additionally assumes
+positivity
+at some initial point at time zero, and that the manifold is connected, and concludes positivity
+everywhere
+at later times.  (This can be viewed as a substantial generalisation of the fact that the heat kernel on a connected manifold is everywhere strictly positive, or more informally that Brownian motion has a positive probability of hitting any given non-empty open region of the manifold.)  Actually, it is the contrapositive of these strong maximum principles which will be of use to us, as they allow one to use vanishing of some key curvature at one point in spacetime to deduce vanishing of curvatures at many other points in spacetime also, which in particular will lead to some very important
+splitting theorems
+that will arise in the arguments later.
+— Applications of the maximum principle —
+We now apply the maximum principle (in both its scalar and tensor forms) to solutions of the Ricci flow (1) on some time interval
+.  The simplest application of these principles arises from exploiting the equation
+(7)
+for the scalar curvature (see (31) from
+Lecture 1
+).
+Remark 3.
+Intuitively, the two components on the RHS of (7) can be interpreted as follows.  The dissipative term
+reflects the fact that a point in M with much higher (resp. lower) curvature than its neighbours (or more precisely, than the average curvature of its neighbours) will tend to revert to the mean, because the Ricci flow (1) will strongly contract the metric at regions of particularly high curvature (resp. strongly expand the metric at regions of particularly low curvature); one may visualise Ricci flow on a very pointed cigar, or a highly curved saddle, to try to see what is going on. The nonlinear term
+reflects the fact that if one is in a positive curvature region (e.g. a region behaving like a sphere), then the metric will contract under Ricci flow, thus increasing the curvature to be even more positive; conversely, if one is in a negative curvature region (such as a region behaving like a saddle), then the metric will expand, thus weakening the negativity of curvature.  Note that in both cases the curvature is trending upwards, which is consistent with the non-negativity of
+.
+Remark 4.
+Another source of intuition can come from
+Einstein metrics
+, which are those metrics with the property that
+for some constant k; in particular we have constant scalar curvature
+, where d is the dimension.  It is not hard to show (using the equations for dilation, see (22) from
+Lecture 1
+) that the Ricci flow for such metrics is given explicitly by the formulae
+(8)
+.
+Of course, this is completely consistent with (7). Note that if k is positive (which occurs for instance in manifolds of constant positive sectional curvature, such as the sphere and its quotients) then a singularity develops at time 1/2k, in which the diameter of the manifold has shrunk to zero and the curvature has become infinitely positive.  In contrast, if k is negative (which occurs for manifolds of constant negative sectional curvature, such as hyperbolic space) the metric expands, becomes increasingly flat over time and does not develop singularities.
+Since R is the trace of the self-adjoint tensor
+, one has the decomposition
+, (9)
+where
+is the traceless component of the Ricci tensor.  We conclude that R is a supersolution to a nonlinear parabolic PDE:
+. (10)
+For each time t, let
+denote the minimum value of the scalar curvature.  We thus conclude
+Proposition 2
+(Lower bounds on scalar curvature).  Let
+be a Ricci flow on a compact d-dimensional manifold on some time interval
+.  Then for every
+, we have
+. (11)
+In particular, if
+at time zero for some
+, then
+for all subsequent times for which the flow exists; and if furthermore c is positive, then the flow cannot be extended beyond time
+.
+From Remark 4 we see that for Einstein metrics, (11) is obeyed with equality, so that (11) can be quite sharp.
+Exercise 1.
+Use Corollary 1 to deduce Proposition 2.
+Proposition 2 asserts that while the scalar curvature can become extremely large and positive as time increases, it cannot become extremely large and negative.  One quick corollary of this is
+Corollary 2.
+(Upper bound on volume growth)   Let
+be a Ricci flow on a compact d-dimensional manifold on some time interval
+, such that we have the pointwise lower bound
+at time zero.  Then we have
+(12)
+for all
+.
+Proof.
+From the variation formula for the volume measure
+(see (33) from
+Lecture 1
+) we have
+(13).
+By Proposition 2, R is bounded from below by c, leading to the inequality
+.  The claim now follows from
+Gronwall’s inequality
+.
+Exercise 2.
+Strengthen the bound (12) to
+(13′)
+and show that this inequality is sharp for Einstein metrics.  Note that this improved bound demonstrates rather visibly that when
+, some singularity must develop at or before time
+.
+We now turn to applications of the tensor maximum principle.   It is natural to apply this principle to the equation for the Riemann tensor,
+(14)
+(see equation (31) from
+Lecture 1
+).  In principle, this expression is of the required form (6), but the nonlinearity
+, while explicit, is rather messy to work with.  It is convenient to simplify (14) further by viewing things in a certain evolving orthonormal frame.  For ease of notation, let us assume that the compact manifold M=M(0) is
+parallelisable
+, so that it enjoys a global orthonormal frame
+for the metric g(0).  (To handle the general case, one could work locally, or pass to a covering space, and/or replace the trivial bundle
+appearing below by a non-trivial bundle and eliminate explicit mention of the orthonormal frame altogether; we leave the details to the interested reader.  In three dimensions, every orientable manifold is parallelisable, so it is even easier to reduce to the parallelisable case in that setting.)  This orthonormal frame induces a linear identification between the tangent bundle
+and the trivial bundle
+, with
+being identified with the standard basis sections of the trivial bundle.  The metric
+is then identified with the Euclidean section
+) (which is giving the fibres of
+a Euclidean structure).  Note that this is NOT directly a metric on M, since
+is distinct from the tangent bundle TM, but the orthonormal frame provides an identification between the section
+and the metric g(0).
+Now we start the Ricci flow, creating a family of new metrics
+for
+.  There is no reason why the frame
+should remain orthonormal in these new metrics.  However, if we evolve the frame by the equation
+(15)
+(which, by
+Picard’s existence theorem for ODE
+, exists for all
+) then an easy computation using (1) (and Gronwall’s inequality) reveals that
+remain orthonormal with respect to g(t).
+Exercise 3.
+Prove this.  (Hint: differentiate
+in time and use (1), (15).)
+The frame
+can be used to identify the tangent manifold
+at time t with the trivial bundle
+, which identifies g(t) with
+.  In particular, the Levi-Civita connection
+can be identified with a connection
+on
+to which
+is parallel (thus parallel transport by
+proceeds by rotations).   Similarly, we can identify the Riemann tensor
+at that time with a tensor
+.  Using the natural identification between
+and the Lie algebra
+, one can thus view
+as a section of
+.  Actually, since the Riemann tensor is self-adjoint,
+is self-adjoint also (using the Killing form on
+).
+After some significant algebraic computation, the equation (14) can be revealed to take the form
+(16)
+where the connection
+has been extended from
+to
+in the usual manner,
+is the usual square of
+(viewed as a linear operator from
+to itself), and
+is the
+Lie algebra square
+of
+, defined by the formula
+(17)
+for all
+where
+is the usual adjoint operator and
+is the Killing form.   One easily verifies that if
+is self-adjoint, then so are
+and
+.  (Curiously, in four and higher dimensions the Bianchi identity that
+will satisfy if it comes from the Riemann tensor is not preserved by either
+or
+, but it is preserved by their sum
+.)
+Exercise 4.
+Show that (17) implies (7).
+If
+is positive semi-definite (which is equivalent to the Riemann tensor being non-negative), then it is easy to see that
+are also.  Since the space
+of positive semi-definite self-adjoint elements of
+forms a closed convex cone which is invariant under the action of SO(d) (and in particular,
+is parallel with respect to the connections
+), one can then apply the tensor maximum principle to conclude
+Proposition 3
+(Non-negative Riemann curvature is preserved).  Let
+be a Ricci flow on a compact d-dimensional manifold on some time interval
+.  Suppose that the Riemann curvature is everywhere non-negative at time zero.  Then the Riemann curvature is everywhere non-negative for all times
+.
+Remark 6.
+Strictly speaking, there is an issue because the nonlinearity
+is only locally Lipschitz rather than globally Lipschitz.  But as we are assuming that the manifold is compact and the metrics vary smoothly,
+is already bounded, and so one can truncate the nonlinearity by brute force outside of these bounds to ensure global Lipschitz bounds.  We shall take advantage of this trick again below without further comment.
+Now we specialise to three dimensions, in which the situation simplifies substantially, because
+can be identified with
+by Hodge duality.  If the self-adjoint map
+is diagonalised as
+in some orthonormal frame, then we have
+and
+.  Also, if
+was representing the Riemann tensor, then the Ricci curvature in the same frame can be computed to be
+, and so the scalar curvature is
+.  [
+Aside
+: there may be some factors of 2 that are off here; I did not have time to recheck these calculations.]
+Heuristically, the tensor maximum principle predicts that the evolution of the equation (16) should be somehow “controlled” by the evolution of the  ODE
+(18)
+where
+.  It seems difficult to formulate this heuristic rigorously in complete generality (the main problem being that the convexity requirements of the maximum principle ultimately translate to rather significant constraints on what types of properties of the eigenvalues
+one can study with this principle).  However, we can do so in two important special cases. We begin with the simpler one.
+Proposition 4.
+(Non-negative Ricci curvature is preserved in three dimensions)  Let
+be a Ricci flow on a compact 3-dimensional manifold on some time interval
+.  Suppose that the Ricci curvature is everywhere non-negative at time zero.  Then the Ricci curvature is everywhere non-negative for all times
+.
+Proof.
+By the previous discussion, having non-negative Ricci curvature is equivalent to having all sums of pairs
+of
+non-negative.  Equivalently, this is asserting that the partial traces
+of
+on any two-dimensional subspace of V is non-negative.  If we let
+denote all the pairs
+for which this is true, we see that K is closed, convex, and parallel with respect to the connections
+, since parallel transport by these connections acts on
+by orthogonal conjugation.  Elementary algebraic computation also reveals that if the triplet
+has the property that the sum of any two elements is non-negative, then the same is true of
+.  From this we see that the hypotheses of Proposition 1 are satisfied, and the claim follows.
+Remark 7.
+This claim is special to three (and lower) dimensions; it fails for four and higher dimensions.  Similarly, in three dimensions, since non-negative Riemann curvature is equivalent to non-negative sectional curvature, we see from Proposition 3 that the latter is also preserved by three-dimensional Ricci flow.  However, this claim also fails in four and higher dimensions.  [
+Aside
+: I may be slightly confused on these points; I will check on them later, once I have access to some literature.]
+Results such as Proposition 3 and Proposition 4 are of course useful if one has an initial assumption of non-negative curvature.  But for our applications, we need to understand what is going on for manifolds which may have combinations of both positive and negative curvature at various points and in various directions.  The bound on scalar curvature given by Proposition 2 is helpful in this regard, but it only partially controls the situation (in terms of the eigenvalues
+, it offers a lower bound on
+, but not on
+individually).  It turns out that one cannot completely establish a unilateral lower bound on the individual curvatures
+, but one can at least show that if one of these curvatures is large and negative, then one of the others must be extremely large and positive, and so in regions of high curvature, the positive curvature components dominate.  This important phenomenon for Ricci flow is known as
+Hamilton-Ivey pinching
+, and is formalised as follows:
+Theorem 1
+(Hamilton-Ivey pinching phenomenon)  Let
+be a Ricci flow on a compact 3-dimensional manifold on some time interval
+.  Suppose that the least eigenvalue
+of the Riemann curvature tensor is bounded below by -1 at times t=0 and all
+.   Then, at all spacetime points
+, we have the scalar curvature bound
+(19)
+and furthermore whenever one has negative curvature in the sense that
+, then one also has the pinching bound
+. (20)
+Exercise 5.
+With the assumptions of Theorem 1, use (19) and (20) to establish the lower bound
+(21)
+for all
+and some absolute constant C (note that
+, thanks to (19).  Conclude in particular that the scalar curvature controls the Riemann and Ricci tensors in the sense that we have the pointwise bounds
+(22)
+for another absolute constant C.
+Proof.
+Since
+and the least eigenvalue
+is at least -1 at time zero, we have
+at time zero.  The claim (19) then follows immediately from Proposition 2.
+The proof of (20) requires more work.  Starting with the tensor
+and its eigenvalues
+, we define the trace
+and the quantity
+.  We write
+and let
+be the set of all pairs
+such that
+and such that
+if
+.  (For
+, the only constraint we place on s is that
+.  Elementary calculus shows that
+is a convex set, and furthermore is left-monotone in the sense that if
+and
+, then
+.  Because trace is a linear functional and the least eigenvalue
+is a convex functional, it is not hard to then see that the set
+is closed and fibrewise convex.  Also, since parallel transport on the connections
+acts by orthogonal conjugation, K(t) is also parallel.
+The initial conditions easily ensure that
+lies in
+at time zero (since
+and
+in this case).  Similarly, the conclusion (20) follows easily from the claim that
+lies in
+at all later times t (note that in the case
+, one can use the trivial bound
+to establish the claim, rather than by exploiting the inclusion
+).   So to finish the proof, it suffices by Proposition 1 to show that K is preserved by the ODE (18).  This can be accomplished by a (rather tedious) elementary calculation, the key point being that if
+solve (18) with
+and X, S are defined as before, then  one has the inequality
+(23)
+whenever
+.
+The set K(t) can be viewed as the region in which either
+, or
+and
+, and then (23) implies that this region is preserved by the ODE.
+Remark 8.
+One can informally see how (18) is forcing some sort of pinching towards positive curvature as follows. In order for pinching not to occur, one needs
+to be large and negative, and
+to be of order
+in magnitude.  Given the lower bounds on the scalar curvature, this in fact forces
+to be positive and comparable to
+in magnitude.  Now if
+is also positive, then the equation
+rapidly causes
+to be less negative, while the equation
+can cause
+to decrease, but not as rapidly as
+is increasing, thus the geometry does not become more pinched.  If instead
+is negative, then
+can become more negative, but now
+will increase faster than
+is decreasing, thus increasing the pinching towards positive (consider e.g. the case when
+).
+Remark 9.
+There are further applications of the tensor maximum principle to Ricci flow.  One notable one is
+Hamilton’s rounding theorem
+, which asserts that if the Ricci curvature of a compact 3-manifold is strictly positive at time zero, then not only does a singularity develop in finite time (by Proposition 2), but the geometry becomes increasingly round in the sense that the ratio between the largest and smallest eigenvalues of this curvature go to 1 as one approaches the singularity.  In fact, the rescaled limit of the geometry here has constant positive sectional curvature and is thus either a sphere or a spherical space form.
+[
+Update, Apr 7
+: Some corrections, including rewording of proof of Proposition 1.]
+Share this:
+Print (Opens in new window)
+Print
+Email a link to a friend (Opens in new window)
+Email
+More
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Bluesky (Opens in new window)
+Bluesky
+Share on Nextdoor (Opens in new window)
+Nextdoor
+Share on Threads (Opens in new window)
+Threads
+Share on Tumblr (Opens in new window)
+Tumblr
+Share on Telegram (Opens in new window)
+Telegram
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Share on Pinterest (Opens in new window)
+Pinterest
+Like
+Loading...
+Recent Comments
+Mousam Mallik on
+On a Physicist’s Version…
+Anonymous on
+G.R.H. Polymath
+twinheterodox on
+On a Physicist’s Version…
+Terence Tao
+on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+On a Physicist’s Version…
+Anonymous on
+On a Physicist’s Version…
+jpolak on
+On a Physicist’s Version…
+Dwight Walsh on
+Localisation and compactness p…
+klingermeec5c5e8a0 on
+On a Physicist’s Version…
+Hazel on
+A Severe Misalignment of AI in…
+Bob on
+On a Physicist’s Version…
+twinheterodox on
+G.R.H. Polymath
+Top Posts
+On a Physicist's Version of Proofs and Prompts
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+A Severe Misalignment of AI in Mathematics
+Why are we even doing all this?
+Math 2.0
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Mathematics has changed. Let's act like it
+Career advice
+About
+Archives
+December 2026
+(1)
+November 2026
+(19)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(334)
+tricks
+(13)
+guest blog
+(70)
+Mathematics
+(988)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(24)
+math.GM
+(52)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(250)
+admin
+(49)
+advertising
+(109)
+diversions
+(8)
+media
+(25)
+journals
+(5)
+obituary
+(15)
+opinion
+(74)
+paper
+(278)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(73)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+Cayley graphs
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+25 comments
+Comments feed for this article
+4 April, 2008 at 5:04 pm
+km
+Dear Terence,
+Do you know any good books on maximum principle for parabolic differential equations?  Thanks.
+Reply
+6 April, 2008 at 8:13 am
+PS
+Two very minor remarks:
+In the proof of Lemma 1 it appears that “f” should be replaced by “u”.  In the first paragraph “establishes” should be “establish”.
+Reply
+6 April, 2008 at 8:50 am
+PS
+To me it seems that the reason Corollary 1 is true is that (4) is inconsistent with Case 2 given in Lemma 2.  I’m therefore a little confused by the statement “But this is inconsistent with (3)” that appears in the proof of the corollary.
+Also, in the commentary following Corollary 1, I think that you mean to say that we may lower bound PDE supersolutions by ODE subsolutions rather than by ODE supersolutions.
+Reply
+6 April, 2008 at 11:13 am
+John Sidles
+I have written the following essay to show how the mathematical education that is provided by USQ’s Mathematics Department yields concrete dividends, and thereby help make the case for its preservation and growth.
+Also, this post is mathematical fan-mail for Prof. Tao’s Ricci flow lectures.  Two birds with one stone!
+Concretely speaking, we engineers are particularly interested in problems of adaptation and optimization.  It is fruitful to view these problems geometrically, as entailing “flow” from a poorly adapted state-space or estimate, to a well-adapted state-space or estimate.
+This geometric viewpoint motivates us to read Prof. Tao’s Ricci flow lectures with a view toward (eventually) adapting the lecture’s abstract ideas and mathematical tools to solve concrete problems of state-space adaptation and optimization.
+For reasons of computational efficiency, engineering state-spaces typically are algebraic manifolds … not the topological manifolds of Prof. Tao’s lecture.  But “no worries, mate” … the Ricci flow *does* evolve 3-manifolds toward spheres, which of course *are* algebraic manifolds.
+There are at least *some* additional examples of Ricci flow evolving geometry  toward algebraic manifolds.  The Slater determinants of quantum chemistry provide a good examples.  These quantum state-spaces are of course of immense practical interest to engineers, physicists and chemists.  It is straightforward to establish that they are known to mathematicians as Grassmannians … a result that—almost incredibly—seems not to be widely recognized by either mathematicians or chemists.
+Apparently the mathematical flow “from the abstract to the concrete” can sometimes be quite slow! :)
+Of course, Grassmannian manifolds, when endowed with a Fubini-Study metric, are a good example of the (geometrically uniform) Einstein manifolds that Prof. Tao’s lecture mentioned.  So we have the interesting concept (according to my imperfect understanding of Ricci flow) that a high-dimension Kahler-Ricci flow will (in some cases anyway) generate classes algebraic manifolds that are of substantial concrete interest to chemists and quantum system engineers.
+From a broader perspective, it is widely appreciated (by engineers) that state-space “flow” computations at least as much global computing power as any other class of computations.  The reason is that almost all large-scale computations—quantum chemistry, computational fluid dynamics, convex programming—expend a large fraction of their cycles adaptively”flowing” their state-space to suit the problem at-hand.
+And *that* is a major reason why Prof. Tao’s weblog is so popular with engineers like me.  Our own UW QSE Group has already embraced another abstract idea of Prof. Tao’s lectures: random sparse sampling.  We were astounded to numerically verify—as Prof. Tao’s “Dantzig Selector” article predicted would happen—-that our large-scale quantum simulations can reconstruct wave functions from sparse random projections, with near-perfect fidelity.  Amazing!
+So, gee … now we wonder whether the ideas in Prof. Tao’s Ricci flow lectures can be adapted to flow poorly adapted algebraic manifolds into better-adapted manifolds?  That would be very exciting … and very useful to scientists and engineers!  You can bet we read each lecture with intense interest!
+To return to the starting-point of this long post—for which I beg forgiveness—our engineering experience has definitely been that mathematical ideas can “flow from the abstract to the concrete” … and thus provide concrete returns upon society’s investment in departments like USQ Mathematics.
+My thanks are hereby expressed to all who contribute to this fine weblog, especially Prog. Tao, whose immense efforts are reaching a highly appreciative engineering audience.
+Reply
+7 April, 2008 at 8:47 am
+Anonymous
+Very nice. I am not  a mathematician but my interest in the subject is growing day by day. Are this lecture notes available as a one set note to download?
+Reply
+7 April, 2008 at 3:13 pm
+Anonymous
+$(t,x) \in [0,T] \times M$??
+Reply
+7 April, 2008 at 4:52 pm
+PS
+In the second paragraph of the proof of Proposition 1, should the “outward pointing” vectors instead actually be inward pointing ones?
+Reply
+7 April, 2008 at 6:06 pm
+Terence Tao
+Dear PS: Thanks for the corrections!  (Regarding the proof of Proposition 1, the wording was a little unclear: the point is that if one touched the boundary of the enlarged set
+, then on the one hand the vector
+would be outward or tangential (in order to escape) but also inward (by hypotheses on F and the growth of
+, leading to a contradiction.)
+I will be updating these pages a little slower than usual this week, due to travel and also because of issues related to USQ, so please be patient for now.
+Reply
+9 April, 2008 at 7:43 am
+Danny Calegari
+One very quick comment: oriented 3-manifolds are parallelizable.
+Reply
+9 April, 2008 at 12:42 pm
+Terence Tao
+Thanks for the comment, Danny!
+Reply
+17 April, 2008 at 1:55 pm
+tumur
+Can somebody please refer me to tensor sub- and super-solution literature?
+Reply
+18 April, 2008 at 10:51 am
+285G, Lecture 6: Finite time extinction of the third homotopy group, II « What’s new
+[…] that by combining this corollary with the maximum principle (Corollary 1 of Lecture 3) we can get upper bounds on k for short times based on upper bounds for k at time zero. (By using […]
+Reply
+20 April, 2008 at 8:59 pm
+285G, Lecture 7: Rescaling of Ricci flows and kappa-noncollapsing « What’s new
+[…] flow actually is an ancient solution. Also, while the Hamilton-Ivey pinching phenomenon from Lecture 3 suggests that the renormalised flows have mostly non-negative curvature, the limiting flow will have […]
+Reply
+24 April, 2008 at 4:47 pm
+285A, Lecture 8: Ricci flow as a gradient flow, log-Sobolev inequalities, and Perelman entropy « What’s new
+[…] 4. Show that , and use this to conclude an analogue of Proposition 1 from Lecture 3 for . In particular conclude that Ricci flow must develop a finite time singularity if  is […]
+Reply
+8 May, 2008 at 6:26 pm
+Dan
+Regarding your aside to Remark 7:  There is a 4d example due to Lei Ni that demonstrates that nonnegative sectional curvature is not preserved by Ricci flow.  Bohm and Wilking have a higher dimensional compact example that also demonstrates that various weaker conditions are also not preserved.  They’re described in the second volume of the Ricci Flow book by Chow, Chu et. al.
+Reply
+14 May, 2008 at 7:43 am
+285G, Lecture 11: κ-noncollapsing via Perelman reduced volume « What’s new
+[…] can then obtained by an application of Hamilton’s maximum principle (Proposition 1 from Lecture 3); we leave this as an exercise to the reader. As in the heuristic discussion, the bounds on the […]
+Reply
+16 May, 2008 at 10:38 am
+285G, Lecture 12: High curvature regions of Ricci flow and κ-solutions « What’s new
+[…] of the Hamilton-Ivey pinching phenomenon (Theorem 1 from Lecture 3), we expect the rescaled flows  to have non-negative Ricci curvature in the limit (and hence […]
+Reply
+19 May, 2008 at 10:36 am
+285G, Lecture 13: Li-Yau-Hamilton Harnack inequalities and κ-solutions « What’s new
+[…] that F dominates  at times close to . Applying the scalar maximum principle (Corollary 1 from Lecture 3) we conclude that . The claim (8) now follows from (5) and the chain […]
+Reply
+30 May, 2008 at 10:24 pm
+285G, Lecture 16: Classification of asymptotic gradient shrinking solitons « What’s new
+[…] 2 and reaches a minimum value  at some point x. If we rewrite things in terms of the tensor  from Lecture 3, the gradient shrinking soliton structure means […]
+Reply
+2 June, 2008 at 4:12 pm
+285G, Lecture 17: The structure of κ-solutions « What’s new
+[…] At the times , we have  for some . Applying the tensor maximum principle (Proposition 1 from Lecture 3) and the analysis from Case 4 of the previous lecture, we thus see that  for all times ; sending n […]
+Reply
+4 June, 2008 at 4:01 pm
+285G, Lecture 18: The structure of high-curvature regions of Ricci flow « What’s new
+[…] from the Hamilton-Ivey pinching theorem (Theorem 1 from Lecture 3) we have  and  whenever . Rescaling this, we obtain  and […]
+Reply
+15 July, 2008 at 4:24 pm
+Classification of Almost Quarter-Pinched Manifolds « What’s new
+[…] Hamilton maximum principle (which was already observed in Hamilton’s original paper; see also Lecture 3 from my class) that showed that as these almost quarter-pinched manifolds initially had almost […]
+Reply
+16 July, 2008 at 6:13 am
+Mohammad
+Dear Prof. Tao,
+First of all, there are again some mistakes with numbering. The numbers 1, 2, 3, 13 has been assigned twice.
+I have also a question about the definition of “preservation of K by parallel transport”, How the covariant differentiation with respect to X is a vector field?
+If we think of K as a plane distribution, then we can interprete this as closedness of K under covariant differentiation. But, Is this equivalent to closedness of K under parallel transportion? Or does this implies it?
+Reply
+16 July, 2008 at 3:23 pm
+Terence Tao
+Dear Mohammad: Thanks for the corrections!
+With respect to being parallel, a connection
+on a vector bundle is not directly a vector field
+per se
+, but it lifts every vector field X on the base to a vector field
+on the bundle.  Being parallel with respect to the connection is then equivalent to being parallel with respect to each of these
+, which is indeed the same as being closed with respect to parallel transport.
+Reply
+28 February, 2009 at 12:13 am
+Tricks Wiki: Give yourself an epsilon of room « What’s new
+[…] PDE (for example, it is used heavily in the proof of the Poincaré conjecture, see e.g. my lecture notes on this topic).  Here is a model example of this principle: Proposition 1. Let  be a smooth harmonic function on […]
+Reply
+Leave a Reply
+Cancel reply
+Name
+Email
+Website
+Turn on JavaScript to leave a comment.
+Δ
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\.  See the
+about page
+for details and for other commenting policy.
+«
+285G, Lecture 2: The Ricci flow approach to the Poincaré conjecture
+Please help support mathematics at the University of Southern Queensland
+»
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Comment
+Reblog
+Subscribe
+Subscribed
+What's new
+Join 12,790 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+Copy shortlink
+View post in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+%d

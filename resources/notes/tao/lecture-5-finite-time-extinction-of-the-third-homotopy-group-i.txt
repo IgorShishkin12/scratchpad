@@ -1,0 +1,1131 @@
+285G, Lecture 5: Finite time extinction of the third homotopy group, I | What's new
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+285G, Lecture 5: Finite time extinction of the third homotopy group, I
+15 April, 2008 in
+285G - poincare conjecture
+,
+math.AT
+,
+math.DG
+| Tags:
+Colding-Minicozzi
+,
+homotopy group
+,
+homotopy sphere
+,
+Hurewicz theorem
+,
+min-max functional
+,
+minimal surface
+| by
+Terence Tao
+In the
+previous lecture
+, we saw that Ricci flow with surgery ensures that the second
+homotopy group
+became extinct in finite time (assuming, as stated in the above erratum, that there is no embedded
+with trivial normal bundle).  It turns out that the same assertion is true for the third homotopy group, at least in the simply connected case:
+Theorem 1.
+(Finite time extinction of
+) Let
+be a Ricci flow with surgery on compact 3-manifolds with
+, with M(0) simply connected. Then for all sufficiently large t,
+is trivial (or more precisely, every connected component of M(t) has trivial
+).
+[
+Aside
+: it seems to me that this theorem should also be true if one merely assumes that M(0) contains no embedded copy of
+with trivial bundle, as opposed to M(0) being simply connected, but I will be conservative and only state Theorem 1 with this stronger hypothesis, as this is all that is necessary for proving the Poincaré conjecture.]
+Suppose we apply Ricci flow with surgery to a compact simply connected Riemannian 3-manifold (M,g) (which, by Lemma 1 from
+Lecture 2
+, has no embedded
+with trivial normal bundle).  From the above theorem, as well as Theorem 1 from the
+previous lecture
+, we know that all components of M(t) eventually have trivial
+and
+for all sufficiently large t.  Also, since M is initially simply connected, we see from Exercise 2 of
+Lecture 2
+, as well as Theorem 2.1 of
+Lecture 2
+, that all components of M(t) also have trivial
+.  The finite time extinction result (Theorem 4 from
+Lecture 2
+) then follows immediately from Theorem 1 and the following topological result, combined with the following topological observation:
+Lemma 1.
+Let M be a compact non-empty connected 3-manifold.  Then it is not possible for
+,
+, and
+to simultaneously be trivial.
+This lemma follows immediately from the
+Hurewicz theorem
+, but for sake of self-containedness we give a proof of it here.
+There are two known approaches to establishing Theorem 1; one due to
+Colding and Minicozzi
+, and one due to
+Perelman
+.  The former is conceptually simpler, but requires a certain technical concentration-compactness type property for a min-max functional which has only
+been established recently
+.  This approach will be the focus of this lecture, while the latter approach of Perelman, which has also been rigorously shown to imply finite time extinction, will be the focus of the next lecture.
+— A little algebraic topology —
+[
+Aside
+: My algebraic topology is rather rusty; I haven’t studied it since taking an undergraduate class on the topic at Flinders 17 years ago!  There may be some technical subtleties involving, e.g. the difference between simplicial complexes and
+CW complexes
+, or between free homotopy and homotopy with fixed base point, which I may not quite have rendered correctly here, though I believe that the broad details of what I wrote below are right, at least.  As always, I of course welcome any and all corrections.]
+We begin by proving Lemma 1.  We need to recall some (very basic)
+singular homology
+theory (over the integers
+).  Fix a compact manifold M, and let k be a non-negative integer.  Recall that a
+singular k-chain
+(or
+k-chain
+for short) is a formal integer-linear combination of k-dimensional singular simplices
+in M, where
+is the standard k-simplex and
+is a continuous map.  There is a boundary map
+taking k-chains to (k-1)-chains, defined by mapping
+to an alternating sum of restrictions of
+to the (k-1)-dimensional boundary simplices of
+, and then extending by linearity.  A k-chain is said to be a
+k-cycle
+if its boundary vanishes, and is a
+k-boundary
+if it is the boundary of a (k+1)-chain.  One easily verifies that
+, and so every k-boundary is a k-cycle.  We say that M has
+trivial
+homology group
+if the converse is true, i.e. every k-cycle is a k-boundary.
+Our main tool for proving Lemma 1 is
+Proposition 1
+(Baby Hurewicz theorem).  Let M be a triangulated connected compact manifold such that the fundamental groups
+all vanish for some
+.  Then M has trivial
+homology group
+for every
+.
+Proof.
+Because of all the vanishing fundamental groups, one can show by induction on j that for any integer
+, any singular complex
+in M involving singular simplices of dimension at most j can be continuously deformed to a point (while preserving all boundary relationships between the singular simplices in that complex).  As a consequence, every j-cycle, being the combination of singular simplices in a singular complex involving singular simplices of dimension at most j, can be expressed as the boundary of a (j+1)-chain, and the claim follows.
+Remark 1.
+The
+full Hurewicz theorem
+asserts some further relationships between homotopy groups and homology groups, in particular that under the assumptions of Proposition 1, that the
+Hurewicz homomorphism
+from
+to
+is in fact an isomorphism (and, in the k=0 case, that
+is canonically isomorphic to the
+abelianisation
+of
+).  However, we do not need this slightly more advanced result here.
+Now we can quickly prove Lemma 1.
+Proof of Lemma 1.
+Suppose for contradiction that we have a non-empty connected compact 3-manifold M with
+all trivial.  Since M is simply connected, it is orientable (as all loops are contractible, there can be no obstruction to extending an orientation at one point to the rest of the manifold).  Also, it is a classical result
+of Moise
+that every 3-manifold can be triangulated.  Using a consistent orientation on M, we may therefore build a 3-cycle on M consisting of the sum of oriented 3-simplices with disjoint interiors that cover M (i.e. a
+fundamental class
+), thus the net multiplicity of this cycle at any point in M is odd.  On the other hand, the net multiplicity of any 3-boundary at any point can be seen to necessarily be even.  Thus we have found a 3-cycle which is not a 3-boundary, which contradicts Proposition 1. [
+Aside
+: one can avoid the use of Moise’s theorem here by working in the category of smooth manifolds, or by using more of the basic theory of singular homology. See comments.  Also, the use of orientability can be avoided by working with homologies over
+rather than over
+.]
+Remark 2.
+Using (slightly) more advanced tools from algebraic topology, one can in fact say a lot more about the homology and homotopy groups of connected and simply connected compact 3-manifolds M.  Firstly, since
+is trivial, one sees from the
+full Hurewicz theorem
+that
+is also trivial.  Also, as M is connected,
+.  From orientability (which comes from simple connectedness) and triangularisability we have
+Poincaré duality
+, which implies that the cohomology group
+is trivial and
+, which by the
+universal coefficient theorem
+for cohomology implies that
+is trivial and
+.    Of course, being 3-dimensional, all higher homology groups vanish, and so M is a
+homology sphere
+. On the other hand, by orientability, we can find a map from M to
+that takes a
+fundamental class
+of M to a fundamental class of
+, by taking a small ball in M and contracting everything else to a point; this map is thus an isomorphism on each homology group.  Using the
+relative Hurewicz theorem
+(and the simply connected nature of M and
+) we conclude that this map is also an isomorphism on each homotopy group, and thus by
+Whitehead’s theorem
+, the map is a
+homotopy equivalence
+, thus M is a
+homotopy sphere
+.  Thus, to complete the proof of the Poincaré conjecture, it suffices to show that every compact 3-manifold which is a homotopy sphere is also homeomorphic to a sphere.  Unfortunately this observation does not seem to significantly simplify the proof of that conjecture, although it does allow one at least to get the extinction of
+from the previous lecture “for free” in the simply connected case.  (Note also that there are homology 3-spheres that are not homeomorphic to the 3-sphere, such as the
+Poincaré homology sphere
+; thus homology theory is not sufficient by itself to resolve this conjecture.)
+— The Colding-Minicozzi approach to
+extinction —
+We now sketch the Colding-Minicozzi approach towards proving Theorem 1.  Our discussion here will not be fully rigorous; further details can be found in the original paper of
+Colding and Minicozzi
+.
+In the previous lecture, we obtained the differential inequality
+; (1)
+for any minimal immersed 2-sphere
+in a Ricci flow
+.  The inequality also holds for the slightly larger class of minimal 2-spheres that are
+branched
+immersions rather than just immersions; furthermore, an inspection of the proof reveals that the surface does not actually have to be a local area minimiser, but merely needs to have zero mean curvature (i.e. to be a critical point for the area functional, rather than a local minimum).  The inequality (1) was a key ingredient in the proof of finite time extinction of the second homotopy group
+.
+The Colding-Minicozzi approach seeks to exploit the same inequality (1) to also prove finite time extinction of
+.  It is not immediately obvious how to do this, since
+involves immersed 3-spheres
+in M, whereas (1) involves immersed 2-spheres
+.   However, one can view the 3-sphere as a loop of 2-spheres with fixed base point; indeed if one starts with the cylinder
+and identifies
+to a single point, where N is a single point  in
+, one obtains a (topological) 3-sphere.  Because of this, any immersed 3-sphere
+is swept out by a loop
+of immersed 2-spheres
+for
+with fixed base point
+, with
+varying continuously in t for
+, and
+being the trivial map.
+Suppose that we have a Ricci flow in which M is connected and
+is non-trivial; then we have at least one immersed 3-sphere
+which is not contractible to a point.  We then define the functional
+by the min-max formula
+(2)
+where f ranges over all incontractible immersed 3-spheres, and
+is the volume element of
+with respect to the restriction of the ambient metric g(t).
+It can be shown (see e.g. page 125 of
+Jost’s book
+) that
+is strictly positive; in other words, if the area of each 2-sphere in a loop of immersed 2-spheres is sufficiently small, then the whole loop is contractible to a point.
+Suppose for the moment that the infimum in (2) was actually attained, thus there exists an incontractible immersed 3-sphere f whose maximum value of
+is exactly
+.  Applying
+mean curvature flow
+for a short time to reduce the area of any sphere which does not already have vanishing mean curvature, we may assume without loss of generality that the maximum value is only attained when
+has zero mean curvature.  (To make this rigorous, one either has to prove a local well-posedness result for , or else to use a cruder version of this flow, for instance deforming f a small amount along a vector field which points in the same direction as the mean curvature.  We omit the details.)  If we then use (1), we thus (formally, at least) obtain the differential inequality
+(3)
+much as in the
+previous lecture
+.  Arguing as in that lecture, we obtain a contradiction if the Ricci flow persists without developing singularities for a sufficiently long time.
+It should be possible that a similar analysis can also be performed when the infimum in (2) is not actually attained, in which case one has a minimising sequence of loops of 2-spheres whose width approaches
+. This sequence can be analysed by Sacks-Uhlenbeck theory (together with some later analysis of bubbling due to Siu and Yau) and a finite number of minimal 2-spheres extracted as a certain “limit” of the above sequence, although as in the previous lecture, these 2-spheres need only branched immersions rather than immersions.  From this one can establish (3) (in a suitably weak sense) in the general case in which the infimum in (2) is not necessarily attained), assuming that one can show that all the 2-spheres with area close to
+that appear in a loop in the minimising sequence are close to the union of the limiting minimal 2-spheres in a certain technical sense; see the paper of
+Colding and Minicozzi
+(and the references therein) for details. This property (which is a sort of concentration-compactness type property for the min-max functional (2), which is a partial substitute for the failure of the
+Palais-Smale condition
+for this functional) was recently established, again
+by Colding and Minicozzi
+, using the theory of
+harmonic maps
+.
+There is also the issue of how to deal with surgery.  This follows the same lines that were briefly (and incompletely) sketched out in the previous lecture.  Namely, one first observes that after finitely many surgeries, all remaining surgeries are along 2-spheres that are homotopically trivial (i.e. contractible to a point).  Because of this, one can show that any incontractible 3-sphere will, after surgery, lead to at least one incontractible 3-sphere on one of the components of the post-surgery manifold.  Furthermore, it turns out that there is a distance-decreasing property of surgery which can be used to show that
+does not increase at any surgery time.  We will discuss these sorts of issues in a bit more detail in the next lecture, when we turn to the Perelman approach to
+extinction.
+[Update, April 16: Simplicial homology replaced with singular homology.]
+Share this:
+Print (Opens in new window)
+Print
+Email a link to a friend (Opens in new window)
+Email
+More
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Bluesky (Opens in new window)
+Bluesky
+Share on Nextdoor (Opens in new window)
+Nextdoor
+Share on Threads (Opens in new window)
+Threads
+Share on Tumblr (Opens in new window)
+Tumblr
+Share on Telegram (Opens in new window)
+Telegram
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Share on Pinterest (Opens in new window)
+Pinterest
+Like
+Loading...
+Recent Comments
+Mousam Mallik on
+On a Physicist’s Version…
+Anonymous on
+G.R.H. Polymath
+twinheterodox on
+On a Physicist’s Version…
+Terence Tao
+on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+On a Physicist’s Version…
+Anonymous on
+On a Physicist’s Version…
+jpolak on
+On a Physicist’s Version…
+Dwight Walsh on
+Localisation and compactness p…
+klingermeec5c5e8a0 on
+On a Physicist’s Version…
+Hazel on
+A Severe Misalignment of AI in…
+Bob on
+On a Physicist’s Version…
+twinheterodox on
+G.R.H. Polymath
+Top Posts
+On a Physicist's Version of Proofs and Prompts
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+A Severe Misalignment of AI in Mathematics
+Why are we even doing all this?
+Math 2.0
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Mathematics has changed. Let's act like it
+Career advice
+About
+Archives
+December 2026
+(1)
+November 2026
+(19)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(334)
+tricks
+(13)
+guest blog
+(70)
+Mathematics
+(988)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(24)
+math.GM
+(52)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(250)
+admin
+(49)
+advertising
+(109)
+diversions
+(8)
+media
+(25)
+journals
+(5)
+obituary
+(15)
+opinion
+(74)
+paper
+(278)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(73)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+Cayley graphs
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+13 comments
+Comments feed for this article
+16 April, 2008 at 2:38 pm
+Greg Kuperberg
+Certainly you applied the algebraic topology correctly, but the proof that you give of the baby Hurewicz theorem is more of a poof than a proof.  In order to complete this argument, you would have to know how to convert a homotopy to a simplicial chain.  You can do that using simplicial approximation, but it is then the lion’s share of the work in the argument.  You might as well use the same simplicial approximation construction to instead show that singular and simplicial homology are isomorphic.  It’s much easier to prove the baby Hurewicz theorem using singular homology; the argument reads much like what you wrote.
+Another technical detail in the full Hurewicz theorem is that it is the abelianization of pi_k that is isomorphic to H_k.  It just so happens that pi_k is abelian if k is at least 2.  Also the full Hurewicz theorem is proved in almost the same way as the baby Hurewicz theorem.  Note that when you used it in reverse, you used the stronger version, and it was important that k wasn’t 1.
+If you use singular homology, then you do not need Moise’s theorem to apply the Hurewicz theorem.  At the moment, I cannot think of any restrictions whatsoever on the Hurewicz theorem for singular homology; I will venture that it applies to all topological spaces.
+Moreover, the context of your use of Moise’s theorem is not quite right.  Perelman’s work is a classification of smooth 3-manifolds.  It is not all that hard to prove — I think the result is due to Whitney or Whitehead — that every smooth manifold can be smoothly triangulated.  One approach is to lay down a generic epsilon net on the manifold and then show that its Voronoi tiling admits a dual Delaunay triangulation.  Again, someone such as Whitney or Whitehead showed that all smooth triangulations of a smooth manifold are equivalent under combinatorial moves, so that every smooth structure induces a unique PL structure.
+Rather, the hard work that is moreover special to dimension 3 (and lower) is in the other direction:  Does every topological manifold have a PL structure, and if so, how many?  Does every PL manifold have a smooth structure, and if so, how many?  (In both cases, “how many” is considered up to some suitable local moves or motions.)   The answer to all four questions is yes in 3 dimensions.  The continuous to PL cases are Moise’s theorem or the Moise-Bing theorem.  Existence of a smooth structure is elementary.  Uniqueness of smooth structures on a PL 3-manifold is due to Smale; although it was proved later, it’s a much easier result than Moise-Bing.
+Reply
+16 April, 2008 at 3:16 pm
+Greg Kuperberg
+Oh, sorry, I misread where you use Moise’s theorem  — you implicitly used it in discussing simplicial homology, but the explicit invocation was in your Lemma 1.
+Well, again, what you wrote is not fundamentally wrong, but somewhat incongruous.  The fact that M has a fundamental class is a special case of Poincare duality, which you use elsewhere without reference to Moise.  To be sure, it is much easier to prove Poincare duality for a triangulated manifold, or more generally for a manifold with a handle decomposition, than for general topological manifolds.  A handle decomposition is really the right level of generality for either your fundamental class sublemma or for full Poincare duality.  It represents a cellulation of a manifold in which cell can be thickened to a handle, so that, for instance, the n-1-cells a priori have two sides.   For full Poincare duality, the handle decomposition gives you two dual cellulations, and homology on one of them is algebraically identical to cohomology on the other one.
+If you have a smooth manifold and you want a handle decomposition for the sake of Poincare duality, then the best and most beautiful construction is to use the gradient flow of a Morse function.  You don’t need the messier fuss with triangulations.
+In fact, Poincare duality holds for every compact topological manifold, even if it doesn’t have a triangulation or a handle decomposition.  This is one of the trickiest dimension-independent results in manifold topology (as opposed to dimension-dependent results or proofs such as Moise’s theorem), and I am not sure how to prove it or who deserves credit.  Spanier and Whitehead, maybe.
+Reply
+16 April, 2008 at 4:09 pm
+Terence Tao
+Thanks Greg!  I had suspected I was somewhat confused regarding the various flavours of homology, and your comments helped clarify my confusion.  So it seems that the most elementary way to proceed is to use singular homology throughout.  There is still the issue of generating the fundamental class, which still seems to require something like triangulation, so I think I still need to invoke Moise there.  (It is true that one can avoid Moise’s theorem if one starts off in the smooth category, but for various reasons I had decided to formulate the Poincare conjecture in the topological category, although of course the first step then is to immediately apply Moise to create a PL and then a smooth structure on the manifold.)
+Reply
+16 April, 2008 at 4:57 pm
+Greg Kuperberg
+Yes, the theory is better-founded in singular homology.   Moreover, all of the properties of homology that you expect of compact manifolds hold even if they don’t have triangulations:  The top cohomology is either Z or Z/2, there is a fundamental class, Poincare duality is true, all of the homology groups are finitely generated, etc.  So technically speaking you don’t need Moise’s theorem at this stage.  It is true that it’s harder to prove the homological structure theorems without a triangulation, but it is both dimension-independent and not as hard as Moise’s theorem.  (I should review exactly how they are proved before expressing any more opinions on the matter.  Google suggests to me that topological Poincare duality was proved in 1930 by William Flexner.)
+Since the bulk of what you are doing has to be smooth anyway, I would say that it’s incongruous to invoke Moise’s theorem more than at the very beginning, because it is relatively easy to find a smooth triangulation of a smooth manifold.  It’s even easier to make a fundamental class if that is all you want:  Take the cellulation induced by a Morse function and take the sum of the top-dimensional cells.  But okay, the point has been made.
+—-
+While I am at it, I’d like to air an open problem in geometric analysis that is related to existence of smooth structures.  Allan Hatcher showed that a PL 4-manifold has a unique smooth structure.  The key technical result is that the diffeomorphism group of the 3-sphere is homotopy equivalent to the isometry group O(4).  Or, it turns out to be enough to show that the space of smooth fibrations of a cylinder S^2 x I by spheres is contractible.  Hatcher’s proof of this (I think) largely combinatorial in spirit, and also some people have said that the proof is quite complicated.  It would be interesting to prove it using geometric analysis.
+A natural idea that comes to mind is one that actually works in the previous dimension:  Use mean curvature flow to flatten all of the leaves of the fibration simultaneously.  The flow cannot make the leaves cross.  However, in 3 dimensions, mean curvature flow can develop singularities in a finite amount of time, so this construction doesn’t work.  I have been wondering whether you can replace mean curvature flow by another parabolic flow that (optimistically) can’t develop singularities quickly enough to wreck the argument.  Mean curvature flow is the gradient flow of th area functional.  What if instead you took the gradient flow of the integral of exp(R), where R is the scalar curvature of the surface?  At least the simplest sort of singularity, a shrinking hyperboloid, might not be able to form in a finite amount of time.  In this context, it would approximately pinch off a bulb from the sphere, and the bulb would (if we’re lucky enough) shrink away first.
+Reply
+16 April, 2008 at 5:04 pm
+Reid Barton
+A minor note: In Remark 2 you construct a map
+which is an isomorphism on H_3 (and H_0) and therefore is an isomorphism on all homology groups.  You then say you’re using Whitehead’s theorem to conclude that it is a homotopy equivalence; but Whitehead’s theorem applies to maps which are isomorphisms on all pi_k, not all H_k.  And S^3 (and so presumably M) has many nonzero higher homotopy groups that you haven’t dealt with.
+So you first need to use the relative Hurewicz theorem to conclude that your map is indeed an isomorphism on homotopy groups.  Here the fact that M and S^3 are simply connected is an important condition; as you mention, the Poincaré homology sphere P is not simply connected, and yet the construction you describe gives a map
+which is a homology isomorphism.
+To be precise, a map between simply-connected spaces which is an isomorphism on integral homology groups is an isomorphism on homotopy groups, by the relative Hurewicz theorem; and a map between connected CW complexes which is an isomorphism on homotopy groups is a homotopy equivalence, by Whitehead’s theorem.
+Reply
+16 April, 2008 at 8:56 pm
+Terence Tao
+Thanks for the correction!
+Reply
+17 April, 2008 at 7:20 am
+Greg Kuperberg
+At this point, Reid and I may be saying rather more than necessary about just one part of the discussion, but it occurred to me that a lot of the appeal to algebraic topology can be simplified and made much more hands on for the specific purpose of proving lemma 1.
+First, yes, if you want to state lemma 1 in the generality of topological manifolds, you might as well start with the triangulation theorem.  The obvious generalization of the result to n dimensions does not require a triangulation (even though, in the end, the Poincare conjecture is true and so there is a triangulation), but the rest of the argument is then less intuitive and requires more abstract appeals to Hurewicz, Whitehead, and Flexner.
+Anyway, start with a triangulation and consider the more general method of building a manifold by gluing together polytopes face to face.  Then you can always reduce the number n-cells to 1 by knocking out walls.  In 3 dimensions, then, every 3-manifold is obtained by gluing a single polyhedron to itself.
+A slightly stronger version of Lemma 1 as stated here is that if pi_1(M) and pi_2(M) both vanish, then M is homotopy equivalent to S^3.  Since pi_1 and pi_2 both vanish, you can homotop the identity map on M to collapse its 2-skeleton to a point.  This collapse of M is plainly homeomorphic to S^3.  So you immediately get pair of maps f:M -> S^3 and g:S^3 -> M such that the composition gf is homotopic to the identity.  The other composition is also homotopic to the identity because it has degree 1.  Finis.
+With a little more hands-on work, and with one non-trivial application of the Hurewicz theorem, you can relax lemma 1 to show that if pi_1(M) vanishes, then pi_2(M) also vanishes.  The cellulation of M can be simplified a bit further: You can identify all of the vertices by contracting edges.  If you then compare the cellular presentations of pi_1 and H_1, you immediately get the k=1 case of the Hurewicz theorem, because the presentations are identical except that H_1 is abelian.  You also obtain Poincare duality between H_1 and H_2 as follows.  The Euler formula tells you that there are the same number of 1-cells and 2-cells.  The boundary map from 2-cells to 1-cells is some matrix M, and the cellular homology computation says that H_2 is the kernel of M while H_1 is the cokernel.  (Since all 1-cells are loops and all 2-cells are two sides of the same 3-cell, the other two boundary maps vanish.)  So obviously H_2 is free and has the same rank as the free part of H_1.  Finally the Hurewicz theorem says that if pi_1 vanishes, then pi_2 = H_2.
+—-
+Finally here are some remarks about how to prove either Flexner’s theorem or triangulate 3-manifolds.  The basic lesson is that topological manifolds are a hard start.  Flexner’s theorem proceeds by embedding the manifold M in a high-dimensional sphere or Euclidean space.  It is then an intersection of polyhedral regions, and you can show (by Alexander duality) that its Cech cohomology is suitably dual to the homology of its complement.  Then, separately, since M is a manifold, its Cech cohomology is isomorphic to its singular cohomology.  You can also relate the homology of M to the homology of its complement using gluing axioms of homology theory.  This sketch does not really do the argument justice, but it is the way to get started.
+Or, if you want to triangulate 3-manifolds, there is a modern proof due to Andrew Hamilton based on the Kirby-Siebenmann method to triangulate high-dimensional manifolds (when that is possible).  The proof is fairly short and fairly concrete, but it’s still quite tricky — the Kirby-Siebenmann work in general requires a number of exacting inferences.  The proof also depends on a non-trivial 3-manifold classification result due to Waldhausen: if a PL 3-manifold is irreducible and homotopy equivalent to a 3-torus, then it is a PL 3-torus.  It comes full circle, because Perelman reproves this!
+Reply
+17 April, 2008 at 11:58 am
+Terence Tao
+Dear Greg,
+That’s a very nice proof of Lemma 1, which avoids homology theory almost completely! (Though I admit that I was only able to verify that fg had degree 1 by using the fundamental class as in my proof of the lemma.)
+It is of course very tempting to try to use the combinatorial description of a 3-manifold as a polytope with various faces identified to attack the Poincare conjecture; there of course have been many failed attempts to do so, and I wonder if there is now some sort of understanding as to why this is the case.  (Certainly it is clear that it is hopeless to try to transplant Ricci flow methods to the combinatorial setting.)
+Reply
+17 April, 2008 at 1:22 pm
+Greg Kuperberg
+Yes, you need some notion of a fundamental class to discuss degrees of maps at all.  You could say, in the smooth or PL cases, that the degree of a map is the signed cardinality of the inverse image of a generic point.  That looks like it does not use the fundamental class, but it actually does; it is implicitly a definition of the fundamental cohomology class in the smooth or PL cases.
+Maybe people understood better why combinatorial approaches don’t prove the Poincare conjecture during the century that the Poincare conjecture was open.  :-) I’m not sure that I would agree that it’s hopeless to make the Ricci flow methods combinatorial.  At the moment it could seem unlikely or wrong-minded, but hopelessness could be too strong.  For instance, circle-packing theorems are a combinatorial analogue of uniformization of surfaces, and there is even a combinatorial analogue of Ricci flow for imperfect circle packings.  Minimal surface theory in 3-manifolds also has a combinatorial analogue called normal surface theory.  Some of these combinatorial analogues are elegant or important in their own right.  Others somehow seem to be miss the point, and just adulterate the geometry.
+There were several stages at which manifold topology, or 3-manifold topology, was revolutionized and people thought that a proof of the Poincare conjecture might come soon.   One instance was when Papakyriakopoulos proved the loop and sphere theorems.  The sphere theorem is lurking behind your discussion of pi_2:  The theorem says that pi_2 is generated by embedded spheres.  Another was when Smale proved (a version of) the Poincare conjecture in high dimensions.  Another was when Thurston introduced geometrization and geometrized a large class of manifolds.
+You could say that all of the important combinatorial arguments in 3-manifold topology depend strongly on the use of surfaces.  (Or in some cases, foliations or similar.)  This smacks of truism, but maybe there is some depth to it.  After all, it is vastly easier to prove the analogue of the Poincare conjecture for a 3-torus; it was done by Waldhausen.  You do it by cutting the putative 3-torus along what is known as an essential surface.  You can repeat that until the manifold becomes a cube with opposite sides glued.  Papakyriakopoulos’ theorems are the underlying engine of the argument.  Of course you can now also use Ricci flow, which does not clearly rely on Papakyriakopoulos.
+No one other than Hamilton and Perelman have thought of a way to analyze the topology of a manifold that does not have nice surfaces in it.  On this page, you call the map from S^3 or the swept out form “immersed”, but it actually isn’t immersed; it can have nasty non-immersion singularities.  These singularities largely defy combinatorial understanding, but that may not be true forever.
+Thurston also used essential surfaces in the part of geometrization that he established.  Meanwhile Smale’s work led to surgery theory.  It eventually became clear that 5 and more dimensions are very different from 4 and fewer.  Topological 4-manifolds behave like high-dimensional manifolds in some ways, but 3-manifolds and smooth (equivalently, PL) 4-manifolds are quite different.
+Reply
+18 April, 2008 at 10:50 am
+285G, Lecture 6: Finite time extinction of the third homotopy group, II « What’s new
+[…] original approach to finite time extinction of the third homotopy group (Theorem 1 from the previous lecture), which, as previously discussed, can be combined with the finite time extinction of the second […]
+Reply
+21 April, 2008 at 2:15 pm
+285G, Lecture 7: Rescaling of Ricci flows and kappa-noncollapsing « What’s new
+[…] 2 and are also supercritical. Thus the various bounds we have on these quantities from Lectures 4, 5, 6 do not directly tell us anything about asymptotic […]
+Reply
+17 October, 2011 at 11:50 am
+285G, Lecture 19: The structure of Ricci flow at the singular time, surgery, and the Poincaré conjecture « What’s new
+[…] finite time extinction for Ricci flows, also work for Ricci flows with surgery, as discussed for in Lecture 5 and Lecture 6. Even if the manifold is not irreducible, one can show that there are only finitely […]
+Reply
+18 February, 2014 at 6:37 pm
+handaoyuan
+hi, Professor Tao, the Remark (2), third line: the compact manifold in your context means closed manifold (without boundary), right?
+Reply
+Leave a Reply
+Cancel reply
+Name
+Email
+Website
+Turn on JavaScript to leave a comment.
+Δ
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\.  See the
+about page
+for details and for other commenting policy.
+«
+285G, Lecture 4: Finite time extinction of the second homotopy group
+On the permanent of a random Bernoulli matrix
+»
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Comment
+Reblog
+Subscribe
+Subscribed
+What's new
+Join 12,790 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+Copy shortlink
+View post in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+%d

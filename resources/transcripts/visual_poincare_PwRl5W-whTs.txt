@@ -1,0 +1,180 @@
+[Music]
+what you're looking at right now is
+called reachi flow with surgery it
+changes the curvature of manifolds in
+four-dimensional space you may have
+heard of it because it was used to crack
+a $1 million problem in topology called
+the poin Caray conjecture and by the end
+of this video you'll understand exactly
+what it is the agenda for today is to
+understand the conjecture and how Richi
+flow was used to solve it
+along the way we'll pick up some reman
+geometry and surgery Theory and with
+these we'll have the proof that Terren
+TOA called one of the most impressive
+recent achievements of modern
+[Music]
+mathematics the point car conjecture
+says this suppose you have a blob
+sitting inside four-dimensional Space if
+the blob has no holes so not like this
+or like this and if it's in one piece
+piece so not like this or like this then
+you can mold The Blob into a
+sphere in formal terms any closed three
+manifold that is path connected and
+where every Loop is contractable to a
+point is homeomorphic to the three
+sphere a manifold is just a surface in
+higher dimensional space a three
+manifold is a surface that locally looks
+three-dimensional this is our blob path
+connected means that you can connect any
+two points with a path this means that
+you can squish any Loop in the space to
+a point this means that you can mold The
+Blob into a sphere sitting inside
+four-dimensional Space here's a question
+who cares well it has legendary status
+because it sounds easy for example these
+are all terms that you should learn in a
+first course in topology but nobody's
+been able to crack it for over 100
+years worse still in every every other
+dimension this problem was solved the
+Nal 4 case was particularly hard so
+Michael fredman won the 1986 Fields
+medal for cracking it but for some
+reason the nals 3 case was impossible it
+was solved in
+2002 Russian mathematician Gia perilman
+posted three papers on the archive they
+were rich in ideas but Frugal with
+details now this is going to get really
+abstract really fast so hold
+[Music]
+FTI ranian geometry studies size and
+curvature it does so with a gadget
+called the metric tensor
+G this thing takes a tangent Vector to
+the manifold and assigns it a length so
+maybe this Arrow has length two and this
+Arrow has length five note the arrow has
+no intrinsic length it's an abstract
+object we're just giving it a length of
+our own choosing the metric tensor has a
+nice intuitive picture imagine tying a
+shoelace through a
+point if we assign really small lengths
+to tangent vectors it's like pulling in
+the
+[Music]
+shoelace if we assign really large links
+it's like relaxing the
+shoelace the metric tensor tells the
+manifold where to shrink and where to
+expand but if you've noticed we've also
+told the manifold how to
+curve and that's the amazing thing about
+the metric tensor by encoding size it
+gives you
+curvature this brings us to the second
+player of remonia geometry the reachy
+curvature this object tells you exactly
+how the manifold curves all in terms of
+G now full disclosure the exact formula
+for the Richi curve curvature is a
+little
+unwieldy that shouldn't be a surprise
+this curvature is quite complicated but
+the point is if you know G you know R
+now we're ready to apply
+[Music]
+these REI flow is a way of changing the
+metric tensor over time so that the
+manifold becomes
+rounder so how do we express Richi flow
+concretely
+I want you to focus on this region over
+here the REI flow inflates it like a
+balloon by convention we say that it has
+negative reachy curvature so if the
+curvature is negative the length
+increases now focus on this region here
+Richi flow deflates it so if the Richi
+curvature is positive the length
+decreases we can phrase this differently
+G decreases means the derivative of G is
+negative G increases just means the
+derivative of G is positive these two
+guys always have opposite signs so we
+might guess an equation like this and
+that's it that is the equation
+describing REI flow as tradition we put
+a two on this side because that's what
+the inventor of REI flow did and it just
+kind of stuck but the meaning is
+unchanged with this we can understand
+something crucial to cracking the point
+Caray REI flow squishes a sphere to
+nothingness a sphere has positive
+curvature everywhere so the derivative
+of G is negative so the metric keeps
+decreasing Forever Until it hits zero
+perilman also showed that the opposite
+was true if the metric went to zero the
+last shape you had must have been a
+sphere here's how we use this to solve
+the point Caray take a random manifold
+and give it an arbitrary metric G and
+see how it changes with REI flow if you
+can prove the metric will go to zero in
+finite time that means the last shape
+you had must have been a
+sphere but changing the metric doesn't
+change the underlying manifold so if you
+ended up with a sphere you must have
+started with something homeomorphic to a
+sphere this argument is beautiful but it
+hits a snag you see in higher dimensions
+you can have situations like this where
+a point in this neck gets squished to
+nothing even before the manifold becomes
+a sphere this is a problem if REI flow
+deletes parts of your manifold you're
+changing the underlying set it's game
+over another Singularity you might see a
+neck with a cap a richy flow could
+stretch this out and squeeze this point
+into
+nothingness you could also have more
+complicated snags like the brine giant
+Solon where some of the points in the
+manifold mysteriously vanish to deal
+with these singularities perilman came
+up with a
+strategy perilman decided to manually
+remove the problem areas of the
+manifold he then glued pieces of spheres
+to cover the holes that he had
+made here's how we used it to prove the
+point coray play out to your reachy flow
+with surgery and prove that it'll go
+extinct now hit the rewind button first
+you'll see the creation of
+spheres then you'll see the creation of
+necks at each time you only see the
+creation of spheres and
+necks but two spheres connected by a
+neck is just a sphere so at each time
+the manifold is a collection of
+spheres but the manifold we started off
+with was connected did so it must have
+been a
+sphere say what you want but this
+argument is just beautiful and it proves
+the point care conjecture making it one
+of the greatest
+Tri

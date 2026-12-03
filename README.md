@@ -75,3 +75,11 @@ that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
   `variants.smooth_for_three` and `variants.smooth_implication`, with their final steps compiled in
   `lean/adapter/tests/VariantSmooth.lean`. The fork `IgorShishkin12/open-math-agents` does exist
   (it is a fork of the upstream repository), so branches can be pushed there.
+
+- 2026-12-03 (arena session, @IgorShishkin12): merged additional corpus into this branch —
+  Tao's 18 lecture notes for 285G (`resources/notes/tao/`), a visual-explanation transcript
+  (`resources/transcripts/visual_poincare_PwRl5W-whTs.txt`), independent formalization stats
+  (`resources/notes/formalization_stats.txt`: DifferentialGeometry 17,592 files / 4.71 M lines;
+  PoincareLib 23,554 / 3.06 M; PoincareMT 27,236 / 3.52 M), a concise OMA constraint/adapter
+  survey, and the exact upstream target + R3 reduction under `lean/oma/`. Duplicate papers,
+  transcripts, and the S² port were dropped in favor of the existing copies on this branch.

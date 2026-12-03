@@ -1,0 +1,1652 @@
+285G, Lecture 0: Riemannian manifolds and curvature | What's new
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+285G, Lecture 0: Riemannian manifolds and curvature
+26 March, 2008 in
+285G - poincare conjecture
+,
+math.DG
+| Tags:
+connections
+,
+Lie derivative
+,
+Ricci curvature
+,
+Riemann curvature
+,
+Riemannian geometry
+,
+scalar curvature
+,
+smooth manifolds
+,
+vector fields
+| by
+Terence Tao
+Next week (starting on Wednesday, to be more precise), I will begin
+my class on Perelman’s proof of the Poincaré conjecture
+. As I only have ten weeks in which to give this proof, I will have to move rapidly through some of the more basic aspects of
+Riemannian geometry
+which will be needed throughout the course. In particular, in this preliminary lecture, I will quickly review the basic notions of infinitesimal (or microlocal) Riemannian geometry, and in particular defining the
+Riemann
+,
+Ricci
+, and
+scalar
+curvatures of a Riemannian manifold. (The more “global” aspects of Riemannian geometry, for instance concerning the relationship between distance, curvature,
+injectivity radius
+, and volume, will be discussed later in this course.) This is a review only, in particular omitting any leisurely discussion of examples or motivation for Riemannian geometry; it is impossible to compress this subject into a single lecture, and I will have to refer you to a textbook on the subject for a more complete treatment (I myself am using the text “
+Riemannian geometry
+” by my colleague here at UCLA,
+Peter Petersen
+).
+— Smooth manifolds —
+Riemannian geometry takes place on
+smooth manifolds
+M of some dimension
+. Recall that a d-dimensional manifold (or
+d-manifold
+for short) M consists of the following structures:
+A topological space M (which for technical reasons we assume to be
+Hausdorff
+and
+second countable
+);
+An
+atlas
+of
+charts
+, which are homeomorphisms from open sets
+in M to open sets
+in
+, such that the
+cover M.
+We say that the manifold M is
+smooth
+if the charts
+define a consistent smooth structure, in the sense that the maps
+is smooth (i.e. infinitely differentiable) on
+for every
+. One can then assert that a function
+from M to another space with a smooth structure (e.g.
+or
+) is smooth if
+is smooth on
+for every
+; a smooth map with an inverse which is also smooth is known as a
+diffeomorphism
+. The space of all smooth functions
+is denoted
+; this is a topological
+algebra
+over the reals. More generally, we have the algebra
+for any open subset of M. (It is possible to view smooth manifolds more abstractly (and in a fully coordinate-independent fashion) by using the
+structure sheaf
+of algebras
+to define the smooth structure, rather than the atlas of charts, but we will not need to take this perspective here.)
+Remark 1.
+The most intuitive way to view manifolds is from an
+extrinsic
+viewpoint: as subsets of some larger-dimensional space (e.g. viewing curves as subsets of the plane, surfaces as subsets of a Euclidean space such as
+). While every smooth manifold can be viewed this way (thanks to the
+Whitney embedding theorem
+), we will in fact not use the extrinsic perspective at all in this course! Instead, we will rely exclusively on the intrinsic perspective – by studying the various structures on a smooth manifold M purely in terms of objects that can be defined in terms of the atlas. In fact, once we set up the most basic such structure – the
+tangent bundle
+– we will often not use the atlas directly at all (thus working in a “coordinate-free” fashion). However, the “local coordinates” provided by the charts in an atlas will be useful for computations at various junctures.
+Remark 2.
+It is a surprising and unintuitive fact that a single topological manifold can have two distinct smooth structures which are not
+diffeomorphic
+to each other! This is most famously the case for 7-spheres
+, giving rise to
+exotic spheres
+. However, in the case of 3-manifolds – which is the focus of this course – all smooth structures are diffeomorphic (a result of
+Munkres
+and
+Whitehead
+; see also
+Smale
+for higher-dimensional variants), and so this subtlety need not concern us.
+[
+Aside
+: I was unable to find the relevant reference of Smale – does anyone know it?]
+Remark 3.
+As
+is commutative, we will multiply by functions in this space on the left or on the right interchangeably. In
+noncommutative geometry
+, this algebra is replaced by a noncommutative algebra, and one has to take substantially more care with the order of multiplication, but we will not use noncommutative geometry here.
+We will be interested in various
+vector bundles
+over a smooth manifold M. A
+vector bundle
+V is a collection of (real) vector spaces
+of a fixed dimension k (the
+fibres
+of the bundle) associated to each point
+, whose disjoint union
+can itself be given the structure of a smooth (d+k-dimensional) manifold, in such a way that for all sufficiently small neighbourhoods U of any given point x, the set
+has a
+trivialisation
+, i.e. there is a diffeomorphism between
+and
+, with each fibre
+being identified in a linearly isomorphic way with the vector space
+. A (global)
+section
+of a vector bundle V is a smooth map
+such that
+for every
+. The space of all sections is denoted
+; it is a vector space over
+, and furthermore is a module over
+. We will sometimes also be interested in
+local
+sections
+on some open subset U of M; the space of such sections (which form a module over
+) will be denoted
+. All of the discussion below on the global manifold M can be easily adapted to local open sets U in this manifold (indeed, one can interpret U itself as a manifold); as all our computations will be entirely local (and because of the ready availability of smooth
+cutoff functions
+), the theory on M and the theory on U will be completely compatible.
+Example 1.
+The space
+can be canonically identified with the space of sections
+of the trivial line bundle
+.
+In Riemannian geometry, the most fundamental vector bundle over a manifold M is the
+tangent bundle
+TM, defined by letting the
+tangent space
+at a point
+be the space of all
+tangent vectors
+in M at x. A tangent vector
+can be defined as a vector which can be expressed as the (formal) derivative
+of some smooth curve
+which passes through x at time zero, thus
+. One can express these tangent vectors concretely by using any chart that covers x.
+To be somewhat informal, given any point
+and tangent vector
+, one can define a trajectory of points
+for all “infinitesimal” t, which is only defined up to an error of
+(as measured, for instance, in some coordinate chart), but whose derivative at
+is equal to v. Thus, while the global manifold M need not have any reasonable notion of vector addition, we do have this infinitesimal notion of translation by a tangent vector which is well-defined up to second-order errors.
+Given a tangent vector
+and a smooth function
+, we can define the
+directional derivative
+by the formula
+(1)
+(or, a bit more formally,
+for any curve
+with
+and
+). This is a linear functional on
+which annihilates constants and obeys the
+Leibniz rule
+. (2)
+Conversely, one can
+define
+the tangent space
+to be the space of all linear functionals on
+with the above two properties, though we will not need to do so here.
+A section
+of M is known as a
+vector field
+; it assigns a tangent vector
+to each point
+. A vector field X determines a
+first-order differential operator
+, defined by setting
+. From (2), we see that
+is a
+derivation
+, i.e. it is linear over
+and obeys the Leibniz rule
+. (3)
+Conversely, one can easily show that every derivation on
+arises uniquely in this manner. This provides a convenient means to define new types of vector fields. For example, if X and Y are two vector fields, one can easily see (from (3)) that the commutator
+is also a derivation, and must thus be given by another vector field [X,Y], thus
+(4)
+for all vector fields X, Y and all scalar fields f.
+Example 2.
+Suppose we have a local coordinate chart
+. The standard first-order differential operators
+induced by the coordinates
+on
+can be viewed as vector fields, and pulled back via
+to vector fields
+on U. These in fact form a
+frame
+for U since they span the tangent space at every point. Since
+and
+commute in
+, we see that
+.
+Exercise 1.
+Show that the map
+endows the space
+of vector fields with the structure of an abstract
+Lie algebra
+. Also establish the Leibniz rule
+(5)
+for all
+and
+.
+Various operations on finite-dimensional vector spaces generalise easily to vector bundles. For instance, every finite-dimensional vector space V has a
+dual
+, and similarly every vector bundle V also has a dual bundle
+, whose fibres
+are the dual to the fibres
+of V; one can also view
+as the space of
+-linear functionals from V to
+. Similarly, given two vector bundles
+over M, one can define the
+direct sum
+, the
+tensor product
+, the space
+of fibre-wise linear transformations from V to W, the
+symmetric powers
+and
+exterior powers
+, and so forth. The construction of all of these concepts is straightforward but rather tedious, and will be omitted here.
+Applying these constructions to the tangent bundle TM, one gets a variety of useful bundles for doing Riemannian geometry:
+The bundle
+is the
+cotangent bundle
+; elements of
+are
+cotangent vectors
+.
+Sections of
+are known as
+k-forms
+.
+Sections of
+are known as
+rank (k,l) tensor fields
+, and individual elements of this bundle are
+rank (k,l)
+tensors
+. Many tensors of interest obey various symmetry or antisymmetry properties, for instance k-forms are totally anti-symmetric rank (0,k) tensors. (To fully enumerate the various symmetry properties available to tensors is essentially equivalent to the finite-dimensional
+representation theory
+of the
+permutation group
+, which is a beautiful and important subject but will not be discussed here.)
+It is convenient to use
+abstract index notation
+, denoting rank (k,l) tensor fields using k superscripted Greek indices and l subscripted Greek indices, thus for instance
+denotes a rank (1,3) tensor. One should think of these indices as placeholders; if one chooses a
+frame
+for the tangent bundle (i.e. a collection of vector fields which form a basis for the tangent space at every point), which induces the associated
+dual frame
+for the cotangent bundle, then this notation can be viewed as describing the coefficients of the tensor in terms of the basis generated by such frames, thus for instance
+. (6)
+But it is perhaps better to view a tensor such as
+as existing independently of any choice of frame, in which case the labels
+are abstract placeholders.
+Example 3.
+We continue Example 2. A local coordinate chart
+generates a (local) frame
+with an associated dual frame
+. These frames can be slightly easier to work with for computations than general frames, because we automatically have
+as already noted in Example 2. On the other hand, it is often convenient to work in frames that don’t come from coordinate charts in order to obtain other good properties; in particular, it is very convenient to work in
+orthonormal
+frames
+, which are usually unavailable if one restricts attention to frames arising from coordinate charts.
+We use the usual (and very handy)
+Einstein summation convention
+: repeated indices (with each repeated index appearing exactly once as a superscript and once as a subscript) are implicitly summed over a choice of frame (the exact choice is not important). For instance, the rank (0,4) tensor
+is defined to be the tensor which is given by the formula
+(7)
+for any choice of frame
+(one can easily verify that this definition is independent of the choice of frame). We will also apply this summation convention when the Greek labels are replaced with concrete counterparts arising from a frame, thus for instance we can now abbreviate (6) as
+. (6′)
+— Connections —
+We have seen that vector fields
+allow us to differentiate scalar functions
+to obtain a differentiated function
+. Furthermore, this concept obeys the Leibniz rule (3), and is linear over
+in X, or in other words
+(8)
+for all
+and
+. As a consequence, one can interpret
+as a
+-linear functional on
+, which is identified with a section
+of the cotangent bundle, thus
+.
+Now suppose one wants to differentiate
+, where
+is now a section of a bundle V. It turns out that there is now more than one good notion of differentiation. Each such notion can be formalised by the concept of a (linear)
+connection
+:
+Definition 1.
+A
+connection
+on a bundle V is an assignment of a section
+(the
+covariant derivative
+of f in the direction X via the connection
+) to each vector field
+and section
+, in such a way that
+is bilinear in f and X, that the Leibniz rule (3) is obeyed for
+and
+(or vice versa), and the linearity rule (8) is obeyed for all
+and
+.
+If
+is such that
+for all vector fields X, we say that f is
+parallel
+to the connection
+.
+A connection on the tangent bundle TM is known as an
+affine connection
+.
+Remark 4.
+Informally, a connection assigns an infinitesimal linear isomorphism
+(the
+parallel transport
+map) to each infinitesimal tangent vector
+, in a manner which is linear in v for fixed x. The connection between this informal definition and the above formal one is given by the formula
+. One can make this informal definition more precise (e.g. using non-standard analysis) but we will not do so here. An alternate definition of a connection is as a complementary subbundle to the
+vertical bundle
+in TV, known as a
+horizontal bundle
+, obeying some additional linearity conditions in the vertical variable.
+Once one has a connection on a bundle V, one automatically can define a connection on the dual bundle
+and more generally on tensor powers
+, by enforcing all possible instances of the Leibniz rule, e.g.
+(9)
+for all rank (2,1) tensors f and rank (1,1) tensors g. (It is a straightforward but tedious task to verify that all the Leibniz rules are consistent with each other, and that (9) and its relatives uniquely define a connection on every tensor power of V.) In particular, any connection on the tangent bundle (which is the case of importance in Riemannian geometry) naturally induces a connection on the cotangent bundle and the bundle of rank (k,l) tensors.
+Here it is important to note that the indices are abstract, rather than corresponding to some frame: for instance, if
+is a connection on the tangent bundle TM, then after choosing a frame
+, it is usually
+not
+the case that the coefficient
+of a vector field
+at a is equal to the derivative
+of that component of f. Instead, one has a relationship of the form
+(10)
+where for each
+, the
+Christoffel symbol
+of the connection relative to the frame
+is a smooth function on M. It is important to note that Christoffel symbols are
+not
+tensors, because the expression
+turns out to depend on the choice of frame.
+Using the Leibnitz rule repeatedly, it is not hard to use (10) to give a formula for the components of derivatives of other tensors, e.g.
+(11)
+for any 1-form
+,
+(12)
+for any rank (0,2) tensor g, and so forth.
+We have remarked that Christoffel symbols are not tensors. On the other hand, because
+is linear in X, we can legitimately define a tensor field
+, which is a section of
+, thus
+. It is also possible to express the
+difference
+of two connections as a tensor:
+Exercise 2.
+Let
+be two connections on TM. Show that there exists a unique rank (1,2) tensor
+such that
+(13)
+for all vector fields
+. Now interpret the Christoffel symbol
+of a connection
+on TM relative to a frame
+as the difference
+of that connection with the
+flat connection
+induced by the trivialisation of the tangent bundle induced by that frame.
+Let
+be a connection on TM. We say that this connection is
+torsion-free
+if we have the pleasant identity
+(14)
+(cf.
+Clairaut’s theorem
+) for all scalar fields
+, or in other words that the
+Hessian
+of f is a symmetric rank (0,2) tensor.
+Exercise 3.
+Show that
+is torsion-free if and only if
+(15)
+for all vector fields X, Y (or in coordinate-free notation,
+).
+Remark 5.
+Roughly speaking, the torsion-free connections are those which have a good notion of an infinitesimal
+parallelogram
+with corners
+for some infinitesimal t, such that each edge is the parallel transport of the opposing edge to error
+. (Without the torsion-free hypothesis, the error is merely
+.)
+It would be nice if (14) extended to tensor fields f. This is true for flat connections, but false in general. The defect in (14) for such fields is measured by the
+curvature tensor
+of the connection
+, defined by the formula
+(16)
+for all vector fields X,Y,Z (cf. (4)). One easily sees that R is indeed a section of
+and can thus be viewed as a rank (1,3) tensor.
+Exercise 4.
+If
+is a torsion-free connection on TM, and
+is the tensor form of the curvature R, defined by requiring that
+, (17)
+then show that
+(18)
+for all vector fields
+. What is the analogue of (18) if
+is replaced by a rank (k,l) tensor?
+Connections describe a way to transport tensors as one moves from point to point in the manifold. There is another way to transport tensors, which is induced by diffeomorphisms
+of the base manifold; this transportation procedure maps points
+to points
+, maps tangent vectors
+to tangent vectors
+(defined by requiring that the chain rule
+hold for all curves
+) and then maps other tensors in the unique manner consistent with the tensor operations (e.g.
+). This procedure is important for describing symmetries of tensor fields (consider, for instance, what it means for the vector field
+in
+to be invariant under rotations around the origin). To relate this diffeomorphism transport to infinitesimal differential geometry, though, we have to look at an
+infinitesimal
+diffeomorphism, which we can view as the derivative
+of a smoothly varying family
+of diffeomorphisms, with
+equal to the identity. By chasing all the definitions we see that
+is just a vector field X. The infinitesimal rate of change
+of a tensor field v under this diffeomorphism is known as the
+Lie derivative
+of v with respect to the vector field X (it does not depend on any aspect of
+other than its infinitesimal vector field). On scalars f, it agrees with directional derivative
+, (19)
+while on vector fields Y, it agrees with the commutator:
+, (20)
+and its action on all other tensors can be given by the Leibniz rule (as is the case for connections). It should be emphasised, though, that the Lie derivative is
+not
+a connection, because it is not linear (over
+) in X;
+in general.
+— Riemannian manifolds and curvature tensors —
+We now specialise our attention from smooth manifolds to our main topic of interest, namely
+Riemannian manifolds
+. Informally, a Riemannian manifold is a manifold equipped with notions of length, angle, area, etc. which are infinitesimally isomorphic at every point to the corresponding notions in Euclidean space. In Euclidean space, all these geometric notions can be defined in terms of a positive definite inner product, and Riemannian manifolds are similarly founded on a positive definite
+Riemannian metric
+.
+Definition 2.
+A
+Riemannian manifold
+(M,g) is a smooth manifold M, together with a
+Riemannian metric
+on M, i.e. a section of
+which is positive definite in the sense that
+is a positive-definite inner product on
+for every point x.
+We now use the metric g to build several other tensors of interest. Firstly, we have the inverse metric
+, which is the unique rank (2,0) tensor that inverts the (0,2) tensor g in the sense that
+is the identity section of
+; this tensor is also symmetric and positive-definite. One can use these tensors to raise and lower the indices of other tensors; for instance, given a rank (0,2) tensor
+, one can define the rank (1,1) tensors
+and
+and the rank (2,0) tensor
+. We will generally only use these conventions when there is enough symmetry that there is no danger of ambiguity.
+Remark 6.
+All Riemannian manifolds can be viewed extrinsically (locally, at least) as subsets of a Euclidean space, thanks to the famous
+Nash embedding theorem
+. But we will not need this extrinsic viewpoint in this course.
+After the metric, the next fundamental object in Riemannian geometry is the
+Levi-Civita connection
+.
+Fundamental theorem of Riemannian geometry
+.
+Let (M,g) be a Riemannian manifold. Then there exists a unique affine connection
+(which is known as the
+Levi-Civita connection
+) which is torsion-free and
+respects
+the metric g in the sense that
+.
+Exercise 5.
+Prove this theorem. (Hint: one can either (a) use abstract index notation and study expressions such as
+, (b) use coordinate-free notation and study expressions such as
+, or (c) use local coordinates (e.g. use a frame
+arising from a chart
+as in Example 2) and work with the Christoffel symbols
+. It is instructive to do this exercise in all three possible ways in order to appreciate the equivalence (and relative advantages and disadvantages) between these three perspectives.
+Geometrically, the condition
+asserts that parallel transport by the Levi-Civita connection is an isometry. At a computational level, it means (in conjunction with the Leibnitz rule) that covariant differentiation using the Levi-Civita connection commutes with the raising and lowering operations, for instance given a vector field
+we have
+(21)
+and so we may safely use raising and lowering operations in the presence of Levi-Civita covariant derivatives without much risk of serious error. We can also raise and lower the covariant derivative itself, defining
+. (22)
+This leads to the
+covariant Laplacian
+(or
+Bochner Laplacian
+)
+(23)
+defined on all tensor fields (for instance, when applied to scalar fields it becomes the
+trace
+of the Hessian, and is known as the
+Laplace-Beltrami operator
+). When applied to non-scalar fields, the covariant Laplacian differs slightly from the
+Hodge Laplacian
+(or
+Laplace-de Rham operator
+) by a lower order term which is given by the
+Weitzenböck identity
+.
+As discussed earlier, all connections on TM have a curvature tensor in
+. The curvature of the Levi-Civita connection is known as the
+Riemann curvature tensor
+, thus
+. (24)
+One also writes
+in co-ordinate free notation by defining
+for vector fields X,Y,Z by the formula
+(24′)
+or equivalently as
+.
+Because
+respects g, one eventually deduces from (24) and the Leibniz rule that
+is skew-adjoint in the
+indices:
+. (25)
+It is also clearly skew-symmetric in the
+indices. Also, from the analogue of (24) for 1-forms, i.e.
+. (24”)
+and the torsion-free nature of the connection, we have
+(26)
+for all scalar fields f. Cyclically summing this in
+we obtain the
+first Bianchi identity
+. (27)
+Exercise 6.
+Show that the above three symmetries of
+imply that
+is a self-adjoint section of
+, and that these conditions are in fact equivalent in three and fewer dimensions. (The claim fails in four and higher dimensions; see comments.)
+Exercise 7.
+By differentiating (24) and cyclically summing, establish the
+second Bianchi identity
+.
+(28)
+Exercise 8.
+Show that a Riemannian manifold (M,g) is locally isomorphic (as Riemannian manifolds) to Euclidean space if and only if the Riemann curvature tensor vanishes. (Hint: one direction is easy. For the other direction, the quickest way is to apply the
+Frobenius theorem
+to obtain a local trivialisation of the tangent bundle which is flat with respect to the Levi-Civita connection.) This illustrates the point that the Riemann curvature captures all the local obstructions that prevent a Riemannian manifold from being flat. (Compare this situation with the superficially similar subject of
+symplectic geometry
+, in which
+Darboux’s theorem
+guarantees that there are no local obstructions whatsoever to a
+symplectic manifold
+being flat.)
+The Riemann curvature measures the “infinitesimal
+monodromy
+” of parallel transport. For our applications we will need to study a slightly different curvature, the
+Ricci curvature
+, which measures how much the volume-radius relationship on infinitesimal sectors has been distorted from the Euclidean one. (This will not be obvious presently, as we have not yet defined the volume measure
+on a Riemannian manifold.) It is defined as the trace of the Riemannian tensor, or more precisely as
+. (29)
+(One could also contract other indices than these, but due to the various symmetry properties of the Riemann tensor, one ends up with essentially the same tensor as a consequence.) We also write
+for
+when X, Y are vector fields. The symmetries of
+easily imply that
+is a symmetric rank (0,2) tensor – just like the metric g! This observation will of course be vital for defining
+Ricci flow
+later. (This observation, as well as a similar observation for the
+stress-energy tensor
+, was also decisive in leading Einstein to the
+equations of general relativity
+, but that’s a
+whole other story
+.)
+We can take the trace of the Ricci tensor to form the
+scalar curvature
+; (30)
+up to normalisations, R can also be viewed as the trace of the Riemann tensor (viewed as a section of
+). The scalar curvature measures how the relationship of volume of infinitesimal balls to their radius is distorted by the geometry.
+The relationship between the Riemannian, Ricci, and scalar curvatures depends on the dimension:
+In one dimension, all three curvatures vanish; there are no degrees of freedom.
+In two dimensions, the Riemannian and Ricci curvatures are just multiples of the scalar curvature (by some tensor depending algebraically on the metric); there is only one degree of freedom.
+In three dimensions, the Riemann tensor is a linear combination of the Ricci curvature (see also Exercise 9 below). On the other hand, the scalar curvature does not control Ricci (or Riemann); the Ricci tensor contains an additional
+trace-free component
+. (However, once we start evolving by Ricci flow, we shall see that the
+Hamilton-Ivey pinching phenomenon
+will allow us to use the scalar curvature to mostly control Ricci and hence Riemann near singularities.)
+In four and higher dimensions, the Riemann tensor is not fully controlled by the Ricci curvature; there is an additional component to the Riemann tensor, namely the
+Weyl tensor
+. Similarly, the Ricci curvature is not fully controlled by the scalar curvature.
+Exercise 9.
+(Ricci controls Riemann in three dimensions) In three dimensions, suppose that the (necessarily real) eigenvalues of the Riemann curvature at a point x (viewed as an element of
+) are
+. Show that the eigenvalues of the Ricci curvature at x (viewed as an element of
+are
+. Conclude in particular that
+(31)
+where we endow the (fibres of the) spaces
+and
+with the Hilbert (or
+Hilbert-Schmidt
+) structure induced by the metric g.
+Remark 7.
+The fact that Ricci controls Riemann in three dimensions, without itself degenerating into scalar curvature or zero, seems to explain why Ricci flow is especially powerful in three dimensions; it is still useful, but harder to work with, in two dimensions, useless in one dimension, and too weak to fully control the geometry in four and higher dimensions. It seems to me that the special nature of three dimensions stems from the fact that it is the unique number of dimensions in which 2-forms (which are naturally associated with curvature) are
+Hodge dual
+to vector fields (as opposed to scalars, or to higher-rank tensors); this is the same special feature of three dimensions which gives us the
+cross product
+(as opposed to the more general
+wedge product
+).
+Because of the variety of curvatures, there are various notions of what it means for a manifold to have “non-negative curvature” at some point.
+Definition 3.
+Let x be a point on a Riemannian manifold (M,g). We say that x has
+non-negative scalar curvature
+if
+;
+non-negative Ricci curvature
+if
+as a quadratic form
+on TM, i.e.
+for all vectors
+;
+non-negative sectional curvature
+if
+for all vectors
+;
+non-negative Riemann curvature
+if
+as a quadratic form on
+, thus
+for all two-forms
+.
+It is not hard to show that, in arbitrary dimension, 4. implies 3. implies 2. implies 1. In one dimension, these conditions are vacuously true; in two dimensions; these conditions are all equivalent; and in three dimensions, non-negative Riemann curvature is equivalent to non-negative sectional curvature (because every 2-form is the wedge product of two one-forms in this case) but these conditions are otherwise distinct. In four and higher dimensions all of these conditions are distinct. One can also define the analogous notions of positive curvature (or negative curvature, or non-positive curvature) in the usual manner.
+[Geometrically, positive scalar curvature means that infinitesimal balls have slightly less volume than in the Euclidean case; positive Ricci curvature means that infinitesimal sectors have slightly less volume than in the Euclidean case; and positive sectional curvature means that all infinitesimally geodesic two-dimensional surfaces have positive
+gaussian curvature
+. I don’t know of a geometrically simple way to describe positive Riemann curvature.]
+A couple lectures from now, we shall compute these curvatures explicitly in a number of model cases (such as that of a
+homogeneous space
+). For now, we give a “cartoon” or “schematic” description of these curvatures when viewed in some local coordinate system
+, using the associated frame
+as in Example 2 to express all tensors as arrays of numbers. Writing
+, we thus schematically have the following relationships:
+The Christoffel symbols
+are schematically of the form
+. Thus a covariant derivative
+of a tensor w looks schematically like
+, and the Laplacian
+looks like
+.
+The Riemann curvature tensor
+and the Ricci curvature tensor
+schematically take the form
+.
+The scalar curvature R schematically takes the form
+. (Thus the scalar curvature has the same scaling as the Laplacian.)
+Remark 8.
+Note how in all of these expressions, the “number of derivatives” and “number of g’s” stays fixed among all terms in a given expression. This can be viewed as an example of
+dimensional analysis
+in action, and is useful for catching errors in manipulations with these sorts of expressions. From a more representation-theoretic viewpoint, what is going on is that all of the above expressions have constant
+weight
+with respect to the joint (commuting) actions of the dilation operation
+on the underlying coordinate chart (which essentially controls the number of derivatives
+that appear) and the homogeneity operation
+(which, naturally enough, controls the number of g’s that appear).
+[
+Update
+, Mar 27: more remarks added; various corrections.]
+Share this:
+Print (Opens in new window)
+Print
+Email a link to a friend (Opens in new window)
+Email
+More
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Bluesky (Opens in new window)
+Bluesky
+Share on Nextdoor (Opens in new window)
+Nextdoor
+Share on Threads (Opens in new window)
+Threads
+Share on Tumblr (Opens in new window)
+Tumblr
+Share on Telegram (Opens in new window)
+Telegram
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Share on Pinterest (Opens in new window)
+Pinterest
+Like
+Loading...
+Recent Comments
+Cesar Esparza on
+G.R.H. Polymath
+Kęstutis on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Daniel Kodsi on
+G.R.H. Polymath
+twinheterodox on
+G.R.H. Polymath
+twinheterodox on
+G.R.H. Polymath
+twinheterodox on
+G.R.H. Polymath
+Anonymous on
+A Severe Misalignment of AI in…
+Zhigang Zhang on
+Rotating needles in space: the…
+Christian Bagshaw on
+G.R.H. Polymath
+hypatiaa on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Sophie on
+G.R.H. Polymath
+Alex P on
+G.R.H. Polymath
+Top Posts
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+G.R.H. Polymath
+Finite-Time Singularity Formation for the Three-Dimensional Euler Equations
+Even more posts, opinion pieces, interviews, and position statements
+A Severe Misalignment of AI in Mathematics
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+The completeness and compactness theorems of first-order logic
+Mathematics has changed. Let's act like it
+Tenure-track position in pure and applied mathematics at UCLA
+Career advice
+Archives
+November 2026
+(18)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(334)
+tricks
+(13)
+guest blog
+(69)
+Mathematics
+(988)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(24)
+math.GM
+(52)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(249)
+admin
+(49)
+advertising
+(108)
+diversions
+(8)
+media
+(24)
+journals
+(5)
+obituary
+(15)
+opinion
+(73)
+paper
+(278)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(72)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+Cayley graphs
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+75 comments
+Comments feed for this article
+19 January, 2026 at 8:18 am
+Anonymous
+Prof. Tao, In the definition of a d-dimensional manifold M, why would you assume M to be Hausdorff and second countable? What are the technical reasons here?
+Reply
+19 January, 2026 at 9:48 am
+Terence Tao
+I am
+outsourcing this question to an AI
+.
+Reply
+31 January, 2026 at 7:44 am
+Anonymous
+Looking at the AI response is interesting: it hits the standard doubled line as a counterexample (not surprising), but it also makes the following false claim:
+Basic theorems fail without Hausdorffness
+Many standard results silently use Hausdorffness:
+Closed subsets of compact sets need not be compact
+Continuous images of compact sets may fail to be compact
+Graphs of functions may fail to be closed
+Embedding theorems can break
+For example, in a non-Hausdorff manifold, a smooth function may fail to be determined by its pointwise values in the usual way
+The second point is just straight up false, isn’t it? There is no need to have a topological space be compact for continuous images of compact sets to be compact; that’s just a general theorem in topology.
+Reply
+31 January, 2026 at 8:21 am
+Terence Tao
+Yes, the AI slipped up here (I was not using the higher compute models for this casual question).  As a substitute, the AI offered the assertion that continuous bijections between compact sets need not be homeomorphisms if the Hasudorff axiom is dropped.
+Reply
+21 April, 2026 at 1:39 am
+Divyanshu Pandey
+Prof. Tao, In the 6th line of paragraph after exercise 5 there seems to be a misprint “chain rule
+” i.e. order of \phi and \gamma needs to be reversed.
+[Corrected, thanks – T.]
+Reply
+21 April, 2026 at 11:20 pm
+Anonymous
+Also, in 5th line after equation (29) should say Ric is a (0,2) tensor.
+[Corrected, thanks – T.]
+Reply
+13 July, 2026 at 8:21 am
+Anonymous
+Prof. Tao, you mentioned it is better to adopt an intrinsic perspective of manifolds in this set of notes. What are the benefits of this “coordinate-free” approach?
+Reply
+13 July, 2026 at 9:44 am
+Terence Tao
+I am
+outsourcing this question to an AI
+.
+One addendum to the AI-generated answer is that by enforcing the discipline to only use coordinate-free notations, one can significantly reduce the possibility of introducing errors such as sign errors that break coordinate invariance.  See also my comments on generally desirable properties of mathematical notation at
+https://mathoverflow.net/questions/366070/what-are-the-benefits-of-writing-vector-inner-products-as-langle-u-v-rangle/366118#366118
+Reply
+4 August, 2026 at 7:12 am
+Anonymous
+The connection on a Riemannian manifold is not unique, and the Levi-Civita connection is a fundamental object. But my question is why do we focus on the Levi-Civita connection here instead of other connections?
+Reply
+4 August, 2026 at 4:39 pm
+Terence Tao
+I am
+outsourcing this question to an AI
+.  Basically, the Levi-Civita connection is the canonical choice when there is a preferred metric, but is usually not used when the situation does not come with a preferred metric.
+Reply
+4 August, 2026 at 11:35 pm
+Anonymous
+The idea is that Riemannian manifolds are described by the metric and tangent space over a single point. How these two objects change as you move from this point to the next being infinitesimally close is then governed by the Levi-Civita connection. To correctly understand Riemannian manifolds, these information comes as a package which frees us from seeing manifolds as being “locally defined by functions embedded in R^n”. More philosophically in the spirit of Klein, instead of describing a manifold as just being a solution to f(x)=0, we rather ask “what are the structures on the manifold and how do they tell a point to move”. Levi-Civita connections encode these pieces of information. As a digression, this implies what are the groups that preserve the solutions of f(x)=0. It doesn’t take long to realise in fact Galois theory inspires this. In short, instead of seeing manifolds as where the points are, we are now seeing manifolds as how can the points move.
+Reply
+6 August, 2026 at 9:17 am
+Anonymous
+In this set of notes, some knowledge of Lie theory is mentioned. In the proof of the Poincaré conjecture, is the structure of Lie groups or Lie algebras also a key structure?
+Reply
+6 August, 2026 at 10:33 am
+Terence Tao
+I am
+outsourcing this question to an AI
+.  (Short answer: no, but for the geometrization conjecture or higher-dimensional followup work, Lie structure is more relevant.)
+Reply
+20 August, 2026 at 8:41 am
+Anonymous
+We will be interested in various vector bundles over a smooth manifold M.
+I think a vector bundle is basically the same thing as a vector space. Thus, why in differential geometry, don’t people use “space” directly? Or rather, why does differential geometry focus on the concept of a
+bundle
+?
+Reply
+20 August, 2026 at 10:29 am
+Terence Tao
+A vector bundle is, as a first approximation, a family of vector spaces parameterized by a base space; an individual vector space then corresponds to a vector bundle over a point.  In general, bundles are used to describe geometric data (e.g., tangent spaces) that vary (often continuously or smoothly) with one’s choice of base point, so are particularly good for distinguishing “local” goemetric information from “global” ones.
+It can be profitable to think about a bundle itself as a high-dimensional space with a projection map to a base space; with this point of view, a vector bundle becomes a manifold foliated by subspaces that admit vector space structure, although the bundle as a whole need not be a vector space in any natural fashion.  But this is only one point of view amongst many, much as how a function
+can either be thought of as an element
+of
+parameterized by a base point
+, or as a graph
+in the product space
+.
+Reply
+27 August, 2026 at 8:19 am
+Anonymous
+Prof. Tao,
+It seems that the (first and second) Bianchi identities are often needed in some parts of the Poincaré conjecture (and they also frequently appear in general relativity). But I wonder why would they show up. Thus in Riemannian geometry, what exactly do the Bianchi identities convey?
+Reply
+27 August, 2026 at 1:54 pm
+Terence Tao
+I am
+outsourcing this question to an AI
+.
+Reply
+28 August, 2026 at 8:12 am
+Anonymous
+Prof. Tao, I am confused about the condition on the Levi-Civita connections: why do the Levi-Civita connections needs to be torsion-free?
+Reply
+28 August, 2026 at 12:16 pm
+Terence Tao
+This is a convenient way to assign a canonical connection (the Levi-Civita connection) to a Riemannian manifold; the torsion-free assumption, together with the requirement
+that the metric is parallel to the connection, uniquely determines the Levi-Civita connection.
+One is still free to use other connections than Levi-Civita if one really wants to, but they will generally have worse properties; for instance, the Hessian
+of a (smooth) function will no longer be guaranteed to be symmetric if one no longer requires the torsion-free property.
+Reply
+29 August, 2026 at 12:33 am
+Huzaifa Mumit
+In Remark 1, you mention we won’t use the extrinsic perspective at all. Since the Nash embedding theorem guarantees we could view Riemannian manifolds extrinsically, what are the main advantages of the intrinsic perspective for the Ricci flow proof? Is it primarily because the evolution equations are simpler intrinsically?
+Reply
+29 August, 2026 at 9:33 am
+Terence Tao
+The non-uniqueness of embeddings is one major reason why they are avoided; as you point out, they make the evolution equations underdetermined which is undesirable for analysis.
+Another reason for avoiding embeddings is similar to how one avoids the use of explicit coordinate systems in modern geometry: it introduces many geometrically irrelevant (and non-invariant) objects into the conceptual framework which can distract from the underlying mathematics.  In particular, in contrast with the notation of modern intrinsic geometry, by using extrinsic embeddings it is much easier to accidentally start working with non-intrinsic concepts that are dependent on the choice of embedding rather than on invariants of the manifold, which greatly increases the chance of making mistakes or introducing proof ideas that are unlikely to work.
+One final reason to avoid embeddings is that they can make certain operations, such as connected sum, quotienting by a suitable action, or constructing a universal cover, unnecessarly complicated because the embedding of the output of the operation is not related in any simple fashion to the embedding(s) of the input(s) of the operation.  A Klein bottle, for instance, is easy to describe intrinsically (glue the two ends of a cylinder together in an orientation-reversing fashion) but very ugly to represent as an embedded surface in four-dimensional space.
+Reply
+30 August, 2026 at 8:01 am
+Anonymous
+Therefore, between intrinsic curvature and extrinsic curvature, does modern geometry also lean more toward intrinsic curvature, just as there is a preference for intrinsic geometric flows mentioned here? For curvature, what is the advantage of adopting the intrinsic perspective?
+Reply
+2 September, 2026 at 6:24 am
+Anonymous
+A related question: Why are intrinsic flows (like the Ricci flow) more useful in the Geometrization Conjecture (or the Poincaré Conjecture) than extrinsic flows?
+Reply
+2 September, 2026 at 11:03 am
+Terence Tao
+The lack of uniqueness referred to my previous answer would be my preferred explanation.  Ricci flow is canonical: if one applies a diffeomorphism to the underlying manifold, the Ricci flow transforms by the same diffeomorphism, and the property of being geometrizable is also unchanged by diffeomorphism: everything is consistent.  But if one is working with an external flow (e.g., mean curvature flow), changing the embedding changes the flow, but does not change the property of being geometrizable.  So now there is a mismatch between the symmetries of the problem and the symmetries of the proposed solution, which is generally speaking a warning light that one is not using the correct solution method.  (There are exceptions to this rule of thumb, for instance when one deliberately “breaks” or “spends” a symmetry to fix a favorable gauge, but this generally only works when one is purposefully trading the symmetry in for a specific tactical advantage, rather than just discarding the symmetry for no evident gain.)
+« Older Comments
+Leave a Reply
+Cancel reply
+Name
+Email
+Website
+Turn on JavaScript to leave a comment.
+Δ
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\.  See the
+about page
+for details and for other commenting policy.
+«
+Dvir’s proof of the finite field Kakeya conjecture
+285G, Lecture 1: Flows on Riemannian manifolds
+»
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Comment
+Reblog
+Subscribe
+Subscribed
+What's new
+Join 12,772 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+Copy shortlink
+View post in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+%d

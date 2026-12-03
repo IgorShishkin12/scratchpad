@@ -1,0 +1,1221 @@
+285G, Lecture 13: Li-Yau-Hamilton Harnack inequalities and κ-solutions  | What's new
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+285G, Lecture 13: Li-Yau-Hamilton Harnack inequalities and κ-solutions
+19 May, 2008 in
+285G - poincare conjecture
+,
+math.AP
+| Tags:
+Harnack inequalities
+,
+kappa-solutions
+,
+Ricci flow
+,
+strong maximum principle
+| by
+Terence Tao
+We now turn to the theory of
+parabolic Harnack inequalities
+, which control the variation over space and time of solutions to the scalar heat equation
+(1)
+which are bounded and non-negative, and (more pertinently to our applications) of the curvature of Ricci flows
+(2)
+whose Riemann curvature
+or Ricci curvature
+is bounded and non-negative.  For instance, the classical
+parabolic Harnack inequality of Moser
+asserts, among other things, that one has a bound of the form
+(3)
+whenever
+is a bounded non-negative solution to (1) on a complete static Riemannian manifold M of bounded curvature,
+are spacetime points with
+, and
+is a constant which is uniformly bounded for fixed
+when
+range over a compact set.  (The even more classical
+elliptic Harnack inequality
+gives (1) in the steady state case, i.e. for bounded non-negative harmonic functions.)  In terms of
+heat kernels
+, one can view (1) as an assertion that the heat kernel associated to
+dominates (up to multiplicative constants) the heat kernel at
+.
+The classical proofs of the parabolic Harnack inequality do not give particularly sharp bounds on the constant
+.  Such sharp bounds were obtained
+by Li and Yau
+, especially in the case of the scalar heat equation (1) in the case of static manifolds of non-negative Ricci curvature, using Bochner-type identities and the scalar maximum principle.  In fact, a stronger differential version of  (3) was obtained which implied (3) by an integration along spacetime curves (closely analogous to the
+-geodesics considered in earlier lectures).    These bounds were particularly strong in the case of ancient solutions (in which one can send
+).  Subsequently,
+Hamilton applied
+his tensor-valued maximum principle together with some remarkably delicate tensor algebra manipulations to obtain Harnack inequalities of Li-Yau type for solutions to the Ricci flow (2) with bounded non-negative Riemannian curvature.  In particular, this inequality applies to the
+-solutions introduced in the
+previous lecture
+.
+In this current lecture, we shall discuss all of these inequalities (although we will not give the full details for the proof of Hamilton’s Harnack inequality, as the computations are quite involved), and derive several important consequences of that inequality for
+-solutions.  The material here is based on several sources, including
+Evans’ PDE book
+,
+Müller’s book
+,
+Morgan-Tian’s book
+, the
+paper of Cao-Zhu
+, and of course the primary source papers mentioned in this article.
+— Scalar parabolic Harnack inequalities —
+Before we turn to the inequalities for Ricci flows (which are our main interest), we first consider the simpler case of scalar non-negative bounded solutions
+to the heat equation (1) on a static complete smooth Riemannian manifold
+.  This case will not actually be used in our applications but serve as an important motivating example of the method.  Our basic tools will be the scalar maximum principle and the following identity.
+Exercise 1.
+Let
+be a smooth function.  Establish the
+Bochner formula
+.  (4)
+(Hint: use abstract index notation, and use the torsion-free nature of the connection, combined with the definitions of Riemann and Ricci curvature.)
+This leads to the following consequence:
+Exercise 2.
+Let
+be a strictly positive solution to (1), and let
+.  Establish the nonlinear heat equation identities
+(5)
+(6)
+.
+(7)
+Now we can state the Li-Yau Harnack inequality.
+Proposition 1.
+(Li-Yau Harnack inequality) Let M be a smooth compact d-dimensional Riemannian manifold with non-negative Ricci curvature, and let
+be a strictly positive smooth solution to (1).   Then for every
+, we have
+. (8)
+Proof.
+By adding an epsilon to u if necessary (and then sending epsilon back to zero at the end of the argument) we may assume that
+for some
+.  (We shall use this trick frequently in the sequel and refer to it as the
+epsilon-regularisation trick
+.) Write
+and
+.  From Cauchy-Schwarz we have
+, and so from (6) we see that F is a supersolution to a nonlinear heat equation:
+. (9)
+On the other hand,
+is a sub-solution to the same equation, and the hypothesis that u is smooth and bounded below by
+(together with the compactness of M) implies that F dominates
+at times close to
+.  Applying the scalar maximum principle (Corollary 1 from
+Lecture 3
+) we conclude that
+.  The claim (8) now follows from (5) and the chain rule.
+Remark 1.
+One can extend this inequality to the case when M is not compact, but is instead complete with bounded curvature, as long as one now adds the hypothesis that u is bounded (which was automatic in the compact case).  The basic idea used to modify the proof is to multiply u by a suitable weight that grows at infinity to force the minimum value of F to lie in a compact set so that the maximum principle arguments can still be applied; we omit the standard details.
+Remark 2.
+Observe that when
+is Euclidean and u is the fundamental solution
+for some
+, that (8) becomes an equality.
+For strictly positive ancient solutions
+to (1) on a compact manifold of non-negative Ricci curvature, one can send
+to negative infinity, we conclude from (8) that
+. (10)
+In particular we see that
+; thus non-negative ancient solutions to the linear heat equation on compact manifolds of non-negative Ricci curvature are non-decreasing in time.  [Actually, it turns out that the only such solutions are in fact constant, but we will shortly generalise this assertion to less trivial situations.]
+One can linearise the inequality (10) in u, obtaining the assertion that
+(10′)
+for any vector field X.  Indeed (10) and (10′) are easily seen to be equivalent by the Cauchy-Schwarz inequality.  One advantage of the formulation (10′) is that it also holds true when u is merely non-negative, as opposed to strictly positive u, by the epsilon-regularisation trick.  In terms of
+, (10′) can also be expressed as
+(11)
+although now one needs u to be strictly positive for (11) to make sense.
+Now let
+be points in spacetime with
+, let
+, and let
+be a path from
+to
+.  From the fundamental theorem of calculus and the chain rule we have
+(12)
+where
+and the integrand is evaluated at
+.  Applying (11) and then exponentiating we obtain the Harnack inequality
+(13)
+which can be extended from strictly positive solutions u to non-negative solutions u by the epsilon-regularisation trick.  (Observe the similarity here with the
+-geodesic theory from
+Lecture 10
+.) By choosing
+to be the constant-speed minimising geodesic from
+to
+, we thus conclude that
+. (14)
+Remark 3.
+Specialising to the case when u is a static harmonic function and sending
+(and using Remark 1), we recover a variant of
+Liouville’s theorem
+: a bounded harmonic function on a Riemannian manifold of bounded non-negative curvature is constant.
+Exercise 3.
+If the non-negative solution u to (1) is not ancient, but is only restricted to a time interval
+, show that one still has the variant
+.
+(15)
+Exercise 4.
+If the non-negative solution u to (1) is restricted to a time interval
+, and one no longer assumes that the Ricci curvature is non-negative (but it will still be bounded, since M is compact), establish the Harnack inequality (3) for some
+.  (Hint: repeat the above arguments but with F replaced by
+for some small
+.  Show (using (6), (7)) that if
+is small enough, then
+obeys an inequality similar to (9) but with an additional factor of
+on the right-hand side.
+Exercise 5.
+Establish the
+strong maximum principle
+: if M is compact and
+is a non-negative solution to (1) which is not identically zero, then it is strictly positive for times
+(or equivalently, if u vanishes at even one point in
+, then it is identically zero).
+Exercise 6.
+Generalise the strong maximum principle to the case when u is a supersolution
+to the heat equation rather than a solution.  Also generalise it to the case when the metric g is not static, but instead varies smoothly in time.  (For an additional challenge, generalise further to the case when M is complete, the metric has uniformly bounded Riemann curvature, u is bounded, and one also has a drift term
+on the right-hand side of the equation for some bounded X.)
+Exercise 7.
+Using the final generalisation of Exercise 6, as well as the evolution equation for scalar curvature (equation (31) of
+Lecture 1
+), show that the scalar curvature of a
+solution is strictly positive at every point in spacetime. (We will prove stronger versions of this fact later in this lecture.)
+Further variants and applications of these scalar Harnack inequalities can be found in the
+paper of Li and Yau
+.
+— Parabolic Harnack inequalities for the Ricci flow —
+Now we turn from the scalar equation (1) to the Ricci flow equation (2), which one could think of as a kind of tensor-valued quasilinear heat equation (by de Turck’s trick, see
+Lecture 1
+).  To begin with let us first consider the simple two-dimensional case d=2.  In this case the Bianchi identities make the Riemann, Ricci, and scalar curvatures are all essentially equivalent (see
+Lecture 0
+); in particular one has the identity
+(16)
+in the two-dimensional case. In particular, the heat equation for scalar curvature (equation (31) from
+Lecture 1
+) simplifies to
+(17)
+in this case; compare this with (1).
+Suppose that the scalar curvature R is strictly positive.  Setting
+, one has an analogue of (5):
+. (18)
+Exercise 8.
+If we set
+, show the following analogue of (9):
+. (19)
+[Hint: you will need to first derive the identity
+for arbitrary smooth v.]  Conclude that if M is compact and R is strictly positive on the time interval
+, then
+, and thus conclude
+Hamilton’s Harnack inequality for surfaces
+:
+.  (20)
+Extend this inequality to the case when R is merely non-negative rather than strictly positive by setting f equal to
+rather than
+and then setting
+to zero (this is how should performs the epsilon regularisation trick for Ricci flow, by modifying the logarithm function by an epsilon, rather than the solution).
+For ancient two-dimensional solutions with non-negative curvature, we thus conclude from the Harnack inequality (20) that R (and
+) obeys the same bounds (10), (10′), (11) that scalar solutions u did previously.  In particular R is non-decreasing in time, and more generally
+(21)
+for any X.  We can also obtain an analogue of (13).  Also, observe from the assumption of non-negative curvature and (2) that the metric is non-increasing with time, and so we can also deduce an analogue of (14):
+. (22)
+With a non-trivial amount of effort, one can extend Hamilton’s Harnack inequality to higher dimensions.  One cannot argue solely using the scalar curvature R, because the equation
+for that curvature also involves the Ricci tensor, which thus also needs to be controlled.  What is worse, one cannot argue solely using the Ricci tensor either, because the equation
+(23)
+for the evolution of that curvature involves the Riemann tensor.  To proceed, one in fact has to deal with the equation for the full Riemann tensor,
+(24)
+where
+is an explicit but rather complicated quadratic expression in the Riemann curvature.  This expression simplifies when using a moving orthonormal frame, as was done in Lecture 3, to the form
+. (25)
+By using (25) and many tensor calculations, one can (eventually) establish a (rather complicated) analogue of the  (21) for
+, and hence for
+and then (after taking some traces) to R.  In particular, we have
+Theorem 1.
+(Hamilton’s Harnack inequality for ancient Ricci flows) Let
+be a complete ancient Ricci flow with non-negative bounded Riemann curvature.  (In particular, all
+-solutions are of this form.) Then we have the pointwise inequality
+(26)
+for any vector field X.
+Note that in the two-dimensional case, (26) collapses to (23) thanks to (16).
+The proof of (26) is remarkably delicate (in particular, going through the tensor curvature equation (25)), but ultimately follows broadly similar lines to the previous arguments (i.e. Bochner-type identities, Cauchy-Schwarz type inequalities, and tensor maximum principles).  For technical reasons it is also convenient to carry auxiliary tensor fields such as the vector field X appearing in (26) throughout the argument.  We refer the reader to
+Hamilton’s original paper
+for details. (There are alternate proofs, such as the one by
+Chow and Chu
+using a metric closely related to the high-dimensional metrics considered in
+Lecture 9
+, but all of the proofs I know of require a significant amount of calculation.)
+Exercise 9.
+Suppose that
+solves the gradient steady soliton equation
+for some smooth f.  Using the Bianchi identity
+, establish the identity
+(27)
+(note this identity also holds for gradient shrinking or expanding solitons) and then by taking divergences and using the Bianchi identity again, establish that
+. (28)
+Conclude that (26) is an identity in this case when one sets
+.
+— Applications of the Harnack inequality —
+Now we develop some applications of the Harnack inequality for
+-solutions.  One easy application follows by setting X equal to 0, giving
+the pointwise monotonicity of the scalar curvature in time:
+. (29)
+Another application is to obtain a slightly weakened version of (22) (with the 4 in the denominator replaced by 2):
+Exercise 10.
+Show that one has
+whenever one has non-negative Riemann curvature.  Using this and (26), show that
+. (30)
+for all
+-solutions and all spacetime points
+with
+.
+Now we use the Harnack inequality to obtain some further control on the reduced length function
+.  Recall that this quantity takes the form
+(31)
+where
+and
+is a minimising
+-geodesic, which in particular means that it obeys the
+-geodesic equation
+(32)
+(see equation (27) from
+Lecture 10
+).  Using (32) and the chain rule, we can compute the
+total derivative
+along the path
+as
+. (33)
+On the other hand, the Harnack inequality (26) (with X replaced by 2X) lets us bound the total derivative of R:
+. (34)
+We add (33) and (34) and rearrange to obtain
+. (35)
+We (somewhat crudely) discard the non-negative
+term and integrate in
+using (31) to obtain
+(36)
+where we abbreviate
+as l. Using the first variation formulae for reduced length (see equations (14), (15) from
+Lecture 11
+), as well as the nonnegativity of R (and hence of l), we obtain the useful inequalities
+(37)
+and
+. (38)
+Informally, this means that at any given point
+to the past of
+, l is roughly constant at spatial scales
+and at temporal scales
+.  Furthermore, if l is bounded, then one has bounded normalised curvature at such scales.
+— A splitting theorem —
+Our final application of these ideas (or more precisely, of the strong maximum principle) will be to establish a dichotomy (due
+to Hamilton
+) for 3-dimensional
+-solutions: either their Ricci curvature is strictly positive, or the solution splits locally as the product of a line with a two-dimensional solution.
+Proposition 1.
+Let
+be a three-dimensional
+-solution.  Suppose that the Ricci tensor has a zero eigenvalue at some point
+.  Then on the slab
+, the Ricci flow locally splits as the product of a two-dimensional Ricci flow and a line.
+Proof.
+The first stage is to show that the Ricci tensor has a zero eigenvalue on all of
+.  Let
+denote the three eigenvalues of the Riemann tensor
+as viewed in an orthonormal frame (as in
+Lecture 3
+), thus a zero eigenvalue of the Ricci tensor is equivalent to
+.   Suppose for contradiction that at some time
+, this quantity is not identically zero, thus we can find some non-negative scalar function
+, not
+identically zero, such that
+at time
+.  We then extend h by the heat equation, so by the strong maximum principle h is strictly positive for all times after
+.  From the convexity of the functional
+(which one can view as the minimal trace of
+over two-dimensional subspaces), we see that the set
+cuts out a fibrewise convex parallel subset of a suitable vector bundle over
+(in the sense of the tensor maximum principle, Proposition 1 from
+Lecture 3
+), which one can easily check to be preserved under the ODE associated to the simultaneous evolution of (25) and the scalar heat equation for h.
+Applying the tensor maximum principle we conclude that
+for all times in
+, and in particular that
+is non-zero at
+, a contradiction.  Thus the Ricci curvature must have a zero eigenvalue on all of
+, thus
+on this slab.  On the other hand, from Exercise 7 we must have
+throughout this slab.
+The symmetric rank 2 tensor
+thus has rank 1 at every point, and thus locally can be expressed in the form
+for some smooth non-zero scalar a and a unit vector field v.  (If M was orientable, one could extend this vector field to be global).  The equation (25) then becomes
+. (39)
+Since v is a unit vector field, the vector fields
+are orthogonal to v for every v.  Thus we can restrict to the component of (39) that is completely orthogonal to v, and conclude (since a is nonzero) that
+.  If we then inspect the component of (39) which is partially orthogonal to v, we also learn that
+.  Expressing the left-hand side in an orthonormal basis as the sum of rank one positive semi-definite matrices, we easily conclude that
+, i.e. v is parallel to the connection.  This implies that the dual one-form
+is closed and hence locally exact; thus v is locally the gradient of some potential function f.  From this we easily see that the flow locally splits as the product of a two-dimensional flow (on a level set of f) and a line (the flow lines of v), and then it is easy to verify that the two-dimensional flow is a Ricci flow, as claimed.
+Remark 4
+.  One cannot always extend this local splitting to a global one, due to topological obstructions; consider for instance the oriented round shrinking cylinder quotient (Example 3 of
+Lecture 12
+).   One could also imagine the product of a round shrinking
+and a static circle
+, in which the null eigenvector of the Ricci tensor splits off as a circle rather than a line; but this is not a
+-solution because it becomes collapsed at large scales in the distant past.
+Remark 5.
+The above splitting analysis can be carried out in any dimension; for instance, one can show that the rank of the Riemann tensor is a constant for any ancient solution with bounded non-negative Riemann curvature.  For this and further splitting results in this case, see the paper of
+Hamilton
+.
+Share this:
+Print (Opens in new window)
+Print
+Email a link to a friend (Opens in new window)
+Email
+More
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Bluesky (Opens in new window)
+Bluesky
+Share on Nextdoor (Opens in new window)
+Nextdoor
+Share on Threads (Opens in new window)
+Threads
+Share on Tumblr (Opens in new window)
+Tumblr
+Share on Telegram (Opens in new window)
+Telegram
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Share on Pinterest (Opens in new window)
+Pinterest
+Like
+Loading...
+Recent Comments
+Mousam Mallik on
+On a Physicist’s Version…
+Anonymous on
+G.R.H. Polymath
+twinheterodox on
+On a Physicist’s Version…
+Terence Tao
+on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+On a Physicist’s Version…
+Anonymous on
+On a Physicist’s Version…
+jpolak on
+On a Physicist’s Version…
+Dwight Walsh on
+Localisation and compactness p…
+klingermeec5c5e8a0 on
+On a Physicist’s Version…
+Hazel on
+A Severe Misalignment of AI in…
+Bob on
+On a Physicist’s Version…
+twinheterodox on
+G.R.H. Polymath
+Top Posts
+On a Physicist's Version of Proofs and Prompts
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+A Severe Misalignment of AI in Mathematics
+Why are we even doing all this?
+Math 2.0
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Mathematics has changed. Let's act like it
+Career advice
+About
+Archives
+December 2026
+(1)
+November 2026
+(19)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(334)
+tricks
+(13)
+guest blog
+(70)
+Mathematics
+(988)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(24)
+math.GM
+(52)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(250)
+admin
+(49)
+advertising
+(109)
+diversions
+(8)
+media
+(25)
+journals
+(5)
+obituary
+(15)
+opinion
+(74)
+paper
+(278)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(73)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+Cayley graphs
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+9 comments
+Comments feed for this article
+21 May, 2008 at 8:46 pm
+285G, Lecture 14: Stationary points of Perelman entropy or reduced volume are gradient shrinking solitons « What’s new
+[…] Perelman entropy, reduced volume, Ricci flow   We continue our study of -solutions. In the previous lecture we primarily exploited the non-negative curvature of such solutions; in this lecture and the next, […]
+Reply
+27 May, 2008 at 5:58 pm
+285G, Lecture 15: Geometric limits of Ricci flows, and asymptotic gradient shrinking solitons « What’s new
+[…] we use the estimates on reduced length from the Harnack inequality analysis in Lecture 13 to locate some good regions of spacetime of a -solution in which to do the asymptotic analysis. […]
+Reply
+30 May, 2008 at 10:16 pm
+285G, Lecture 16: Classification of asymptotic gradient shrinking solitons « What’s new
+[…] is if the scalar curvature vanishes also. But then the strong maximum principle (Exercise 7 from Lecture 13) forces the gradient shrinking soliton to be flat at all sufficiently early times (and hence at all […]
+Reply
+3 June, 2008 at 12:36 pm
+285G, Lecture 17: The structure of κ-solutions « What’s new
+[…] curvature vanishes at any point, then by Hamilton’s splitting theorem (Proposition 1 from Lecture 13) the flow splits (locally, at least) as a line and a two-dimensional flow. Passing to a double […]
+Reply
+10 August, 2008 at 2:27 pm
+ky
+I am lost as to how you get the coefficient of 2 on (34) from (26). Please elaborate.
+Reply
+11 August, 2008 at 2:39 pm
+Terence Tao
+Dear ky,
+Apply (26) with X replaced by 2X.
+Reply
+9 October, 2015 at 7:02 am
+Azita
+That was so helpful. thank you a lot.
+Reply
+28 December, 2020 at 6:42 pm
+Adrian
+Hi, Prof. Tao. Could you elaborate on Remark 1? Like what weight should we multiply exactly? Thanks.
+Reply
+28 December, 2020 at 10:24 pm
+Terence Tao
+One can find a version of this argument for instance in the original paper of
+Li and Yau
+(in Theorem 1.2; note that in the setting here one can set
+to zero, then send
+to infinity and
+to 1).  They apply a weight in a slightly different fashion from the one suggested here but the strategy is broadly the same.
+Reply
+Leave a Reply
+Cancel reply
+Name
+Email
+Website
+Turn on JavaScript to leave a comment.
+Δ
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\.  See the
+about page
+for details and for other commenting policy.
+«
+285G, Lecture 12: High curvature regions of Ricci flow and κ-solutions
+Outside in
+»
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Comment
+Reblog
+Subscribe
+Subscribed
+What's new
+Join 12,790 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+Copy shortlink
+View post in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+%d
