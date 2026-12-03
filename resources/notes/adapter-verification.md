@@ -82,3 +82,12 @@ Only the external endpoint itself: that the library builds in the checker's proj
 statement is what the paper and the MathDB adapter say. Both are documented (arXiv:2609.33842 §3;
 `resources/formalization/native-target-axioms.log`), and for the frenzymath development there is an
 independent `leanchecker --fresh` replay (Zenodo 23288534).
+
+## Addendum (session 3): full-file elaboration of the qinz adapter PASSED
+
+`/home/user/atest.lean` (session-3 workspace) = this adapter with the gated import replaced by a
+verbatim stub of the qinz endpoint signature and the FC target inlined (its `ℝ^n` notation expanded
+to `EuclideanSpace ℝ (Fin n)` per ForMathlib `Geometry/Euclidean.lean:22`), compiled with
+`lake env lean` (Lean v4.33.1 + Mathlib v4.33.1): **exit 0, zero errors**, 13 warnings (2 sorry
+stubs + 11 style nits in the verbatim R3 regions). Details: desk-analysis Addendum 4. The scope
+fix of session-2 item 5 was applied identically here (`open scoped ContinuousMap Manifold`).

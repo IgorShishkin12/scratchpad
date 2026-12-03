@@ -228,3 +228,31 @@ Local FC environment at `/home/user/fc` (elan v4.33.1, Mathlib cache 8322 oleans
    (`/home/user/atest.lean` = inline FC target block with `ℝ^n` expanded + verbatim qinz stub with
    `sorry` + adapter body; Mathlib-only imports). Full FC build (`FormalConjectures.Millennium.Poincare`)
    continues in background as a bonus check against the real declaration.
+
+## Addendum 4 (2026-12-03): FULL-FILE elaboration test PASSED (exit 0, zero errors)
+
+Test setup (`/home/user/atest.lean`, 6,919 lines), compiled with `lake env lean` in the local FC
+environment (elan v4.33.1, Mathlib v4.33.1 cached oleans):
+* head block = `import Mathlib` + inline copy of the FC target: the `𝕊` macro verbatim from
+  FC Poincare.lean and `ConjectureFor` with `ℝ^n` expanded to `EuclideanSpace ℝ (Fin n)` (the
+  ForMathlib scoped-notation expansion, see Addendum 3), plus `theorem poincare_conjecture :
+  ConjectureFor 3 := by sorry`;
+* verbatim qinz endpoint stub (`DifferentialGeometry.Topology.poincare_conjecture`, exact
+  signature, proof `sorry`);
+* the whole adapter body with its three import lines removed.
+
+Result: **exit code 0, zero errors**, 13 warnings — 2× "declaration uses sorry" (the two stubs,
+lines 15/23) and 11 style-linter nits (`simpa`→`simp`, unused simp args, `have I/letI` suggestions)
+inside the verbatim SphereLoops/R3.H1 regions. Runtime ~35 min on 2 cores under CPU contention.
+
+This proves: every line of the adapter elaborates under the desk-pinned toolchain — the SphereLoops
+section, the 303-declaration compactnessBridge region, and the final `OMA.solution` tactic script
+(`intro M _ _ _ h` + two `let`-bound instances + `exact` endpoint application with instance
+synthesis). Together with the arena mock-endpoint tests (adapter-verification.md item 3), the
+signature-level audit (Addendum 3 item 3), the mathdb native axiom audit, and lint-clean status,
+the turnkey submission is verified as far as is possible without building the 14k-module qinz
+library itself.
+
+Not covered locally (by design): the real FC declaration text (covered by verbatim reading, the
+inline expansion, and desk CI), the real qinz proof body (mathdb@9f65eaf native audit: only
+propext/Classical.choice/Quot.sound), and the import-policy gate (policy-proposal.md).

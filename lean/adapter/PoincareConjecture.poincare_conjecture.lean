@@ -31,6 +31,10 @@
 #  * final theorem: the R3.main adapter pattern + the external endpoint.
 #
 # VERIFICATION STATUS (2026-12-03): lint-clean apart from the gated import (expected).
+# FULL-FILE ELABORATION TEST PASSED: the entire file, with the gated import replaced by a verbatim
+# stub of the qinz endpoint signature and the target declaration inlined (notation expanded), was
+# compiled with `lake env lean` under Lean v4.33.1 + Mathlib v4.33.1: exit code 0, ZERO errors,
+# 13 warnings (2 sorry-stub notices + 11 style-linter nits inside the verbatim R3 regions).
 # Fixed: added `open scoped ContinuousMap Manifold` after the imports - merged R3.lean carries this
 # line and `X ≃ₕ Y` is ContinuousMap-scoped in Mathlib (scoped infixl, Topology/Homotopy/Equiv.lean),
 # so the file could not parse without it. `X ≃ₜ Y` is global notation, no open needed.
