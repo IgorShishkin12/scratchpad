@@ -16,9 +16,11 @@ for dp, dn, fn in os.walk(root):
         continue
     for f in fn:
         if f.endswith(".lean"):
-            p = os.path.relpath(os.path.join(dp, f), root)
+            p = os.path.join(dp, f)
+            if os.path.islink(p) and not os.path.exists(p):
+                continue
             txt = open(p, encoding="utf-8", errors="replace").read()
-            m = p[:-5].replace("/", ".")
+            m = os.path.relpath(p, root)[:-5].replace("/", ".")
             mods[m] = [i for i in re.findall(r"^import\s+([A-Za-z0-9_.]+)", txt, re.M) if i.startswith("DifferentialGeometry")]
             lines[m] = txt.count("\n")
 

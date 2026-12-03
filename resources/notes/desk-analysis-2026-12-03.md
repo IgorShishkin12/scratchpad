@@ -197,3 +197,34 @@ into Mathlib (multi-year), or accept the existing solved-elsewhere review outcom
   (liao9yuan/differential-geometry-mathdb@9f65eaf, verification/native-target-axioms.log).
 - Local Lean environment under construction (elan + formal-conjectures@9097e2f + Mathlib cache)
   to derisk the adapter's inlined Mathlib-only halves; results will be appended here.
+
+## Addendum 3 (2026-12-03): local Lean environment + endpoint type-check audit
+
+Local FC environment at `/home/user/fc` (elan v4.33.1, Mathlib cache 8322 oleans). Findings:
+
+1. **`ℝ^n` notation resolved**: `FormalConjecturesForMathlib/Geometry/Euclidean.lean:22` declares
+   `scoped[EuclideanGeometry] notation "ℝ^" n:65 => EuclideanSpace ℝ (Fin n)`. FC's Poincare.lean
+   does `open scoped ... EuclideanGeometry ...`, so `ConjectureFor 3` really requires
+   `ChartedSpace (EuclideanSpace ℝ (Fin 3)) M` - **type-identical to qinz v0.1.3's endpoint binder**.
+   (ASCII caret `^`, byte 0x5e confirmed; the unicode-superscript macros in Mathlib are red herrings.)
+2. **`𝕊ⁿ` is a local macro** in FC Poincare.lean expanding to
+   `Metric.sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1` - syntactically identical to qinz's conclusion.
+3. **qinz endpoint signature** (qinz/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean:12,
+   namespace `DifferentialGeometry.Topology`, so full name `DifferentialGeometry.Topology.poincare_conjecture`):
+   `(M : Type u) [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
+   [CompactSpace M] [SimplyConnectedSpace M] : Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`.
+   The adapter's final 6-line proof supplies exactly these instances (two via `let`-bound locals,
+   which tactic `exact` picks up for instance synthesis - same pattern qinz uses internally).
+4. **Notation scopes**: `≃ₕ` = `scoped infixl:25` in namespace `ContinuousMap` (Mathlib
+   Topology/Homotopy/Equiv.lean:55); `≃ₜ` = plain global `infixl:25` (Homeomorph/Defs.lean:53).
+   `ContinuousMap.HomotopyEquiv.simplyConnectedSpace` exists (SimplyConnected.lean:54) with
+   `[hY : SimplyConnectedSpace Y] (e : X ≃ₕ Y) : SimplyConnectedSpace X` - the adapter's
+   `h.simplyConnectedSpace` resolves to it via dot notation on `h : M ≃ₕ 𝕊³`.
+5. **Adapter bug found + fixed**: the adapter lacked the `open scoped ContinuousMap Manifold` line
+   that merged R3.lean has at its line 18; without it `OMA.H1Local` (line ~45, uses `≃ₕ`) cannot
+   parse. Fixed (one line after imports; lint re-run: still exactly the one gated-import error).
+6. `type_of%` is Lean core (used by Mathlib and FC itself), no import needed.
+7. Local elaboration test of the full 6.9k-line adapter is running
+   (`/home/user/atest.lean` = inline FC target block with `ℝ^n` expanded + verbatim qinz stub with
+   `sorry` + adapter body; Mathlib-only imports). Full FC build (`FormalConjectures.Millennium.Poincare`)
+   continues in background as a bonus check against the real declaration.
