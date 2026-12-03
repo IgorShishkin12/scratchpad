@@ -1,0 +1,22 @@
+--- a/tools/lint.py
++++ b/tools/lint.py
+@@ -384,9 +384,17 @@
+         errors.append("a statement imports Mathlib only (first line: import Mathlib, or Mathlib modules)")
+ elif not imports or imports[0] != want_import:
+     errors.append(f"first line must be: {want_import}")
++# Curated, pinned external formalizations (see policy/INTEGRATION.md).
++# Each entry is a top-level Lean package name; the pin lives in the checker's
++# lakefile/template, not in the proof file.
++ALLOWED_EXTERNAL_IMPORTS = ("DifferentialGeometry",)
+ for l in imports[1:]:
+-    if not re.fullmatch(r"import Mathlib(\.[A-Za-z0-9_]+)*", l):
+-        errors.append(f"only Mathlib imports may follow the first import: {l!r}")
++    if re.fullmatch(r"import Mathlib(\.[A-Za-z0-9_]+)*", l):
++        continue
++    if any(re.fullmatch(fr"import {pkg}(\.[A-Za-z0-9_]+)*", l)
++           for pkg in ALLOWED_EXTERNAL_IMPORTS):
++        continue
++    errors.append(f"only Mathlib or allow-listed external imports may follow the first import: {l!r}")
+ body_started = False
+ for l in lines:
+     if re.match(r"\s*import\b", l):

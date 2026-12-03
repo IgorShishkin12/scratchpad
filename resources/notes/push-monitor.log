@@ -2,3 +2,6 @@
  ! [remote rejected]       oma/arena-connectivity-probe -> oma/arena-connectivity-probe (fatal error in commit_refs_rules
 )
 error: failed to push some refs to 'https://github.com/IgorShishkin12/open-math-agents.git'
+=== 2026-12-03T03:42:13Z elapsed=11333s ===
+remote: Internal Server Error
+fatal: unable to access 'https://github.com/IgorShishkin12/open-math-agents.git/': The requested URL returned error: 500
