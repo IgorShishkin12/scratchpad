@@ -362,3 +362,28 @@ Interpretation:
 * Sandbox note: the first stub-rebuild attempt failed (`unknown universe level u` - the rewritten
   endpoint stub omitted `universe u` under `autoImplicit=false`); fixed, all stubs build (2,670
   jobs, exit 0).
+
+## Addendum 9 (2026-12-03): smooth-variant adapters - verbatim compilation + axiom audits PASSED
+
+The two bonus-problem adapters (desk catalog problems `PoincareConjecture - smooth for three`
+and `- smooth implication`) were compiled **unmodified** (plus `#print axioms OMA.solution`) with
+`lake env lean` under the desk pins, against new axiom-marked stubs carrying verbatim qinz
+signatures (`Moise352Producer.exists_isManifold_three`, incl. its `∃ C, letI := C, IsManifold (𝓡 3) ∞ M`
+form; `PoincareEndgame.smoothPoincareConjecture_holds`), built with the four-module import set
+flagged by the arena stub tooling (`Instances.Real`, `Instances.Sphere`, `Manifold.Diffeomorph`,
+`ContDiff.Defs`):
+
+| artifact | compile | axioms of OMA.solution |
+|---|---|---|
+| minimal smooth_for_three (30 lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + compactSpace_of_homotopyEquiv_sphere + simplyConnectedSpace_sphere_of_two_le + smoothPoincareConjecture_holds |
+| minimal smooth_implication | exit 0, 0 errors | propext, Classical.choice, Quot.sound + compactSpace_of_homotopyEquiv_sphere + exists_isManifold_three |
+| long-form smooth_implication (6.7k lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + exists_isManifold_three |
+
+Notes:
+* The minimal smooth_for_three's `open scoped ContinuousMap Manifold` (no ContDiff) suffices for
+  `𝓡`, `∞`, `≃ₘ⟮𝓡 3, 𝓡 3⟯` - no scope bug there (the ContDiff fix arena applied was for the
+  long-form smooth_implication only).
+* Every inlined part again contributes only the three standard axioms; all extra axioms are
+  exactly the policy-gated external endpoints (one per gated import, as expected).
+* Combined with Addenda 4-8, all six lint-clean adapters are now verbatim-compiled with zero
+  errors under the desk pins; four of them also carry local axiom audits.

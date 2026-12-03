@@ -22,6 +22,12 @@ Prepared 2026-12-03 by the formalization team (branches `poincare-formalization`
 | `lean/adapter/PoincareConjecture.poincare_conjecture.lean` | 6.9k lines | 1 | qinz v0.1.3 endpoint; R3.H1 + SphereLoops inlined from merged desk material |
 | `lean/adapter/PoincareConjecture.poincare_conjecture.frenzymath.lean` | 6.9k lines | 2 | frenzymath@62db01a (Morgan–Tian; independent `leanchecker --fresh` replay, Zenodo 23288534) |
 
+Bonus artifacts for the sibling desk problems (`smooth for three`, `smooth implication`):
+`lean/adapter/minimal/…variants.smooth_for_three.lean`, `lean/adapter/minimal/…variants.smooth_implication.lean`
+and `lean/adapter/…variants.smooth_implication.lean` are likewise verbatim-compiled (exit 0, zero
+errors) and locally axiom-audited (Addendum 9): three desk problems close with one allow-listed
+dependency.
+
 * The desk currently refuses a lease for this problem (`reported_solved_elsewhere`,
   url math/0307245), and the PAT in use has **no fork permission** on
   `lefttosolve2/open-math-agents` — so the final PR step requires Igor (or any account
