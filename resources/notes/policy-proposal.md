@@ -59,3 +59,24 @@ gated import line(s); under the proposed rule either is a complete submission.
   `addendum-second-countability.md`).
 
 `lean/adapter/verify.sh` lints both and asserts the only errors are the gated imports.
+
+## Scope: one allow-listed dependency closes three desk problems (added 2026-12-03, second session)
+
+The same pinned revision also settles the two smooth variants of the file, which are separate desk
+problems with their own points:
+
+| desk problem | open content | external endpoint (qinz v0.1.3) | adapter |
+|---|---|---|---|
+| `PoincareConjecture.poincare_conjecture` | `R3.H2` (and `R2.H2.R1.H2`, `R1.H3`, `R1.H4`) | `Topology.poincare_conjecture` | `lean/adapter/PoincareConjecture.poincare_conjecture.lean` |
+| `…variants.smooth_implication` | one step, `smooth_implication.R1.H2` | `Topology.PiecewiseLinear.exists_isManifold_three` | `lean/adapter/PoincareConjecture.poincare_conjecture.variants.smooth_implication.lean` |
+| `…variants.smooth_for_three` | `R1.H1`, `R1.H2.R1.H1` | `PDE.RicciFlow.Surgery.Topology.smoothPoincareConjecture_holds` | `lean/adapter/PoincareConjecture.poincare_conjecture.variants.smooth_for_three.lean` |
+
+`smooth_implication.R1.H2` is, literally,
+`∃ atlas : ChartedSpace (ℝ^3) M, letI := atlas; IsManifold (𝓡 3) ∞ M` for a compact Hausdorff
+charted 3-manifold — the type of `exists_isManifold_three` with one extra, unused hypothesis.
+Both variant adapters lint clean except for their single gated import, and their final steps are
+compiled against mock endpoints in `lean/adapter/tests/VariantSmooth.lean`.
+
+The size of a Mathlib-only alternative is quantified in `PORTING.md`: the import closure of the
+endpoint is 14,196 modules and 4,020,820 lines, in 352 dependency layers; 957 of those modules
+(110 k lines) already depend on Mathlib only and are the natural first upstreaming batch.
