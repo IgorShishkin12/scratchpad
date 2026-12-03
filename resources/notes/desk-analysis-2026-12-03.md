@@ -278,3 +278,24 @@ propext/Classical.choice/Quot.sound), and the import-policy gate (policy-proposa
 4. Together with Addendum 4 (inline variant), lint-clean status, the arena mock-endpoint tests,
    the qinz signature audit, and the mathdb native axiom audit, the turnkey submission is now
    verified as far as possible without the real 14,196-module qinz closure (PORTING.md).
+
+## Addendum 6 (2026-12-03): short-form (minimal) adapter VERBATIM compilation PASSED
+
+The 30-line short-form submission `lean/adapter/minimal/PoincareConjecture.poincare_conjecture.lean`
+(arena session-2; takes the compactness bridge and sphere simple connectivity from two extra
+modules of the pinned library instead of inlining the R3.H1/SphereLoops chains) was compiled
+**unmodified** with `lake env lean` under the desk pins:
+* stub modules for all three gated imports built into the local FC project via the `DGStub` lib
+  (glob `DifferentialGeometry.+`), each carrying the signature **verbatim from
+  liao9yuan/differential-geometry-mathdb@9f65eaf**:
+  - `DifferentialGeometry.Topology.compactSpace_of_homotopyEquiv_sphere`
+    (`Topology/Homology/Spheres/HomotopySphereCompactness.lean:9`),
+  - `DifferentialGeometry.Topology.simplyConnectedSpace_sphere_of_two_le`
+    (`Topology/Sphere/SphereSimplyConnected.lean:344`),
+  - plus the endpoint stub of Addendum 5.
+* result: **exit 0, zero errors**, one style warning (module docstring). The `n := 3` inference in
+  `compactSpace_of_homotopyEquiv_sphere h` (Fin (n+1) ≟ Fin 4) and the `(by decide : 2 ≤ 3)`
+  instantiation resolve exactly as written.
+Both submission forms (long 6.9k-line and short 30-line) are now verified verbatim against the
+real FC target declaration; they differ only in where the two auxiliary facts come from (inlined
+merged-desk material vs pinned library), which is a policy choice (policy-proposal.md).
