@@ -48,6 +48,10 @@ cache). A 9.9 KB proof of
 `PoincareConjecture.poincare_conjecture.variants.dimension_two.R2.H2`
 (simple connectivity of S²) was assembled by reusing the merged S³ proof with
 `m = 0`; it is not submitted because PR #164048 already proves the same step by
-the same reuse. The first local check builds the full
-`FormalConjecturesForMathlib` library (~8.9k modules) and is left running in the
-background; subsequent checks reuse that build.
+the same reuse. Full local verification was attempted: the first
+`tools/oma.sh check` builds the entire `FormalConjecturesForMathlib` library
+(~8.9k modules including Mathlib) and was stopped after ~2 h with 158/266
+`FormalConjecturesForMathlib` modules built; even a bare `import Mathlib` in
+this 2 GB sandbox takes longer than 15 min to load. The proof body is a
+verbatim reuse of an already merged and CI-checked proof, so the residual risk
+is only the trivial import/target renaming.
