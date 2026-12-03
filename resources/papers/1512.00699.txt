@@ -1,0 +1,339 @@
+arXiv:1512.00699v1  [math.DG]  2 Dec 2015
+Correction to Section 19.2 of Ricci Flow and the
+Poincar´e Conjecture
+John W. Morgan and Gang Tian
+May 1, 2018
+Abbas Bahri and Terry Tao have pointed out to us that the estimates
+we claimed in Chapter 19 of our book [1] “Ricci Flow and the Poincar´e
+Conjecture” (the book) for the curve shrinking ﬂow in an ambient Ricci
+ﬂow are not correct. The main error occurs on page 442 where we made a
+mistake in computing evolution of the curvature of the curve. Speciﬁcally, in
+the equation in Lemma 19.7, we missed terms related to the time derivative
+of connections of g(t). From this incorrect equation we deduced a bound of
+the form ∂
+∂t k2 ≤ good terms we can handle + Ck2,
+where k is the curvature of the curve and C is a constant depending only
+on the ambient Ricci ﬂow. After taking into account the time derivative of
+connections of g(t), we see that there is an extra term in the upper bound of
+the form C ′k. The presence of terms linear in k in this inequality translates
+to a constant term in the integrand of the upper bound of the time derivative
+of the total curvature, meaning that the exponential bound for the evolving
+total curvature has a multiplicative constant term that depends on both
+the initial total curvature and the initial length, rather than just on the
+initial total curvature as stated in Corollary 19.10. This has no eﬀect on
+the application later in Chapter 19, an application to a compact family of
+curve-shrinking ﬂows of C 2-curves, because we have uniform bounds on both
+total curvature and length at the initial time and hence uniform bounds on
+length and total curvature at all later times.
+In his treatment of this material in [2], Perelman states correctly that
+the upper bound contains terms of the form C(k2 + k) without giving an
+explicit formula or derivation for the upper bound.
+We thank Bahri for his persistent belief that these inequalities in the
+book were incorrect and to Tao for pointing out to us exactly which terms
+1
+we overlooked.
+All references to numbered statements, equations, and pages refer to the
+book. What we describe here is a replacement for the material on pages
+441 through 445 and corrects the oversight described above. The way we
+approach the computation is to work with the ‘obvious’ metric on M × I to
+derive the correct formula for the time derivative of k2 and then to make
+minor adjustments in the subsequent discussion.
+Preliminary Material. The context is the following: There is a Ricci ﬂow
+g(t) deﬁned on a compact manifold M for t ∈ I where I = [0, T ]. In M × I
+we use the terminology horizontal (for directions in M ) and vertical for the
+I-direction. We denote by ˆg the metric on M × I that is the orthogonal
+sum of the varying family g(t) of horizontal metrics and the usual metric
+on I. We denote by ∇ the covariant derivative associated to ˆg and by
+∇g the varying family of horizontal covariant derivatives associated to the
+family of metrics g(t) (an operator that only applies to horizontal vector
+ﬁelds). All inner products are taken with respect to ˆg. Of course, the
+inner product of horizontal vector ﬁelds agrees with the moving family of
+horizontal inner products associated with the g(t) on these horizontal vector
+ﬁelds. Lastly, the Riemannian curvature tensor for ˆg is denoted ˆRm and the
+Ricci curvatures of the g(t) are denoted Ricg.
+Let ˆΓ be the Christoﬀel symbols for ˆg and Γ those for the moving family
+g(t) of horizontal metrics. Denote by i, j, k, etc be coordinate indices in the
+horizontal direction, with ei, ej , ek , etc, being the corresponding coordinate
+vector ﬁelds, and by 0 the coordinate direction ∂t. Direct computation,
+using the fact that ∂g/∂t = −2Ricg shows that:
+ˆΓk ij = Γk ij
+ˆΓk i0 = ˆΓk 0i = −gkℓ(Ricg)iℓ
+ˆΓ0 ij = (Ricg)ij ,
+and all other Christoﬀel symbols for ˆg vanish. This means that for horizontal
+vector ﬁelds A, B, we have
+∇A(B) = ∇g A(B) + Ricg(A, B)∂t (0.1)
+⟨∇A(∂t), B⟩ = −Ricg(A, B). (0.2)
+Also, ∇A(∂t) is horizontal.
+Suppose that we have a map c : S1 × I → M satisfying the curve-
+shrinking equation
+∂c(x, t)
+∂t = H(x, t),
+2
+where H = H(x, t) is the curvature vector H = ∇g S S, with S being the unit
+tangent vector ﬁeld in the increasing x-direction along the circle at point
+(x, t). We denote the curvature of the curve, |H|, by k. The function k is
+not smooth at points where it is zero but k2 = ⟨H, H⟩ is everywhere smooth.
+We deﬁne
+ˆc : S1 × I → M × I
+by ˆc(x, t) = (c(x, t), t). The image, Σ, of ˆc is an immersed surface since
+the family of curves is assumed to be a family of immersed curves and the
+component of ˆc∗(∂t) in the I-direction is of unit length. We have the vector
+ﬁelds X = c∗(∂x) and ˆH = c∗(∂t) in M ×I tangent to Σ. They are coordinate
+vector ﬁelds on the surface and hence commute. The ﬁrst, X, is horizontal.
+Denote by H the horizontal component of ˆH; its vertical component is ∂t.
+These are both vector ﬁelds deﬁned on all of Σ, though they are not tangent
+to Σ.
+We shall be taking covariant derivatives using the Levi-Civit`a connection
+associated with the metric ˆg along the surface Σ. This is possible when the
+direction of derivation is tangent to Σ and the vector ﬁeld being derived
+exists on Σ. We can also take the bracket of vector ﬁelds tangent to Σ with
+the result being another vector ﬁeld tangent to Σ.
+Lemma 0.1. (Restated version of Lemma 19.6 in this notation.) With the
+above hypothesis we have
+ˆH(|X|2) = −2Ricg(X, X) − 2k2|X|2,
+and
+[ ˆH, S] = ( k2 + Ricg(S, S) ) S.
+Proof. N.B. The equations written here are what was implicitly meant in
+the statements of Lemma 19.6 in the book.
+Since ˆH and X commute, we have
+ˆH(|X|2) = 2⟨∇ ˆH (X), X⟩ = 2⟨∇X ˆH, X⟩ = 2⟨∇X ∂t, X⟩ + 2⟨∇X H, X⟩.
+By Equation (0.2) we have
+2⟨∇X ∂t, X⟩ = −2(Ricg)(X, X).
+For the second term, since X and H are orthogonal
+2⟨∇X H, X⟩ = −2⟨H, ∇X X⟩
+= −2|X|2⟨H, ∇S S⟩ − 2⟨H, ∇X (|X|)S⟩
+= −2k2|H|2.
+3
+As for the second formula, the derivation on p 442 is valid. (What is
+called H there is actually what is denoted ˆH here.)
+Corrections for Section 19.2. Next we compute a replacement for Lemma
+19.7 of p 442. This is the equation that has extra terms overlooked in the
+book.
+Lemma 0.2. (Corrected version of 19.7.) Let s denote an arc-length pa-
+rameter on ˆc(x, t). We shall denote derivatives with respect to s by ′. We
+have:
+∂
+∂t k2 =(k2)′′ − 2⟨(∇S H)⊥, (∇S H)⊥⟩ + 2k4
+− 2Ricg (H, H) + 4k2Ricg(S, S) + 2ˆRm( ˆH, S, H, S)
++ 2Ricg (S, S)Ricg(H, H) − 2(∇g S (Ricg))(S, H).
+where the superscript ⊥ means the component orthogonal to X.
+N.B. The last two terms in this equation do not appear in Lemma 19.7 and
+the Riemannian curvature term here diﬀers from the one in Lemma 19.7 in
+two respects: it is the Riemannian curvature of the metric ˆg rather than of
+g, and one of the vector ﬁelds on which it is evaluated is ˆH replacing H in
+Lemma 19.7.
+Proof. First of all we have
+∂
+∂t k2 = ˆH(⟨H, H⟩).
+By Equation (0.1) we have ∇S S = H + Ricg(S, S)∂t. This gives
+∂
+∂t k2 =2⟨∇ ˆH ∇S S, H⟩ − 2⟨∇ ˆH (Ricg(S, S)∂t), H⟩
+=2⟨∇S ∇ ˆH S, H⟩ + 2⟨∇[ ˆH,S]S, H⟩ + 2ˆRm( ˆH, S, H, S)
+− 2⟨∇ ˆH (Ricg(S, S)∂t), H⟩
+=2⟨∇S ∇S ˆH, H⟩ + 2⟨∇S [ ˆH, S], H⟩ + 2⟨∇[ ˆH,S]S, H⟩
++ 2ˆRm( ˆH, S, H, S) − 2⟨∇ ˆH (Ricg(S, S)∂t), H⟩
+Consider ⟨∇ ˆH (Ricg(S, S)∂t), H⟩. Since ⟨∂t, H⟩ = 0, this term is equal to
+Ricg(S, S)⟨∇ ˆH ∂t, H⟩. Since ∇∂t ∂t = 0, using Equation (0.1) we have
+⟨∇ ˆH (Ricg(S, S)∂t), H⟩ = Ricg(S, S)⟨∇H ∂t, H⟩ = −Ricg(S, S)Ricg(H, H).
+4
+We break the ﬁrst term on the right-hand side into
+2⟨∇S ∇S ˆH, H⟩ = 2⟨∇S ∇S ∂t, H⟩ + 2⟨∇S ∇S H, H⟩. (0.3)
+According to Equation (0.2) the vector ﬁeld ∇S (∂t) is a horizontal vector
+ﬁeld along the surface whose inner product with any horizontal vector ﬁeld
+Z is −Ricg(S, Z). This implies that ∇g S (∇S (∂t)) is a horizontal vector ﬁeld
+along the surface whose inner product with any horizontal Z is
+−(∇g S (Ricg ))(S, Z) − Ricg(∇g S S, Z) = −(∇g S (Ricg))(S, Z) − Ricg(H, Z).
+Furthermore, since ∇S (∂t) and Z are horizontal,
+⟨∇S (∇S (∂t)), Z⟩ = ⟨∇g S (∇S (∂t)), Z⟩.
+Applying this with Z = H gives
+2⟨∇S ∇S ∂t, H⟩ = −2(∇g S (Ricg))(S, H) − 2Ricg(H, H).
+The second term in Equation (0.3) can be rewritten as
+S(S(|H|2) − 2⟨∇S H, ∇S H⟩.
+Since S is a unit vector we have
+∇S H = (∇S H)⊥ + ⟨∇S H, S⟩S
+where ⊥ means the component orthogonal to S. Thus,
+−2⟨∇S H, ∇S H⟩ = −2⟨(∇S H)⊥, (∇S H)⊥⟩ − 2 ( ⟨∇S H, S⟩ )2.
+Since S and H are orthogonal, it follows that
+⟨∇S H, S⟩ = −⟨H, ∇S S⟩ = −⟨H, H + Ricg(S, S)∂t⟩ = −⟨H, H⟩ = −k2,
+and hence that
+−2⟨∇S H, ∇S H⟩ = −2⟨(∇S H)⊥, (∇S H)⊥⟩ − 2k4.
+Now we plug in for [ ˆH, S] to get
+⟨∇S [ ˆH, S], H⟩ = ⟨∇S ( (k2 + Ricg(S, S))S ) , H⟩
+and
+∇[ ˆH,S]S, H⟩ = ⟨∇(k2 +Ricg (S,S))S S, H⟩.
+5
+We have
+2⟨∇(k2 +(Ricg )(S,S))S S, H⟩ = 2
+(
+k2 +Ricg(S, S) ) ⟨H, H⟩ = 2 ( k2 +Ricg (S, S) ) k2.
+Since S and H are perpendicular we have
+2⟨∇S (k2 + (Ricg )(S, S))S, H⟩ = 2 ( k2 + Ricg(S, S) ) k2.
+Since S(S(|H|2)) = (k2)′′ all of these together establish the formula given
+in the lemma.
+Notice that the last ﬁve terms on the right-hand side of the equation
+in Lemma 0.2 are bounded by a constant depending only on the ambient
+Ricci ﬂow, (in fact only on the curvature and its ﬁrst covariant derivatives),
+times k2, k2, k2 + k, k2, and k, respectively. Thus, we have the following
+replacement for Equation (19.5) on p 443:
+Corollary 0.3. There is a constant ˆC < ∞ depending only on the ambient
+Ricci ﬂow such that
+∂
+∂t k2 ≤ (k2)′′ − 2⟨∇S H)⊥, (∇S H)⊥⟩ + 2k4 + ˆC(k2 + k).
+Now it is time to modify k by replacing it with h = hǫ =
+√
+k2 + ǫ2 for
+some ǫ > 0.
+Then h > k and h′ = k h k′ so that (h′)2 < (k′)2, whenever k ⁄= 0. Of
+course all derivatives of h2 are equal to the corresponding derivatives of k2.
+We have
+∂(h2)
+∂t ≤ (h2)′′ − 2⟨(∇S H)⊥, (∇S H)⊥⟩ + 2k4 + ˆC(k2 + k)
+≤ 2(h′)2 + 2hh′′ − 2⟨(∇S H)⊥, (∇S H)⊥⟩ + 2k4 + ˆC(k2 + k)
+We have
+(h2)′ = (k2)′ = 2⟨∇S H, H⟩.
+Since H is perpendicular to S we can rewrite this as (h2)′ = 2⟨(∇S H)⊥, H⟩.
+Hence
+h′ = ⟨∇S H)⊥, H⟩ h .
+Since |H|2 < h2, this implies that
+(h′)2 ≤ ⟨∇S H)⊥, (∇S H)⊥⟩.
+6
+Plugging this in gives
+∂(h2)
+∂t = 2h ∂h ∂t ≤ 2hh′′ + 2k4 + ˆC(k2 + k).
+Now use the fact that 0 ≤ k < h to rewrite this to give the modiﬁed and
+corrected version of Claim 19.8 on p 443:
+∂h
+∂t ≤ h′′ + k3 + C1(h + 1), (0.4)
+where C1 = ˆC/2.
+We deﬁne the total length as
+L(t) =
+∫
+|X|(x, t)dx =
+∫
+ds
+and the total curvature
+Θ(t) =
+∫
+k(x, t)|X|(x, t)dx =
+∫
+k(x, t)ds.
+Lemma 0.4. (Corrected version of 19.9.) Let C2 be an upper bound for
+|Ricg | over M × I. Then
+d
+dt L ≤
+∫
+(C2 − k2)ds,
+and d
+dt Θ ≤ (C1 + C2)Θ + C1L.
+Proof. The argument now follows closely in the one in the book.
+The ﬁrst inequality is proved on p 444 of the book. It implies that
+dL/dt ≤ C2L.
+For the second we consider the ǫ-modiﬁed total curvature
+Θǫ(t) =
+∫
+hǫ(x, t)ds.
+We have
+d
+dt Θǫ =
+∫ ∂
+∂t (hǫ|X|)dx =
+∫ ( ∂hǫ
+∂t |X| + hǫ
+∂|X|
+∂t
+)
+dx.
+7
+Thus,
+d
+dt Θǫ ≤
+∫ (
+h′′ ǫ + k3 + C1(hǫ + 1) ) ds + ∫ hǫ 2|X| ( −2Ricg(X, X) − 2k2|X|2) dx
+=
+∫ (
+h′′ ǫ + k3 + C1(hǫ + 1) ) ds − ∫ hǫ ( Ricg(S, S) + k2) ds
+≤
+∫ (
+h′′ ǫ + C1(hǫ + 1) − hǫ(Ricg(S, S) ) ds.
+Since
+∫
+h′′ ǫ ds = 0 by the fundamental theorem of calculus, we conclude that
+d
+dt Θǫ(t) ≤ (C1 + C2)Θǫ(t) + C1L(t).
+Taking the limit as ǫ ↦→ 0 gives the second statement in the lemma.
+It follows that the correct version of Corollary 19.10 is L(t) ≤ L(0)eC2 t,
+and that we have an exponential bound on Θ(t) depending on the initial
+total curvature and the initial length: for example
+Θ(t) ≤ Θ(t) + L(t) ≤ (Θ(0) + L(0)) e(C1 +C2)t.
+Eﬀect of these corrections on the proof of Lemma 19.14 on p 447.
+In the proof of Lemma 19.14 on p 447 there is a computation similar to
+the one in the proof of Claim 19.8. This lemma establishes that given a
+Ricci ﬂow deﬁned on time [t0, t1] and a ramp deﬁned at time t0, the curve
+shrinking ﬂow produces a ramp deﬁned for all t ∈ [t0, t1]. Before the start of
+this argument, we have already established (Corollary 19.13) that as long as
+the curve shrinking ﬂow exists it produces ramps and indeed on any ﬁnite
+interval the minimum value of u is bounded away from zero. The point
+is to show that if the curve shrinking ﬂow is deﬁned on [t0, t′ 1), then as
+we approach t′ 1 the curvature k remains bounded. We claim to do this by
+computing ∂(k/u)/∂t where u is the length of the projection of the unit
+tangent vector S onto the circle direction, which of course is at most 1.
+This computation uses the formula in Claim 19.8 for ∂k/∂t and hence needs
+modiﬁcation.
+One simply replaces k/u by h/u and gets uses the ǫ-version of Claim
+19.8 (Equation 0.4) as given above. Following the computations on p 447
+one ends up with
+∂
+∂t
+( h
+u
+)
+≤
+(h
+u
+)′′
++
+( 2u′
+u
+) ( h
+u
+)′
++ C ′
+( h + 1
+u
+)
+.
+8
+The maximum principle then gives an exponentially growing upper bound
+to the growth rate of the maximum of h/u. Since u is bounded away from 0,
+this gives an exponential upper bound to the growth rate of the maximum
+of h, and hence shows that k stays bounded as we approach t′ 1.
+Eﬀect of these corrections on Lemma 19.24. Lemma 19.24 is not
+precisely stated in that the constant δ > 0 and the constants ~Ci < ∞
+asserted to exist must be allowed to depend depend on the chosen family Γ,
+or more precisely, on total curvature and length bounds at the initial time.
+With this understanding, the conclusions of this lemma hold and the proof
+is as given.
+For any map Γ : S2 → ΛM as in Lemma 19.17 and any 0 < λ < 1
+the associated family ~Γ(c)λ, with c ∈ S2, have uniform total curvature and
+length bounds that depend only on Γ. Thus, Lemma 19.24, as corrected,
+applies to give uniform constants for all the curve-shrinking ﬂows ~Γ(c)λ for
+any 0 < λ < 1 and any c ∈ S2.
+Corrections to §8.1 The proof of the corrected version of Lemma 19.24 is
+contained in §8.1 in a series of claims and then a corollary. The constants
+D0 in Claim 19.59, D1 in Claim 19.60, D2, D3 in Claim 19.61, and D4 in
+Corollary 19.62 must be allowed to depend on the initial curvature bound,
+Θ, and a bound, L0, for the initial length, as well as on ambient Ricci ﬂow.
+With this change, the conclusions hold and, with one exception, the proofs
+are as given. The exception is in the inequality on the ﬁfth line of the proof
+of Claim 19.61. We must add a term of the form
+∫
+γt C ′ 1ϕds to the right-hand
+side. Since the length of γt is at most reC2 (t2 −t′ ), this term is bounded by a
+constant depending on the ambient Ricci ﬂow and therefore can be absorbed
+in the constant D2. Hence, this change doesn’t aﬀect the statement.
+References
+[1] J. Morgan and G. Tian, “Ricci Flow and the Poincar´e Conjecture,” vol.
+3 Clay Math Series, Amer. Math Soc., Providence 2007.
+[2] G. Perelman, Finite extinction time for the solutions to the Ricci ﬂow
+on certain three-manifolds. preprint arXiv.math/0307245
+9

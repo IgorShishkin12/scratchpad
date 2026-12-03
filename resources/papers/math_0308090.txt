@@ -1,0 +1,410 @@
+arXiv:math/0308090v3  [math.AP]  15 Aug 2006
+ESTIMATES FOR THE EXTINCTION TIME FOR THE RICCI
+FLOW ON CERTAIN 3–MANIFOLDS AND A QUESTION OF
+PERELMAN
+TOBIAS H. COLDING AND WILLIAM P. MINICOZZI II
+Abstract. We show that the Ricci ﬂow becomes extinct in ﬁnite time on any
+Riemannian 3–manifold without aspherical summands.
+1. introduction
+In this note we prove some bounds for the extinction time for the Ricci ﬂow
+on certain 3–manifolds. Our interest in this comes from a question that Grisha
+Perelman asked the ﬁrst author at a dinner in New York City on April 25th of
+2003. His question was “what happens to the Ricci ﬂow on the 3–sphere when one
+starts with an arbitrary metric? In particular, does the ﬂow become extinct in ﬁnite
+time?” He then went on to say that one of the diﬃculties in answering this is that he
+knew of no good way of constructing minimal surfaces for such a metric in general.
+However, there is a natural way of constructing such surfaces and that comes from
+the min–max argument where the minimal of all maximal slices of sweep–outs is a
+minimal surface; see, for instance, [2]. The idea is then to look at how the area of
+this min–max surface changes under the ﬂow. Geometrically the area measures a
+kind of width of the 3–manifold and as we will see for certain 3–manifolds (those,
+like the 3–sphere, whose prime decomposition contains no aspherical factors) the
+area becomes zero in ﬁnite time corresponding to that the solution becomes extinct
+in ﬁnite time. Moreover, we will discuss a possible lower bound for how fast the
+area becomes zero. Very recently Perelman posted a paper (see [9]) answering his
+original question about ﬁnite extinction time. However, even after the appearance
+of his paper, then we still think that our slightly diﬀerent approach may be of
+interest. In part because it is in some ways geometrically more natural, in part
+because it also indicates that lower bounds should hold, and in part because it
+avoids using the curve shortening ﬂow that he simultaneously with the Ricci ﬂow
+needed to invoke and thus our approach is in some respects technically easier.
+Let M 3 be a smooth closed orientable 3–manifold and let g(t) be a one–parameter
+family of metrics on M evolving by the Ricci ﬂow, so
+(1.1) ∂tg = −2 RicMt .
+Unless otherwise stated we will assume throughout that M is prime and non–
+aspherical (so πk (M ) ⁄= {0} for some k > 1). If M is prime but not irreducible, then
+M = S2 × S1 (proposition 1.4 in [5]) so π3(M ) = Z. Otherwise, if M is irreducible,
+then the sphere theorem implies that π2(M ) = 0 (corollary 3.9 in [5]). In the second
+1991 Mathematics Subject Classiﬁcation. Primary 53C44; Secondary 53C42, 57M50.
+Key words and phrases. Ricci ﬂow, Finite extinction, 3-manifolds, Min-max surfaces.
+The authors were partially supported by NSF Grants DMS 0104453 and DMS 0104187.
+1
+2 TOBIAS H. COLDING AND WILLIAM P. MINICOZZI II
+case, the Hurewicz isomorphism theorem then implies that π3(M ) ⁄= {0} (since M
+is non–aspherical). Therefore, in either case, by suspension, as in lemma 3 of [8],
+the space of maps from S2 to M is not simply connected.
+W
+The min-max surface.
+Figure 1. The sweep–out, the min–max surface, and the width W.
+Fix a continuous map β : [0, 1] → C 0 ∩ L2 1(S2,M ) where β(0) and β(1) are
+constant maps so that β is in the nontrivial homotopy class [β]. We deﬁne the
+width W = W (g, [β]) by
+(1.2) W (g) = min
+γ∈[β]
+max
+s∈[0,1]
+E(γ(s)) .
+One could equivalently deﬁne the width using the area rather than the energy,
+but the energy is somewhat easier to work with. As for the Plateau problem, this
+equivalence follows using the uniformization theorem and the inequality Area(u) ≤
+E(u) (with equality when u is a branched conformal map); cf. lemma 4.12 in [3].1
+The next theorem gives an upper bound for the derivative of W (g(t)) under
+the Ricci ﬂow which forces the solution g(t) to become extinct in ﬁnite time (see
+paragraph 4.4 of [11] for the precise deﬁnition of extinction time when surgery
+occurs).
+Theorem 1.1. Let M 3 be a closed orientable prime non–aspherical 3–manifold
+equipped with a Riemannian metric g = g(0). Under the Ricci ﬂow, the width
+W (g(t)) satisﬁes
+(1.3) d dtW (g(t)) ≤ −4π + 3 4(t + C) W (g(t)) ,
+in the sense of the limsup of forward diﬀerence quotients. Hence, g(t) must become
+extinct in ﬁnite time.
+1It may be of interest to compare our notion of width, and the use of it, to a well–known
+approach to the Poincar´e conjecture. This approach asks to show that for any metric on a
+homotopy 3–sphere a min–max type argument produces an embedded minimal 2–sphere. Note
+that in the deﬁnition of the width it plays no role whether the minimal 2–sphere is embedded
+or just immersed, and thus, the analysis involved in this was settled a long time ago. This
+well–known approach has been considered by many people, including Freedman, Meeks, Pitts,
+Rubinstein, Schoen, Simon, Smith, and Yau; see [2].
+EXTINCTION TIME FOR THE RICCI FLOW AND A QUESTION OF PERELMAN 3
+The 4π in (1.3) comes from the Gauss–Bonnet theorem and the 3/4 comes from
+the bound on the minimum of the scalar curvature that the evolution equation
+implies. Both of these constants matter whereas the constant C depends on the
+initial metric and the actual value is not important.
+To see that (1.3) implies ﬁnite extinction time rewrite (1.3) as
+(1.4) d dt ( W (g(t)) (t + C)−3/4 ) ≤ −4π (t + C)−3/4
+and integrate to get
+(1.5) (T + C)−3/4 W (g(T )) ≤ C −3/4 W (g(0)) − 16 π [ (T + C)1/4 − C 1/4 ] .
+Since W ≥ 0 by deﬁnition and the right hand side of (1.5) would become negative
+for T suﬃciently large we get the claim.
+Arguing as in 1.5 of [9] (or alternatively using Section 4), we get as a corollary
+of this theorem ﬁnite extinction time for the Ricci ﬂow on all 3–manifolds without
+aspherical summands.
+Corollary 1.2. Let M 3 be a closed orientable 3–manifold whose prime decompo-
+sition has only non–aspherical factors and is equipped with a Riemannian metric
+g = g(0). Under the Ricci ﬂow with surgery, g(t) must become extinct in ﬁnite
+time.
+Part of Perelman’s interest in the question about ﬁnite time extinction comes
+from the following: If one is interested in geometrization of a homotopy three-sphere
+(or, more generally, a three-manifold without aspherical summands) and knew that
+the Ricci ﬂow became extinct in ﬁnite time, then one would not need to analyze
+what happens to the ﬂow as time goes to inﬁnity. Thus, in particular, one would
+not need collapsing arguments.
+2. Upper bounds for the rate of change of area of minimal 2–spheres
+Suppose that Σ ⊂ M is a closed immersed surface (not necessarily minimal),
+then using (1.1) an easy calculation gives (cf. page 38–41 of [4])
+(2.1) d dt t=0 Areag(t)(Σ) = − ∫ Σ [R − RicM (n, n)] .
+If Σ is also minimal, then
+d
+dt t=0
+Areag(t)(Σ) = −2
+∫
+Σ
+KΣ −
+∫
+Σ
+[|A|2 + RicM (n, n)](2.2)
+= −
+∫
+Σ
+KΣ − 1 2 ∫ Σ [|A|2 + R] .
+Here KΣ is the (intrinsic) curvature of Σ, n is a unit normal for Σ (our Σ’s below will
+be S2’s and hence have a well–deﬁned unit normal), A is the second fundamental
+form of Σ so that |A|2 is the sum of the squares of the principal curvatures, RicM
+is the Ricci curvature of M , and R is the scalar curvature of M . (The curvature is
+normalized so that on the unit S3 the Ricci curvature is 2 and the scalar curvature
+is 6.) To get (2.2), we used that by the Gauss equations and minimality of Σ
+(2.3) KΣ = KM − 1 2 |A|2 ,
+where KM is the sectional curvature of M on the two–plane tangent to Σ.
+4 TOBIAS H. COLDING AND WILLIAM P. MINICOZZI II
+Our ﬁrst lemma gives an upper bound for the rate of change of area of minimal
+2–spheres.
+Lemma 2.1. If Σ ⊂ M 3 is a branched minimal immersion of the 2–sphere, then
+(2.4) d dt t=0 Areag(t)(Σ) ≤ −4π − Areag(0)(Σ) 2 min M R(0) .
+Proof. Let {pi} be the set of branch points of Σ and bi > 0 the order of branching
+at pi. By (2.2)
+(2.5) d dt t=0 Areag(t)(Σ) ≤ − ∫ Σ KΣ − 1 2 ∫ Σ R = −4π − 2π ∑ bi − 1 2 ∫ Σ R,
+where the equality used the Gauss–Bonnet theorem with branch points. Note that
+branch points only help in the inequality (2.4). □
+For an immersed minimal surface Σ ⊂ M we set
+(2.6) LΣ φ = ∆Σ φ + |A|2 φ + RicM (n, n) φ.
+By (2.2) and the Gauss–Bonnet theorem
+(2.7) d dt t=0 Areag(t)(Σ) = −2 ∫ Σ KΣ − ∫ Σ 1 · LΣ 1 = −4πχ(Σ) − ∫ Σ 1 · LΣ 1 .
+(Note that by the second variational formula (see, for instance, section 1.7 of [3]),
+then
+(2.8) ∂2
+∂r2 r=0 Area(Σr ) = −
+∫
+Σ
+φLΣ φ,
+where Σr = {x+rφ(x) nΣ (x) | x ∈ Σ}.) Recall also that by deﬁnition the index of a
+minimal surface Σ is the number of negative eigenvalues (counted with multiplicity)
+of LΣ. (A function η is an eigenfunction of LΣ with eigenvalue λ if LΣ η + λη = 0.)
+Thus in particular, since Σ is assumed to be closed, the index is always ﬁnite.
+3. Extinction in finite time
+We begin by recalling a result on harmonic maps which gives the existence of
+minimal spheres realizing the width W (g). The results of Sacks and Uhlenbeck give
+the harmonic maps but potentially allow some loss of energy. This energy loss was
+ruled out by Siu and Yau (using also arguments of Meeks and Yau), see Chapter
+VIII in [13]. For our purposes, the most convenient statement of this is given in
+theorem 4.2.1 of [6]. (The bound for the index is not stated explicitly in [6] but
+follows immediately as in [8].)
+Proposition 3.1. Given a metric g on M and a nontrivial [β] ∈ π1(C 0∩L2 1(S2,M )),
+there exists a sequence of sweep–outs γj : [0, 1] → C 0 ∩ L2 1(S2,M ) with γj ∈ [β] so
+that
+(3.1) W (g) = lim
+j→∞
+max
+s∈[0,1]
+E(γj s ) .
+Furthermore, there exist sj ∈ [0, 1] and branched conformal minimal immersions
+u0,...,um : S2 → M with index at most one so that, as j → ∞, the maps γj sj
+EXTINCTION TIME FOR THE RICCI FLOW AND A QUESTION OF PERELMAN 5
+converge to u0 weakly in L2 1 and uniformly on compact subsets of S2 \ {x1,...,xk },
+and
+(3.2) W (g) =
+m∑
+i=0
+E(ui) = lim j→∞ E(γj sj ) .
+Finally, for each i> 0, there exists a point xki and a sequence of conformal dilations
+Di,j : S2 → S2 about xki so that the maps γj sj ◦ Di,j converge to ui.
+Remark 3.2. It is implicit in Proposition 3.1 that W (g) > 0. This can, for instance,
+be seen directly using [6]. Namely, page 125 in [6] shows that if maxs E(γj s ) is
+suﬃciently small (depending on g), then γj is homotopically trivial.
+We will also need a standard additional property for the min–max sequence of
+sweep–outs γj of Proposition 3.1 which can be achieved by modifying the sequence
+as in section 4 of [2] (cf. proposition 4.1 on page 85 in [2]). Loosely speaking this is
+the property that any subsequence γk sk with energy converging to W (g) converges
+(after possibly going to a further subsequence) to the union of branched immersed
+minimal 2–spheres each with index at most one. Precisely this is that we can choose
+γj so that: Given ǫ> 0, there exist J and δ > 0 (both depending on g and γj ) so
+that if j >J and
+(3.3) E(γj s ) >W (g) − δ,
+then there is a collection of branched minimal 2–spheres {Σi} each of index at most
+one and with
+(3.4) dist (γj s , ∪iΣi) <ǫ.
+Here, the distance means varifold distance (see, for instance, section 4 of [2]). Below
+we will use that, as an immediate consequence of (3.4), if F is a quadratic form on
+M and Γ denotes γj s , then
+(3.5)⏐⏐⏐⏐⏐ ∫ Γ [Tr(F ) − F (nΓ, nΓ)] − ∑ i ∫ Σi [Tr(F ) − F (nΣi , nΣi )] ⏐⏐⏐⏐⏐ <Cǫ ‖F ‖C1 Area(Γ) .
+In the proof of the result about ﬁnite extinction time we will also need that the
+evolution equation for R = R(t), i.e. (see, for instance, page 16 of [4]),
+(3.6) ∂tR = ∆R + 2|Ric|2 ≥ ∆R + 2 3 R2 ,
+implies by a straightforward maximum principle argument that at time t> 0
+(3.7) R(t) ≥ 1 1/[min R(0)] − 2t/3 = − 3 2(t + C) .
+In the derivation of (3.7) we implicitly assumed that min R(0) < 0. If this was not
+the case, then (3.7) trivially holds with C = 0, since, by (3.6), min R(t) is always
+non–decreasing. This last remark is also used when surgery occurs. This is because
+by construction any surgery region has large (positive) scalar curvature.
+Proof. (of Theorem 1.1) Fix a time τ . Below ˜C denotes a constant depending only
+on τ but will be allowed to change from line to line. Let γj (τ ) be the sequence of
+sweep–outs for the metric g(τ ) given by Proposition 3.1. We will use the sweep–out
+at time τ as a comparison to get an upper bound for the width at times t > τ .
+6 TOBIAS H. COLDING AND WILLIAM P. MINICOZZI II
+The key for this is the following claim (the inequality in (3.8) below): Given ǫ> 0,
+there exist J and ¯h> 0 so that if j >J and 0 <h< ¯h, then
+Areag(τ +h)(γj s (τ )) − max s Eg(τ )(γj s (τ ))
+≤ [−4π + ˜Cǫ + 3 4(τ + C) max s Eg(τ )(γj s (τ ))] h + ˜Ch2 .(3.8)
+To see why (3.8) implies (1.3), we use the deﬁnition of the width to get
+(3.9) W (g(τ + h)) ≤ max
+s∈[0,1]
+Areag(τ +h)(γj s (τ )) ,
+and then take the limit as j → ∞ (so that maxs Eg(τ )(γj s (τ )) → W (g(τ ))) in (3.8)
+to get
+(3.10) W (g(τ + h)) − W (g(τ )) h ≤ −4π + ˜Cǫ + 3 4(τ + C) W (g(τ )) + ˜Ch.
+Taking ǫ → 0 in (3.10) gives (1.3).
+It remains to prove (3.8). First, let δ > 0 and J, depending on ǫ (and on τ ), be
+given by (3.3)–(3.5). If j > J and Eg(τ )(γj s (τ )) > W (g) − δ, then let ∪iΣj s,i(τ ) be
+the collection of minimal spheres in (3.5). Combining (2.1), (3.5) with F = RicM ,
+and Lemma 2.1 gives
+d
+dt t=τ
+Areag(t)(γj s (τ )) ≤ d dt t=τ Areag(t)(∪iΣj s,i(τ )) + ˜Cǫ ‖RicM ‖C1 Areag(t)(γj s (τ ))
+≤ −4π − Eg(τ )(γj s (τ )) 2 min M R(τ ) + ˜Cǫ(3.11)
+≤ −4π + 3 4(τ + C) max s Eg(τ )(γj s (τ )) + ˜Cǫ,
+where the last inequality used the lower bound (3.7) for R(τ ). Since the metrics
+g(t) vary smoothly and every sweep–out γj has uniformly bounded energy, it is
+easy to see that Eg(τ +h)(γj s (τ )) is a smooth function of h with a uniform C 2 bound
+independent of both j and s near h = 0 (cf. (2.1)). In particular, (3.11) and
+Taylor expansion gives ¯h > 0 (independent of j) so that (3.8) holds for s with
+Eg(τ )(γj s (τ )) >W (g) − δ. In the remaining case, we have E(γj s (τ )) ≤ W (g) − δ so
+the continuity of g(t) implies that (3.8) automatically holds after possibly shrinking
+¯h> 0.
+Finally, we claim that (1.3) implies ﬁnite extinction time. Namely, rewriting
+(1.3) as d dt ( W (g(t)) (t + C)−3/4) ≤ −4π (t + C)−3/4 and integrating gives
+(3.12) (T + C)−3/4 W (g(T )) ≤ C −3/4 W (g(0)) − 16 π [ (T + C)1/4 − C 1/4 ] .
+Since W ≥ 0 by deﬁnition and the right hand side of (3.12) would become negative
+for T suﬃciently large, the theorem follows. □
+4. Remarks on the reducible case
+When M is reducible, then the factors in the prime decomposition must split oﬀ
+in a uniformly bounded time. This follows from a (easy) modiﬁcation of the proof of
+Theorem 1.1. Namely, each (non–trivial) factor in the prime decomposition gives
+rise to a 2–sphere which does not bound a 3–ball in M and, hence, to a stable
+minimal 2–sphere in this isotopy class by [7]. Applying the argument of the proof
+EXTINCTION TIME FOR THE RICCI FLOW AND A QUESTION OF PERELMAN 7
+of Theorem 1.1 to these minimal 2–spheres, we see that the minimal area in this
+isotopy class must go to zero in ﬁnite time as claimed.
+Appendix A. Lower bounds for the rate of change of area of
+minimal 2–spheres
+The next lower bound is an adaptation of Hersch’s theorem; cf. [1]. Recall that
+Hersch’s theorem (see, for instance, [12]) states the sharp scale invariant inequality
+that for any metric on the 2–sphere λ1 times the area is bounded uniformly from
+above by the corresponding quantity on a round 2–sphere.
+Lemma A.1. If Σ ⊂ M 3 is an immersed minimal 2–sphere with index at most
+one, then
+(A.1) 8 π ≥
+∫
+Σ
+[|A|2 + RicM (n, n)] =
+∫
+Σ
+1 · LΣ 1 .
+Hence, by (2.7)
+(A.2) d dt t=0 Areag(t)(Σ) ≥ −16 π.
+Proof. If Σ is stable, i.e., if the index is zero, then for all φ
+(A.3) −
+∫
+Σ
+φLφ ≥ 0 ,
+or equivalently
+(A.4)
+∫
+Σ
+|∇φ|2 ≥
+∫
+Σ
+[|A|2 + RicM (n, n)] φ2 ,
+and thus by letting φ ≡ 1 in (A.4) we see that (A.1) holds.
+If the index is one, then we let η be an eigenfunction for LΣ with negative
+eigenvalue λ< 0. That is,
+(A.5) LΣ η + λη = 0 .
+By a standard argument, then an eigenfunction corresponding to the ﬁrst eigenvalue
+of a Schr¨odinger operator (Laplacian plus potential) does not change sign and thus
+we may assume that η is everywhere positive. In particular,
+∫
+Σ η > 0. Since Σ has
+index one then it follows that (A.4) holds for all φ with
+(A.6) 0 =
+∫
+Σ
+ηφ.
+By the uniformization theorem, there exists a conformal diﬀeomorphism Φ : Σ →
+S2 ⊂ R3. For i = 1, 2, 3 set φi = xi ◦ Φ. For x ∈ S2 let πx : S2 \ {x} → C be
+the stereographic projection and let ψx,t(y) = π−1 x (t(πx(y))), then for each t, x this
+can be extended to a conformal map on S2. Deﬁne Ψ : S2 × [0, 1) → G, where
+G is the group of conformal transformations of S2, by Ψ(x,t) = ψx,1/(1−t). Since
+Ψ(x, 0) = idS2 for each x ∈ S2, Ψ can be thought of as a continuous map on
+B1(0) = S2 × [0, 1)/(x, 0) ≡ (y, 0). Set
+(A.7) A(Ψ(x,t)) = 1∫
+Σ η
+(∫
+Σ
+ηxi ◦ Ψ(x,t) ◦ Φ
+)
+i=1,2,3
+,
+where η is as in (A.5). It follows that
+(A.8) A : B1(0) → B1(0) and lim (y,t)→(x,1) A(Ψ(y,t)) = x.
+8 TOBIAS H. COLDING AND WILLIAM P. MINICOZZI II
+In particular, it follows that A extends to ∂B1(0) as the identity map. We can
+therefore, by elementary topology (after possibly replacing Φ by ψ ◦ Φ), assume
+that for each i
+(A.9)
+∫
+Σ
+ηφi = 0 ;
+that is each φi is orthogonal to η. It follows from (A.4) that for each i
+(A.10)
+∫
+Σ
+|∇φi |2 ≥
+∫
+Σ
+[|A|2 + RicM (n, n)] φ2 i .
+Summing over i and using that Φ(Σ) ⊂ S2 so ∑3 i=1 φ2 i = 1 we get
+(A.11)
+3∑
+i=1
+∫
+Σ
+|∇φi |2 ≥
+∫
+Σ
+[|A|2 + RicM (n, n)] .
+Now obviously, since Φ is conformal (so that it preserves energy) and since each xi
+is an eigenfunction for the Laplacian on S2 ⊂ R3 with eigenvalue λ1(S2) = 2, we
+get
+(A.12)
+∫
+Σ
+|∇φi |2 =
+∫
+S2
+|∇xi|2 = λ1(S2)
+∫
+S2
+x2 i .
+Combining (A.11) with (A.12) we get
+2 Area(S2) =
+3∑
+i=1
+λ1(S2)
+∫
+S2
+x2 i =
+3∑
+i=1
+∫
+S2
+|∇xi|2(A.13)
+=
+3∑
+i=1
+∫
+Σ
+|∇φi |2 ≥
+∫
+Σ
+[|A|2 + RicM (n, n)] .(A.14)
+□
+Acknowledgement: We are grateful to John Lott for helpful comments.
+References
+1. D. Christodoulou and S.T. Yau, Some remarks on the quasi-local mass, Mathematics and
+general relativity (Santa Cruz, CA, 1986), 9–14, Contemp. Math., vol. 71, Amer. Math. Soc.,
+Providence, RI, 1988.
+2. T.H. Colding and C. De Lellis, The min–max construction of minimal surfaces, Surveys in
+diﬀerential geometry, Vol. VIII (Boston, MA, 2002), 75–107, Surv. Diﬀer. Geom., VIII, Int.
+Press, Somerville, MA, 2003, math.AP/0303305.
+3. T.H. Colding and W.P. Minicozzi II, Minimal surfaces, Courant Lecture Notes in Mathemat-
+ics, 4. New York University, Courant Institute of Mathematical Sciences, New York, 1999.
+4. R. Hamilton, The formation of singularities in the Ricci ﬂow, Surveys in diﬀerential geometry,
+Vol. II (Cambridge, MA, 1993), 7–136, International Press, Cambridge, MA, 1995.
+5. A. Hatcher, Notes on basic 3–manifold topology, www.math.cornell.edu/ hatcher/3M/3Mdownloads.html.
+6. J. Jost, Two–dimensional geometric variational problems, J. Wiley and Sons, Chichester,
+N.Y. (1991).
+7. W. Meeks III, L. Simon, and S.T. Yau, Embedded minimal surfaces, exotic spheres and man-
+ifolds with positive Ricci curvature, Ann. of Math. (2) 116 (1982) 621–659.
+8. M.J. Micallef and J.D. Moore, Minimal two–spheres and the topology of manifolds with posi-
+tive curvature on totally isotropic two–planes, Ann. of Math. (2) 127 (1988) 199–227.
+9. G. Perelman, Finite extinction time for the solutions to the Ricci ﬂow on certain three–
+manifolds, math.DG/0307245.
+10. G. Perelman, The entropy formula for the Ricci ﬂow and its geometric applications,
+math.DG/0211159.
+EXTINCTION TIME FOR THE RICCI FLOW AND A QUESTION OF PERELMAN 9
+11. G. Perelman, Ricci ﬂow with surgery on three–manifolds, math.DG/0303109.
+12. R. Schoen and S.T. Yau, Lectures on diﬀerential geometry, International Press 1994.
+13. R. Schoen and S.T. Yau, Lectures on harmonic maps, International Press 1997.
+Courant Institute of Mathematical Sciences, 251 Mercer Street, New York, NY
+10012
+Department of Mathematics, Johns Hopkins University, 3400 N. Charles St., Balti-
+more, MD 21218
+E-mail address: colding@cims.nyu.edu and minicozz@math.jhu.edu

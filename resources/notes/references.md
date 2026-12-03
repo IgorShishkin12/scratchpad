@@ -59,3 +59,15 @@
   Clay Mathematics Monographs vol. 5 (2010).
 * P. Topping, *Lectures on the Ricci Flow*, LMS Lecture Note Series 325 (2006).
 * B. Chow, P. Lu, L. Ni, *Hamilton's Ricci Flow*, GSM 77, AMS (2006).
+## Finite extinction and corrections
+
+* T. H. Colding, W. P. Minicozzi II, *Estimates for the extinction time for the
+  Ricci flow on certain 3-manifolds and a question of Perelman*,
+  arXiv:math/0308090, J. Amer. Math. Soc. 18 (2005), 561–569.
+  `resources/papers/math_0308090.{pdf,txt}` — least-area width estimate
+  `d/dt W(g(t)) ≤ -4π + (3/4(t+C)) W(g(t))`, hence finite extinction for manifolds
+  without aspherical summands.
+* J. Morgan, G. Tian, *Correction to Section 19.2 of Ricci Flow and the Poincaré
+  Conjecture*, arXiv:1512.00699. `resources/papers/1512.00699.{pdf,txt}` — corrects
+  the total-curvature evolution bound for curve-shortening flow in an ambient
+  Ricci flow; the finite-time extinction application is unaffected.
