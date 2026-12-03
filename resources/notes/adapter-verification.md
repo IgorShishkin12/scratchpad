@@ -104,3 +104,13 @@ and a downstream `intro` failure). They now (a) expand `ℝ^n` to
 session-3 `/home/user/atest.lean` check. Recompilation of both full files is running;
 results will be appended. `lean/orphan/verify.sh` is now a self-contained reproducer
 for the orphan five-lemma step (stub reduction module + `#print axioms`).
+
+## Addendum (arena session 2, timer complete): full qinz stub compile PASSED
+
+After repairing the stale harness, `AdapterWithStubEndpoint.lean` (complete qinz adapter,
+external import replaced by the exact-signature `sorry` stub, `ConjectureFor` inlined with
+`EuclideanSpace` expanded) compiled with `lake env lean` on Lean v4.33.1 + Mathlib v4.33.1:
+**exit 0**, no errors; only the expected `sorry` warning for the stand-in endpoint and style
+warnings from the verbatim merged regions. This checks the entire 6,909-line assembly
+(imports, `SphereLoops`, R3.H1 compactness bridge, final `OMA.solution`) end to end.
+The frenzymath full-file stub compile is running; result to be appended.
