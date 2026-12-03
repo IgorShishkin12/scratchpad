@@ -83,3 +83,8 @@ that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
   PoincareLib 23,554 / 3.06 M; PoincareMT 27,236 / 3.52 M), a concise OMA constraint/adapter
   survey, and the exact upstream target + R3 reduction under `lean/oma/`. Duplicate papers,
   transcripts, and the S² port were dropped in favor of the existing copies on this branch.
+- 2026-12-03 (arena session, continued): completed Tao 285G corpus (all 20 lectures), added
+  Colding–Minicozzi finite-extinction paper (math/0308090) and Morgan–Tian §19.2 correction
+  (arXiv:1512.00699), rebuilt both RAG indexes (BM25 10,188 chunks / 96 files), and documented
+  the additions in `resources/notes/arena_contributions.md`. Local OMA/Lean setup completed;
+  the one-time FormalConjecturesForMathlib build is running in the background.
