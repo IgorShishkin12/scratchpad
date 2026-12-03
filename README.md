@@ -35,3 +35,20 @@ are © their authors (Apache-2.0): @senamakel (PR #5937), @dk8827 (PR #1958), @i
   turnkey adapter assembled (6,890 lines), RAG corpus + index, policy proposal. Problem is
   currently off-desk (`reported_solved_elsewhere`, review pending); no lease obtainable.
   Fork creation via PAT failed (scope) — PR submission would need Igor to grant scope or act.
+### Two RAG tools (both work; pick either)
+
+- `python3 rag/rag.py index|search "..." -k N|manifest` — stdlib-only BM25 over `resources/**`
+  (index: `rag/index.json`, rebuilt 2026-12-03 over the merged corpus incl. teammate files).
+- teammate's: `python3 rag/build_index.py` then `python3 rag/query.py "..."` (pickle index
+  `rag/index.pkl`), plus `collect.py` (corpus downloader) and `transcripts.py` (YouTube
+  transcripts; blocked from cloud IPs — see `resources/transcripts/README.md`).
+
+Corpus duplicates (byte-identical, kept for filename convenience):
+`perelman_entropy` = `math_0211159v1`, `perelman_surgery` = `math_0303109v1`,
+`perelman_extinction` = `math_0307245v1`.
+
+Cross-references: teammate's `resources/notes/formalization_landscape.md` (independent
+convergence with `resources/notes/desk-analysis-2026-12-03.md`; note the pin-specific detail
+that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
+`Mathlib/Geometry/Manifold/PoincareConjecture.lean` itself). `LehengChen/PoincareConjecture`
+(third repo, landscape note #2) is the source the merged desk proof R3.H1 was adapted from.
