@@ -126,3 +126,25 @@ lean/                     Lean work in progress
 tools/closure.py          import-closure size of any DifferentialGeometry declaration
 tools/reduction_tree.py   snapshot of the Left-to-Solve reduction tree
 ```
+
+## 7. Adapter variants and verification (arena session, 2026-12-03)
+
+Two turnkey proof files are in `lean/adapter/` (both lint-clean except for the
+policy-gated external imports; `lean/adapter/verify.sh` checks them):
+
+- `PoincareConjecture.poincare_conjecture.lean` — qinz v0.1.3 endpoint
+  (`DifferentialGeometry.Topology.poincare_conjecture`), type-identical to R3.H2.
+- `PoincareConjecture.poincare_conjecture.frenzymath.lean` — Zhang et al. endpoint
+  (`PoincareConjecture.topologicalPoincareSkeleton`). Its extra second-countability
+  hypothesis is discharged by the verified one-liner
+  `ChartedSpace.secondCountable_of_sigmaCompact M` (see
+  `resources/notes/addendum-second-countability.md`).
+
+Both final-step application patterns were elaborated in Lean against faithful local
+mock copies of the external endpoint types (`lean/adapter/tests/`); only the mock
+`sorry`s remain. Both files are ≈316 KiB, under the 512 KiB proof cap.
+
+Environment: `setup.sh` reproduces elan/Lean, the open-math-agents checkout, the
+pinned formal-conjectures and Mathlib cache. The full
+`FormalConjectures.Millennium.Poincare` module build is too heavy for a 2 GB sandbox;
+small Mathlib-only checks work.
