@@ -56,3 +56,21 @@ verified, and (c) document exact external theorem names for future porting.
 lectures, Bruce Kleiner, Gang Tian, Terence Tao). YouTube blocks transcript
 requests from this cloud IP, so `resources/transcripts/` is currently empty;
 rerun `transcripts.py` from a residential IP or supply VTT files manually.
+
+## Independent verification (this session, 2026-12-03)
+
+- Desk: `tools/oma.sh next --problem PoincareConjecture.poincare_conjecture` returns
+  `reported_solved_elsewhere` (source arXiv:math/0307245); no lease obtainable. This matches
+  `desk-analysis-2026-12-03.md`.
+- Checker: `tools/lint.py` on `lean/adapter/PoincareConjecture.poincare_conjecture.lean`
+  reports exactly one error — the `DifferentialGeometry.Topology.ThreeManifold.Poincare`
+  import. All other lint rules pass (run `lean/adapter/verify.sh`).
+- Toolchain: elan + Lean v4.33.1 installed, formal-conjectures at pinned commit
+  `9097e2f90e66`, Mathlib cache downloaded (`lake exe cache get` complete). Full
+  `FormalConjectures.Millennium.Poincare` build is too heavy for this 2 GB sandbox;
+  small Mathlib-only files compile.
+- GitHub: PAT cannot fork `lefttosolve2/open-math-agents` (HTTP 403), so even a
+  policy-approved adapter cannot be submitted from this token; a human with fork/PR
+  rights would need to file it.
+- RAG: `rag/rag.py` (dependency-free BM25) re-indexed over the full corpus
+  (1994 chunks / 24 files).

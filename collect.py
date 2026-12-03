@@ -11,9 +11,7 @@ PDFS = {
  'perelman_extinction': 'https://arxiv.org/pdf/math/0307245',
  'kleiner_lott_notes': 'https://arxiv.org/pdf/math/0605667',
  'milnor_clay_problem': 'https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf',
- 'morgan_tian_poincare': 'https://arxiv.org/pdf/math/0512105',  # placeholder replaced below
  'hatcher_3manifolds': 'https://pi.math.cornell.edu/~hatcher/3M/3M.pdf',
- 'milnor_towards_poincare': 'https://www.math.stonybrook.edu/~jack/PREPRINTS/poincare.pdf',
 }
 HTML = {
  'wikipedia_poincare': 'https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture',
