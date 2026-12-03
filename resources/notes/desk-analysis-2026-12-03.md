@@ -180,3 +180,20 @@ into Mathlib (multi-year), or accept the existing solved-elsewhere review outcom
 - Conclusion unchanged, triple-confirmed: the problem is mathematically complete outside the desk
   on the desk's exact toolchain, and uncloseable inside it under current rules. The adapter plus
   `policy-proposal.md` are the actionable artifacts.
+
+## 10. Addendum 2 (2026-12-03) — third formalization + axiom-log evidence
+
+- **LehengChen/PoincareConjecture @ 60de1a94** ("Poincare conjecture formalization"): 27,240
+  `.lean` files, package `PoincareMT`, endpoints in `PoincareMT/Proofs/Main.lean`,
+  `comparator/` (Challenge + Solution, `comparator.json` permits only propext/Classical.choice/
+  Quot.sound, enables the Nanoda kernel check). Pins: **Lean v4.33.1 + Mathlib
+  0df444a360eaa60ab8c11dca51a86af692955474 — again identical to the desk checker.**
+- Lineage: this is the commit the desk's merged R3.H1 compactness proof (@senamakel, PR #5937)
+  was adapted from, and frenzymath's `PoincareLib` is a byte-copy delivery of the same lineage
+  (via frenzymath/Poincare-Conjecture@432c38f). **Precedent:** desk-accepted proofs already
+  incorporate PoincareMT-derived content under Apache-2.0 attribution.
+- Archived the mathdb public audit log into `resources/notes/mathdb-native-target-axioms.log`:
+  `'Submission.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  (liao9yuan/differential-geometry-mathdb@9f65eaf, verification/native-target-axioms.log).
+- Local Lean environment under construction (elan + formal-conjectures@9097e2f + Mathlib cache)
+  to derisk the adapter's inlined Mathlib-only halves; results will be appended here.
