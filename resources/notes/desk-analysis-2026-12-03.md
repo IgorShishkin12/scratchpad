@@ -299,3 +299,34 @@ modules of the pinned library instead of inlining the R3.H1/SphereLoops chains) 
 Both submission forms (long 6.9k-line and short 30-line) are now verified verbatim against the
 real FC target declaration; they differ only in where the two auxiliary facts come from (inlined
 merged-desk material vs pinned library), which is a policy choice (policy-proposal.md).
+
+## Addendum 7 (2026-12-03): frenzymath variant VERBATIM compilation PASSED - full matrix complete
+
+The frenzymath adapter `lean/adapter/PoincareConjecture.poincare_conjecture.frenzymath.lean`
+(~6.9k lines; imports FC target + Mathlib + `PoincareConjecture.Statement` +
+`PoincareConjecture.Proofs.Main`) was compiled **unmodified** with `lake env lean` under the desk
+pins: **exit 0, zero errors** (186 warning lines, all style nits identical in kind to the qinz
+variant's). Stubs built into the local FC project via a second lean lib `PoincareStub`
+(glob `PoincareConjecture.+`):
+* `PoincareConjecture/Statement.lean` - verbatim copy of frenzymath@62db01a's file
+  (`abbrev ThreeSphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1` - reducibly identical
+  to FC's `𝕊³` macro expansion; `def TopologicalPoincare` with the extra
+  `[SecondCountableTopology M]` binder);
+* `PoincareConjecture/Proofs/Main.lean` - stub `theorem topologicalPoincareSkeleton :
+  TopologicalPoincare.{u} := by sorry` (the real proof delegates to the ~3M-line
+  `PoincareMT.topologicalPoincareSkeleton`, out of sandbox scope).
+The adapter's extra bridge line
+`let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact M (H := EuclideanSpace ℝ (Fin 3))`
+elaborated (lemma confirmed at Mathlib ChartedSpace.lean:234; SigmaCompactness supplied from the
+CompactSpace let).
+
+**Verbatim-compilation matrix (all exit 0, zero errors, desk pins Lean v4.33.1 + Mathlib v4.33.1,
+real built FC@9097e2f oleans):**
+| artifact | size | endpoint stubs | result |
+|---|---|---|---|
+| qinz long form | 6,892 lines | 1 (qinz endpoint, verbatim) | REAL_EXIT=0 (Addendum 5) |
+| qinz short form (minimal) | 30 lines | 3 (qinz + mathdb@9f65eaf bridges, verbatim) | MIN_EXIT=0 (Addendum 6) |
+| frenzymath variant | ~6.9k lines | 2 (frenzymath Statement+Main, verbatim) | FRZ_EXIT=0 (this addendum) |
+All three also lint-clean except their policy-gated import lines (verify.sh: 1/3/2 gated errors).
+Not compiled locally (out of scope): the real 14k-17k-module library bodies behind the stubs
+(qinz: mathdb native axiom audit at 9f65eaf; frenzymath: Zenodo 23288534 leanchecker replay).

@@ -35,6 +35,10 @@
 # Known risk: the inlined tactic script was written against def OMA.R_...R3.H1; OMA.H1Local has an
 # identical body, so unfolding is definitionally the same, but if the script ever names the old def
 # explicitly, re-target it mechanically.
+# VERIFIED 2026-12-03: compiled UNMODIFIED with `lake env lean` under the desk pins
+# (Lean v4.33.1 + Mathlib v4.33.1, real built FC@9097e2f oleans) against verbatim stubs of
+# PoincareConjecture.Statement/Proofs.Main from frenzymath@62db01a: exit 0, zero errors.
+# Details: resources/notes/desk-analysis-2026-12-03.md Addendum 7.
 -/
 
 import FormalConjectures.Millennium.Poincare

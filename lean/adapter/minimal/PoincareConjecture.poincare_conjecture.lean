@@ -13,6 +13,10 @@
 # (Apache-2.0), i.e. qinz1yang/differential-geometry v0.1.3 plus the v0.1.4 homotopy-sphere
 # compactness bridge.  Toolchain v4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 are
 # the same in that revision and in the desk pin formal-conjectures@9097e2f9.
+# VERIFIED 2026-12-03: compiled UNMODIFIED with `lake env lean` under the desk pins
+# (Lean v4.33.1 + Mathlib v4.33.1, real built FC@9097e2f oleans) against verbatim stubs of
+# all three pinned-library endpoints (qinz v0.1.3 endpoint + mathdb@9f65eaf HomotopySphere-
+# Compactness and SphereSimplyConnected theorems): exit 0, zero errors. Addendum 6.
 -/
 import FormalConjectures.Millennium.Poincare
 import DifferentialGeometry.Topology.ThreeManifold.Poincare
