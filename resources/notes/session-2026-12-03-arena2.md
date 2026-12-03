@@ -45,3 +45,18 @@ while the desk reports `not_found_or_solved`.
   reopens, take the lease and submit the turnkey adapter only if lint policy
   changes, otherwise continue step work.
 - Keep the adapter (`lean/adapter/`) lint-verified; relay `policy-proposal.md`.
+
+## Endpoint re-verification (this session)
+
+- qinz1yang/differential-geometry @ 7a48598d (v0.1.3),
+  `DifferentialGeometry/Topology/ThreeManifold/Poincare.lean`:
+  `theorem poincare_conjecture (M : Type u) [TopologicalSpace M]
+  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M] [CompactSpace M]
+  [SimplyConnectedSpace M] : Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)`
+  — exactly desk step R3.H2 (universe-polymorphic). Proof: Moise
+  `exists_isManifold_three` + `smoothPoincareConjecture_holds` + `f.toHomeomorph`.
+- liao9yuan/differential-geometry-mathdb @ 9f65eaf,
+  `verification/native-target-axioms.log`:
+  `'Submission.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`.
+- `lean/adapter/verify.sh` (both qinz and frenzymath adapters + variant adapters)
+  reports only the policy-gated imports; every other lint rule passes.
