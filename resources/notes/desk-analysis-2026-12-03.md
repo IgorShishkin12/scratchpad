@@ -146,3 +146,37 @@ into Mathlib (multi-year), or accept the existing solved-elsewhere review outcom
 - Desk-side: `oma/reductions/PoincareConjecture.poincare_conjecture.R{1,2,3}.lean`,
   `oma/proofs/PoincareConjecture.poincare_conjecture.R3.H1.lean`, R1.H4.R1.H1.lean (local clones,
   Apache-2.0; referenced by path above).
+## 9. Addendum (2026-12-03, second pass — same-day verifications)
+
+- **Mathlib at the desk pin registers the target.** `Mathlib/Geometry/Manifold/PoincareConjecture.lean`
+  (Junyan Xu, in Mathlib 0df444a = the desk checker's Mathlib) marks as `proof_wanted`:
+  - `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` (generalized conjecture, ≅ FC `ConjectureFor`),
+  - `SimplyConnectedSpace.nonempty_homeomorph_sphere_three` — **type-for-type identical to desk step R3.H2**,
+  - `SimplyConnectedSpace.nonempty_sdiffeomorph_sphere_three` (smooth version, ≅ R1.H4 family),
+  - plus exotic S^7 and exotic R^4 statements.
+  `proof_wanted` declarations are sorry-backed: depending on them trips the desk axiom audit,
+  exactly like FC's own sorries. They are the *targets*, not shortcuts.
+- **No upstream rescue.** formal-conjectures PR #8445 "docs: cite the verified Lean proof of the
+  Poincaré conjecture" (NicholasWierenga) is **closed, unmerged**; master still has
+  `theorem poincare_conjecture : ConjectureFor 3 := by sorry`. The PR body documents the public
+  axiom audit: liao9yuan/differential-geometry-mathdb@9f65eaf,
+  `verification/native-target-axioms.log` (propext, Classical.choice, Quot.sound for the frozen
+  target), and states `ConjectureFor 3` was checked by `rfl` on Lean 4.33.1.
+- **qinz v0.1.3 static audit (local clone).** Endpoint chain files are sorry-free and small:
+  `Topology/ThreeManifold/Poincare.lean` (23 lines, `poincare_conjecture`),
+  `Topology/PiecewiseLinear/Moise352Producer.lean` (41 lines, `exists_isManifold_three`),
+  `Geometry/Flow/RicciFlow/Surgery/Skeleton/PoincareEndgame.lean` (114 lines,
+  `smoothPoincareConjecture_holds` at line 103, importing the surgery-topology
+  continuation/noncollapsing/canonical-neighborhood chain). The analytic weight sits in the
+  ~17.5k-file tree behind those imports, as expected for Hamilton–Perelman.
+- **frenzymath@62db01a static audit (local clone).** Endpoints `PoincareMT.smoothPoincareSkeleton`
+  and `PoincareMT.topologicalPoincareSkeleton` in `PoincareLib/Topology/Manifold/Poincare.lean`;
+  smooth branch = `m75SmoothPoincare m90SmoothEndpointInputs` (`.../Poincare/Smooth.lean`,
+  0 occurrences of sorry). Consistent with creelie's whole-tree scan and the Zenodo 23288534
+  `leanchecker --fresh` replay.
+- **Adapter re-linted after fixes:** the desk's own `tools/lint.py` now reports exactly one error
+  for `lean/adapter/PoincareConjecture.poincare_conjecture.lean`: the policy-gated import line.
+  All syntax/mention/uniqueness/size checks pass.
+- Conclusion unchanged, triple-confirmed: the problem is mathematically complete outside the desk
+  on the desk's exact toolchain, and uncloseable inside it under current rules. The adapter plus
+  `policy-proposal.md` are the actionable artifacts.
