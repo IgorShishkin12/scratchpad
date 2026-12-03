@@ -1,0 +1,64 @@
+# Verification of the turnkey adapters (2026-12-03, second arena session)
+
+The two submission files in `lean/adapter/` are the proof of
+`PoincareConjecture.poincare_conjecture` that becomes valid the moment the checker admits the
+pinned external library (see `policy-proposal.md`). This note records what has been checked
+mechanically and what has not.
+
+## Checked
+
+1. **Lint.** `lean/adapter/verify.sh` runs the desk's own `tools/lint.py` on both files: the only
+   errors are the policy-gated import lines (1 for the qinz variant, 2 for the frenzymath variant).
+   Both files are about 316 KiB, under the 512 KiB cap.
+
+2. **Provenance of the inlined material (static, exact).**
+   * The `SphereLoops` section (9 declarations) and the R3.H1 material (303 declarations) are
+     copied from merged desk files.
+   * The R3.H1 region of the adapter has the same 303 declaration names in the same order as
+     `proofs/PoincareConjecture.poincare_conjecture.R3.H1.lean`; the only difference is the last
+     one, `OMA.solution` → `OMA.compactnessBridge`. The 271 lines of its proof body are
+     byte-identical, and so are all `open`, `namespace` and `end` lines.
+   * No declaration name occurs in both regions, so the concatenation cannot clash.
+   * The only mentions of the reduction namespace or the upstream API in the whole file are the
+     first import line and `type_of% @PoincareConjecture.poincare_conjecture` in the final theorem;
+     the proof body never names the old hypothesis `H1`, so retargeting it to `OMA.H1Local`
+     (identical body) cannot break elaboration.
+
+3. **Final step, elaborated by Lean against mock endpoints** (`lean/adapter/tests/`, compiled in
+   this sandbox with `lake env lean`, no errors):
+   * `VariantAEndpoint.lean` — `exact DifferentialGeometry.Topology.poincare_conjecture M` with the
+     endpoint's exact signature;
+   * `VariantBEndpoint.lean` and `SecondCountabilityBridge.lean` — the frenzymath endpoint with its
+     extra `SecondCountableTopology M` hypothesis, discharged by
+     `ChartedSpace.secondCountable_of_sigmaCompact M`.
+
+4. **Endpoint signatures.** `DifferentialGeometry.Topology.poincare_conjecture` is quoted verbatim
+   from `DifferentialGeometry/Topology/ThreeManifold/Poincare.lean` (qinz v0.1.3) in
+   `resources/formalization/dg_Poincare.lean`; the mock in `VariantAEndpoint.lean` is that
+   signature. The MathDB adapter `Submission.lean` proves `ConjectureFor 3` from it with axioms
+   `propext`, `Classical.choice`, `Quot.sound`.
+
+## Not checked: the whole file in one compilation
+
+`lean/adapter/tests/AdapterWithStubEndpoint.lean` (and `…Frenzymath.lean`) is the complete adapter
+with the external import replaced by a `sorry`-ed stand-in of the exact endpoint signature and a
+verbatim copy of the upstream `ConjectureFor`; compiling it checks everything except the external
+theorem itself. On this 2 GB sandbox the attempt thrashes: with `import Mathlib` the elaborator's
+working set is the whole Mathlib `.olean` set (about 6 GB), the page cache holds about 1.1 GB, and
+the process re-reads 6.2 GB every 25 s at 14 % CPU. A small-import compile of the three test files
+takes about 3 min 15 s each, almost all of it loading imports.
+
+To run the whole-file check on a machine with at least 8 GB of memory:
+
+```bash
+cd <open-math-agents>/.oma/formal-conjectures
+lake env lean <scratchpad>/lean/adapter/tests/AdapterWithStubEndpoint.lean
+# expected: only the warning for the single `sorry` in the stand-in endpoint
+```
+
+## Remaining risk
+
+Only the external endpoint itself: that the library builds in the checker's project and that its
+statement is what the paper and the MathDB adapter say. Both are documented (arXiv:2609.33842 §3;
+`resources/formalization/native-target-axioms.log`), and for the frenzymath development there is an
+independent `leanchecker --fresh` replay (Zenodo 23288534).
