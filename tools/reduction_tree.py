@@ -21,7 +21,8 @@ rows = []
 def walk(node, depth):
     kids = children(node)
     if not kids:
-        rows.append(dict(step=node, depth=depth, status=status(node), statement=""))
+        if not rows or rows[-1]["step"] != node:
+            rows.append(dict(step=node, depth=depth, status=status(node), statement=""))
         return
     for r in sorted(kids, key=lambda x: int(x.split(".R")[-1])):
         for k, h in red[r].items():
