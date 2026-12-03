@@ -330,3 +330,35 @@ real built FC@9097e2f oleans):**
 All three also lint-clean except their policy-gated import lines (verify.sh: 1/3/2 gated errors).
 Not compiled locally (out of scope): the real 14k-17k-module library bodies behind the stubs
 (qinz: mathdb native axiom audit at 9f65eaf; frenzymath: Zenodo 23288534 leanchecker replay).
+
+## Addendum 8 (2026-12-03): local `#print axioms` audit of the full adapter PASSED
+
+Method: the five stub modules (DGStub: qinz endpoint + mathdb@9f65eaf compactness/simply-
+connected bridges; PoincareStub: frenzymath Statement + Main) were rewritten as `axiom`
+declarations with the same verbatim signatures, and the test file was an unmodified copy of the
+6,892-line qinz long-form adapter plus `#print axioms OMA.solution`. Compiled with
+`lake env lean` under the desk pins: **exit 0, zero errors** (49 style warnings).
+
+Result:
+
+```
+'OMA.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DifferentialGeometry.Topology.poincare_conjecture]
+```
+
+Interpretation:
+* Everything inlined from Mathlib and the merged desk material (the 303-declaration
+  R3.H1 compactness region, the SphereLoops section, the final wiring with its let-bound
+  instances) contributes **only the three standard axioms** the desk accepts.
+* The single non-standard dependency is the endpoint stand-in itself - i.e. the policy-gated
+  external library. The real qinz endpoint is natively audited at mathdb@9f65eaf
+  (`verification/native-target-axioms.log`, archived at `resources/formalization/`): also only
+  propext/Classical.choice/Quot.sound. The frenzymath development has an independent
+  `leanchecker --fresh` replay (Zenodo 23288534).
+* Hence once the allow-list policy is adopted, the desk CI's axiom audit sees exactly the
+  accepted set for the inlined part and a separately audited library for the gated import.
+* Sandbox note: the first stub-rebuild attempt failed (`unknown universe level u` - the rewritten
+  endpoint stub omitted `universe u` under `autoImplicit=false`); fixed, all stubs build (2,670
+  jobs, exit 0).
