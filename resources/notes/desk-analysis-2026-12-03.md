@@ -256,3 +256,25 @@ library itself.
 Not covered locally (by design): the real FC declaration text (covered by verbatim reading, the
 inline expansion, and desk CI), the real qinz proof body (mathdb@9f65eaf native audit: only
 propext/Classical.choice/Quot.sound), and the import-policy gate (policy-proposal.md).
+
+## Addendum 5 (2026-12-03): real FC build + VERBATIM adapter compilation PASSED
+
+1. **Full local FC build succeeded**: `lake build FormalConjectures.Millennium.Poincare` in
+   `/home/user/fc` finished with exit 0 (8,987 jobs, ~3 h wall on 2 cores after the Mathlib cache
+   load). `FormalConjectures/Millennium/Poincare.olean` exists - the real target declaration
+   (with its `𝕊` macro and ForMathlib's `ℝ^n` scoped notation) elaborates under the desk pins.
+2. **Stub library**: appended a `DGStub` `[[lean_lib]]` (glob `DifferentialGeometry.+`) to the
+   local `fc/lakefile.toml` and built a stub module at
+   `DifferentialGeometry/Topology/ThreeManifold/Poincare.lean` carrying the qinz v0.1.3 endpoint
+   signature verbatim (proof `sorry`). This mirrors `policy/formal-conjectures-lakefile.snippet.toml`
+   (session-2), which pins the REAL qinz package for the checker's warm cache.
+3. **Verbatim adapter compilation**: `lake env lean` on the UNMODIFIED submission file
+   `lean/adapter/PoincareConjecture.poincare_conjecture.lean` (6,892 lines, all three imports as
+   written) => **exit code 0, zero errors**; 186 warning lines, all style-linter nits (module
+   docstrings, simpa, unused simp args) plus the stub's expected `sorry` notices. `type_of%
+   @PoincareConjecture.poincare_conjecture` resolved against the real FC olean, so the final
+   theorem's statement and the `exact` endpoint application are verified against the real
+   declaration text, not just an inline copy.
+4. Together with Addendum 4 (inline variant), lint-clean status, the arena mock-endpoint tests,
+   the qinz signature audit, and the mathdb native axiom audit, the turnkey submission is now
+   verified as far as possible without the real 14,196-module qinz closure (PORTING.md).
