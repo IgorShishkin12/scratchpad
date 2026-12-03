@@ -1,0 +1,18766 @@
+
+
+[math/0211159] The entropy formula for the Ricci flow and its geometric applications
+
+The entropy formula for the Ricci flow 
+
+and its geometric
+applications 
+
+Grisha Perelman
+*
+*
+thanks: 
+St.Petersburg branch
+of Steklov Mathematical Institute, Fontanka 27, St.Petersburg
+191011, Russia. Email: perelman@pdmi.ras.ru or
+perelman@math.sunysb.edu ; I was partially supported by personal
+savings accumulated during my visits to the Courant Institute in
+the Fall of 1992, to the SUNY at Stony Brook in the Spring of
+1993, and to the UC at Berkeley as a Miller Fellow in 1993-95. I’d
+like to thank everyone who worked to make those opportunities
+available to me.
+
+Introduction
+
+3
+.
+
+The Ricci flow equation, introduced
+by Richard Hamilton [H 1], is the evolution equation
+
+d
+𝑑
+t
+​
+g
+i
+​
+j
+​
+(
+t
+)
+=
+−
+2
+​
+R
+i
+​
+j
+\frac{d}{dt}g_{ij}(t)=-2R_{ij}
+ for a riemannian metric
+
+g
+i
+​
+j
+​
+(
+t
+)
+.
+g_{ij}(t).
+ In his seminal paper, Hamilton proved that this
+equation has a unique solution for a short time for an arbitrary
+(smooth) metric on a closed manifold. The evolution equation for
+the metric tensor implies the evolution equation for the curvature
+tensor of the form 
+R
+​
+m
+t
+=
+△
+​
+R
+​
+m
++
+Q
+,
+Rm_{t}=\triangle Rm+Q,
+ where 
+Q
+Q
+ is a certain
+quadratic expression of the curvatures. In particular, the scalar
+curvature 
+R
+R
+ satisfies 
+R
+t
+=
+△
+​
+R
++
+2
+​
+|
+Ric
+|
+2
+,
+R_{t}=\triangle R+2|\mbox{Ric}|^{2},
+ so by
+the maximum principle its minimum is non-decreasing along the
+flow. By developing a maximum principle for tensors, Hamilton [H
+1,H 2] proved that Ricci flow preserves the positivity of the
+Ricci tensor in dimension three and of the curvature operator in
+all dimensions; moreover, the eigenvalues of the Ricci tensor in
+dimension three and of the curvature operator in dimension four
+are getting pinched pointwisely as the curvature is getting large.
+This observation allowed him to prove the convergence results: the
+evolving metrics (on a closed manifold) of positive Ricci
+curvature in dimension three, or positive curvature operator in
+dimension four converge, modulo scaling, to metrics of constant
+positive curvature.
+
+Without assumptions on curvature the long
+time behavior of the metric evolving by Ricci flow may be more
+complicated. In particular, as 
+t
+t
+ approaches some finite time
+
+T
+,
+T,
+ the curvatures may become arbitrarily large in some region
+while staying bounded in its complement. In such a case, it is
+useful to look at the blow up of the solution for 
+t
+t
+ close to 
+T
+T
+
+at a point where curvature is large (the time is scaled with the
+same factor as the metric tensor). Hamilton [H 9] proved a
+convergence theorem , which implies that a subsequence of such
+scalings smoothly converges (modulo diffeomorphisms) to a complete
+solution to the Ricci flow whenever the curvatures of the scaled
+metrics are uniformly bounded (on some time interval), and their
+injectivity radii at the origin are bounded away from zero;
+moreover, if the size of the scaled time interval goes to
+infinity, then the limit solution is ancient, that is defined on a
+time interval of the form 
+(
+−
+∞
+,
+T
+)
+.
+(-\infty,T).
+ In general it may be
+hard to analyze an arbitrary ancient solution. However, Ivey [I]
+and Hamilton [H 4] proved that in dimension three, at the points
+where scalar curvature is large, the negative part of the
+curvature tensor is small compared to the scalar curvature, and
+therefore the blow-up limits have necessarily nonnegative
+sectional curvature. On the other hand, Hamilton [H 3] discovered
+a remarkable property of solutions with nonnegative curvature
+operator in arbitrary dimension, called a differential Harnack
+inequality, which allows, in particular, to compare the curvatures
+of the solution at different points and different times. These
+results lead Hamilton to certain conjectures on the structure of
+the blow-up limits in dimension three, see [H 4,
+§
+​
+26
+\S 26
+]; the
+present work confirms them.
+
+The most natural way of forming a singularity in finite time
+is by pinching an (almost) round cylindrical neck. In this case it
+is natural to make a surgery by cutting open the neck and gluing
+small caps to each of the boundaries, and then to continue running
+the Ricci flow. The exact procedure was described by Hamilton [H
+5] in the case of four-manifolds, satisfying certain curvature
+assumptions. He also expressed the hope that a similar procedure
+would work in the three dimensional case, without any a priory
+assumptions, and that after finite number of surgeries, the Ricci
+flow would exist for all time 
+t
+→
+∞
+,
+t\to\infty,
+ and be nonsingular, in
+the sense that the normalized curvatures
+
+R
+​
+m
+~
+​
+(
+x
+,
+t
+)
+=
+t
+​
+R
+​
+m
+​
+(
+x
+,
+t
+)
+\tilde{Rm}(x,t)=tRm(x,t)
+ would stay bounded. The topology of
+such nonsingular solutions was described by Hamilton [H 6] to the
+extent sufficient to make sure that no counterexample to the
+Thurston geometrization conjecture can occur among them. Thus, the
+implementation of Hamilton program would imply the geometrization
+conjecture for closed three-manifolds.
+
+In this paper we carry
+out some details of Hamilton program. The more technically
+complicated arguments, related to the surgery, will be discussed
+elsewhere. We have not been able to confirm Hamilton’s hope that
+the solution that exists for all time 
+t
+→
+∞
+t\to\infty
+ necessarily has
+bounded normalized curvature; still we are able to show that the
+region where this does not hold is locally collapsed with
+curvature bounded below; by our earlier (partly unpublished) work
+this is enough for topological conclusions.
+
+Our present work has also some applications to the
+Hamilton-Tian conjecture concerning 
+Kähler-Ricci
+ flow
+on 
+Kähler
+ manifolds with positive first Chern class;
+these will be discussed in a separate paper.
+
+6
+.
+
+The Ricci flow has also been discussed in quantum field
+theory, as an approximation to the renormalization group (RG) flow
+for the two-dimensional nonlinear 
+σ
+\sigma
+-model, see [Gaw,
+§
+​
+3
+\S 3
+]
+and references therein. While my background in quantum physics is
+insufficient to discuss this on a technical level, I would like to
+speculate on the Wilsonian picture of the RG flow.
+
+In this
+picture, 
+t
+t
+ corresponds to the scale parameter; the larger is
+
+t
+,
+t,
+ the larger is the distance scale and the smaller is the
+energy scale; to compute something on a lower energy scale one has
+to average the contributions of the degrees of freedom,
+corresponding to the higher energy scale. In other words,
+decreasing of 
+t
+t
+ should correspond to looking at our Space
+through a microscope with higher resolution, where Space is now
+described not by some (riemannian or any other) metric, but by an
+hierarchy of riemannian metrics, connected by the Ricci flow
+equation. Note that we have a paradox here: the regions that
+appear to be far from each other at larger distance scale may
+become close at smaller distance scale; moreover, if we allow
+Ricci flow through singularities, the regions that are in
+different connected components at larger distance scale may become
+neighboring when viewed through microscope.
+
+Anyway, this connection between the Ricci flow and the RG
+flow suggests that Ricci flow must be gradient-like; the present
+work confirms this expectation.
+
+9
+.
+
+The paper is organized as follows. In 
+§
+​
+1
+\S 1
+ we explain why Ricci
+flow can be regarded as a gradient flow. In 
+§
+​
+2
+,
+3
+\S 2,3
+ we prove that
+Ricci flow, considered as a dynamical system on the space of
+riemannian metrics modulo diffeomorphisms and scaling, has no
+nontrivial periodic orbits. The easy (and known) case of metrics
+with negative minimum of scalar curvature is treated in 
+§
+​
+2
+;
+\S 2;
+
+the other case is dealt with in 
+§
+​
+3
+,
+\S 3,
+ using our main
+monotonicity formula (3.4) and the Gaussian logarithmic Sobolev
+inequality, due to L.Gross. In 
+§
+​
+4
+\S 4
+ we apply our monotonicity
+formula to prove that for a smooth solution on a finite time
+interval, the injectivity radius at each point is controlled by
+the curvatures at nearby points. This result removes the major
+stumbling block in Hamilton’s approach to geometrization. In 
+§
+​
+5
+\S 5
+ we give an interpretation of our monotonicity formula in terms
+of the entropy for certain canonical ensemble. In 
+§
+​
+6
+\S 6
+ we try to
+interpret the formal expressions , arising in the study of the
+Ricci flow, as the natural geometric quantities for a certain
+Riemannian manifold of potentially infinite dimension. The
+Bishop-Gromov relative volume comparison theorem for this
+particular manifold can in turn be interpreted as another
+monotonicity formula for the Ricci flow. This formula is
+rigorously proved in 
+§
+​
+7
+;
+\S 7;
+ it may be more useful than the first
+one in local considerations. In 
+§
+​
+8
+\S 8
+ it is applied to obtain the
+injectivity radius control under somewhat different assumptions
+than in 
+§
+​
+4
+.
+\S 4.
+ In 
+§
+​
+9
+\S 9
+ we consider one more way to localize the
+original monotonicity formula, this time using the differential
+Harnack inequality for the solutions of the conjugate heat
+equation, in the spirit of Li-Yau and Hamilton. The technique of
+
+§
+​
+9
+\S 9
+ and the logarithmic Sobolev inequality are then used in 
+§
+​
+10
+\S 10
+ to show that Ricci flow can not quickly turn an almost
+euclidean region into a very curved one, no matter what happens
+far away. The results of sections 1 through 10 require no
+dimensional or curvature restrictions, and are not immediately
+related to Hamilton program for geometrization of three manifolds.
+
+The work on details of this program starts in 
+§
+​
+11
+,
+\S 11,
+ where
+we describe the ancient solutions with nonnegative curvature that
+may occur as blow-up limits of finite time singularities ( they
+must satisfy a certain noncollapsing assumption, which, in the
+interpretation of 
+§
+​
+5
+,
+\S 5,
+ corresponds to having bounded entropy).
+Then in 
+§
+​
+12
+\S 12
+ we describe the regions of high curvature under
+the assumption of almost nonnegative curvature, which is
+guaranteed to hold by the Hamilton and Ivey result, mentioned
+above. We also prove, under the same assumption, some results on
+the control of the curvatures forward and backward in time in
+terms of the curvature and volume at a given time in a given ball.
+Finally, in 
+§
+​
+13
+\S 13
+ we give a brief sketch of the proof of
+geometrization conjecture.
+
+The subsections marked by * contain historical remarks and
+references. See also [Cao-C] for a relatively recent survey on the
+Ricci flow.
+
+1 
+Ricci flow as a gradient flow
+
+1.1
+.
+
+Consider the functional 
+ℱ
+=
+∫
+M
+(
+R
++
+|
+∇
+f
+|
+2
+)
+​
+e
+−
+f
+​
+𝑑
+V
+\mathcal{F}=\int_{M}{(R+|\nabla f|^{2})e^{-f}dV}
+ for a riemannian metric 
+g
+i
+​
+j
+g_{ij}
+ and a function
+
+f
+f
+ on a closed manifold 
+M
+M
+. Its first variation can be expressed
+as follows:
+
+δ
+ℱ
+(
+v
+i
+​
+j
+,
+h
+)
+=
+∫
+M
+e
+−
+f
+[
+−
+△
+v
++
+∇
+i
+∇
+j
+v
+i
+​
+j
+−
+R
+i
+​
+j
+v
+i
+​
+j
+\delta\mathcal{F}(v_{ij},h)=\int_{M}e^{-f}[-\triangle v+\nabla_{i}\nabla_{j}v_{ij}-R_{ij}v_{ij}
+
+−
+v
+i
+​
+j
+∇
+i
+f
+∇
+j
+f
++
+2
+<
+∇
+f
+,
+∇
+h
+>
++
+(
+R
++
+|
+∇
+f
+|
+2
+)
+(
+v
+/
+2
+−
+h
+)
+]
+-v_{ij}\nabla_{i}f\nabla_{j}f+2<\nabla f,\nabla h>+(R+|\nabla f|^{2})(v/2-h)]
+
+=
+∫
+M
+e
+−
+f
+​
+[
+−
+v
+i
+​
+j
+​
+(
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+)
++
+(
+v
+/
+2
+−
+h
+)
+​
+(
+2
+​
+△
+​
+f
+−
+|
+∇
+f
+|
+2
++
+R
+)
+]
+,
+=\int_{M}{e^{-f}[-v_{ij}(R_{ij}+\nabla_{i}\nabla_{j}f)+(v/2-h)(2\triangle f-|\nabla f|^{2}+R)]},
+
+where 
+δ
+​
+g
+i
+​
+j
+=
+v
+i
+​
+j
+\delta g_{ij}=v_{ij}
+, 
+δ
+​
+f
+=
+h
+\delta f=h
+, 
+v
+=
+g
+i
+​
+j
+​
+v
+i
+​
+j
+v=g^{ij}v_{ij}
+. Notice that
+
+v
+/
+2
+−
+h
+v/2-h
+ vanishes identically iff the measure 
+𝑑
+m
+=
+e
+−
+f
+​
+𝑑
+V
+dm=e^{-f}dV
+ is kept
+fixed. Therefore, the symmetric tensor 
+−
+(
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+)
+-(R_{ij}+\nabla_{i}\nabla_{j}f)
+ is the 
+L
+2
+L^{2}
+ gradient of the functional 
+ℱ
+m
+=
+∫
+M
+(
+R
++
+|
+∇
+f
+|
+2
+)
+​
+𝑑
+m
+\mathcal{F}^{m}=\int_{M}{(R+|\nabla f|^{2})dm}
+, where now 
+f
+f
+ denotes 
+log
+⁡
+(
+𝑑
+V
+/
+𝑑
+m
+)
+\log(dV/dm)
+.
+Thus given a measure 
+m
+m
+ , we may consider the gradient flow
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+(
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+)
+(g_{ij})_{t}=-2(R_{ij}+\nabla_{i}\nabla_{j}f)
+ for 
+ℱ
+m
+\mathcal{F}^{m}
+. For
+general 
+m
+m
+ this flow may not exist even for short time; however,
+when it exists, it is just the Ricci flow, modified by a
+diffeomorphism. The remarkable fact here is that different choices
+of 
+m
+m
+ lead to the same flow, up to a diffeomorphism; that is, the
+choice of 
+m
+m
+ is analogous to the choice of gauge.
+
+1.2 Proposition
+.
+
+Suppose that the gradient flow for 
+ℱ
+m
+\mathcal{F}^{m}
+ exists for
+
+t
+∈
+[
+0
+,
+T
+]
+.
+t\in[0,T].
+ Then at 
+t
+=
+0
+t=0
+ we have 
+ℱ
+m
+≤
+n
+2
+​
+T
+​
+∫
+M
+𝑑
+m
+.
+\mathcal{F}^{m}\leq\frac{n}{2T}\int_{M}{dm}.
+
+Proof.
+ We may assume
+
+∫
+M
+𝑑
+m
+=
+1
+.
+\int_{M}{dm}=1.
+ The evolution equations for the gradient flow of
+
+ℱ
+m
+\mathcal{F}^{m}
+ are
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+(
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+)
+,
+f
+t
+=
+−
+R
+−
+△
+​
+f
+,
+(g_{ij})_{t}=-2(R_{ij}+\nabla_{i}\nabla_{j}f),\ \ f_{t}=-R-\triangle f,
+
+(1.1)
+
+and 
+ℱ
+m
+\mathcal{F}^{m}
+ satisfies
+
+ℱ
+t
+m
+=
+2
+​
+∫
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+|
+2
+​
+𝑑
+m
+\mathcal{F}^{m}_{t}=2\int{|R_{ij}+\nabla_{i}\nabla_{j}f|^{2}dm}
+
+(1.2)
+
+Modifying by an appropriate diffeomorphism, we get evolution
+equations
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+,
+f
+t
+=
+−
+△
+​
+f
++
+|
+∇
+f
+|
+2
+−
+R
+,
+(g_{ij})_{t}=-2R_{ij},f_{t}=-\triangle f+|\nabla f|^{2}-R,
+
+(1.3)
+
+and retain (1.2) in the form
+
+ℱ
+t
+=
+2
+​
+∫
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+|
+2
+​
+e
+−
+f
+​
+𝑑
+V
+\mathcal{F}_{t}=2\int{|R_{ij}+\nabla_{i}\nabla_{j}f|^{2}e^{-f}dV}
+
+(1.4)
+
+Now we compute
+
+ℱ
+t
+≥
+2
+n
+​
+∫
+(
+R
++
+△
+​
+f
+)
+2
+​
+e
+−
+f
+​
+𝑑
+V
+≥
+2
+n
+​
+(
+∫
+(
+R
++
+△
+​
+f
+)
+​
+e
+−
+f
+​
+𝑑
+V
+)
+2
+=
+2
+n
+​
+ℱ
+2
+,
+\mathcal{F}_{t}\geq\frac{2}{n}\int{(R+\triangle f)^{2}e^{-f}dV}\geq\frac{2}{n}(\int{(R+\triangle f)e^{-f}dV})^{2}=\frac{2}{n}\mathcal{F}^{2},
+
+and the proposition follows.
+
+1.3
+
+Remark.
+
+The functional 
+ℱ
+m
+\mathcal{F}^{m}
+ has a natural interpretation in terms of
+Bochner-Lichnerovicz formulas. The classical formulas of Bochner
+(for one-forms) and Lichnerovicz (for spinors) are 
+∇
+∗
+∇
+⁡
+u
+i
+=
+(
+d
+∗
+​
+d
++
+d
+​
+d
+∗
+)
+​
+u
+i
+−
+R
+i
+​
+j
+​
+u
+j
+\nabla^{*}\nabla u_{i}=(d^{*}d+dd^{*})u_{i}-R_{ij}u_{j}
+ and 
+∇
+∗
+∇
+⁡
+ψ
+=
+δ
+2
+​
+ψ
+−
+1
+/
+4
+​
+R
+​
+ψ
+.
+\nabla^{*}\nabla\psi=\delta^{2}\psi-1/4R\psi.
+ Here the operators 
+∇
+∗
+\nabla^{*}
+ ,
+
+d
+∗
+d^{*}
+ are defined using the riemannian volume form; this volume
+form is also implicitly used in the definition of the Dirac
+operator 
+δ
+\delta
+ via the requirement 
+δ
+∗
+=
+δ
+.
+\delta^{*}=\delta.
+ A
+routine computation shows that if we substitute 
+𝑑
+m
+=
+e
+−
+f
+​
+𝑑
+V
+dm=e^{-f}dV
+ for
+
+𝑑
+V
+dV
+ , we get modified Bochner-Lichnerovicz formulas
+
+∇
+∗
+m
+∇
+⁡
+u
+i
+=
+(
+d
+∗
+m
+​
+d
++
+d
+​
+d
+∗
+m
+)
+​
+u
+i
+−
+R
+i
+​
+j
+m
+​
+u
+j
+\nabla^{*m}\nabla u_{i}=(d^{*m}d+dd^{*m})u_{i}-R_{ij}^{m}u_{j}
+ and
+
+∇
+∗
+m
+∇
+⁡
+ψ
+=
+(
+δ
+m
+)
+2
+​
+ψ
+−
+1
+/
+4
+​
+R
+m
+​
+ψ
+,
+\nabla^{*m}\nabla\psi=(\delta^{m})^{2}\psi-1/4R^{m}\psi,
+ where
+
+δ
+m
+​
+ψ
+=
+δ
+​
+ψ
+−
+1
+/
+2
+​
+(
+∇
+f
+)
+⋅
+ψ
+\delta^{m}\psi=\delta\psi-1/2(\nabla f)\cdot\psi
+ ,
+
+R
+i
+​
+j
+m
+=
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+R_{ij}^{m}=R_{ij}+\nabla_{i}\nabla_{j}f
+ , 
+R
+m
+=
+2
+​
+△
+​
+f
+−
+|
+∇
+f
+|
+2
++
+R
+.
+R^{m}=2\triangle f-|\nabla f|^{2}+R.
+ Note that 
+g
+i
+​
+j
+​
+R
+i
+​
+j
+m
+=
+R
++
+△
+​
+f
+≠
+R
+m
+.
+g^{ij}R_{ij}^{m}=R+\triangle f\neq R^{m}.
+
+However, we do have the Bianchi identity
+
+∇
+i
+∗
+m
+R
+i
+​
+j
+m
+=
+∇
+i
+R
+i
+​
+j
+m
+−
+R
+i
+​
+j
+​
+∇
+i
+f
+=
+1
+/
+2
+​
+∇
+j
+R
+m
+.
+\nabla_{i}^{*m}R_{ij}^{m}=\nabla_{i}R_{ij}^{m}-R_{ij}\nabla_{i}f=1/2\nabla_{j}R^{m}.
+ Now
+
+ℱ
+m
+=
+∫
+M
+R
+m
+​
+𝑑
+m
+=
+∫
+M
+g
+i
+​
+j
+​
+R
+i
+​
+j
+m
+​
+𝑑
+m
+.
+\mathcal{F}^{m}=\int_{M}{{R^{m}}dm}=\int_{M}{g^{ij}R_{ij}^{m}dm}.
+
+1.4*
+
+The Ricci flow modified by a diffeomorphism was considered by
+DeTurck, who observed that by an appropriate choice of
+diffeomorphism one can turn the equation from weakly parabolic
+into strongly parabolic, thus considerably simplifying the proof
+of short time existence and uniqueness; a nice version of DeTurck
+trick can be found in [H 4,
+§
+​
+6
+\S 6
+].
+
+The functional 
+ℱ
+\mathcal{F}
+ and its first variation formula can be
+found in the literature on the string theory, where it describes
+the low energy effective action; the function 
+f
+f
+ is called
+dilaton field; see [D,
+§
+​
+6
+\S 6
+] for instance.
+
+The Ricci tensor 
+R
+i
+​
+j
+m
+R_{ij}^{m}
+ for a riemannian manifold with a
+smooth measure has been used by Bakry and Emery [B-Em]. See also
+a very recent paper [Lott].
+
+2 
+No breathers theorem I
+
+2.1
+.
+
+A metric 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+
+evolving by the Ricci flow is called a breather, if for some
+
+t
+1
+<
+t
+2
+t_{1}<t_{2}
+ and 
+α
+>
+0
+\alpha>0
+ the metrics 
+α
+​
+g
+i
+​
+j
+​
+(
+t
+1
+)
+\alpha g_{ij}(t_{1})
+ and
+
+g
+i
+​
+j
+​
+(
+t
+2
+)
+g_{ij}(t_{2})
+ differ only by a diffeomorphism; the cases 
+α
+=
+1
+,
+α
+<
+1
+,
+α
+>
+1
+\alpha=1,\alpha<1,\alpha>1
+ correspond to steady, shrinking and
+expanding breathers, respectively. Trivial breathers, for which
+the metrics 
+g
+i
+​
+j
+​
+(
+t
+1
+)
+g_{ij}(t_{1})
+ and 
+g
+i
+​
+j
+​
+(
+t
+2
+)
+g_{ij}(t_{2})
+ differ only by
+diffeomorphism and scaling for each pair of 
+t
+1
+t_{1}
+ and 
+t
+2
+t_{2}
+, are
+called Ricci solitons. (Thus, if one considers Ricci flow as a
+dynamical system on the space of riemannian metrics modulo
+diffeomorphism and scaling, then breathers and solitons correspond
+to periodic orbits and fixed points respectively). At each time
+the Ricci soliton metric satisfies an equation of the form
+
+R
+i
+​
+j
++
+c
+​
+g
+i
+​
+j
++
+∇
+i
+b
+j
++
+∇
+j
+b
+i
+=
+0
+,
+R_{ij}+cg_{ij}+\nabla_{i}b_{j}+\nabla_{j}b_{i}=0,
+ where 
+c
+c
+ is a
+number and 
+b
+i
+b_{i}
+ is a one-form; in particular, when
+
+b
+i
+=
+1
+2
+​
+∇
+i
+a
+b_{i}=\frac{1}{2}\nabla_{i}a
+ for some function 
+a
+a
+ on 
+M
+,
+M,
+ we get a
+gradient Ricci soliton. An important example of a gradient
+shrinking soliton is the Gaussian soliton, for which the metric
+
+g
+i
+​
+j
+g_{ij}
+ is just the euclidean metric on 
+ℝ
+n
+\mathbb{R}^{n}
+, 
+c
+=
+1
+c=1
+ and
+
+a
+=
+−
+|
+x
+|
+2
+/
+2
+.
+a=-|x|^{2}/2.
+
+In this and the next section we use the gradient
+interpretation of the Ricci flow to rule out nontrivial breathers
+(on closed 
+M
+M
+). The argument in the steady case is pretty
+straightforward; the expanding case is a little bit more subtle,
+because our functional 
+ℱ
+\mathcal{F}
+ is not scale invariant. The more
+difficult shrinking case is discussed in section
+3.
+
+2.2
+.
+
+Define 
+λ
+⁡
+(
+g
+i
+​
+j
+)
+=
+inf
+​
+ℱ
+​
+(
+g
+i
+​
+j
+,
+f
+)
+,
+\lambda(g_{ij})=\mbox{inf}\ \mathcal{F}(g_{ij},f),
+ where
+infimum is taken over all smooth 
+f
+,
+f,
+ satisfying 
+∫
+M
+e
+−
+f
+​
+𝑑
+V
+=
+1
+.
+\int_{M}{e^{-f}dV}=1.
+ Clearly, 
+λ
+⁡
+(
+g
+i
+​
+j
+)
+\lambda(g_{ij})
+ is just the
+lowest eigenvalue of the operator 
+−
+4
+​
+△
++
+R
+.
+-4\triangle+R.
+ Then formula
+(1.4) implies that 
+λ
+⁡
+(
+g
+i
+​
+j
+​
+(
+t
+)
+)
+\lambda(g_{ij}(t))
+ is nondecreasing in 
+t
+,
+t,
+
+and moreover, if 
+λ
+⁡
+(
+t
+1
+)
+=
+λ
+⁡
+(
+t
+2
+)
+,
+\lambda(t_{1})=\lambda(t_{2}),
+ then for 
+t
+∈
+[
+t
+1
+,
+t
+2
+]
+t\in[t_{1},t_{2}]
+ we have 
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+=
+0
+R_{ij}+\nabla_{i}\nabla_{j}f=0
+ for 
+f
+f
+ which
+minimizes 
+ℱ
+.
+\mathcal{F}.
+ Thus a steady breather is necessarily a steady
+soliton.
+
+2.3
+.
+
+To deal with the expanding
+case consider a scale invariant version
+
+λ
+¯
+​
+(
+g
+i
+​
+j
+)
+=
+λ
+⁡
+(
+g
+i
+​
+j
+)
+​
+V
+2
+/
+n
+​
+(
+g
+i
+​
+j
+)
+.
+\bar{\lambda}(g_{ij})=\lambda(g_{ij})V^{2/n}(g_{ij}).
+ The
+nontrivial expanding breathers will be ruled out once we prove the
+following
+
+Claim
+
+λ
+¯
+\bar{\lambda}
+ is nondecreasing along the Ricci flow
+whenever it is nonpositive; moreover, the monotonicity is strict
+unless we are on a gradient soliton.
+
+(Indeed, on an
+expanding breather we would necessarily have 
+𝑑
+V
+/
+𝑑
+t
+>
+0
+dV/dt>0
+ for some 
+t
+∈
+[
+t
+1
+,
+t
+2
+]
+.
+t{\in}[t_{1},t_{2}].
+ On the other hand, for every 
+t
+t
+,
+
+−
+d
+𝑑
+t
+​
+log
+​
+V
+=
+1
+V
+​
+∫
+R
+​
+𝑑
+V
+≥
+λ
+⁡
+(
+t
+)
+,
+-\frac{d}{dt}\mbox{log}V=\frac{1}{V}\int{RdV}\geq\lambda(t),
+ so
+
+λ
+¯
+\bar{\lambda}
+ can not be nonnegative everywhere on 
+[
+t
+1
+,
+t
+2
+]
+,
+[t_{1},t_{2}],
+
+and the claim applies.)
+
+Proof of the claim.
+
+d
+​
+λ
+¯
+​
+(
+t
+)
+/
+𝑑
+t
+≥
+2
+​
+V
+2
+/
+n
+​
+∫
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+|
+2
+​
+e
+−
+f
+​
+𝑑
+V
++
+2
+n
+​
+V
+(
+2
+−
+n
+)
+/
+n
+​
+λ
+​
+∫
+−
+R
+​
+𝑑
+V
+≥
+2
+V
+2
+/
+n
+[
+∫
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+f
+−
+1
+n
+(
+R
++
+△
+f
+)
+g
+i
+​
+j
+|
+2
+e
+−
+f
+d
+V
++
+1
+n
+(
+∫
+(
+R
++
+△
+f
+)
+2
+e
+−
+f
+d
+V
+−
+(
+∫
+(
+R
++
+△
+f
+)
+e
+−
+f
+d
+V
+)
+2
+)
+]
+≥
+0
+,
+{\small\begin{array}[]{cc}d\bar{\lambda}(t)/dt\geq 2V^{2/n}\int{|R_{ij}+\nabla_{i}\nabla_{j}f|^{2}e^{-f}dV}+\frac{2}{n}V^{(2-n)/n}\lambda\int{-RdV}\geq\\
+\\
+2V^{2/n}[\int{|R_{ij}+\nabla_{i}\nabla_{j}f-\frac{1}{n}(R+\triangle f)g_{ij}|^{2}e^{-f}dV}+\\
+\\
+\frac{1}{n}(\int{(R+\triangle f)^{2}e^{-f}dV}-(\int{(R+\triangle f)e^{-f}dV})^{2})]\geq 0,\end{array}}
+
+where 
+f
+f
+ is the minimizer for
+
+ℱ
+.
+\mathcal{F}.
+
+2.4
+.
+
+The arguments above also show
+that there are no nontrivial (that is with non-constant Ricci
+curvature) steady or expanding Ricci solitons (on closed 
+M
+M
+).
+Indeed, the equality case in the chain of inequalities above
+requires that 
+R
++
+△
+​
+f
+R+\triangle f
+ be constant on 
+M
+M
+; on the other
+hand, the Euler-Lagrange equation for the minimizer 
+f
+f
+ is
+
+2
+​
+△
+​
+f
+−
+|
+∇
+f
+|
+2
++
+R
+=
+c
+​
+o
+​
+n
+​
+s
+​
+t
+.
+2\triangle f-|\nabla f|^{2}+R=const.
+ Thus, 
+△
+​
+f
+−
+|
+∇
+f
+|
+2
+=
+c
+​
+o
+​
+n
+​
+s
+​
+t
+=
+0
+\triangle f-|\nabla f|^{2}=const=0
+, because 
+∫
+(
+△
+​
+f
+−
+|
+∇
+f
+|
+2
+)
+​
+e
+−
+f
+​
+𝑑
+V
+=
+0
+.
+\int{(\triangle f-|\nabla f|^{2})e^{-f}dV}=0.
+ Therefore, 
+f
+f
+ is constant by the maximum
+principle.
+
+2.7*
+.
+
+A similar, but simpler proof of the results in this
+section, follows immediately from [H 6,
+§
+​
+2
+\S 2
+], where Hamilton
+checks that the minimum of 
+R
+​
+V
+2
+n
+RV^{\frac{2}{n}}
+ is nondecreasing
+whenever it is nonpositive, and monotonicity is strict unless the
+metric has constant Ricci curvature.
+
+3 
+No breathers theorem II
+
+3.1
+.
+
+In order to handle the shrinking case when 
+λ
+>
+0
+,
+\lambda>0,
+
+we need to replace our functional 
+ℱ
+\mathcal{F}
+ by its generalization,
+which contains explicit insertions of the scale parameter, to be
+denoted by 
+τ
+.
+\tau.
+ Thus consider the functional
+
+𝒲
+⁡
+(
+g
+i
+​
+j
+,
+f
+,
+τ
+)
+=
+∫
+M
+[
+τ
+⁡
+(
+|
+∇
+f
+|
+2
++
+R
+)
++
+f
+−
+n
+]
+​
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+​
+𝑑
+V
+,
+{\mathcal{W}}(g_{ij},f,\tau)=\int_{M}{[\tau(|\nabla f|^{2}+R)+f-n](4\pi\tau)^{-\frac{n}{2}}e^{-f}dV},
+
+(3.1)
+
+restricted to 
+f
+f
+ satisfying
+
+∫
+M
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+​
+𝑑
+V
+=
+1
+,
+\int_{M}{(4\pi\tau)^{-\frac{n}{2}}e^{-f}dV}=1,
+
+(3.2)
+
+τ
+>
+0
+.
+\tau>0.
+ Clearly 
+𝒲
+{\mathcal{W}}
+ is invariant under simultaneous scaling of
+
+τ
+\tau
+ and 
+g
+i
+​
+j
+.
+g_{ij}.
+ The evolution equations, generalizing (1.3)
+are
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+,
+f
+t
+=
+−
+△
+​
+f
++
+|
+∇
+f
+|
+2
+−
+R
++
+n
+2
+​
+τ
+,
+τ
+t
+=
+−
+1
+(g_{ij})_{t}=-2R_{ij},f_{t}=-\triangle f+|\nabla f|^{2}-R+\frac{n}{2\tau},\tau_{t}=-1
+
+(3.3)
+
+The
+evolution equation for 
+f
+f
+ can also be written as follows:
+
+□
+∗
+​
+u
+=
+0
+,
+\Box^{*}u=0,
+ where 
+u
+=
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+,
+u=(4\pi\tau)^{-\frac{n}{2}}e^{-f},
+ and
+
+□
+∗
+=
+−
+∂
+/
+∂
+t
+−
+△
++
+R
+\Box^{*}=-\partial/\partial t-\triangle+R
+ is the conjugate heat
+operator. Now a routine computation gives
+
+𝑑
+𝒲
+/
+𝑑
+t
+=
+∫
+M
+2
+​
+τ
+​
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+−
+1
+2
+​
+τ
+​
+g
+i
+​
+j
+|
+2
+​
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+​
+𝑑
+V
+.
+d{\mathcal{W}}/dt=\int_{M}{2\tau|R_{ij}+\nabla_{i}\nabla_{j}f-\frac{1}{2\tau}g_{ij}|^{2}(4\pi\tau)^{-\frac{n}{2}}e^{-f}dV}.
+
+(3.4)
+
+Therefore, if we let 
+μ
+⁡
+(
+g
+i
+​
+j
+,
+τ
+)
+=
+inf
+​
+𝒲
+​
+(
+g
+i
+​
+j
+,
+f
+,
+τ
+)
+\mu(g_{ij},\tau)=\mbox{inf}\ {\mathcal{W}}(g_{ij},f,\tau)
+ over smooth 
+f
+f
+ satisfying (3.2), and
+
+ν
+⁡
+(
+g
+i
+​
+j
+)
+=
+inf
+​
+μ
+​
+(
+g
+i
+​
+j
+,
+τ
+)
+\nu(g_{ij})=\mbox{inf}\ \mu(g_{ij},\tau)
+ over all positive
+
+τ
+,
+\tau,
+ then 
+ν
+⁡
+(
+g
+i
+​
+j
+​
+(
+t
+)
+)
+\nu(g_{ij}(t))
+ is nondecreasing along the Ricci
+flow. It is not hard to show that in the definition of 
+μ
+\mu
+ there
+always exists a smooth minimizer 
+f
+f
+ (on a closed 
+M
+M
+). It is also
+clear that 
+lim
+τ
+→
+∞
+μ
+⁡
+(
+g
+i
+​
+j
+,
+τ
+)
+=
++
+∞
+\lim_{\tau\to\infty}\mu(g_{ij},\tau)=+\infty
+ whenever
+the first eigenvalue of 
+−
+4
+​
+△
++
+R
+-4\triangle+R
+ is positive. Thus, our
+statement that there is no shrinking breathers other than gradient
+solitons, is implied by the following
+
+Claim
+
+For
+an arbitrary metric 
+g
+i
+​
+j
+g_{ij}
+ on a closed manifold M, the function
+
+μ
+⁡
+(
+g
+i
+​
+j
+,
+τ
+)
+\mu(g_{ij},\tau)
+ is negative for small 
+τ
+>
+0
+\tau>0
+ and tends to
+zero as 
+τ
+\tau
+ tends to zero.
+
+Proof of the Claim.
+(sketch)
+ Assume that 
+τ
+¯
+>
+0
+\bar{\tau}>0
+ is so small that Ricci flow
+starting from 
+g
+i
+​
+j
+g_{ij}
+ exists on 
+[
+0
+,
+τ
+¯
+]
+.
+[0,\bar{\tau}].
+ Let
+
+u
+=
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+u=(4\pi\tau)^{-\frac{n}{2}}e^{-f}
+ be the solution of the
+conjugate heat equation, starting from a 
+δ
+\delta
+-function at
+
+t
+=
+τ
+¯
+,
+τ
+⁡
+(
+t
+)
+=
+τ
+¯
+−
+t
+.
+t=\bar{\tau},\tau(t)=\bar{\tau}-t.
+ Then
+
+𝒲
+⁡
+(
+g
+i
+​
+j
+​
+(
+t
+)
+,
+f
+⁡
+(
+t
+)
+,
+τ
+⁡
+(
+t
+)
+)
+{\mathcal{W}}(g_{ij}(t),f(t),\tau(t))
+ tends to zero as 
+t
+t
+ tends to
+
+τ
+¯
+,
+\bar{\tau},
+ and therefore
+
+μ
+⁡
+(
+g
+i
+​
+j
+,
+τ
+¯
+)
+≤
+𝒲
+⁡
+(
+g
+i
+​
+j
+​
+(
+0
+)
+,
+f
+⁡
+(
+0
+)
+,
+τ
+⁡
+(
+0
+)
+)
+<
+0
+\mu(g_{ij},\bar{\tau})\leq{\mathcal{W}}(g_{ij}(0),f(0),\tau(0))<0
+ by
+(3.4).
+
+Now let 
+τ
+→
+0
+\tau\to 0
+ and assume that 
+f
+τ
+f^{\tau}
+ are the
+minimizers, such that
+
+𝒲
+⁡
+(
+1
+2
+​
+τ
+−
+1
+​
+g
+i
+​
+j
+,
+f
+τ
+,
+1
+2
+)
+=
+𝒲
+⁡
+(
+g
+i
+​
+j
+,
+f
+τ
+,
+τ
+)
+=
+μ
+⁡
+(
+g
+i
+​
+j
+,
+τ
+)
+≤
+c
+<
+0
+.
+{\mathcal{W}}(\frac{1}{2}\tau^{-1}g_{ij},f^{\tau},\frac{1}{2})={\mathcal{W}}(g_{ij},f^{\tau},\tau)=\mu(g_{ij},\tau)\leq c<0.
+
+The metrics
+
+1
+2
+​
+τ
+−
+1
+​
+g
+i
+​
+j
+\frac{1}{2}\tau^{-1}g_{ij}
+ ”converge” to the euclidean metric,
+and if we could extract a converging subsequence from 
+f
+τ
+,
+f^{\tau},
+
+we would get a function 
+f
+f
+ on 
+ℝ
+n
+\mathbb{R}^{n}
+, such that
+
+∫
+ℝ
+n
+(
+2
+​
+π
+)
+−
+n
+2
+​
+e
+−
+f
+​
+𝑑
+x
+=
+1
+\int_{\mathbb{R}^{n}}{(2\pi)^{-\frac{n}{2}}e^{-f}dx}=1
+ and
+
+∫
+ℝ
+n
+[
+1
+2
+​
+|
+∇
+f
+|
+2
++
+f
+−
+n
+]
+​
+(
+2
+​
+π
+)
+−
+n
+2
+​
+e
+−
+f
+​
+𝑑
+x
+<
+0
+\int_{\mathbb{R}^{n}}{[\frac{1}{2}|\nabla f|^{2}+f-n](2\pi)^{-\frac{n}{2}}e^{-f}dx}<0
+
+The latter inequality
+contradicts the Gaussian logarithmic Sobolev inequality, due to
+L.Gross. (To pass to its standard form, take 
+f
+=
+|
+x
+|
+2
+/
+2
+−
+2
+​
+log
+⁡
+ϕ
+f=|x|^{2}/2-2\log\phi
+
+and integrate by parts) This argument is not hard to make
+rigorous; the details are left to the reader.
+
+3.2
+
+Remark.
+ Our monotonicity formula (3.4) can in fact be
+used to prove a version of the logarithmic Sobolev inequality
+(with description of the equality cases) on shrinking Ricci
+solitons. Indeed, assume that a metric 
+g
+i
+​
+j
+g_{ij}
+ satisfies
+
+R
+i
+​
+j
+−
+g
+i
+​
+j
+−
+∇
+i
+b
+j
+−
+∇
+j
+b
+i
+=
+0
+.
+R_{ij}-g_{ij}-\nabla_{i}b_{j}-\nabla_{j}b_{i}=0.
+ Then under Ricci
+flow, 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is isometric to 
+(
+1
+−
+2
+​
+t
+)
+​
+g
+i
+​
+j
+​
+(
+0
+)
+,
+(1-2t)g_{ij}(0),
+
+μ
+⁡
+(
+g
+i
+​
+j
+​
+(
+t
+)
+,
+1
+2
+−
+t
+)
+=
+μ
+⁡
+(
+g
+i
+​
+j
+​
+(
+0
+)
+,
+1
+2
+)
+,
+\mu(g_{ij}(t),\frac{1}{2}-t)=\mu(g_{ij}(0),\frac{1}{2}),
+ and
+therefore the monotonicity formula (3.4) implies that the
+minimizer 
+f
+f
+ for 
+μ
+⁡
+(
+g
+i
+​
+j
+,
+1
+2
+)
+\mu(g_{ij},\frac{1}{2})
+ satisfies
+
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+−
+g
+i
+​
+j
+=
+0
+.
+R_{ij}+\nabla_{i}\nabla_{j}f-g_{ij}=0.
+ Of course, this argument
+requires the existence of minimizer, and justification of the
+integration by parts; this is easy if 
+M
+M
+ is closed, but can also
+be done with more efforts on some complete 
+M
+M
+, for instance when
+
+M
+M
+ is the Gaussian soliton.
+
+3.3*
+ The no breathers
+theorem in dimension three was proved by Ivey [I]; in fact, he
+also ruled out nontrivial Ricci solitons; his proof uses the
+almost nonnegative curvature estimate, mentioned in the
+introduction.
+
+Logarithmic Sobolev inequalities is a vast area of research;
+see [G] for a survey and bibliography up to the year 1992; the
+influence of the curvature was discussed by Bakry-Emery [B-Em]. In
+the context of geometric evolution equations, the logarithmic
+Sobolev inequality occurs in Ecker [E 1].
+
+4 
+No local collapsing theorem I
+
+In this section we
+present an application of the monotonicity formula (3.4) to the
+analysis of singularities of the Ricci flow.
+
+4.1
+.
+
+Let 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ be a smooth solution to the Ricci flow
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+(g_{ij})_{t}=-2R_{ij}
+ on 
+[
+0
+,
+T
+)
+.
+[0,T).
+ We say that 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is
+locally collapsing at 
+T
+,
+T,
+ if there is a sequence of times 
+t
+k
+→
+T
+t_{k}\to T
+ and a sequence of metric balls 
+B
+k
+=
+B
+⁡
+(
+p
+k
+,
+r
+k
+)
+B_{k}=B(p_{k},r_{k})
+ at times 
+t
+k
+,
+t_{k},
+
+such that 
+r
+k
+2
+/
+t
+k
+r_{k}^{2}/t_{k}
+ is bounded, 
+|
+R
+​
+m
+|
+​
+(
+g
+i
+​
+j
+​
+(
+t
+k
+)
+)
+≤
+r
+k
+−
+2
+|Rm|(g_{ij}(t_{k}))\leq r_{k}^{-2}
+
+in 
+B
+k
+B_{k}
+ and 
+r
+k
+−
+n
+​
+V
+​
+o
+​
+l
+​
+(
+B
+k
+)
+→
+0
+.
+r_{k}^{-n}Vol(B_{k})\to 0.
+
+Theorem.
+
+If
+
+M
+M
+ is closed and 
+T
+<
+∞
+,
+T<\infty,
+ then 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is not locally
+collapsing at 
+T
+.
+T.
+
+Proof.
+ Assume that there is a sequence of collapsing balls
+
+B
+k
+=
+B
+⁡
+(
+p
+k
+,
+r
+k
+)
+B_{k}=B(p_{k},r_{k})
+ at times 
+t
+k
+→
+T
+.
+t_{k}\to T.
+ Then we claim that
+
+μ
+⁡
+(
+g
+i
+​
+j
+​
+(
+t
+k
+)
+,
+r
+k
+2
+)
+→
+−
+∞
+.
+\mu(g_{ij}(t_{k}),r_{k}^{2})\to-\infty.
+ Indeed one can take
+
+f
+k
+​
+(
+x
+)
+=
+−
+log
+⁡
+ϕ
+⁡
+(
+dist
+t
+k
+​
+(
+x
+,
+p
+k
+)
+​
+r
+k
+−
+1
+)
++
+c
+k
+,
+f_{k}(x)=-\log\phi(\mbox{dist}_{t_{k}}(x,p_{k})r_{k}^{-1})+c_{k},
+ where
+
+ϕ
+\phi
+ is a function of one variable, equal 1 on 
+[
+0
+,
+1
+/
+2
+]
+,
+[0,1/2],
+
+decreasing on 
+[
+1
+/
+2
+,
+1
+]
+,
+[1/2,1],
+ and very close to 0 on 
+[
+1
+,
+∞
+)
+,
+[1,\infty),
+ and
+
+c
+k
+c_{k}
+ is a constant; clearly 
+c
+k
+→
+−
+∞
+c_{k}\to-\infty
+ as
+
+r
+k
+−
+n
+​
+V
+​
+o
+​
+l
+​
+(
+B
+k
+)
+→
+0
+.
+r_{k}^{-n}Vol(B_{k})\to 0.
+ Therefore, applying the monotonicity
+formula (3.4), we get 
+μ
+⁡
+(
+g
+i
+​
+j
+​
+(
+0
+)
+,
+t
+k
++
+r
+k
+2
+)
+→
+−
+∞
+.
+\mu(g_{ij}(0),t_{k}+r_{k}^{2})\to-\infty.
+
+However this is impossible, since 
+t
+k
++
+r
+k
+2
+t_{k}+r_{k}^{2}
+ is bounded.
+
+4.2
+.
+
+Definition
+
+We say that a metric 
+g
+i
+​
+j
+g_{ij}
+ is
+
+κ
+\kappa
+-noncollapsed on the scale 
+ρ
+,
+\rho,
+ if every metric ball
+
+B
+B
+ of radius 
+r
+<
+ρ
+,
+r<\rho,
+ which satisfies 
+|
+R
+​
+m
+|
+​
+(
+x
+)
+≤
+r
+−
+2
+|Rm|(x)\leq r^{-2}
+ for
+every 
+x
+∈
+B
+,
+x\in B,
+ has volume at least 
+κ
+​
+r
+n
+.
+\kappa r^{n}.
+
+It is
+clear that a limit of 
+κ
+\kappa
+-noncollapsed metrics on the scale
+
+ρ
+\rho
+ is also 
+κ
+\kappa
+-noncollapsed on the scale 
+ρ
+;
+\rho;
+ it is
+also clear that 
+α
+2
+​
+g
+i
+​
+j
+\alpha^{2}g_{ij}
+ is 
+κ
+\kappa
+-noncollapsed on the
+scale 
+α
+​
+ρ
+\alpha\rho
+ whenever 
+g
+i
+​
+j
+g_{ij}
+ is 
+κ
+\kappa
+-noncollapsed on
+the scale 
+ρ
+.
+\rho.
+ The theorem above essentially says that given a
+metric 
+g
+i
+​
+j
+g_{ij}
+ on a closed manifold 
+M
+M
+ and 
+T
+<
+∞
+,
+T<\infty,
+ one can
+find 
+κ
+=
+κ
+⁡
+(
+g
+i
+​
+j
+,
+T
+)
+>
+0
+,
+\kappa=\kappa(g_{ij},T)>0,
+ such that the solution
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow starting at 
+g
+i
+​
+j
+g_{ij}
+ is
+
+κ
+\kappa
+-noncollapsed on the scale 
+T
+1
+/
+2
+T^{1/2}
+ for all 
+t
+∈
+[
+0
+,
+T
+)
+,
+t\in[0,T),
+
+provided it exists on this interval. Therefore, using the
+convergence theorem of Hamilton, we obtain the following
+
+Corollary.
+
+Let 
+g
+i
+​
+j
+​
+(
+t
+)
+,
+t
+∈
+[
+0
+,
+T
+)
+g_{ij}(t),t\in[0,T)
+ be a solution to the
+Ricci flow on a closed manifold 
+M
+,
+M,
+
+T
+<
+∞
+.
+T<\infty.
+ Assume that for
+some sequences 
+t
+k
+→
+T
+,
+p
+k
+∈
+M
+t_{k}\to T,p_{k}\in M
+ and some constant 
+C
+C
+ we have
+
+Q
+k
+=
+|
+R
+​
+m
+|
+​
+(
+p
+k
+,
+t
+k
+)
+→
+∞
+Q_{k}=|Rm|(p_{k},t_{k})\to\infty
+ and 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+C
+​
+Q
+k
+,
+|Rm|(x,t)\leq CQ_{k},
+ whenever
+
+t
+<
+t
+k
+.
+t<t_{k}.
+ Then (a subsequence of) the scalings of 
+g
+i
+​
+j
+​
+(
+t
+k
+)
+g_{ij}(t_{k})
+ at
+
+p
+k
+p_{k}
+ with factors 
+Q
+k
+Q_{k}
+ converges to a complete ancient solution
+to the Ricci flow, which is 
+κ
+\kappa
+-noncollapsed on all scales
+for some 
+κ
+>
+0
+.
+\kappa>0.
+
+5 
+A statistical
+analogy
+
+In this section we show that the functional 
+𝒲
+,
+{\mathcal{W}},
+
+introduced in section 3, is in a sense analogous to minus entropy.
+
+5.1
+ Recall that the partition function for the canonical
+ensemble at temperature 
+β
+−
+1
+\beta^{-1}
+ is given by
+
+Z
+=
+∫
+e
+​
+x
+​
+p
+​
+(
+−
+β
+​
+E
+)
+​
+𝑑
+ω
+⁡
+(
+E
+)
+,
+Z=\int{exp(-\beta E)d\omega(E)},
+ where 
+ω
+⁡
+(
+E
+)
+\omega(E)
+ is a ”density
+of states” measure, which does not depend on 
+β
+.
+\beta.
+ Then one
+computes the average energy
+
+<
+E
+>=
+−
+∂
+∂
+β
+​
+log
+⁡
+Z
+,
+<E>=-\frac{\partial}{\partial\beta}\log Z,
+ the entropy
+
+S
+=
+β
+<
+E
+>
++
+log
+⁡
+Z
+,
+S=\beta<E>+\log Z,
+ and the fluctuation
+
+σ
+=
+<
+(
+E
+−
+<
+E
+>
+)
+2
+>=
+∂
+2
+(
+∂
+β
+)
+2
+​
+log
+⁡
+Z
+.
+\sigma=<(E-<E>)^{2}>=\frac{\partial^{2}}{(\partial\beta)^{2}}\log Z.
+
+Now fix a closed manifold 
+M
+M
+ with a probability measure 
+m
+m
+,
+and suppose that our system is described by a metric
+
+g
+i
+​
+j
+​
+(
+τ
+)
+,
+g_{ij}(\tau),
+ which depends on the temperature 
+τ
+\tau
+ according
+to equation 
+(
+g
+i
+​
+j
+)
+τ
+=
+2
+​
+(
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+)
+,
+(g_{ij})_{\tau}=2(R_{ij}+\nabla_{i}\nabla_{j}f),
+ where
+
+𝑑
+m
+=
+u
+​
+𝑑
+V
+,
+u
+=
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+,
+dm=udV,u=(4\pi\tau)^{-\frac{n}{2}}e^{-f},
+ and the partition
+function is given by 
+log
+⁡
+Z
+=
+∫
+(
+−
+f
++
+n
+2
+)
+​
+𝑑
+m
+.
+\log Z=\int{(-f+\frac{n}{2})dm}.
+ (We do not
+discuss here what assumptions on 
+g
+i
+​
+j
+g_{ij}
+ guarantee that the
+corresponding ”density of states” measure can be found) Then we
+compute
+
+<
+E
+>=
+−
+τ
+2
+​
+∫
+M
+(
+R
++
+|
+∇
+f
+|
+2
+−
+n
+2
+​
+τ
+)
+​
+𝑑
+m
+,
+<E>=-\tau^{2}\int_{M}{(R+|\nabla f|^{2}-\frac{n}{2\tau})dm},
+
+S
+=
+−
+∫
+M
+(
+τ
+⁡
+(
+R
++
+|
+∇
+f
+|
+2
+)
++
+f
+−
+n
+)
+​
+𝑑
+m
+,
+S=-\int_{M}{(\tau(R+|\nabla f|^{2})+f-n)dm},
+
+σ
+=
+2
+​
+τ
+4
+​
+∫
+M
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+−
+1
+2
+​
+τ
+​
+g
+i
+​
+j
+|
+2
+​
+𝑑
+m
+\sigma=2\tau^{4}\int_{M}{|R_{ij}+\nabla_{i}\nabla_{j}f-\frac{1}{2\tau}g_{ij}|^{2}dm}
+
+Alternatively, we could
+prescribe the evolution equations by replacing the 
+t
+t
+-derivatives
+by minus 
+τ
+\tau
+-derivatives in (3.3 ), and get the same formulas
+for 
+Z
+,
+<
+E
+>
+,
+S
+,
+σ
+,
+Z,<E>,S,\sigma,
+ with 
+𝑑
+m
+dm
+ replaced by 
+u
+​
+𝑑
+V
+.
+udV.
+
+Clearly, 
+σ
+\sigma
+ is nonnegative; it vanishes only on a gradient
+shrinking soliton. 
+<
+E
+>
+<E>
+ is nonnegative as well, whenever the flow
+exists for all sufficiently small 
+τ
+>
+0
+\tau>0
+ (by proposition 1.2).
+Furthermore, if (a) 
+u
+u
+ tends to a 
+δ
+\delta
+-function as 
+τ
+→
+0
+,
+\tau\to 0,
+ or (b) 
+u
+u
+ is a limit of a sequence of functions 
+u
+i
+,
+u_{i},
+ such
+that each 
+u
+i
+u_{i}
+ tends to a 
+δ
+\delta
+-function as 
+τ
+→
+τ
+i
+>
+0
+,
+\tau\to\tau_{i}>0,
+
+and 
+τ
+i
+→
+0
+,
+\tau_{i}\to 0,
+ then 
+S
+S
+ is also nonnegative. In case (a) all
+the quantities 
+<
+E
+>
+,
+S
+,
+σ
+<E>,S,\sigma
+ tend to zero as 
+τ
+→
+0
+,
+\tau\to 0,
+ while
+in case (b), which may be interesting if 
+g
+i
+​
+j
+​
+(
+τ
+)
+g_{ij}(\tau)
+ goes
+singular at 
+τ
+=
+0
+,
+\tau=0,
+ the entropy 
+S
+S
+ may tend to a positive
+limit.
+
+If the flow is defined for all sufficiently large
+
+τ
+\tau
+ (that is, we have an ancient solution to the Ricci flow, in
+Hamilton’s terminology), we may be interested in the behavior of
+the entropy 
+S
+S
+ as 
+τ
+→
+∞
+.
+\tau\to\infty.
+ A natural question is whether
+we have a gradient shrinking soliton whenever 
+S
+S
+ stays bounded.
+
+5.2
+
+Remark.
+ Heuristically, this statistical analogy is related to
+the description of the renormalization group flow, mentioned in
+the introduction: in the latter one obtains various quantities by
+averaging over higher energy states, whereas in the former those
+states are suppressed by the exponential factor.
+
+5.3*
+ An entropy formula for the Ricci flow in dimension two
+was found by Chow [C]; there seems to be no relation between his
+formula and ours.
+
+The interplay of statistical physics and (pseudo)-riemannian
+geometry occurs in the subject of Black Hole Thermodynamics,
+developed by Hawking et al. Unfortunately, this subject is beyond
+my understanding at the moment.
+
+6 
+Riemannian formalism in potentially infinite
+dimensions
+
+When one is talking of the canonical ensemble, one is
+usually considering an embedding of the system of interest into a
+much larger standard system of fixed temperature (thermostat). In
+this section we attempt to describe such an embedding using the
+formalism of Rimannian geometry.
+
+6.1
+ Consider the
+manifold 
+M
+~
+=
+M
+×
+𝕊
+N
+×
+ℝ
++
+\tilde{M}=M\times\mathbb{S}^{N}\times\mathbb{R}^{+}
+ with
+the following metric:
+
+g
+~
+i
+​
+j
+=
+g
+i
+​
+j
+,
+g
+~
+α
+​
+β
+=
+τ
+​
+g
+α
+​
+β
+,
+g
+~
+00
+=
+N
+2
+​
+τ
++
+R
+,
+g
+~
+i
+​
+α
+=
+g
+~
+i
+​
+0
+=
+g
+~
+α
+​
+0
+=
+0
+,
+\tilde{g}_{ij}=g_{ij},\tilde{g}_{\alpha\beta}=\tau g_{\alpha\beta},\tilde{g}_{00}=\frac{N}{2\tau}+R,\tilde{g}_{i\alpha}=\tilde{g}_{i0}=\tilde{g}_{\alpha 0}=0,
+
+where 
+i
+,
+j
+i,j
+ denote coordinate indices
+on the 
+M
+M
+ factor, 
+α
+,
+β
+\alpha,\beta
+ denote those on the
+
+𝕊
+N
+\mathbb{S}^{N}
+ factor, and the coordinate 
+τ
+\tau
+ on 
+ℝ
++
+\mathbb{R}^{+}
+
+has index 
+0
+0
+; 
+g
+i
+​
+j
+g_{ij}
+ evolves with 
+τ
+\tau
+ by the backward Ricci
+flow 
+(
+g
+i
+​
+j
+)
+τ
+=
+2
+​
+R
+i
+​
+j
+,
+(g_{ij})_{\tau}=2R_{ij},
+
+g
+α
+​
+β
+g_{\alpha\beta}
+ is the metric on
+
+𝕊
+N
+\mathbb{S}^{N}
+ of constant curvature 
+1
+2
+​
+N
+.
+\frac{1}{2N}.
+ It turns out
+that the components of the curvature tensor of this metric
+coincide (modulo 
+N
+−
+1
+N^{-1}
+) with the components of the matrix
+Harnack expression (and its traces), discovered by Hamilton [H 3].
+One can also compute that all the components of the Ricci tensor
+are equal to zero (mod 
+N
+−
+1
+N^{-1}
+). The heat equation and the
+conjugate heat equation on 
+M
+M
+ can be interpreted via Laplace
+equation on 
+M
+~
+\tilde{M}
+ for functions and volume forms
+respectively: 
+u
+u
+ satisfies the heat equation on 
+M
+M
+ iff
+
+u
+~
+\tilde{u}
+ (the extension of 
+u
+u
+ to 
+M
+~
+\tilde{M}
+ constant along
+the 
+𝕊
+N
+\mathbb{S}^{N}
+ fibres) satisfies
+
+△
+~
+​
+u
+~
+=
+0
+​
+mod
+​
+N
+−
+1
+;
+\tilde{\triangle}\tilde{u}=0\ \mbox{mod}\ N^{-1};
+ similarly, 
+u
+u
+
+satisfies the conjugate heat equation on 
+M
+M
+ iff
+
+u
+~
+∗
+=
+τ
+−
+N
+−
+1
+2
+​
+u
+~
+\tilde{u}^{*}=\tau^{-\frac{N-1}{2}}\tilde{u}
+ satisfies
+
+△
+~
+​
+u
+~
+∗
+=
+0
+mod
+​
+N
+−
+1
+\tilde{\triangle}\tilde{u}^{*}=0\ \ \mbox{mod}\ N^{-1}
+ on
+
+M
+~
+.
+\tilde{M}.
+
+6.2
+ Starting from 
+g
+~
+,
+\tilde{g},
+ we can
+also construct a metric 
+g
+m
+g^{m}
+ on 
+M
+~
+,
+\tilde{M},
+ isometric to
+
+g
+~
+\tilde{g}
+ (mod 
+N
+−
+1
+N^{-1}
+), which corresponds to the backward
+
+m
+m
+-preserving Ricci flow ( given by equations (1.1) with
+
+t
+t
+-derivatives replaced by minus 
+τ
+\tau
+-derivatives,
+
+𝑑
+m
+=
+(
+4
+​
+π
+​
+τ
+)
+−
+n
+2
+​
+e
+−
+f
+​
+𝑑
+V
+dm=(4\pi\tau)^{-\frac{n}{2}}e^{-f}dV
+). To achieve this, first
+apply to 
+g
+~
+\tilde{g}
+ a (small) diffeomorphism, mapping each point
+
+(
+x
+i
+,
+y
+α
+,
+τ
+)
+(x^{i},y^{\alpha},\tau)
+ into 
+(
+x
+i
+,
+y
+α
+,
+τ
+⁡
+(
+1
+−
+2
+​
+f
+N
+)
+)
+;
+(x^{i},y^{\alpha},\tau(1-\frac{2f}{N}));
+ we would get a metric
+
+g
+~
+m
+,
+\tilde{g}^{m},
+ with components (mod 
+N
+−
+1
+N^{-1}
+)
+
+g
+~
+i
+​
+j
+m
+=
+g
+~
+i
+​
+j
+,
+g
+~
+α
+​
+β
+m
+=
+(
+1
+−
+2
+​
+f
+N
+)
+​
+g
+~
+α
+​
+β
+,
+g
+~
+00
+m
+=
+g
+~
+00
+−
+2
+​
+f
+τ
+−
+f
+τ
+,
+g
+~
+i
+​
+0
+m
+=
+−
+∇
+i
+f
+,
+g
+~
+i
+​
+α
+m
+=
+g
+~
+α
+​
+0
+m
+=
+0
+;
+\tilde{g}^{m}_{ij}=\tilde{g}_{ij},\tilde{g}^{m}_{\alpha\beta}=(1-\frac{2f}{N})\tilde{g}_{\alpha\beta},\tilde{g}^{m}_{00}=\tilde{g}_{00}-2f_{\tau}-\frac{f}{\tau},\tilde{g}^{m}_{i0}=-\nabla_{i}f,\tilde{g}^{m}_{i\alpha}=\tilde{g}^{m}_{\alpha 0}=0;
+
+then apply a horizontal (that
+is, along the 
+M
+M
+ factor) diffeomorphism to get 
+g
+m
+g^{m}
+ satisfying
+
+(
+g
+i
+​
+j
+m
+)
+τ
+=
+2
+​
+(
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+)
+;
+(g^{m}_{ij})_{\tau}=2(R_{ij}+\nabla_{i}\nabla_{j}f);
+ the other
+components of 
+g
+m
+g^{m}
+ become (mod 
+N
+−
+1
+N^{-1}
+)
+
+g
+α
+​
+β
+m
+=
+(
+1
+−
+2
+​
+f
+N
+)
+​
+g
+~
+α
+​
+β
+,
+g
+00
+m
+=
+g
+~
+00
+m
+−
+|
+∇
+f
+|
+2
+=
+1
+τ
+​
+(
+N
+2
+−
+[
+τ
+⁡
+(
+2
+​
+△
+​
+f
+−
+|
+∇
+f
+|
+2
++
+R
+)
++
+f
+−
+n
+]
+)
+,
+g^{m}_{\alpha\beta}=(1-\frac{2f}{N})\tilde{g}_{\alpha\beta},g^{m}_{00}=\tilde{g}^{m}_{00}-|\nabla f|^{2}=\frac{1}{\tau}(\frac{N}{2}-[\tau(2\triangle f-|\nabla f|^{2}+R)+f-n]),
+
+g
+i
+​
+0
+m
+=
+g
+α
+​
+0
+m
+=
+g
+i
+​
+α
+m
+=
+0
+g^{m}_{i0}=g^{m}_{\alpha 0}=g^{m}_{i\alpha}=0
+
+Note
+that the hypersurface 
+τ
+=
+\tau=
+const in the metric 
+g
+m
+g^{m}
+ has the
+volume form 
+τ
+N
+/
+2
+​
+e
+−
+f
+\tau^{N/2}e^{-f}
+ times the canonical form on 
+M
+M
+ and
+
+𝕊
+N
+,
+\mathbb{S}^{N},
+ and the scalar curvature of this hypersurface is
+
+1
+τ
+​
+(
+N
+2
++
+τ
+⁡
+(
+2
+​
+△
+​
+f
+−
+|
+∇
+f
+|
+2
++
+R
+)
++
+f
+)
+\frac{1}{\tau}(\frac{N}{2}+\tau(2\triangle f-|\nabla f|^{2}+R)+f)
+
+mod 
+N
+−
+1
+.
+N^{-1}.
+ Thus the entropy 
+S
+S
+ multiplied by the inverse
+temperature 
+β
+\beta
+ is essentially minus the total scalar
+curvature of this hypersurface.
+
+6.3
+ Now we return to
+the metric 
+g
+~
+\tilde{g}
+ and try to use its Ricci-flatness by
+interpreting the Bishop-Gromov relative volume comparison theorem.
+Consider a metric ball in 
+(
+M
+~
+,
+g
+~
+)
+(\tilde{M},\tilde{g})
+ centered at some
+point 
+p
+p
+ where 
+τ
+=
+0
+.
+\tau=0.
+ Then clearly the shortest geodesic
+between 
+p
+p
+ and an arbitrary point 
+q
+q
+ is always orthogonal to the
+
+𝕊
+N
+\mathbb{S}^{N}
+ fibre. The length of such curve 
+γ
+⁡
+(
+τ
+)
+\gamma(\tau)
+ can
+be computed as
+
+∫
+0
+τ
+⁡
+(
+q
+)
+N
+2
+​
+τ
++
+R
++
+|
+γ
+˙
+M
+​
+(
+τ
+)
+|
+2
+​
+𝑑
+τ
+\int_{0}^{\tau(q)}{\sqrt{\frac{N}{2\tau}+R+|\dot{\gamma}_{M}(\tau)|^{2}}d\tau}
+
+=
+2
+​
+N
+​
+τ
+​
+(
+q
+)
++
+1
+2
+​
+N
+​
+∫
+0
+τ
+⁡
+(
+q
+)
+τ
+​
+(
+R
++
+|
+γ
+˙
+M
+​
+(
+τ
+)
+|
+2
+)
+​
+𝑑
+τ
++
+O
+⁡
+(
+N
+−
+3
+2
+)
+=\sqrt{2N\tau(q)}+\frac{1}{\sqrt{2N}}\int_{0}^{\tau(q)}{\sqrt{\tau}(R+|\dot{\gamma}_{M}(\tau)|^{2})d\tau}+O(N^{-\frac{3}{2}})
+
+Thus a shortest geodesic should minimize
+
+ℒ
+⁡
+(
+γ
+)
+=
+∫
+0
+τ
+⁡
+(
+q
+)
+τ
+​
+(
+R
++
+|
+γ
+˙
+M
+​
+(
+τ
+)
+|
+2
+)
+​
+𝑑
+τ
+,
+\mathcal{L}(\gamma)=\int_{0}^{\tau(q)}{\sqrt{\tau}(R+|\dot{\gamma}_{M}(\tau)|^{2})d\tau},
+
+an expression defined entirely in terms of 
+M
+M
+. Let 
+L
+⁡
+(
+q
+M
+)
+L(q_{M})
+
+denote the corresponding infimum. It follows that a metric sphere
+in 
+M
+~
+\tilde{M}
+ of radius 
+2
+​
+N
+​
+τ
+​
+(
+q
+)
+\sqrt{2N\tau(q)}
+ centered at 
+p
+p
+ is
+
+O
+⁡
+(
+N
+−
+1
+)
+O(N^{-1})
+-close to the hypersurface 
+τ
+=
+τ
+⁡
+(
+q
+)
+,
+\tau=\tau(q),
+ and its
+volume can be computed as
+
+V
+⁡
+(
+𝕊
+N
+)
+​
+∫
+M
+(
+τ
+⁡
+(
+q
+)
+−
+1
+2
+​
+N
+​
+L
+​
+(
+x
+)
++
+O
+⁡
+(
+N
+−
+2
+)
+)
+N
+​
+𝑑
+x
+,
+V(\mathbb{S}^{N})\int_{M}{(\sqrt{\tau(q)}-\frac{1}{2N}L(x)+O(N^{-2}))^{N}dx},
+
+so the ratio of this volume to 
+2
+​
+N
+​
+τ
+​
+(
+q
+)
+N
++
+n
+\sqrt{2N\tau(q)}^{N+n}
+ is just
+constant times 
+N
+−
+n
+2
+N^{-\frac{n}{2}}
+ times
+
+∫
+M
+τ
+​
+(
+q
+)
+−
+n
+2
+​
+exp
+​
+(
+−
+1
+2
+​
+τ
+​
+(
+q
+)
+​
+L
+​
+(
+x
+)
+)
+​
+𝑑
+x
++
+O
+⁡
+(
+N
+−
+1
+)
+\int_{M}{\tau(q)^{-\frac{n}{2}}\mbox{exp}(-\frac{1}{\sqrt{2\tau(q)}}L(x))dx}+O(N^{-1})
+
+The computation suggests that this integral, which we will call
+the reduced volume and denote by 
+V
+~
+​
+(
+τ
+⁡
+(
+q
+)
+)
+,
+\tilde{V}(\tau(q)),
+ should be
+increasing as 
+τ
+\tau
+ decreases. A rigorous proof of this
+monotonicity is given in the next section.
+
+6.4*
+ The
+first geometric interpretation of Hamilton’s Harnack expressions
+was found by Chow and Chu [C-Chu 1,2]; they construct a
+potentially degenerate riemannian metric on 
+M
+×
+ℝ
+,
+M\times\mathbb{R},
+
+which potentially satisfies the Ricci soliton equation; our
+construction is, in a certain sense, dual to theirs.
+
+Our
+formula for the reduced volume resembles the expression in Huisken
+monotonicity formula for the mean curvature flow [Hu]; however, in
+our case the monotonicity is in the opposite direction.
+
+7 
+A comparison geometry approach to the Ricci flow
+
+7.1
+ In
+this section we consider an evolving metric
+
+(
+g
+i
+​
+j
+)
+τ
+=
+2
+​
+R
+i
+​
+j
+(g_{ij})_{\tau}=2R_{ij}
+ on a manifold 
+M
+;
+M;
+ we assume that either
+
+M
+M
+ is closed, or 
+g
+i
+​
+j
+​
+(
+τ
+)
+g_{ij}(\tau)
+ are complete and have uniformly
+bounded curvatures. To each curve 
+γ
+⁡
+(
+τ
+)
+,
+0
+<
+τ
+1
+≤
+τ
+≤
+τ
+2
+,
+\gamma(\tau),0<\tau_{1}\leq\tau\leq\tau_{2},
+ we associate its 
+ℒ
+\mathcal{L}
+-length
+
+ℒ
+⁡
+(
+γ
+)
+=
+∫
+τ
+1
+τ
+2
+τ
+​
+(
+R
+⁡
+(
+γ
+⁡
+(
+τ
+)
+)
++
+|
+γ
+˙
+​
+(
+τ
+)
+|
+2
+)
+​
+𝑑
+τ
+\mathcal{L}(\gamma)=\int_{\tau_{1}}^{\tau_{2}}{\sqrt{\tau}(R(\gamma(\tau))+|\dot{\gamma}(\tau)|^{2})d\tau}
+
+(of course, 
+R
+⁡
+(
+γ
+⁡
+(
+τ
+)
+)
+R(\gamma(\tau))
+ and 
+|
+γ
+˙
+​
+(
+τ
+)
+|
+2
+|\dot{\gamma}(\tau)|^{2}
+ are
+computed using 
+g
+i
+​
+j
+​
+(
+τ
+)
+g_{ij}(\tau)
+)
+
+Let
+
+X
+⁡
+(
+τ
+)
+=
+γ
+˙
+​
+(
+τ
+)
+,
+X(\tau)=\dot{\gamma}(\tau),
+ and let 
+Y
+⁡
+(
+τ
+)
+Y(\tau)
+ be any vector
+field along 
+γ
+⁡
+(
+τ
+)
+.
+\gamma(\tau).
+ Then the first variation formula can
+be derived as follows:
+
+δ
+Y
+​
+(
+ℒ
+)
+=
+\delta_{Y}(\mathcal{L})=
+
+∫
+τ
+1
+τ
+2
+τ
+​
+(
+<
+Y
+,
+∇
+R
+>
++
+2
+​
+<
+∇
+Y
+X
+,
+X
+>
+)
+​
+𝑑
+τ
+=
+∫
+τ
+1
+τ
+2
+τ
+​
+(
+<
+Y
+,
+∇
+R
+>
++
+2
+​
+<
+∇
+X
+Y
+,
+X
+>
+)
+​
+𝑑
+τ
+\int_{\tau_{1}}^{\tau_{2}}{\sqrt{\tau}(<Y,\nabla R>+2<\nabla_{Y}X,X>)d\tau}=\int_{\tau_{1}}^{\tau_{2}}{\sqrt{\tau}(<Y,\nabla R>+2<\nabla_{X}Y,X>)d\tau}
+
+=
+∫
+τ
+1
+τ
+2
+τ
+​
+(
+<
+Y
+,
+∇
+R
+>
++
+2
+​
+d
+𝑑
+τ
+​
+<
+Y
+,
+X
+>
+−
+2
+​
+<
+Y
+,
+∇
+X
+X
+>
+−
+4
+​
+Ric
+​
+(
+Y
+,
+X
+)
+)
+​
+𝑑
+τ
+=\int_{\tau_{1}}^{\tau_{2}}{\sqrt{\tau}(<Y,\nabla R>+2\frac{d}{d\tau}<Y,X>-2<Y,\nabla_{X}X>-4\mbox{Ric}(Y,X))d\tau}
+
+=
+2
+τ
+<
+X
+,
+Y
+>
+|
+τ
+1
+τ
+2
++
+∫
+τ
+1
+τ
+2
+τ
+<
+Y
+,
+∇
+R
+−
+2
+∇
+X
+X
+−
+4
+Ric
+(
+X
+,
+⋅
+)
+−
+1
+τ
+X
+>
+d
+τ
+=\left.2\sqrt{\tau}<X,Y>\right|_{\tau_{1}}^{\tau_{2}}+\int_{\tau_{1}}^{\tau_{2}}{\sqrt{\tau}<Y,\nabla R-2\nabla_{X}X-4\mbox{Ric}(X,\cdot)-\frac{1}{\tau}X>d\tau}
+
+(7.1)
+
+Thus 
+ℒ
+\mathcal{L}
+-geodesics must satisfy
+
+∇
+X
+X
+−
+1
+2
+​
+∇
+R
++
+1
+2
+​
+τ
+​
+X
++
+2
+​
+Ric
+​
+(
+X
+,
+⋅
+)
+=
+0
+\nabla_{X}X-\frac{1}{2}\nabla R+\frac{1}{2\tau}X+2\mbox{Ric}(X,\cdot)=0
+
+(7.2)
+
+Given two
+points 
+p
+,
+q
+p,q
+ and 
+τ
+2
+>
+τ
+1
+>
+0
+,
+\tau_{2}>\tau_{1}>0,
+ we can always find an
+
+ℒ
+\mathcal{L}
+-shortest curve 
+γ
+⁡
+(
+τ
+)
+,
+τ
+∈
+[
+τ
+1
+,
+τ
+2
+]
+\gamma(\tau),\tau\in[\tau_{1},\tau_{2}]
+ between them, and every such
+
+ℒ
+\mathcal{L}
+-shortest curve is 
+ℒ
+\mathcal{L}
+-geodesic. It is easy
+to extend this to the case 
+τ
+1
+=
+0
+;
+\tau_{1}=0;
+ in this case
+
+τ
+​
+X
+​
+(
+τ
+)
+\sqrt{\tau}X(\tau)
+ has a limit as 
+τ
+→
+0
+.
+\tau\to 0.
+ From now on we
+fix 
+p
+p
+ and 
+τ
+1
+=
+0
+\tau_{1}=0
+ and denote by 
+L
+⁡
+(
+q
+,
+τ
+¯
+)
+L(q,\bar{\tau})
+ the
+
+ℒ
+\mathcal{L}
+-length of the 
+ℒ
+\mathcal{L}
+-shortest curve
+
+γ
+⁡
+(
+τ
+)
+,
+0
+≤
+τ
+≤
+τ
+¯
+,
+\gamma(\tau),0\leq\tau\leq\bar{\tau},
+ connecting 
+p
+p
+ and 
+q
+.
+q.
+ In
+the computations below we pretend that shortest
+
+ℒ
+\mathcal{L}
+-geodesics between 
+p
+p
+ and 
+q
+q
+ are unique for all
+pairs 
+(
+q
+,
+τ
+¯
+)
+;
+(q,\bar{\tau});
+ if this is not the case, the inequalities
+that we obtain are still valid when understood in the barrier
+sense, or in the sense of distributions.
+
+The first variation
+formula (7.1) implies that 
+∇
+L
+⁡
+(
+q
+,
+τ
+¯
+)
+=
+2
+​
+τ
+¯
+​
+X
+​
+(
+τ
+¯
+)
+,
+\nabla L(q,\bar{\tau})=2\sqrt{\bar{\tau}}X(\bar{\tau}),
+ so that 
+|
+∇
+L
+|
+2
+=
+4
+​
+τ
+¯
+​
+|
+X
+|
+2
+=
+−
+4
+​
+τ
+¯
+​
+R
++
+4
+​
+τ
+¯
+​
+(
+R
++
+|
+X
+|
+2
+)
+.
+|\nabla L|^{2}=4\bar{\tau}|X|^{2}=-4\bar{\tau}R+4\bar{\tau}(R+|X|^{2}).
+ We can
+also compute
+
+L
+τ
+¯
+​
+(
+q
+,
+τ
+¯
+)
+=
+τ
+¯
+​
+(
+R
++
+|
+X
+|
+2
+)
+−
+<
+X
+,
+∇
+L
+>
+=
+2
+​
+τ
+¯
+​
+R
+−
+τ
+¯
+​
+(
+R
++
+|
+X
+|
+2
+)
+L_{\bar{\tau}}(q,\bar{\tau})=\sqrt{\bar{\tau}}(R+|X|^{2})-<X,\nabla L>=2\sqrt{\bar{\tau}}R-\sqrt{\bar{\tau}}(R+|X|^{2})
+
+To evaluate
+
+R
++
+|
+X
+|
+2
+R+|X|^{2}
+ we compute (using (7.2))
+
+d
+𝑑
+τ
+​
+(
+R
+⁡
+(
+γ
+⁡
+(
+τ
+)
+)
++
+|
+X
+⁡
+(
+τ
+)
+|
+2
+)
+=
+R
+τ
++
+<
+∇
+R
+,
+X
+>
++
+2
+​
+<
+∇
+X
+X
+,
+X
+>
++
+2
+​
+Ric
+​
+(
+X
+,
+X
+)
+\frac{d}{d\tau}(R(\gamma(\tau))+|X(\tau)|^{2})=R_{\tau}+<\nabla R,X>+2<\nabla_{X}X,X>+2\mbox{Ric}(X,X)
+
+=
+R
+τ
++
+1
+τ
+​
+R
++
+2
+​
+<
+∇
+R
+,
+X
+>
+−
+2
+​
+Ric
+​
+(
+X
+,
+X
+)
+−
+1
+τ
+​
+(
+R
++
+|
+X
+|
+2
+)
+=R_{\tau}+\frac{1}{\tau}R+2<\nabla R,X>-2\mbox{Ric}(X,X)-\frac{1}{\tau}(R+|X|^{2})
+
+=
+−
+H
+⁡
+(
+X
+)
+−
+1
+τ
+​
+(
+R
++
+|
+X
+|
+2
+)
+,
+=-H(X)-\frac{1}{\tau}(R+|X|^{2}),
+
+(7.3)
+
+where 
+H
+⁡
+(
+X
+)
+H(X)
+ is the
+Hamilton’s expression for the trace Harnack inequality (with
+
+t
+=
+−
+τ
+t=-\tau
+). Hence,
+
+τ
+¯
+3
+2
+​
+(
+R
++
+|
+X
+|
+2
+)
+​
+(
+τ
+¯
+)
+=
+−
+K
++
+1
+2
+​
+L
+​
+(
+q
+,
+τ
+¯
+)
+,
+\bar{\tau}^{\frac{3}{2}}(R+|X|^{2})(\bar{\tau})=-K+\frac{1}{2}L(q,\bar{\tau}),
+
+(7.4)
+
+where 
+K
+=
+K
+⁡
+(
+γ
+,
+τ
+¯
+)
+K=K(\gamma,\bar{\tau})
+ denotes the integral
+
+∫
+0
+τ
+¯
+τ
+3
+2
+​
+H
+​
+(
+X
+)
+​
+𝑑
+τ
+,
+\int_{0}^{\bar{\tau}}{\tau^{\frac{3}{2}}H(X)d\tau},
+ which we’ll
+encounter a few times below. Thus we get
+
+L
+τ
+¯
+=
+2
+​
+τ
+¯
+​
+R
+−
+1
+2
+​
+τ
+¯
+​
+L
++
+1
+τ
+¯
+​
+K
+L_{\bar{\tau}}=2\sqrt{\bar{\tau}}R-\frac{1}{2\bar{\tau}}L+\frac{1}{\bar{\tau}}K
+
+(7.5)
+
+|
+∇
+L
+|
+2
+=
+−
+4
+​
+τ
+¯
+​
+R
++
+2
+τ
+¯
+​
+L
+−
+4
+τ
+¯
+​
+K
+|\nabla L|^{2}=-4\bar{\tau}R+\frac{2}{\sqrt{\bar{\tau}}}L-\frac{4}{\sqrt{\bar{\tau}}}K
+
+(7.6)
+
+Finally we need to estimate the second variation of 
+L
+.
+L.
+ We
+compute
+
+δ
+Y
+2
+​
+(
+ℒ
+)
+=
+∫
+0
+τ
+¯
+τ
+​
+(
+Y
+⋅
+Y
+⋅
+R
++
+2
+​
+<
+∇
+Y
+∇
+Y
+⁡
+X
+,
+X
+>
++
+2
+​
+|
+∇
+Y
+X
+|
+2
+)
+​
+𝑑
+τ
+\delta^{2}_{Y}(\mathcal{L})=\int_{0}^{\bar{\tau}}{\sqrt{\tau}(Y\cdot Y\cdot R+2<\nabla_{Y}\nabla_{Y}X,X>+2|\nabla_{Y}X|^{2})d\tau}
+
+=
+∫
+0
+τ
+¯
+τ
+​
+(
+Y
+⋅
+Y
+⋅
+R
++
+2
+​
+<
+∇
+X
+∇
+Y
+⁡
+Y
+,
+X
+>
++
+2
+​
+<
+R
+⁡
+(
+Y
+,
+X
+)
+,
+Y
+,
+X
+>
++
+2
+​
+|
+∇
+X
+Y
+|
+2
+)
+​
+𝑑
+τ
+=\int_{0}^{\bar{\tau}}{\sqrt{\tau}(Y\cdot Y\cdot R+2<\nabla_{X}\nabla_{Y}Y,X>+2<R(Y,X),Y,X>+2|\nabla_{X}Y|^{2})d\tau}
+
+Now
+
+d
+𝑑
+τ
+​
+<
+∇
+Y
+Y
+,
+X
+>
+=
+<
+∇
+X
+∇
+Y
+⁡
+Y
+,
+X
+>
++
+<
+∇
+Y
+Y
+,
+∇
+X
+X
+>
++
+2
+​
+Y
+⋅
+Ric
+​
+(
+Y
+,
+X
+)
+−
+X
+⋅
+Ric
+​
+(
+Y
+,
+Y
+)
+,
+\frac{d}{d\tau}<\nabla_{Y}Y,X>=<\nabla_{X}\nabla_{Y}Y,X>+<\nabla_{Y}Y,\nabla_{X}X>+2Y\cdot\mbox{Ric}(Y,X)-X\cdot\mbox{Ric}(Y,Y),
+
+so,
+if 
+Y
+⁡
+(
+0
+)
+=
+0
+Y(0)=0
+ then
+
+δ
+Y
+2
+​
+(
+ℒ
+)
+=
+2
+<
+∇
+Y
+Y
+,
+X
+>
+τ
+¯
++
+\delta^{2}_{Y}(\mathcal{L})=2<\nabla_{Y}Y,X>\sqrt{\bar{\tau}}+
+
+∫
+0
+τ
+¯
+τ
+​
+(
+∇
+Y
+∇
+Y
+⁡
+R
++
+2
+​
+<
+R
+⁡
+(
+Y
+,
+X
+)
+,
+Y
+,
+X
+>
++
+2
+​
+|
+∇
+X
+Y
+|
+2
+CLOSE
+OPEN
++
+2
+​
+∇
+X
+Ric
+​
+(
+Y
+,
+Y
+)
+−
+4
+​
+∇
+Y
+Ric
+​
+(
+Y
+,
+X
+)
+)
+​
+𝑑
+τ
+,
+\int_{0}^{\bar{\tau}}\sqrt{\tau}(\nabla_{Y}\nabla_{Y}R+2<R(Y,X),Y,X>+2|\nabla_{X}Y|^{2}\\
++2\nabla_{X}\mbox{Ric}(Y,Y)-4\nabla_{Y}\mbox{Ric}(Y,X))d\tau,
+
+(7.7)
+
+where we discarded the scalar product of 
+−
+2
+​
+∇
+Y
+Y
+-2\nabla_{Y}Y
+ with the
+left hand side of (7.2). Now fix the value of 
+Y
+Y
+ at
+
+τ
+=
+τ
+¯
+\tau=\bar{\tau}
+, assuming 
+|
+Y
+⁡
+(
+τ
+¯
+)
+|
+=
+1
+,
+|Y(\bar{\tau})|=1,
+ and construct 
+Y
+Y
+
+on 
+[
+0
+,
+τ
+¯
+]
+[0,\bar{\tau}]
+ by solving the ODE
+
+∇
+X
+Y
+=
+−
+Ric
+​
+(
+Y
+,
+⋅
+)
++
+1
+2
+​
+τ
+​
+Y
+\nabla_{X}Y=-\mbox{Ric}(Y,\cdot)+\frac{1}{2\tau}Y
+
+(7.8)
+
+We compute
+
+d
+𝑑
+τ
+​
+<
+Y
+,
+Y
+>
+=
+2
+​
+Ric
+​
+(
+Y
+,
+Y
+)
++
+2
+​
+<
+∇
+X
+Y
+,
+Y
+>
+=
+1
+τ
+​
+<
+Y
+,
+Y
+>
+,
+\frac{d}{d\tau}<Y,Y>=2\mbox{Ric}(Y,Y)+2<\nabla_{X}Y,Y>=\frac{1}{\tau}<Y,Y>,
+
+so
+
+|
+Y
+⁡
+(
+τ
+)
+|
+2
+=
+τ
+τ
+¯
+,
+|Y(\tau)|^{2}=\frac{\tau}{\bar{\tau}},
+ and in particular,
+
+Y
+⁡
+(
+0
+)
+=
+0
+.
+Y(0)=0.
+ Making a substitution into (7.7), we get
+
+Hess
+L
+​
+(
+Y
+,
+Y
+)
+≤
+\mbox{Hess}_{L}(Y,Y)\leq
+
+∫
+0
+τ
+¯
+τ
+​
+(
+∇
+Y
+∇
+Y
+⁡
+R
++
+2
+​
+<
+R
+⁡
+(
+Y
+,
+X
+)
+,
+Y
+,
+X
+>
++
+2
+​
+∇
+X
+Ric
+​
+(
+Y
+,
+Y
+)
+−
+4
+​
+∇
+Y
+Ric
+​
+(
+Y
+,
+X
+)
+CLOSE
+\int_{0}^{\bar{\tau}}\sqrt{\tau}(\nabla_{Y}\nabla_{Y}R+2<R(Y,X),Y,X>+2\nabla_{X}\mbox{Ric}(Y,Y)-4\nabla_{Y}\mbox{Ric}(Y,X)
+
+OPEN
++
+2
+​
+|
+Ric
+​
+(
+Y
+,
+⋅
+)
+|
+2
+−
+2
+τ
+​
+Ric
+​
+(
+Y
+,
+Y
+)
++
+1
+2
+​
+τ
+​
+τ
+¯
+)
+​
+𝑑
+τ
++2|\mbox{Ric}(Y,\cdot)|^{2}-\frac{2}{\tau}\mbox{Ric}(Y,Y)+\frac{1}{2\tau\bar{\tau}})d\tau
+
+To
+put this in a more convenient form, observe that
+
+d
+𝑑
+τ
+​
+Ric
+​
+(
+Y
+⁡
+(
+τ
+)
+,
+Y
+⁡
+(
+τ
+)
+)
+=
+Ric
+τ
+​
+(
+Y
+,
+Y
+)
++
+∇
+X
+Ric
+​
+(
+Y
+,
+Y
+)
++
+2
+​
+Ric
+​
+(
+∇
+X
+Y
+,
+Y
+)
+\frac{d}{d\tau}\mbox{Ric}(Y(\tau),Y(\tau))=\mbox{Ric}_{\tau}(Y,Y)+\nabla_{X}\mbox{Ric}(Y,Y)+2\mbox{Ric}(\nabla_{X}Y,Y)
+
+=
+Ric
+τ
+​
+(
+Y
+,
+Y
+)
++
+∇
+X
+Ric
+​
+(
+Y
+,
+Y
+)
++
+1
+τ
+​
+Ric
+​
+(
+Y
+,
+Y
+)
+−
+2
+​
+|
+Ric
+​
+(
+Y
+,
+⋅
+)
+|
+2
+,
+=\mbox{Ric}_{\tau}(Y,Y)+\nabla_{X}\mbox{Ric}(Y,Y)+\frac{1}{\tau}\mbox{Ric}(Y,Y)-2|\mbox{Ric}(Y,\cdot)|^{2},
+
+so
+
+Hess
+L
+​
+(
+Y
+,
+Y
+)
+≤
+1
+τ
+¯
+−
+2
+​
+τ
+¯
+​
+Ric
+​
+(
+Y
+,
+Y
+)
+−
+∫
+0
+τ
+¯
+τ
+​
+H
+​
+(
+X
+,
+Y
+)
+​
+𝑑
+τ
+,
+\mbox{Hess}_{L}(Y,Y)\leq\frac{1}{\sqrt{\bar{\tau}}}-2\sqrt{\bar{\tau}}\mbox{Ric}(Y,Y)-\int_{0}^{\bar{\tau}}{\sqrt{\tau}H(X,Y)d\tau},
+
+(7.9)
+
+where
+
+H
+⁡
+(
+X
+,
+Y
+)
+=
+−
+∇
+Y
+∇
+Y
+⁡
+R
+−
+2
+​
+<
+R
+⁡
+(
+Y
+,
+X
+)
+​
+Y
+,
+X
+>
+−
+4
+​
+(
+∇
+X
+Ric
+​
+(
+Y
+,
+Y
+)
+−
+∇
+Y
+Ric
+​
+(
+Y
+,
+X
+)
+)
+H(X,Y)=-\nabla_{Y}\nabla_{Y}R-2<R(Y,X)Y,X>-4(\nabla_{X}\mbox{Ric}(Y,Y)-\nabla_{Y}\mbox{Ric}(Y,X))
+
+−
+2
+​
+Ric
+τ
+​
+(
+Y
+,
+Y
+)
++
+2
+​
+|
+Ric
+​
+(
+Y
+,
+⋅
+)
+|
+2
+−
+1
+τ
+​
+Ric
+​
+(
+Y
+,
+Y
+)
+-2\mbox{Ric}_{\tau}(Y,Y)+2|\mbox{Ric}(Y,\cdot)|^{2}-\frac{1}{\tau}\mbox{Ric}(Y,Y)
+
+is the
+Hamilton’s expression for the matrix Harnack inequality (with
+
+t
+=
+−
+τ
+t=-\tau
+). Thus
+
+△
+​
+L
+≤
+−
+2
+​
+τ
+​
+R
++
+n
+τ
+−
+1
+τ
+​
+K
+\triangle L\leq-2\sqrt{\tau}R+\frac{n}{\sqrt{\tau}}-\frac{1}{\tau}K
+
+(7.10)
+
+A field 
+Y
+⁡
+(
+τ
+)
+Y(\tau)
+ along 
+ℒ
+\mathcal{L}
+-geodesic 
+γ
+⁡
+(
+τ
+)
+\gamma(\tau)
+
+is called 
+ℒ
+\mathcal{L}
+-Jacobi, if it is the derivative of a
+variation of 
+γ
+\gamma
+ among 
+ℒ
+\mathcal{L}
+-geodesics. For an
+
+ℒ
+\mathcal{L}
+-Jacobi field 
+Y
+Y
+ with 
+|
+Y
+⁡
+(
+τ
+¯
+)
+|
+=
+1
+|Y(\bar{\tau})|=1
+ we have
+
+d
+𝑑
+τ
+​
+|
+Y
+|
+2
+=
+2
+​
+Ric
+​
+(
+Y
+,
+Y
+)
++
+2
+​
+<
+∇
+X
+Y
+,
+Y
+>
+=
+2
+​
+Ric
+​
+(
+Y
+,
+Y
+)
++
+2
+​
+<
+∇
+Y
+X
+,
+Y
+>
+\frac{d}{d\tau}|Y|^{2}=2\mbox{Ric}(Y,Y)+2<\nabla_{X}Y,Y>=2\mbox{Ric}(Y,Y)+2<\nabla_{Y}X,Y>
+
+=
+2
+​
+Ric
+​
+(
+Y
+,
+Y
+)
++
+1
+τ
+¯
+​
+Hess
+L
+​
+(
+Y
+,
+Y
+)
+≤
+1
+τ
+¯
+−
+1
+τ
+¯
+​
+∫
+0
+τ
+¯
+τ
+1
+2
+​
+H
+​
+(
+X
+,
+Y
+~
+)
+​
+𝑑
+τ
+,
+=2\mbox{Ric}(Y,Y)+\frac{1}{\sqrt{\bar{\tau}}}\mbox{Hess}_{L}(Y,Y)\leq\frac{1}{\bar{\tau}}-\frac{1}{\sqrt{\bar{\tau}}}\int_{0}^{\bar{\tau}}{\tau^{\frac{1}{2}}H(X,\tilde{Y})d\tau},
+
+(7.11)
+
+where 
+Y
+~
+\tilde{Y}
+ is obtained by solving ODE (7.8) with initial
+data 
+Y
+~
+​
+(
+τ
+¯
+)
+=
+Y
+⁡
+(
+τ
+¯
+)
+.
+\tilde{Y}(\bar{\tau})=Y(\bar{\tau}).
+ Moreover, the equality
+in (7.11) holds only if 
+Y
+~
+\tilde{Y}
+ is 
+ℒ
+\mathcal{L}
+-Jacobi and
+hence
+
+d
+𝑑
+τ
+​
+|
+Y
+|
+2
+=
+2
+​
+Ric
+​
+(
+Y
+,
+Y
+)
++
+1
+τ
+¯
+​
+Hess
+L
+​
+(
+Y
+,
+Y
+)
+=
+1
+τ
+¯
+.
+\frac{d}{d\tau}|Y|^{2}=2\mbox{Ric}(Y,Y)+\frac{1}{\sqrt{\bar{\tau}}}\mbox{Hess}_{L}(Y,Y)=\frac{1}{\bar{\tau}}.
+
+Now we can deduce an estimate for the
+jacobian 
+J
+J
+ of the 
+ℒ
+\mathcal{L}
+-exponential map, given by
+
+ℒ
+​
+exp
+X
+​
+(
+τ
+¯
+)
+=
+γ
+⁡
+(
+τ
+¯
+)
+,
+\mathcal{L}\mbox{exp}_{X}(\bar{\tau})=\gamma(\bar{\tau}),
+ where
+
+γ
+⁡
+(
+τ
+)
+\gamma(\tau)
+ is the 
+ℒ
+\mathcal{L}
+-geodesic, starting at 
+p
+p
+ and
+having 
+X
+X
+ as the limit of 
+τ
+​
+γ
+˙
+​
+(
+τ
+)
+\sqrt{\tau}\dot{\gamma}(\tau)
+ as
+
+τ
+→
+0
+.
+\tau\to 0.
+ We obtain
+
+d
+𝑑
+τ
+​
+log
+​
+J
+​
+(
+τ
+)
+≤
+n
+2
+​
+τ
+¯
+−
+1
+2
+​
+τ
+¯
+−
+3
+2
+​
+K
+,
+\frac{d}{d\tau}\mbox{log}J(\tau)\leq\frac{n}{2\bar{\tau}}-\frac{1}{2}\bar{\tau}^{-\frac{3}{2}}K,
+
+(7.12)
+
+with equality only if
+
+2
+​
+Ric
++
+1
+τ
+¯
+​
+Hess
+L
+=
+1
+τ
+¯
+​
+g
+.
+2\mbox{Ric}+\frac{1}{\sqrt{\bar{\tau}}}\mbox{Hess}_{L}=\frac{1}{\bar{\tau}}g.
+
+Let 
+l
+⁡
+(
+q
+,
+τ
+)
+=
+1
+2
+​
+τ
+​
+L
+​
+(
+q
+,
+τ
+)
+l(q,\tau)=\frac{1}{2\sqrt{\tau}}L(q,\tau)
+ be the reduced
+distance. Then along an 
+ℒ
+\mathcal{L}
+-geodesic 
+γ
+⁡
+(
+τ
+)
+\gamma(\tau)
+ we
+have (by (7.4))
+
+d
+𝑑
+τ
+​
+l
+​
+(
+τ
+)
+=
+−
+1
+2
+​
+τ
+¯
+​
+l
++
+1
+2
+​
+(
+R
++
+|
+X
+|
+2
+)
+=
+−
+1
+2
+​
+τ
+¯
+−
+3
+2
+​
+K
+,
+\frac{d}{d\tau}l(\tau)=-\frac{1}{2\bar{\tau}}l+\frac{1}{2}(R+|X|^{2})=-\frac{1}{2}\bar{\tau}^{-\frac{3}{2}}K,
+
+so (7.12) implies that
+
+τ
+−
+n
+2
+​
+exp
+​
+(
+−
+l
+⁡
+(
+τ
+)
+)
+​
+J
+​
+(
+τ
+)
+\tau^{-\frac{n}{2}}\mbox{exp}(-l(\tau))J(\tau)
+ is nonincreasing
+in 
+τ
+\tau
+ along 
+γ
+\gamma
+, and monotonicity is strict unless we are
+on a gradient shrinking soliton. Integrating over 
+M
+M
+, we get
+monotonicity of the reduced volume function
+
+V
+~
+​
+(
+τ
+)
+=
+∫
+M
+τ
+−
+n
+2
+​
+exp
+​
+(
+−
+l
+⁡
+(
+q
+,
+τ
+)
+)
+​
+𝑑
+q
+.
+\tilde{V}(\tau)=\int_{M}{\tau^{-\frac{n}{2}}\mbox{exp}(-l(q,\tau))dq}.
+
+( Alternatively, one could obtain the same monotonicity by
+integrating the differential inequality
+
+l
+τ
+¯
+−
+△
+​
+l
++
+|
+∇
+l
+|
+2
+−
+R
++
+n
+2
+​
+τ
+¯
+≥
+0
+,
+l_{\bar{\tau}}-\triangle l+|\nabla l|^{2}-R+\frac{n}{2\bar{\tau}}\geq 0,
+
+(7.13)
+
+which
+follows immediately from (7.5), (7.6) and (7.10). Note also a useful inequality
+
+2
+​
+△
+​
+l
+−
+|
+∇
+l
+|
+2
++
+R
++
+l
+−
+n
+τ
+¯
+≤
+0
+,
+2\triangle l-|\nabla l|^{2}+R+\frac{l-n}{\bar{\tau}}\leq 0,
+
+(7.14)
+
+which follows from (7.6), (7.10).)
+
+On the
+other hand, if we denote 
+L
+¯
+​
+(
+q
+,
+τ
+)
+=
+2
+​
+τ
+​
+L
+​
+(
+q
+,
+τ
+)
+,
+\bar{L}(q,\tau)=2\sqrt{\tau}L(q,\tau),
+
+then from (7.5), (7.10) we obtain
+
+L
+¯
+τ
+¯
++
+△
+​
+L
+¯
+≤
+2
+​
+n
+\bar{L}_{\bar{\tau}}+\triangle\bar{L}\leq 2n
+
+(7.15)
+
+Therefore, the
+minimum of 
+L
+¯
+​
+(
+⋅
+,
+τ
+¯
+)
+−
+2
+​
+n
+​
+τ
+¯
+\bar{L}(\cdot,\bar{\tau})-2n\bar{\tau}
+ is
+nonincreasing, so in particular, the minimum of
+
+l
+⁡
+(
+⋅
+,
+τ
+¯
+)
+l(\cdot,\bar{\tau})
+ does not exceed 
+n
+2
+\frac{n}{2}
+ for each
+
+τ
+¯
+>
+0
+.
+\bar{\tau}>0.
+ (The lower bound for 
+l
+l
+ is much easier to obtain
+since the evolution equation 
+R
+τ
+=
+−
+△
+​
+R
+−
+2
+​
+|
+Ric
+|
+2
+R_{\tau}=-\triangle R-2|\mbox{Ric}|^{2}
+ implies
+
+R
+⁡
+(
+⋅
+,
+τ
+)
+≥
+−
+n
+2
+​
+(
+τ
+0
+−
+τ
+)
+,
+R(\cdot,\tau)\geq-\frac{n}{2(\tau_{0}-\tau)},
+ whenever the flow
+exists for 
+τ
+∈
+[
+0
+,
+τ
+0
+]
+.
+\tau\in[0,\tau_{0}].
+)
+
+7.2
+ If the metrics
+
+g
+i
+​
+j
+​
+(
+τ
+)
+g_{ij}(\tau)
+ have nonnegative curvature operator, then
+Hamilton’s differential Harnack inequalities hold, and one can
+say more about the behavior of 
+l
+.
+l.
+ Indeed, in this case, if the
+solution is defined for 
+τ
+∈
+[
+0
+,
+τ
+0
+]
+,
+\tau\in[0,\tau_{0}],
+ then 
+H
+⁡
+(
+X
+,
+Y
+)
+≥
+−
+Ric
+​
+(
+Y
+,
+Y
+)
+​
+(
+1
+τ
++
+1
+τ
+0
+−
+τ
+)
+≥
+−
+R
+⁡
+(
+1
+τ
++
+1
+τ
+0
+−
+τ
+)
+​
+|
+Y
+|
+2
+H(X,Y)\geq-\mbox{Ric}(Y,Y)(\frac{1}{\tau}+\frac{1}{\tau_{0}-\tau})\geq-R(\frac{1}{\tau}+\frac{1}{\tau_{0}-\tau})|Y|^{2}
+ and
+
+H
+⁡
+(
+X
+)
+≥
+−
+R
+⁡
+(
+1
+τ
++
+1
+τ
+0
+−
+τ
+)
+.
+H(X)\geq-R(\frac{1}{\tau}+\frac{1}{\tau_{0}-\tau}).
+ Therefore,
+whenever 
+τ
+\tau
+ is bounded away from 
+τ
+0
+\tau_{0}
+ (say,
+
+τ
+≤
+(
+1
+−
+c
+)
+​
+τ
+0
+,
+c
+>
+0
+\tau\leq(1-c)\tau_{0},c>0
+), we get (using (7.6), (7.11))
+
+|
+∇
+l
+|
+2
++
+R
+≤
+C
+​
+l
+τ
+,
+|\nabla l|^{2}+R\leq\frac{Cl}{\tau},
+
+(7.16)
+
+and for
+
+ℒ
+\mathcal{L}
+-Jacobi fields 
+Y
+Y
+
+d
+𝑑
+τ
+​
+log
+​
+|
+Y
+|
+2
+≤
+1
+τ
+​
+(
+C
+​
+l
++
+1
+)
+\frac{d}{d\tau}\mbox{log}|Y|^{2}\leq\frac{1}{\tau}(Cl+1)
+
+(7.17)
+
+7.3
+
+As the first application of the comparison inequalities above,
+let us give an alternative proof of a weakened version of the no
+local collapsing theorem 4.1. Namely, rather than assuming
+
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+k
+)
+≤
+r
+k
+−
+2
+|Rm|(x,t_{k})\leq r_{k}^{-2}
+ for 
+x
+∈
+B
+k
+,
+x\in B_{k},
+ we require
+
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+r
+k
+−
+2
+|Rm|(x,t)\leq r_{k}^{-2}
+ whenever 
+x
+∈
+B
+k
+,
+t
+k
+−
+r
+k
+2
+≤
+t
+≤
+t
+k
+.
+x\in B_{k},t_{k}-r_{k}^{2}\leq t\leq t_{k}.
+ Then the proof can go as follows: let 
+τ
+k
+​
+(
+t
+)
+=
+t
+k
+−
+t
+,
+p
+=
+p
+k
+,
+ϵ
+k
+=
+r
+k
+−
+1
+​
+V
+​
+o
+​
+l
+​
+(
+B
+k
+)
+1
+n
+.
+\tau_{k}(t)=t_{k}-t,p=p_{k},\epsilon_{k}=r_{k}^{-1}Vol(B_{k})^{\frac{1}{n}}.
+ We claim that
+
+V
+~
+k
+​
+(
+ϵ
+k
+​
+r
+k
+2
+)
+<
+3
+​
+ϵ
+k
+n
+2
+\tilde{V}_{k}(\epsilon_{k}r_{k}^{2})<3\epsilon_{k}^{\frac{n}{2}}
+ when
+
+k
+k
+ is large. Indeed, using the 
+ℒ
+\mathcal{L}
+-exponential map we
+can integrate over 
+T
+p
+​
+M
+T_{p}M
+ rather than 
+M
+;
+M;
+ the vectors in 
+T
+p
+​
+M
+T_{p}M
+
+of length at most 
+1
+2
+​
+ϵ
+k
+−
+1
+2
+\frac{1}{2}\epsilon_{k}^{-\frac{1}{2}}
+ give rise to
+
+ℒ
+\mathcal{L}
+-geodesics, which can not escape from 
+B
+k
+B_{k}
+ in time
+
+ϵ
+k
+​
+r
+k
+2
+,
+\epsilon_{k}r_{k}^{2},
+ so their contribution to the reduced volume
+does not exceed 
+2
+​
+ϵ
+k
+n
+2
+;
+2\epsilon_{k}^{\frac{n}{2}};
+ on the other hand,
+the contribution of the longer vectors does not exceed
+
+exp
+​
+(
+−
+1
+2
+​
+ϵ
+k
+−
+1
+2
+)
+\mbox{exp}(-\frac{1}{2}\epsilon_{k}^{-\frac{1}{2}})
+ by the jacobian
+comparison theorem. However, 
+V
+~
+k
+​
+(
+t
+k
+)
+\tilde{V}_{k}(t_{k})
+ (that is, at
+
+t
+=
+0
+t=0
+) stays bounded away from zero. Indeed, since
+
+min
+​
+l
+k
+​
+(
+⋅
+,
+t
+k
+−
+1
+2
+​
+T
+)
+≤
+n
+2
+,
+\mbox{min}\ l_{k}(\cdot,t_{k}-\frac{1}{2}T)\leq\frac{n}{2},
+ we can
+pick a point 
+q
+k
+,
+q_{k},
+ where it is attained, and obtain a universal
+upper bound on 
+l
+k
+​
+(
+⋅
+,
+t
+k
+)
+l_{k}(\cdot,t_{k})
+ by considering only curves
+
+γ
+\gamma
+ with 
+γ
+⁡
+(
+t
+k
+−
+1
+2
+​
+T
+)
+=
+q
+k
+,
+\gamma(t_{k}-\frac{1}{2}T)=q_{k},
+ and using the fact
+that all geometric quantities in 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ are uniformly bounded when
+
+t
+∈
+[
+0
+,
+1
+2
+​
+T
+]
+.
+t\in[0,\frac{1}{2}T].
+ Since the monotonicity of the reduced
+volume requires 
+V
+~
+k
+​
+(
+t
+k
+)
+≤
+V
+~
+k
+​
+(
+ϵ
+k
+​
+r
+k
+2
+)
+,
+\tilde{V}_{k}(t_{k})\leq\tilde{V}_{k}(\epsilon_{k}r_{k}^{2}),
+ this is a contradiction.
+
+A similar argument shows
+that the statement of the corollary in 4.2 can be strengthened by
+adding another property of the ancient solution, obtained as a
+blow-up limit. Namely, we may claim that if, say, this solution
+is defined for 
+t
+∈
+(
+−
+∞
+,
+0
+)
+,
+t\in(-\infty,0),
+ then for any point 
+p
+p
+ and any
+
+t
+0
+>
+0
+,
+t_{0}>0,
+ the reduced volume function 
+V
+~
+​
+(
+τ
+)
+,
+\tilde{V}(\tau),
+
+constructed using 
+p
+p
+ and 
+τ
+⁡
+(
+t
+)
+=
+t
+0
+−
+t
+,
+\tau(t)=t_{0}-t,
+ is bounded below by
+
+κ
+.
+\kappa.
+
+7.4*
+ The computations in
+this section are just natural modifications
+of those in the classical variational theory of geodesics
+that can be found in any textbook on Riemannian
+geometry; an even closer reference is [L-Y], where
+they use ”length”, associated to a linear parabolic equation,
+which is pretty much the same as in our case.
+
+8 
+No local collapsing theorem II
+
+8.1
+ Let us first
+formalize the notion of local collapsing, that was used in 7.3.
+
+Definition.
+
+A solution to the Ricci flow
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+(g_{ij})_{t}=-2R_{ij}
+ is said to be 
+κ
+\kappa
+-collapsed at
+
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ on the scale 
+r
+>
+0
+r>0
+ if 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+r
+−
+2
+|Rm|(x,t)\leq r^{-2}
+ for all
+
+(
+x
+,
+t
+)
+(x,t)
+ satisfying
+
+dist
+t
+0
+​
+(
+x
+,
+x
+0
+)
+<
+r
+\mbox{dist}_{t_{0}}(x,x_{0})<r
+ and 
+t
+0
+−
+r
+2
+≤
+t
+≤
+t
+0
+,
+t_{0}-r^{2}\leq t\leq t_{0},
+ and the
+volume of the metric ball 
+B
+⁡
+(
+x
+0
+,
+r
+2
+)
+B(x_{0},r^{2})
+ at time 
+t
+0
+t_{0}
+ is less than
+
+κ
+​
+r
+n
+.
+\kappa r^{n}.
+
+8.2
+
+Theorem.
+
+For any 
+A
+>
+0
+A>0
+ there exists
+
+κ
+=
+κ
+⁡
+(
+A
+)
+>
+0
+\kappa=\kappa(A)>0
+ with the following property. If 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+
+is a smooth solution to the Ricci flow 
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+,
+0
+≤
+t
+≤
+r
+0
+2
+,
+(g_{ij})_{t}=-2R_{ij},0\leq t\leq r_{0}^{2},
+ which has 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+r
+0
+−
+2
+|Rm|(x,t)\leq r_{0}^{-2}
+ for all 
+(
+x
+,
+t
+)
+,
+(x,t),
+
+satisfying 
+dist
+0
+​
+(
+x
+,
+x
+0
+)
+<
+r
+0
+,
+\mbox{dist}_{0}(x,x_{0})<r_{0},
+ and the volume of the
+metric ball 
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+B(x_{0},r_{0})
+ at time zero is at least 
+A
+−
+1
+​
+r
+0
+n
+,
+A^{-1}r_{0}^{n},
+
+then 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ can not be 
+κ
+\kappa
+-collapsed on the scales
+less than 
+r
+0
+r_{0}
+ at a point 
+(
+x
+,
+r
+0
+2
+)
+(x,r_{0}^{2})
+ with
+
+dist
+r
+0
+2
+​
+(
+x
+,
+x
+0
+)
+≤
+A
+​
+r
+0
+.
+\mbox{dist}_{r_{0}^{2}}(x,x_{0})\leq Ar_{0}.
+
+Proof.
+ By scaling we
+may assume 
+r
+0
+=
+1
+;
+r_{0}=1;
+ we may also assume 
+dist
+1
+​
+(
+x
+,
+x
+0
+)
+=
+A
+.
+\mbox{dist}_{1}(x,x_{0})=A.
+
+Let us apply the constructions of 7.1 choosing 
+p
+=
+x
+,
+τ
+⁡
+(
+t
+)
+=
+1
+−
+t
+.
+p=x,\tau(t)=1-t.
+ Arguing as in 7.3, we see that if our solution is
+collapsed at 
+x
+x
+ on the scale 
+r
+≤
+1
+,
+r\leq 1,
+ then the reduced volume
+
+V
+~
+​
+(
+r
+2
+)
+\tilde{V}(r^{2})
+ must be very small; on the other hand,
+
+V
+~
+​
+(
+1
+)
+\tilde{V}(1)
+ can not be small unless 
+min
+​
+l
+​
+(
+x
+,
+1
+2
+)
+\mbox{min}\ l(x,\frac{1}{2})
+ over 
+x
+x
+ satisfying
+
+dist
+1
+2
+​
+(
+x
+,
+x
+0
+)
+≤
+1
+10
+\mbox{dist}_{\frac{1}{2}}(x,x_{0})\leq\frac{1}{10}
+ is large. Thus
+all we need is to estimate 
+l
+,
+l,
+ or equivalently 
+L
+¯
+,
+\bar{L},
+ in
+that ball. Recall that 
+L
+¯
+\bar{L}
+ satisfies the differential
+inequality (7.15). In order to use it efficiently in a maximum
+principle argument, we need first to check the following simple
+assertion.
+
+8.3 Lemma.
+
+Suppose we have a solution to the Ricci flow
+
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+.
+(g_{ij})_{t}=-2R_{ij}.
+
+(a) Suppose 
+Ric
+​
+(
+x
+,
+t
+0
+)
+≤
+(
+n
+−
+1
+)
+​
+K
+\mbox{Ric}(x,t_{0})\leq(n-1)K
+ when 
+dist
+t
+0
+​
+(
+x
+,
+x
+0
+)
+<
+r
+0
+.
+\mbox{dist}_{t_{0}}(x,x_{0})<r_{0}.
+ Then the distance
+function 
+d
+⁡
+(
+x
+,
+t
+)
+=
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+d(x,t)=\mbox{dist}_{t}(x,x_{0})
+ satisfies at 
+t
+=
+t
+0
+t=t_{0}
+ outside 
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+B(x_{0},r_{0})
+ the
+differential inequality
+
+d
+t
+−
+△
+​
+d
+≥
+−
+(
+n
+−
+1
+)
+​
+(
+2
+3
+​
+K
+​
+r
+0
++
+r
+0
+−
+1
+)
+d_{t}-\triangle d\geq-(n-1)(\frac{2}{3}Kr_{0}+r_{0}^{-1})
+
+(the inequality must be understood in the barrier sense, when
+necessary)
+
+(b)
+ (cf. [H 4,
+§
+​
+17
+\S 17
+]) 
+Suppose 
+Ric
+​
+(
+x
+,
+t
+0
+)
+≤
+(
+n
+−
+1
+)
+​
+K
+\mbox{Ric}(x,t_{0})\leq(n-1)K
+ when 
+dist
+t
+0
+​
+(
+x
+,
+x
+0
+)
+<
+r
+0
+,
+\mbox{dist}_{t_{0}}(x,x_{0})<r_{0},
+
+or 
+dist
+t
+0
+​
+(
+x
+,
+x
+1
+)
+<
+r
+0
+.
+\mbox{dist}_{t_{0}}(x,x_{1})<r_{0}.
+ Then
+
+d
+𝑑
+t
+​
+dist
+t
+​
+(
+x
+0
+,
+x
+1
+)
+≥
+−
+2
+​
+(
+n
+−
+1
+)
+​
+(
+2
+3
+​
+K
+​
+r
+0
++
+r
+0
+−
+1
+)
+​
+at
+t
+=
+t
+0
+\frac{d}{dt}\mbox{dist}_{t}(x_{0},x_{1})\geq-2(n-1)(\frac{2}{3}Kr_{0}+r_{0}^{-1})\ \mbox{at}\ \ \ t=t_{0}
+
+Proof of Lemma.
+ (a) Clearly,
+
+d
+t
+​
+(
+x
+)
+=
+∫
+γ
+−
+Ric
+​
+(
+X
+,
+X
+)
+,
+d_{t}(x)=\int_{\gamma}{-\mbox{Ric}(X,X)},
+ where 
+γ
+\gamma
+ is the
+shortest geodesic between 
+x
+x
+ and 
+x
+0
+x_{0}
+ and 
+X
+X
+ is its unit
+tangent vector, On the other hand, 
+△
+​
+d
+≤
+∑
+k
+=
+1
+n
+−
+1
+s
+Y
+k
+′′
+​
+(
+γ
+)
+,
+\triangle d\leq\sum_{k=1}^{n-1}{s_{Y_{k}}^{\prime\prime}(\gamma)},
+ where 
+Y
+k
+Y_{k}
+ are vector
+fields along 
+γ
+,
+\gamma,
+ vanishing at 
+x
+0
+x_{0}
+ and forming an
+orthonormal basis at 
+x
+x
+ when complemented by 
+X
+,
+X,
+ and
+
+s
+Y
+k
+′′
+​
+(
+γ
+)
+s_{Y_{k}}^{\prime\prime}(\gamma)
+ denotes the second variation along 
+Y
+k
+Y_{k}
+
+of the length of 
+γ
+.
+\gamma.
+ Take 
+Y
+k
+Y_{k}
+ to be parallel between 
+x
+x
+
+and 
+x
+1
+,
+x_{1},
+ and linear between 
+x
+1
+x_{1}
+ and 
+x
+0
+,
+x_{0},
+ where
+
+d
+⁡
+(
+x
+1
+,
+t
+0
+)
+=
+r
+0
+.
+d(x_{1},t_{0})=r_{0}.
+ Then
+
+△
+​
+d
+≤
+∑
+k
+=
+1
+n
+−
+1
+s
+Y
+k
+′′
+​
+(
+γ
+)
+=
+∫
+r
+0
+d
+⁡
+(
+x
+,
+t
+0
+)
+−
+Ric
+​
+(
+X
+,
+X
+)
+​
+𝑑
+s
++
+∫
+0
+r
+0
+(
+s
+2
+r
+0
+2
+​
+(
+−
+Ric
+​
+(
+X
+,
+X
+)
+)
++
+n
+−
+1
+r
+0
+2
+)
+​
+𝑑
+s
+\triangle d\leq\sum_{k=1}^{n-1}s_{Y_{k}}^{\prime\prime}(\gamma)=\int_{r_{0}}^{d(x,t_{0})}{-\mbox{Ric}(X,X)ds}+\int_{0}^{r_{0}}{(\frac{s^{2}}{r_{0}^{2}}(-\mbox{Ric}(X,X))+\frac{n-1}{r_{0}^{2}})ds}
+
+=
+∫
+γ
+−
+Ric
+​
+(
+X
+,
+X
+)
++
+∫
+0
+r
+0
+(
+Ric
+​
+(
+X
+,
+X
+)
+​
+(
+1
+−
+s
+2
+r
+0
+2
+)
++
+n
+−
+1
+r
+0
+2
+)
+​
+𝑑
+s
+≤
+d
+t
++
+(
+n
+−
+1
+)
+​
+(
+2
+3
+​
+K
+​
+r
+0
++
+r
+0
+−
+1
+)
+=\int_{\gamma}{-\mbox{Ric}(X,X)}+\int_{0}^{r_{0}}{(\mbox{Ric}(X,X)(1-\frac{s^{2}}{r_{0}^{2}})+\frac{n-1}{r_{0}^{2}})ds}\leq d_{t}+(n-1)(\frac{2}{3}Kr_{0}+r_{0}^{-1})
+
+The proof of (b) is similar.
+
+Continuing the proof
+of theorem, apply the maximum principle to the function 
+h
+⁡
+(
+y
+,
+t
+)
+=
+ϕ
+⁡
+(
+d
+⁡
+(
+y
+,
+t
+)
+−
+A
+⁡
+(
+2
+​
+t
+−
+1
+)
+)
+​
+(
+L
+¯
+​
+(
+y
+,
+1
+−
+t
+)
++
+2
+​
+n
++
+1
+)
+,
+h(y,t)=\phi(d(y,t)-A(2t-1))(\bar{L}(y,1-t)+2n+1),
+ where
+
+d
+⁡
+(
+y
+,
+t
+)
+=
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+,
+d(y,t)=\mbox{dist}_{t}(x,x_{0}),
+ and 
+ϕ
+\phi
+ is a function of one
+variable, equal 
+1
+1
+ on 
+(
+−
+∞
+,
+1
+20
+)
+,
+(-\infty,\frac{1}{20}),
+ and rapidly
+increasing to infinity on 
+(
+1
+20
+,
+1
+10
+)
+,
+(\frac{1}{20},\frac{1}{10}),
+ in such
+a way that
+
+2
+​
+(
+ϕ
+′
+)
+2
+/
+ϕ
+−
+ϕ
+′′
+≥
+(
+2
+​
+A
++
+100
+​
+n
+)
+​
+ϕ
+′
+−
+C
+⁡
+(
+A
+)
+​
+ϕ
+,
+2(\phi^{\prime})^{2}/\phi-\phi^{\prime\prime}\geq(2A+100n)\phi^{\prime}-C(A)\phi,
+
+(8.1)
+
+for some constant 
+C
+⁡
+(
+A
+)
+<
+∞
+.
+C(A)<\infty.
+ Note that
+
+L
+¯
++
+2
+​
+n
++
+1
+≥
+1
+\bar{L}+2n+1\geq 1
+ for 
+t
+≥
+1
+2
+t\geq\frac{1}{2}
+ by the remark in the
+very end of 7.1. Clearly, 
+min
+​
+h
+​
+(
+y
+,
+1
+)
+≤
+h
+⁡
+(
+x
+,
+1
+)
+=
+2
+​
+n
++
+1
+.
+\mbox{min}\ h(y,1)\leq h(x,1)=2n+1.
+ On
+the other hand, 
+min
+​
+h
+​
+(
+y
+,
+1
+2
+)
+\mbox{min}\ h(y,\frac{1}{2})
+ is achieved for
+some 
+y
+y
+ satisfying 
+d
+⁡
+(
+y
+,
+1
+2
+)
+≤
+1
+10
+.
+d(y,\frac{1}{2})\leq\frac{1}{10}.
+ Now we
+compute
+
+□
+​
+h
+=
+(
+L
+¯
++
+2
+​
+n
++
+1
+)
+​
+(
+−
+ϕ
+′′
++
+(
+d
+t
+−
+△
+​
+d
+−
+2
+​
+A
+)
+​
+ϕ
+′
+)
+−
+2
+<
+∇
+ϕ
+​
+∇
+L
+¯
+>
++
+(
+L
+¯
+t
+−
+△
+​
+L
+¯
+)
+​
+ϕ
+\Box h=(\bar{L}+2n+1)(-\phi^{\prime\prime}+(d_{t}-\triangle d-2A)\phi^{\prime})-2<\nabla\phi\nabla\bar{L}>+(\bar{L}_{t}-\triangle\bar{L})\phi
+
+(8.2)
+
+∇
+h
+=
+(
+L
+¯
++
+2
+​
+n
++
+1
+)
+​
+∇
+ϕ
++
+ϕ
+​
+∇
+L
+¯
+\nabla h=(\bar{L}+2n+1)\nabla\phi+\phi\nabla\bar{L}
+
+(8.3)
+
+At
+a minimum point of 
+h
+h
+ we have 
+∇
+h
+=
+0
+,
+\nabla h=0,
+ so (8.2) becomes
+
+□
+​
+h
+=
+(
+L
+¯
++
+2
+​
+n
++
+1
+)
+​
+(
+−
+ϕ
+′′
++
+(
+d
+t
+−
+△
+​
+d
+−
+2
+​
+A
+)
+​
+ϕ
+′
++
+2
+​
+(
+ϕ
+′
+)
+2
+/
+ϕ
+)
++
+(
+L
+¯
+t
+−
+△
+​
+L
+¯
+)
+​
+ϕ
+\Box h=(\bar{L}+2n+1)(-\phi^{\prime\prime}+(d_{t}-\triangle d-2A)\phi^{\prime}+2(\phi^{\prime})^{2}/\phi)+(\bar{L}_{t}-\triangle\bar{L})\phi
+
+(8.4)
+
+Now since
+
+d
+⁡
+(
+y
+,
+t
+)
+≥
+1
+20
+d(y,t)\geq\frac{1}{20}
+ whenever 
+ϕ
+′
+≠
+0
+,
+\phi^{\prime}\neq 0,
+ and
+since 
+Ric
+≤
+n
+−
+1
+\mbox{Ric}\leq n-1
+ in 
+B
+⁡
+(
+x
+0
+,
+1
+20
+)
+,
+B(x_{0},\frac{1}{20}),
+ we can apply
+our lemma (a) to get 
+d
+t
+−
+△
+​
+d
+≥
+−
+100
+​
+(
+n
+−
+1
+)
+d_{t}-\triangle d\geq-100(n-1)
+ on the set where
+
+ϕ
+′
+≠
+0
+.
+\phi^{\prime}\neq 0.
+ Thus, using (8.1) and (7.15), we get
+
+□
+​
+h
+≥
+−
+(
+L
+¯
++
+2
+​
+n
++
+1
+)
+​
+C
+​
+(
+A
+)
+​
+ϕ
+−
+2
+​
+n
+​
+ϕ
+≥
+−
+(
+2
+​
+n
++
+C
+⁡
+(
+A
+)
+)
+​
+h
+\Box h\geq-(\bar{L}+2n+1)C(A)\phi-2n\phi\geq-(2n+C(A))h
+
+This implies
+that 
+min
+​
+h
+\mbox{min}\ h
+ can not decrease too fast, and we get the
+required estimate.
+
+9 
+Differential Harnack inequality for
+solutions of the conjugate heat equation
+
+9.1 Proposition
+.
+
+Let
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ be a solution to the Ricci flow 
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+,
+0
+≤
+t
+≤
+T
+,
+(g_{ij})_{t}=-2R_{ij},0\leq t\leq T,
+ and let 
+u
+=
+(
+4
+​
+π
+​
+(
+T
+−
+t
+)
+)
+−
+n
+2
+​
+e
+−
+f
+u=(4\pi(T-t))^{-\frac{n}{2}}e^{-f}
+
+satisfy the conjugate heat equation 
+□
+∗
+​
+u
+=
+−
+u
+t
+−
+△
+​
+u
++
+R
+​
+u
+=
+0
+.
+\Box^{*}u=-u_{t}-\triangle u+Ru=0.
+ Then 
+v
+=
+[
+(
+T
+−
+t
+)
+​
+(
+2
+​
+△
+​
+f
+−
+|
+∇
+f
+|
+2
++
+R
+)
++
+f
+−
+n
+]
+​
+u
+v=[(T-t)(2\triangle f-|\nabla f|^{2}+R)+f-n]u
+
+satisfies
+
+□
+∗
+​
+v
+=
+−
+2
+​
+(
+T
+−
+t
+)
+​
+|
+R
+i
+​
+j
++
+∇
+i
+∇
+j
+⁡
+f
+−
+1
+2
+​
+(
+T
+−
+t
+)
+​
+g
+i
+​
+j
+|
+2
+\Box^{*}v=-2(T-t)|R_{ij}+\nabla_{i}\nabla_{j}f-\frac{1}{2(T-t)}g_{ij}|^{2}
+
+(9.1)
+
+Proof.
+ Routine computation.
+
+Clearly, this proposition immediately implies the monotonicity
+formula (3.4); its advantage over (3.4) shows up when one has to
+work locally.
+
+9.2 Corollary
+.
+
+Under the same assumptions, on a closed manifold 
+M
+M
+,or whenever the
+application of the maximum principle can be justified, 
+min
+​
+v
+/
+u
+\mbox{min}\ v/u
+ is
+nondecreasing in 
+t
+.
+t.
+
+9.3 Corollary
+.
+
+Under the same
+assumptions, if 
+u
+u
+ tends to a 
+δ
+\delta
+-function as 
+t
+→
+T
+,
+t\to T,
+ then
+
+v
+≤
+0
+v\leq 0
+ for all 
+t
+<
+T
+.
+t<T.
+
+Proof.
+ If 
+h
+h
+ satisfies the
+ordinary heat equation 
+h
+t
+=
+△
+​
+h
+h_{t}=\triangle h
+ with respect to the
+evolving metric 
+g
+i
+​
+j
+​
+(
+t
+)
+,
+g_{ij}(t),
+ then we have
+
+d
+𝑑
+t
+​
+∫
+h
+​
+u
+=
+0
+\frac{d}{dt}\int{hu}=0
+ and 
+d
+𝑑
+t
+​
+∫
+h
+​
+v
+≥
+0
+.
+\frac{d}{dt}\int{hv}\geq 0.
+ Thus we
+only need to check that for everywhere positive 
+h
+h
+ the limit of
+
+∫
+h
+​
+v
+\int{hv}
+ as 
+t
+→
+T
+t\to T
+ is nonpositive. But it is easy to see,
+that this limit is in fact zero.
+
+9.4 Corollary
+.
+
+Under
+assumptions of the previous corollary, for any smooth curve
+
+γ
+⁡
+(
+t
+)
+\gamma(t)
+ in 
+M
+M
+ holds
+
+−
+d
+𝑑
+t
+​
+f
+​
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
+≤
+1
+2
+​
+(
+R
+⁡
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
++
+|
+γ
+˙
+​
+(
+t
+)
+|
+2
+)
+−
+1
+2
+​
+(
+T
+−
+t
+)
+​
+f
+​
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
+-\frac{d}{dt}f(\gamma(t),t)\leq\frac{1}{2}(R(\gamma(t),t)+|\dot{\gamma}(t)|^{2})-\frac{1}{2(T-t)}f(\gamma(t),t)
+
+(9.2)
+
+Proof.
+ From the evolution
+equation 
+f
+t
+=
+−
+△
+​
+f
++
+|
+∇
+f
+|
+2
+−
+R
++
+n
+2
+​
+(
+T
+−
+t
+)
+f_{t}=-\triangle f+|\nabla f|^{2}-R+\frac{n}{2(T-t)}
+ and
+
+v
+≤
+0
+v\leq 0
+ we get 
+f
+t
++
+1
+2
+​
+R
+−
+1
+2
+​
+|
+∇
+f
+|
+2
+−
+f
+2
+​
+(
+T
+−
+t
+)
+≥
+0
+.
+f_{t}+\frac{1}{2}R-\frac{1}{2}|\nabla f|^{2}-\frac{f}{2(T-t)}\geq 0.
+ On the other hand,
+−
+d
+𝑑
+t
+​
+f
+​
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
+=
+−
+f
+t
+−
+<
+∇
+f
+,
+γ
+˙
+​
+(
+t
+)
+>
+≤
+−
+f
+t
++
+1
+2
+​
+|
+∇
+f
+|
+2
++
+1
+2
+​
+|
+γ
+˙
+|
+2
+.
+-\frac{d}{dt}f(\gamma(t),t)=-f_{t}-<\nabla f,\dot{\gamma}(t)>\leq-f_{t}+\frac{1}{2}|\nabla f|^{2}+\frac{1}{2}|\dot{\gamma}|^{2}.
+
+Summing these two inequalities, we get (9.2).
+
+9.5 Corollary
+.
+
+If under assumptions of the previous corollary, 
+p
+p
+ is the point
+where the limit 
+δ
+\delta
+-function is concentrated, then
+
+f
+⁡
+(
+q
+,
+t
+)
+≤
+l
+⁡
+(
+q
+,
+T
+−
+t
+)
+,
+f(q,t)\leq l(q,T-t),
+ where 
+l
+l
+ is the reduced distance, defined
+in 7.1, using 
+p
+p
+ and 
+τ
+⁡
+(
+t
+)
+=
+T
+−
+t
+.
+\tau(t)=T-t.
+
+Proof.
+ Use (7.13) in
+the form 
+□
+∗
+​
+exp
+​
+(
+−
+l
+)
+≤
+0
+.
+\Box^{*}\mbox{exp}(-l)\leq 0.
+
+9.6
+
+Remark.
+ Ricci flow can be
+characterized among all other evolution equations by the
+infinitesimal behavior of the fundamental solutions of the
+conjugate heat equation. Namely, suppose we have a riemannian
+metric 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ evolving with time according to an equation
+
+(
+g
+i
+​
+j
+)
+t
+=
+A
+i
+​
+j
+​
+(
+t
+)
+.
+(g_{ij})_{t}=A_{ij}(t).
+ Then we have the heat operator
+
+□
+=
+∂
+∂
+t
+−
+△
+\Box=\frac{\partial}{\partial t}-\triangle
+ and its conjugate
+
+□
+∗
+=
+−
+∂
+∂
+t
+−
+△
+−
+1
+2
+​
+A
+,
+\Box^{*}=-\frac{\partial}{\partial t}-\triangle-\frac{1}{2}A,
+ so
+that 
+d
+𝑑
+t
+​
+∫
+u
+​
+v
+=
+∫
+(
+(
+□
+​
+u
+)
+​
+v
+−
+u
+⁡
+(
+□
+∗
+​
+v
+)
+)
+.
+\frac{d}{dt}\int{uv}=\int{((\Box u)v-u(\Box^{*}v))}.
+
+(Here 
+A
+=
+g
+i
+​
+j
+​
+A
+i
+​
+j
+A=g^{ij}A_{ij}
+) Consider the fundamental solution
+
+u
+=
+(
+−
+4
+​
+π
+​
+t
+)
+−
+n
+2
+​
+e
+−
+f
+u=(-4\pi t)^{-\frac{n}{2}}e^{-f}
+ for 
+□
+∗
+,
+\Box^{*},
+ starting as
+
+δ
+\delta
+-function at some point 
+(
+p
+,
+0
+)
+.
+(p,0).
+ Then for general 
+A
+i
+​
+j
+A_{ij}
+
+the function 
+(
+□
+​
+f
+¯
++
+f
+¯
+t
+)
+​
+(
+q
+,
+t
+)
+,
+(\Box\bar{f}+\frac{\bar{f}}{t})(q,t),
+ where 
+f
+¯
+=
+f
+−
+∫
+f
+​
+u
+,
+\bar{f}=f-\int{fu},
+ is of the order
+
+O
+⁡
+(
+1
+)
+O(1)
+ for 
+(
+q
+,
+t
+)
+(q,t)
+ near 
+(
+p
+,
+0
+)
+.
+(p,0).
+ The Ricci flow 
+A
+i
+​
+j
+=
+−
+2
+​
+R
+i
+​
+j
+A_{ij}=-2R_{ij}
+ is
+characterized by the condition 
+(
+□
+​
+f
+¯
++
+f
+¯
+t
+)
+​
+(
+q
+,
+t
+)
+=
+o
+⁡
+(
+1
+)
+;
+(\Box\bar{f}+\frac{\bar{f}}{t})(q,t)=o(1);
+ in fact, it is
+
+O
+⁡
+(
+|
+p
+​
+q
+|
+2
++
+|
+t
+|
+)
+O(|pq|^{2}+|t|)
+ in this case.
+
+9.7*
+
+Inequalities of the type of (9.2) are known as
+differential Harnack inequalities; such inequality was proved by Li and Yau [L-Y]
+for the solutions of linear parabolic equations on riemannian manifolds. Hamilton [H 7,8] used
+differential Harnack inequalities for the solutions of backward heat equation on
+a manifold to prove monotonicity formulas for certain parabolic flows. A
+local
+monotonicity formula for mean curvature flow making use of
+solutions of backward heat equation was obtained by Ecker [E 2].
+
+10 
+Pseudolocality theorem
+
+10.1 Theorem
+.
+
+For every 
+α
+>
+0
+\alpha>0
+ there exist
+
+δ
+>
+0
+,
+ϵ
+>
+0
+\delta>0,\epsilon>0
+ with the following property. Suppose we
+have a smooth solution to the Ricci flow 
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+,
+0
+≤
+t
+≤
+(
+ϵ
+​
+r
+0
+)
+2
+,
+(g_{ij})_{t}=-2R_{ij},0\leq t\leq(\epsilon r_{0})^{2},
+ and assume that at 
+t
+=
+0
+t=0
+ we have
+
+R
+⁡
+(
+x
+)
+≥
+−
+r
+0
+−
+2
+R(x)\geq-r_{0}^{-2}
+ and
+
+V
+​
+o
+​
+l
+​
+(
+∂
+Ω
+)
+n
+≥
+(
+1
+−
+δ
+)
+​
+c
+n
+​
+V
+​
+o
+​
+l
+​
+(
+Ω
+)
+n
+−
+1
+Vol(\partial\Omega)^{n}\geq(1-\delta)c_{n}Vol(\Omega)^{n-1}
+ for any
+
+x
+,
+Ω
+⊂
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+,
+x,\Omega\subset B(x_{0},r_{0}),
+ where 
+c
+n
+c_{n}
+ is the euclidean
+isoperimetric constant. Then we have an estimate 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+α
+​
+t
+−
+1
++
+(
+ϵ
+​
+r
+0
+)
+−
+2
+|Rm|(x,t)\leq\alpha t^{-1}+(\epsilon r_{0})^{-2}
+ whenever 
+0
+<
+t
+≤
+(
+ϵ
+​
+r
+0
+)
+2
+,
+d
+⁡
+(
+x
+,
+t
+)
+=
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+<
+ϵ
+​
+r
+0
+.
+0<t\leq(\epsilon r_{0})^{2},d(x,t)=\mbox{dist}_{t}(x,x_{0})<\epsilon r_{0}.
+
+Thus,
+under the Ricci flow, the almost singular regions (where
+curvature is large) can not instantly significantly influence the
+almost euclidean regions. Or , using the interpretation via
+renormalization group flow, if a region looks trivial (almost
+euclidean) on higher energy scale, then it can not suddenly
+become highly nontrivial on a slightly lower energy scale.
+
+Proof. 
+
+It is an argument by contradiction. The idea is to pick a
+point 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ not far from 
+(
+x
+0
+,
+0
+)
+(x_{0},0)
+ and consider the
+solution 
+u
+u
+ to the conjugate heat equation, starting as
+
+δ
+\delta
+-function at 
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ and the corresponding
+nonpositive function 
+v
+v
+ as in 9.3. If the curvatures at
+
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ are not small compared to 
+t
+¯
+−
+1
+\bar{t}^{-1}
+ and
+are larger than at nearby points, then one can show that
+
+∫
+v
+\int{v}
+ at time 
+t
+t
+ is bounded away from zero for (small) time intervals
+
+t
+¯
+−
+t
+\bar{t}-t
+ of the order of 
+|
+R
+​
+m
+|
+−
+1
+​
+(
+x
+¯
+,
+t
+¯
+)
+.
+|Rm|^{-1}(\bar{x},\bar{t}).
+ By
+monotonicity we conclude that 
+∫
+v
+\int{v}
+ is bounded away from zero
+at 
+t
+=
+0
+.
+t=0.
+ In fact, using (9.1) and an appropriate cut-off
+function, we can show that at 
+t
+=
+0
+t=0
+ already the integral of 
+v
+v
+
+over 
+B
+⁡
+(
+x
+0
+,
+r
+)
+B(x_{0},r)
+ is bounded away from zero, whereas the integral
+of 
+u
+u
+ over this ball is close to 
+1
+,
+1,
+ where 
+r
+r
+ can be made as
+small as we like compared to 
+r
+0
+.
+r_{0}.
+ Now using the control over
+the scalar curvature and isoperimetric constant in 
+B
+⁡
+(
+x
+0
+​
+r
+0
+)
+,
+B(x_{0}r_{0}),
+
+we can obtain a contradiction to the logarithmic Sobolev
+inequality.
+
+Now let us go into details. By scaling assume
+that 
+r
+0
+=
+1
+.
+r_{0}=1.
+ We may also assume that 
+α
+\alpha
+ is small, say
+
+α
+<
+1
+100
+​
+n
+.
+\alpha<\frac{1}{100n}.
+ From now on we fix 
+α
+\alpha
+ and denote
+by 
+M
+α
+M_{\alpha}
+ the set of pairs 
+(
+x
+,
+t
+)
+,
+(x,t),
+ such that
+
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≥
+α
+​
+t
+−
+1
+.
+|Rm|(x,t)\geq\alpha t^{-1}.
+
+Claim 1.
+For any 
+A
+>
+0
+,
+A>0,
+ if
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ solves the Ricci flow equation on 
+0
+≤
+t
+≤
+ϵ
+2
+,
+A
+​
+ϵ
+<
+1
+100
+​
+n
+,
+0\leq t\leq\epsilon^{2},A\epsilon<\frac{1}{100n},
+ and 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+>
+α
+​
+t
+−
+1
++
+ϵ
+−
+2
+|Rm|(x,t)>\alpha t^{-1}+\epsilon^{-2}
+ for some 
+(
+x
+,
+t
+)
+,
+(x,t),
+ satisfying 
+0
+≤
+t
+≤
+ϵ
+2
+,
+d
+⁡
+(
+x
+,
+t
+)
+<
+ϵ
+,
+0\leq t\leq\epsilon^{2},d(x,t)<\epsilon,
+ then one can find 
+(
+x
+¯
+,
+t
+¯
+)
+∈
+M
+α
+,
+(\bar{x},\bar{t})\in M_{\alpha},
+ with 
+0
+<
+t
+¯
+≤
+ϵ
+2
+,
+d
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+<
+(
+2
+​
+A
++
+1
+)
+​
+ϵ
+,
+0<\bar{t}\leq\epsilon^{2},d(\bar{x},\bar{t})<(2A+1)\epsilon,
+ such that
+
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+4
+​
+|
+R
+​
+m
+|
+​
+(
+x
+¯
+,
+t
+¯
+)
+,
+|Rm|(x,t)\leq 4|Rm|(\bar{x},\bar{t}),
+
+(10.1)
+
+whenever
+
+(
+x
+,
+t
+)
+∈
+M
+α
+,
+0
+<
+t
+≤
+t
+¯
+,
+d
+⁡
+(
+x
+,
+t
+)
+≤
+d
+⁡
+(
+x
+¯
+,
+t
+¯
+)
++
+A
+​
+|
+R
+​
+m
+|
+−
+1
+2
+​
+(
+x
+¯
+,
+t
+¯
+)
+(x,t)\in M_{\alpha},0<t\leq\bar{t},d(x,t)\leq d(\bar{x},\bar{t})+A|Rm|^{-\frac{1}{2}}(\bar{x},\bar{t})
+
+(10.2)
+
+Proof
+of Claim 1.
+ We construct 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ as a limit of a (finite)
+sequence 
+(
+x
+k
+,
+t
+k
+)
+,
+(x_{k},t_{k}),
+ defined in the following way. Let
+
+(
+x
+1
+,
+t
+1
+)
+(x_{1},t_{1})
+ be an arbitrary point, satisfying 
+0
+<
+t
+1
+≤
+ϵ
+2
+,
+d
+⁡
+(
+x
+1
+,
+t
+1
+)
+<
+ϵ
+,
+|
+R
+​
+m
+|
+​
+(
+x
+1
+,
+t
+1
+)
+≥
+α
+​
+t
+−
+1
++
+ϵ
+−
+2
+.
+0<t_{1}\leq\epsilon^{2},d(x_{1},t_{1})<\epsilon,|Rm|(x_{1},t_{1})\geq\alpha t^{-1}+\epsilon^{-2}.
+ Now if
+
+(
+x
+k
+,
+t
+k
+)
+(x_{k},t_{k})
+ is already constructed, and if it can not be taken
+for 
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ because there is some 
+(
+x
+,
+t
+)
+(x,t)
+ satisfying (10.2),
+but not (10.1), then take any such 
+(
+x
+,
+t
+)
+(x,t)
+ for
+
+(
+x
+k
++
+1
+,
+t
+k
++
+1
+)
+.
+(x_{k+1},t_{k+1}).
+ Clearly, the sequence, constructed in such a
+way, satisfies 
+|
+R
+​
+m
+|
+​
+(
+x
+k
+,
+t
+k
+)
+≥
+4
+k
+−
+1
+​
+|
+R
+​
+m
+|
+​
+(
+x
+1
+,
+t
+1
+)
+≥
+4
+k
+−
+1
+​
+ϵ
+−
+2
+,
+|Rm|(x_{k},t_{k})\geq 4^{k-1}|Rm|(x_{1},t_{1})\geq 4^{k-1}\epsilon^{-2},
+ and therefore, 
+d
+⁡
+(
+x
+k
+,
+t
+k
+)
+≤
+(
+2
+​
+A
++
+1
+)
+​
+ϵ
+.
+d(x_{k},t_{k})\leq(2A+1)\epsilon.
+ Since
+the solution is smooth, the sequence is finite, and its last
+element fits.
+
+Claim 2.
+
+For 
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ constructed above,
+(10.1) holds whenever
+
+t
+¯
+−
+1
+2
+​
+α
+​
+Q
+−
+1
+≤
+t
+≤
+t
+¯
+,
+dist
+t
+¯
+​
+(
+x
+,
+x
+¯
+)
+≤
+1
+10
+​
+A
+​
+Q
+−
+1
+2
+,
+\bar{t}-\frac{1}{2}\alpha Q^{-1}\leq t\leq\bar{t},\mbox{dist}_{\bar{t}}(x,\bar{x})\leq\frac{1}{10}AQ^{-\frac{1}{2}},
+
+(10.3)
+
+where 
+Q
+=
+|
+R
+​
+m
+|
+​
+(
+x
+¯
+,
+t
+¯
+)
+.
+Q=|Rm|(\bar{x},\bar{t}).
+
+Proof of Claim 2.
+ We only need to
+show that if 
+(
+x
+,
+t
+)
+(x,t)
+ satisfies (10.3), then it must satisfy
+(10.1) or (10.2). Since 
+(
+x
+¯
+,
+t
+¯
+)
+∈
+M
+α
+,
+(\bar{x},\bar{t})\in M_{\alpha},
+ we have 
+Q
+≥
+α
+​
+t
+¯
+−
+1
+,
+Q\geq\alpha\bar{t}^{-1},
+ so 
+t
+¯
+−
+1
+2
+​
+α
+​
+Q
+−
+1
+≥
+1
+2
+​
+t
+¯
+.
+\bar{t}-\frac{1}{2}\alpha Q^{-1}\geq\frac{1}{2}\bar{t}.
+
+Hence, if 
+(
+x
+,
+t
+)
+(x,t)
+ does not satisfy (10.1), it definitely belongs
+to 
+M
+α
+.
+M_{\alpha}.
+ Now by the triangle inequality, 
+d
+⁡
+(
+x
+,
+t
+¯
+)
+≤
+d
+⁡
+(
+x
+¯
+,
+t
+¯
+)
++
+1
+10
+​
+A
+​
+Q
+−
+1
+2
+.
+d(x,\bar{t})\leq d(\bar{x},\bar{t})+\frac{1}{10}AQ^{-\frac{1}{2}}.
+ On the other hand, using
+lemma 8.3(b) we see that, as
+
+t
+t
+ decreases from 
+t
+¯
+\bar{t}
+ to 
+t
+¯
+−
+1
+2
+​
+α
+​
+Q
+−
+1
+,
+\bar{t}-\frac{1}{2}\alpha Q^{-1},
+ the
+point 
+x
+x
+ can not escape from the ball of radius
+
+d
+⁡
+(
+x
+¯
+,
+t
+¯
+)
++
+A
+​
+Q
+−
+1
+2
+d(\bar{x},\bar{t})+AQ^{-\frac{1}{2}}
+ centered at 
+x
+0
+.
+x_{0}.
+
+Continuing
+the proof of the theorem, and arguing by contradiction, take
+sequences 
+ϵ
+→
+0
+,
+δ
+→
+0
+\epsilon\to 0,\delta\to 0
+ and solutions 
+g
+i
+​
+j
+​
+(
+t
+)
+,
+g_{ij}(t),
+ violating
+the statement; by reducing 
+ϵ
+,
+\epsilon,
+ we’ll assume that
+
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+α
+​
+t
+−
+1
++
+2
+​
+ϵ
+−
+2
+​
+whenever
+​
+ 0
+≤
+t
+≤
+ϵ
+2
+​
+and
+​
+d
+​
+(
+x
+,
+t
+)
+≤
+ϵ
+|Rm|(x,t)\leq\alpha t^{-1}+2\epsilon^{-2}\ \mbox{whenever}\ 0\leq t\leq\epsilon^{2}\ \mbox{and}\ d(x,t)\leq\epsilon
+
+(10.4)
+
+Take 
+A
+=
+1
+100
+​
+n
+​
+ϵ
+→
+∞
+,
+A=\frac{1}{100n\epsilon}\to\infty,
+ construct
+
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ and consider solutions
+
+u
+=
+(
+4
+​
+π
+​
+(
+t
+¯
+−
+t
+)
+)
+−
+n
+2
+​
+e
+−
+f
+u=(4\pi(\bar{t}-t))^{-\frac{n}{2}}e^{-f}
+ of the conjugate heat
+equation, starting from 
+δ
+\delta
+-functions at 
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ and
+corresponding nonpositive functions 
+v
+.
+v.
+
+Claim 3.
+As 
+ϵ
+,
+δ
+→
+0
+,
+\epsilon,\delta\to 0,
+ one can find times 
+t
+~
+∈
+[
+t
+¯
+−
+1
+2
+​
+α
+​
+Q
+−
+1
+,
+t
+¯
+]
+,
+\tilde{t}\in[\bar{t}-\frac{1}{2}\alpha Q^{-1},\bar{t}],
+ such that the integral 
+∫
+B
+v
+\int_{B}{v}
+ stays bounded
+away from zero, where 
+B
+B
+ is the ball at time 
+t
+~
+\tilde{t}
+ of
+radius 
+t
+¯
+−
+t
+~
+\sqrt{\bar{t}-\tilde{t}}
+ centered at 
+x
+¯
+.
+\bar{x}.
+
+Proof of Claim
+3(sketch).
+
+The statement is invariant under scaling, so we can try to take a
+limit of scalings of 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ at points 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ with factors
+
+Q
+.
+Q.
+ If the injectivity radii of the scaled metrics at 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ are bounded
+away from zero, then a smooth limit exists, it is complete and
+has 
+|
+R
+​
+m
+|
+​
+(
+x
+¯
+,
+t
+¯
+)
+=
+1
+|Rm|(\bar{x},\bar{t})=1
+ and 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+4
+|Rm|(x,t)\leq 4
+ when 
+t
+¯
+−
+1
+2
+​
+α
+≤
+t
+≤
+t
+¯
+.
+\bar{t}-\frac{1}{2}\alpha\leq t\leq\bar{t}.
+ It is not hard to show that the
+fundamental
+solutions 
+u
+u
+ of the conjugate heat equation converge to such a
+solution on the limit manifold. But on the limit manifold,
+
+∫
+B
+v
+\int_{B}{v}
+ can not be zero for 
+t
+~
+=
+t
+¯
+−
+1
+2
+​
+α
+,
+\tilde{t}=\bar{t}-\frac{1}{2}\alpha,
+
+since the evolution equation (9.1) would imply in this case that
+the limit is a gradient shrinking soliton, and this is
+incompatible with 
+|
+R
+​
+m
+|
+​
+(
+x
+¯
+,
+t
+¯
+)
+=
+1
+.
+|Rm|(\bar{x},\bar{t})=1.
+
+If the injectivity
+radii of the scaled metrics tend to zero, then we can change
+the scaling factor, to make the scaled metrics converge to a flat
+manifold with finite injectivity radius; in this case it is not
+hard to choose 
+t
+~
+\tilde{t}
+ in such a way that 
+∫
+B
+v
+→
+−
+∞
+.
+\int_{B}{v}\to-\infty.
+
+The positive lower bound for 
+−
+∫
+B
+v
+-\int_{B}{v}
+ will be denoted by
+
+β
+.
+\beta.
+
+Our next goal is to construct an appropriate cut-off
+function. We choose it in the form
+
+h
+⁡
+(
+y
+,
+t
+)
+=
+ϕ
+⁡
+(
+d
+~
+​
+(
+y
+,
+t
+)
+10
+​
+A
+​
+ϵ
+)
+,
+h(y,t)=\phi(\frac{\tilde{d}(y,t)}{10A\epsilon}),
+ where
+
+d
+~
+​
+(
+y
+,
+t
+)
+=
+d
+⁡
+(
+y
+,
+t
+)
++
+200
+​
+n
+​
+t
+,
+\tilde{d}(y,t)=d(y,t)+200n\sqrt{t},
+ and 
+ϕ
+\phi
+ is a smooth
+function of one variable, equal one on 
+(
+−
+∞
+,
+1
+]
+(-\infty,1]
+ and
+decreasing to zero on 
+[
+1
+,
+2
+]
+.
+[1,2].
+ Clearly, 
+h
+h
+ vanishes at 
+t
+=
+0
+t=0
+
+outside 
+B
+⁡
+(
+x
+0
+,
+20
+​
+A
+​
+ϵ
+)
+;
+B(x_{0},20A\epsilon);
+ on the other hand, it is equal to one
+near 
+(
+x
+¯
+,
+t
+¯
+)
+.
+(\bar{x},\bar{t}).
+
+Now 
+□
+​
+h
+=
+1
+10
+​
+A
+​
+ϵ
+​
+(
+d
+t
+−
+△
+​
+d
++
+100
+​
+n
+t
+)
+​
+ϕ
+′
+−
+1
+(
+10
+​
+A
+​
+ϵ
+)
+2
+​
+ϕ
+′′
+.
+\Box h=\frac{1}{10A\epsilon}(d_{t}-\triangle d+\frac{100n}{\sqrt{t}})\phi^{\prime}-\frac{1}{(10A\epsilon)^{2}}\phi^{\prime\prime}.
+ Note
+that 
+d
+t
+−
+△
+​
+t
++
+100
+​
+n
+t
+≥
+0
+d_{t}-\triangle t+\frac{100n}{\sqrt{t}}\geq 0
+ on the set
+where 
+ϕ
+′
+≠
+0
+−
+\phi^{\prime}\neq 0\ \ -
+ this follows from the lemma 8.3(a) and
+our assumption (10.4). We may also choose 
+ϕ
+\phi
+ so that 
+ϕ
+′′
+≥
+−
+10
+​
+ϕ
+,
+(
+ϕ
+′
+)
+2
+≤
+10
+​
+ϕ
+.
+\phi^{\prime\prime}\geq-10\phi,(\phi^{\prime})^{2}\leq 10\phi.
+ Now we can compute
+
+(
+∫
+M
+h
+​
+u
+)
+t
+=
+∫
+M
+(
+□
+​
+h
+)
+​
+u
+≤
+1
+(
+A
+​
+ϵ
+)
+2
+,
+(\int_{M}{hu})_{t}=\int_{M}{(\Box h)u}\leq\frac{1}{(A\epsilon)^{2}},
+ so
+
+∫
+M
+h
+​
+u
+∣
+t
+=
+0
+≥
+∫
+M
+h
+​
+u
+∣
+t
+=
+t
+¯
+−
+t
+¯
+(
+A
+​
+ϵ
+)
+2
+≥
+1
+−
+A
+−
+2
+.
+\int_{M}{hu}\mid_{t=0}\geq\int_{M}{hu}\mid_{t=\bar{t}}-\frac{\bar{t}}{(A\epsilon)^{2}}\geq 1-A^{-2}.
+ Also, by
+(9.1), 
+(
+∫
+M
+−
+h
+​
+v
+)
+t
+≤
+∫
+M
+−
+(
+□
+​
+h
+)
+​
+v
+≤
+1
+(
+A
+​
+ϵ
+)
+2
+​
+∫
+M
+−
+h
+​
+v
+,
+(\int_{M}{-hv})_{t}\leq\int_{M}{-(\Box h)v}\leq\frac{1}{(A\epsilon)^{2}}\int_{M}{-hv},
+ so by Claim 3, 
+−
+∫
+M
+h
+​
+v
+∣
+t
+=
+0
+≥
+β
+​
+exp
+​
+(
+−
+t
+¯
+(
+A
+​
+ϵ
+)
+2
+)
+≥
+β
+⁡
+(
+1
+−
+A
+−
+2
+)
+.
+-\int_{M}{hv}\mid_{t=0}\geq\beta\mbox{exp}(-\frac{\bar{t}}{(A\epsilon)^{2}})\geq\beta(1-A^{-2}).
+
+From now on we”ll work at 
+t
+=
+0
+t=0
+ only. Let
+
+u
+~
+=
+h
+​
+u
+\tilde{u}=hu
+ and correspondingly 
+f
+~
+=
+f
+−
+log
+​
+h
+.
+\tilde{f}=f-\mbox{log}h.
+
+Then
+
+β
+⁡
+(
+1
+−
+A
+−
+2
+)
+≤
+−
+∫
+M
+h
+​
+v
+=
+∫
+M
+[
+(
+−
+2
+​
+△
+​
+f
++
+|
+∇
+f
+|
+2
+−
+R
+)
+​
+t
+¯
+−
+f
++
+n
+]
+​
+h
+​
+u
+\beta(1-A^{-2})\leq-\int_{M}{hv}=\int_{M}{[(-2\triangle f+|\nabla f|^{2}-R)\bar{t}-f+n]hu}
+
+=
+∫
+M
+[
+−
+t
+¯
+​
+|
+∇
+f
+~
+|
+2
+−
+f
+~
++
+n
+]
+​
+u
+~
++
+∫
+M
+[
+t
+¯
+​
+(
+|
+∇
+h
+|
+2
+/
+h
+−
+R
+​
+h
+)
+−
+h
+​
+log
+​
+h
+]
+​
+u
+=\int_{M}{[-\bar{t}|\nabla\tilde{f}|^{2}-\tilde{f}+n]\tilde{u}}+\int_{M}{[\bar{t}(|\nabla h|^{2}/h-Rh)-h\mbox{log}h]u}
+
+≤
+∫
+M
+[
+−
+t
+¯
+​
+|
+∇
+f
+~
+|
+2
+−
+f
+~
+−
+n
+]
+​
+u
+~
++
+A
+−
+2
++
+100
+​
+ϵ
+2
+\leq\int_{M}{[-\bar{t}|\nabla\tilde{f}|^{2}-\tilde{f}-n]\tilde{u}}+A^{-2}+100\epsilon^{2}
+
+( Note that 
+∫
+M
+−
+u
+​
+h
+​
+log
+⁡
+h
+\int_{M}{-uh\log h}
+ does not exceed the integral
+of 
+u
+u
+ over 
+
+B
+⁡
+(
+x
+0
+,
+20
+​
+A
+​
+ϵ
+)
+\
+B
+⁡
+(
+x
+0
+,
+10
+​
+A
+​
+ϵ
+)
+,
+B(x_{0},20A\epsilon)\backslash B(x_{0},10A\epsilon),
+ and
+
+∫
+B
+⁡
+(
+x
+0
+,
+10
+​
+A
+​
+ϵ
+)
+u
+≥
+∫
+M
+h
+¯
+​
+u
+≥
+1
+−
+A
+−
+2
+,
+\int_{B(x_{0},10A\epsilon)}{u}\geq\int_{M}{\bar{h}u}\geq 1-A^{-2},
+
+where
+
+OPEN
+h
+¯
+=
+ϕ
+⁡
+(
+d
+~
+5
+​
+A
+​
+ϵ
+)
+)
+\bar{h}=\phi(\frac{\tilde{d}}{5A\epsilon}))
+
+Now scaling the metric by
+the factor 
+1
+2
+​
+t
+¯
+−
+1
+\frac{1}{2}\bar{t}^{-1}
+ and sending 
+ϵ
+,
+δ
+\epsilon,\delta
+ to zero, we
+get a sequence of metric balls with radii going to infinity, and
+a sequence of compactly supported nonnegative functions
+
+u
+=
+(
+2
+​
+π
+)
+−
+n
+2
+​
+e
+−
+f
+u=(2\pi)^{-\frac{n}{2}}e^{-f}
+ with 
+∫
+u
+→
+1
+\int{u}\to 1
+ and
+
+∫
+[
+−
+1
+2
+​
+|
+∇
+f
+|
+2
+−
+f
++
+n
+]
+​
+u
+\int{[-\frac{1}{2}|\nabla f|^{2}-f+n]u}
+ bounded away from zero by
+a positive constant. We also have isoperimetric inequalities with
+the constants tending to the euclidean one. This set up is in
+conflict with the Gaussian logarithmic Sobolev inequality, as can
+be seen by using spherical symmetrization.
+
+10.2 Corollary
+(from
+the proof) 
+Under the same assumptions, we also have at time 
+t
+,
+0
+<
+t
+≤
+(
+ϵ
+​
+r
+0
+)
+2
+,
+t,0<t\leq(\epsilon r_{0})^{2},
+ an estimate 
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+,
+t
+)
+≥
+c
+​
+t
+n
+VolB(x,\sqrt{t})\geq c\sqrt{t}^{n}
+ for 
+x
+∈
+B
+⁡
+(
+x
+0
+,
+ϵ
+​
+r
+0
+)
+,
+x\in B(x_{0},\epsilon r_{0}),
+ where 
+c
+=
+c
+⁡
+(
+n
+)
+c=c(n)
+ is a universal
+constant.
+
+10.3 Theorem.
+
+There exist 
+ϵ
+,
+δ
+>
+0
+\epsilon,\delta>0
+ with the following
+property. Suppose 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is a smooth solution to the Ricci
+flow on 
+[
+0
+,
+(
+ϵ
+​
+r
+0
+)
+2
+]
+,
+[0,(\epsilon r_{0})^{2}],
+ and assume that at 
+t
+=
+0
+t=0
+ we have
+
+|
+R
+​
+m
+|
+​
+(
+x
+)
+≤
+r
+0
+−
+2
+|Rm|(x)\leq r_{0}^{-2}
+ in 
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+,
+B(x_{0},r_{0}),
+ and 
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+0
+,
+r
+0
+)
+≥
+(
+1
+−
+δ
+)
+​
+ω
+n
+​
+r
+0
+n
+,
+VolB(x_{0},r_{0})\geq(1-\delta)\omega_{n}r_{0}^{n},
+ where 
+ω
+n
+\omega_{n}
+ is the volume of the
+unit ball in 
+ℝ
+n
+.
+\mathbb{R}^{n}.
+ Then the estimate 
+|
+R
+​
+m
+|
+​
+(
+x
+,
+t
+)
+≤
+(
+ϵ
+​
+r
+0
+)
+−
+2
+|Rm|(x,t)\leq(\epsilon r_{0})^{-2}
+ holds whenever 
+0
+≤
+t
+≤
+(
+ϵ
+​
+r
+0
+)
+2
+,
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+<
+ϵ
+​
+r
+0
+.
+0\leq t\leq(\epsilon r_{0})^{2},\mbox{dist}_{t}(x,x_{0})<\epsilon r_{0}.
+
+The proof is a slight
+modification of the proof of theorem 10.1, and is left to the
+reader. A natural question is whether the assumption on the
+volume of the ball is superfluous.
+
+10.4 Corollary
+(from 8.2,
+10.1, 10.2) 
+There exist 
+ϵ
+,
+δ
+>
+0
+\epsilon,\delta>0
+ and for any 
+A
+>
+0
+A>0
+ there
+exists 
+κ
+⁡
+(
+A
+)
+>
+0
+\kappa(A)>0
+ with the following property. If 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+
+is a smooth solution to the Ricci flow on 
+[
+0
+,
+(
+ϵ
+​
+r
+0
+)
+2
+]
+,
+[0,(\epsilon r_{0})^{2}],
+ such
+that
+at 
+t
+=
+0
+t=0
+ we have 
+R
+⁡
+(
+x
+)
+≥
+−
+r
+0
+−
+2
+,
+V
+​
+o
+​
+l
+​
+(
+∂
+Ω
+)
+n
+≥
+(
+1
+−
+δ
+)
+​
+c
+n
+​
+V
+​
+o
+​
+l
+​
+(
+Ω
+)
+n
+−
+1
+R(x)\geq-r_{0}^{-2},Vol(\partial\Omega)^{n}\geq(1-\delta)c_{n}Vol(\Omega)^{n-1}
+ for any
+
+x
+,
+Ω
+⊂
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+,
+x,\Omega\subset B(x_{0},r_{0}),
+ and 
+(
+x
+,
+t
+)
+(x,t)
+ satisfies 
+A
+−
+1
+​
+(
+ϵ
+​
+r
+0
+)
+2
+≤
+t
+≤
+(
+ϵ
+​
+r
+0
+)
+2
+,
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+≤
+A
+​
+r
+0
+,
+A^{-1}(\epsilon r_{0})^{2}\leq t\leq(\epsilon r_{0})^{2},\mbox{dist}_{t}(x,x_{0})\leq Ar_{0},
+ then
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ can not be 
+κ
+\kappa
+-collapsed at 
+(
+x
+,
+t
+)
+(x,t)
+ on the
+scales less than 
+t
+.
+\sqrt{t}.
+
+10.5
+
+Remark.
+ It is
+straightforward to get from 10.1 a version of the Cheeger diffeo
+finiteness theorem for manifolds, satisfying our assumptions on
+scalar curvature and isoperimetric constant on each ball of some
+fixed radius 
+r
+0
+>
+0
+.
+r_{0}>0.
+ In particular, these assumptions are
+satisfied (for some controllably smaller 
+r
+0
+r_{0}
+), if we assume a
+lower bound for 
+Ric
+ and an almost euclidean lower bound
+for the volume of the balls of radius 
+r
+0
+.
+r_{0}.
+ (this follows from
+the
+Levy-Gromov isoperimetric inequality); thus we get one of the
+results of Cheeger and Colding [Ch-Co] under somewhat weaker
+assumptions.
+
+10.6*
+ Our pseudolocality theorem is similar in
+some respect to the results of Ecker-Huisken [E-Hu] on the mean
+curvature flow.
+
+11 
+Ancient solutions with nonnegative curvature operator and bounded entropy
+
+11.1
+.
+
+In this section we consider smooth solutions to the
+Ricci flow 
+(
+g
+i
+​
+j
+)
+t
+=
+−
+2
+​
+R
+i
+​
+j
+,
+−
+∞
+<
+t
+≤
+0
+,
+(g_{ij})_{t}=-2R_{ij},-\infty<t\leq 0,
+ such that for
+each 
+t
+t
+ the metric 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is a complete non-flat metric of bounded
+curvature and nonnegative curvature operator. Hamilton discovered
+a remarkable differential Harnack inequality for such solutions;
+we need only its trace version
+
+R
+t
++
+2
+​
+<
+X
+,
+∇
+R
+>
++
+2
+​
+Ric
+​
+(
+X
+,
+X
+)
+≥
+0
+R_{t}+2<X,\nabla R>+2\mbox{Ric}(X,X)\geq 0
+
+(11.1)
+
+and its corollary, 
+R
+t
+≥
+0
+.
+R_{t}\geq 0.
+ In
+particular, the scalar curvature at some time 
+t
+0
+≤
+0
+t_{0}\leq 0
+ controls
+the curvatures for all 
+t
+≤
+t
+0
+.
+t\leq t_{0}.
+
+We impose one more
+requirement on the solutions; namely, we fix some 
+κ
+>
+0
+\kappa>0
+ and
+require that 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ be 
+κ
+\kappa
+-noncollapsed on all scales
+(the definitions 4.2 and 8.1 are essentially equivalent in this
+case). It is not hard to show that this
+requirement is equivalent to a uniform bound
+on the entropy 
+S
+,
+S,
+ defined as in 5.1 using an arbitrary
+fundamental solution to the conjugate heat
+equation.
+
+11.2
+.
+
+Pick an arbitrary point 
+(
+p
+,
+t
+0
+)
+(p,t_{0})
+ and define
+
+V
+~
+​
+(
+τ
+)
+,
+l
+⁡
+(
+q
+,
+τ
+)
+\tilde{V}(\tau),l(q,\tau)
+ as in 7.1, for 
+τ
+⁡
+(
+t
+)
+=
+t
+0
+−
+t
+.
+\tau(t)=t_{0}-t.
+
+Recall that for each 
+τ
+>
+0
+\tau>0
+ we can find 
+q
+=
+q
+⁡
+(
+τ
+)
+,
+q=q(\tau),
+ such that
+
+l
+⁡
+(
+q
+,
+τ
+)
+≤
+n
+2
+.
+l(q,\tau)\leq\frac{n}{2}.
+
+Proposition.
+The scalings of
+
+g
+i
+​
+j
+​
+(
+t
+0
+−
+τ
+)
+g_{ij}(t_{0}-\tau)
+ at 
+q
+⁡
+(
+τ
+)
+q(\tau)
+ with factors 
+τ
+−
+1
+\tau^{-1}
+ converge
+along a subsequence of 
+τ
+→
+∞
+\tau\to\infty
+ to a non-flat gradient shrinking
+soliton.
+
+Proof (sketch).
+ It is not hard to deduce from (7.16) that for any
+
+ϵ
+>
+0
+\epsilon>0
+ one can find 
+δ
+>
+0
+\delta>0
+ such that both 
+l
+⁡
+(
+q
+,
+τ
+)
+l(q,\tau)
+ and
+
+τ
+​
+R
+​
+(
+q
+,
+t
+0
+−
+τ
+)
+\tau R(q,t_{0}-\tau)
+ do not exceed 
+δ
+−
+1
+\delta^{-1}
+ whenever
+
+1
+2
+​
+τ
+¯
+≤
+τ
+≤
+τ
+¯
+\frac{1}{2}\bar{\tau}\leq\tau\leq\bar{\tau}
+ and
+
+dist
+t
+0
+−
+τ
+¯
+2
+​
+(
+q
+,
+q
+⁡
+(
+τ
+¯
+)
+)
+≤
+ϵ
+−
+1
+​
+τ
+¯
+\mbox{dist}_{t_{0}-\bar{\tau}}^{2}(q,q(\bar{\tau}))\leq\epsilon^{-1}\bar{\tau}
+ for some 
+τ
+¯
+>
+0
+.
+\bar{\tau}>0.
+ Therefore, taking
+into account the 
+κ
+\kappa
+-noncollapsing assumption, we can take a
+blow-down limit, say 
+g
+¯
+i
+​
+j
+​
+(
+τ
+)
+,
+\bar{g}_{ij}(\tau),
+ defined for
+
+τ
+∈
+(
+1
+2
+,
+1
+)
+,
+(
+g
+¯
+i
+​
+j
+)
+τ
+=
+2
+​
+R
+¯
+i
+​
+j
+.
+\tau\in(\frac{1}{2},1),(\bar{g}_{ij})_{\tau}=2\bar{R}_{ij}.
+
+We may assume also that functions 
+l
+l
+ tend to a locally
+Lipschitz function 
+l
+¯
+,
+\bar{l},
+ satisfying (7.13),(7.14) in the
+sense of distributions. Now, since 
+V
+~
+​
+(
+τ
+)
+\tilde{V}(\tau)
+ is
+nonincreasing and bounded away from zero (because the scaled
+metrics are not collapsed near 
+q
+⁡
+(
+τ
+)
+q(\tau)
+) the limit function
+
+V
+¯
+​
+(
+τ
+)
+\bar{V}(\tau)
+ must be a positive constant; this constant is strictly less
+than 
+lim
+τ
+→
+0
+​
+V
+~
+​
+(
+τ
+)
+=
+(
+4
+​
+π
+)
+n
+2
+,
+\mbox{lim}_{\tau\to 0}\tilde{V}(\tau)=(4\pi)^{\frac{n}{2}},
+ since 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is
+not
+flat. Therefore, on the one hand, (7.14) must become an
+equality, hence 
+l
+¯
+\bar{l}
+ is smooth, and on the other hand, by
+the description of the equality case in (7.12),
+
+g
+¯
+i
+​
+j
+​
+(
+τ
+)
+\bar{g}_{ij}(\tau)
+ must be a gradient shrinking soliton with
+
+R
+¯
+i
+​
+j
++
+∇
+¯
+i
+​
+∇
+¯
+j
+​
+l
+¯
+−
+1
+2
+​
+τ
+​
+g
+¯
+i
+​
+j
+=
+0
+.
+\bar{R}_{ij}+\bar{\nabla}_{i}\bar{\nabla}_{j}\bar{l}-\frac{1}{2\tau}\bar{g}_{ij}=0.
+ If this soliton is flat,
+then 
+l
+¯
+\bar{l}
+ is uniquely determined by the equality in (7.14),
+and it turns out that the value of 
+V
+¯
+\bar{V}
+ is exactly
+
+(
+4
+​
+π
+)
+n
+2
+,
+(4\pi)^{\frac{n}{2}},
+ which was ruled out.
+
+11.3 Corollary
+.
+
+There is only one oriented two-dimensional
+solution, satisfying the assumptions stated in 11.1, - the round
+sphere.
+
+Proof.
+ Hamilton [H 10] proved that round sphere is the
+only
+non-flat oriented nonnegatively curved gradient shrinking soliton
+in dimension two. Thus, the scalings of our ancient solution
+must converge to a round sphere. However, Hamilton [H 10] has also
+shown that an almost round sphere is getting more round under
+Ricci flow, therefore our ancient solution must be round.
+
+11.4
+.
+
+Recall that for any non-compact complete riemannian
+manifold 
+M
+M
+ of nonnegative Ricci curvature and a point 
+p
+∈
+M
+,
+p\in M,
+ the function 
+V
+​
+o
+​
+l
+​
+B
+​
+(
+p
+,
+r
+)
+​
+r
+−
+n
+VolB(p,r)r^{-n}
+ is nonincreasing in 
+r
+>
+0
+;
+r>0;
+
+therefore, one can define an asymptotic volume ratio 
+𝒱
+\mathcal{V}
+ as
+the limit of this function as 
+r
+→
+∞
+.
+r\to\infty.
+
+Proposition.
+Under assumptions of 11.1, 
+𝒱
+=
+0
+\mathcal{V}=0
+ for each 
+t
+.
+t.
+
+Proof.
+ Induction on dimension. In
+dimension two the statement is vacuous, as we have just shown.
+Now let 
+n
+≥
+3
+,
+n\geq 3,
+ suppose that 
+𝒱
+>
+0
+\mathcal{V}>0
+ for some 
+t
+=
+t
+0
+,
+t=t_{0},
+ and
+consider the asymptotic scalar curvature ratio 
+ℛ
+=
+lim
+sup
+​
+R
+​
+(
+x
+,
+t
+0
+)
+​
+d
+2
+​
+(
+x
+)
+\mathcal{R}=\mbox{lim
+sup}R(x,t_{0})d^{2}(x)
+ as 
+d
+⁡
+(
+x
+)
+→
+∞
+.
+d(x)\to\infty.
+ (
+d
+⁡
+(
+x
+)
+d(x)
+ denotes
+the distance, at time 
+t
+0
+,
+t_{0},
+ from 
+x
+x
+ to some fixed point 
+x
+0
+x_{0}
+)
+If 
+ℛ
+=
+∞
+,
+\mathcal{R}=\infty,
+ then we can find a sequence of points 
+x
+k
+x_{k}
+ and
+radii 
+r
+k
+>
+0
+,
+r_{k}>0,
+ such that 
+r
+k
+/
+d
+⁡
+(
+x
+k
+)
+→
+0
+,
+R
+⁡
+(
+x
+k
+)
+​
+r
+k
+2
+→
+∞
+,
+r_{k}/d(x_{k})\to 0,R(x_{k})r_{k}^{2}\to\infty,
+ and 
+R
+⁡
+(
+x
+)
+≤
+2
+​
+R
+​
+(
+x
+k
+)
+R(x)\leq 2R(x_{k})
+ whenever 
+x
+∈
+B
+⁡
+(
+x
+k
+,
+r
+k
+)
+.
+x\in B(x_{k},r_{k}).
+ Taking blow-up limit of 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ at 
+(
+x
+k
+,
+t
+0
+)
+(x_{k},t_{0})
+
+with factors 
+R
+⁡
+(
+x
+k
+)
+,
+R(x_{k}),
+ we get a smooth non-flat ancient
+solution, satisfying the assumptions of 11.1, which splits off a
+line (this follows from a standard argument based on the
+Aleksandrov-Toponogov concavity). Thus, we can do dimension
+reduction in this case (cf. [H 4,
+§
+​
+22
+\S 22
+]).
+
+If 
+0
+<
+ℛ
+<
+∞
+,
+0<\mathcal{R}<\infty,
+
+then a similar argument gives a blow-up limit in a ball of
+finite radius; this limit has the structure of a non-flat metric
+cone. This is ruled out by Hamilton’s strong maximum principle for
+nonnegative curvature operator.
+
+Finally, if 
+ℛ
+=
+0
+,
+\mathcal{R}=0,
+ then (in dimensions three and up) it is easy to see that
+the metric is flat.
+
+11.5 Corollary
+.
+
+For every 
+ϵ
+>
+0
+\epsilon>0
+ there
+exists 
+A
+<
+∞
+A<\infty
+ with the following property. Suppose we have a
+sequence of ( not necessarily complete) solutions 
+(
+g
+k
+)
+i
+​
+j
+​
+(
+t
+)
+(g_{k})_{ij}(t)
+ with
+nonnegative curvature operator, defined on 
+M
+k
+×
+[
+t
+k
+,
+0
+]
+,
+M_{k}\times[t_{k},0],
+
+such that for each 
+k
+k
+ the ball 
+B
+⁡
+(
+x
+k
+,
+r
+k
+)
+B(x_{k},r_{k})
+ at time 
+t
+=
+0
+t=0
+ is
+compactly contained in 
+M
+k
+,
+M_{k},
+
+1
+2
+​
+R
+​
+(
+x
+,
+t
+)
+≤
+R
+⁡
+(
+x
+k
+,
+0
+)
+=
+Q
+k
+\frac{1}{2}R(x,t)\leq R(x_{k},0)=Q_{k}
+ for all
+
+(
+x
+,
+t
+)
+,
+t
+k
+​
+Q
+k
+→
+−
+∞
+,
+r
+k
+2
+​
+Q
+k
+→
+∞
+(x,t),t_{k}Q_{k}\to-\infty,r_{k}^{2}Q_{k}\to\infty
+ as 
+k
+→
+∞
+.
+k\to\infty.
+ Then 
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+k
+,
+A
+/
+Q
+k
+)
+≤
+ϵ
+​
+(
+A
+/
+Q
+k
+)
+n
+VolB(x_{k},A/\sqrt{Q_{k}})\leq\epsilon(A/\sqrt{Q_{k}})^{n}
+ at
+
+t
+=
+0
+t=0
+ if 
+k
+k
+ is large enough.
+
+Proof. 
+ Assuming the contrary,
+we may take a blow-up limit (at 
+(
+x
+k
+,
+0
+)
+(x_{k},0)
+ with factors 
+Q
+k
+Q_{k}
+)
+and get a non-flat ancient solution with positive asymptotic
+volume ratio at 
+t
+=
+0
+,
+t=0,
+ satisfying the assumptions in 11.1,
+except, may be, the 
+κ
+\kappa
+-noncollapsing assumption. But if
+that assumption is violated for each 
+κ
+>
+0
+,
+\kappa>0,
+ then 
+𝒱
+⁡
+(
+t
+)
+\mathcal{V}(t)
+ is
+not bounded away from zero as 
+t
+→
+−
+∞
+.
+t\to-\infty.
+ However, this is
+impossible, because it is easy to see that 
+𝒱
+⁡
+(
+t
+)
+\mathcal{V}(t)
+ is
+nonincreasing in 
+t
+.
+t.
+ (Indeed, Ricci flow decreases the volume
+and does not decrease the distances faster than 
+C
+​
+R
+C\sqrt{R}
+ per
+time unit, by lemma 8.3(b)) Thus,
+
+κ
+\kappa
+-noncollapsing holds for some 
+κ
+>
+0
+,
+\kappa>0,
+ and we can
+apply the previous proposition to obtain a contradiction.
+
+11.6 Corollary
+.
+
+For every 
+w
+>
+0
+w>0
+ there exist 
+B
+=
+B
+⁡
+(
+w
+)
+<
+∞
+,
+C
+=
+C
+⁡
+(
+w
+)
+<
+∞
+,
+τ
+0
+=
+τ
+0
+​
+(
+w
+)
+>
+0
+,
+B=B(w)<\infty,C=C(w)<\infty,\tau_{0}=\tau_{0}(w)>0,
+ with the following properties.
+
+(a) Suppose we have a (not necessarily complete) solution
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow, defined on 
+M
+×
+[
+t
+0
+,
+0
+]
+,
+M\times[t_{0},0],
+ so
+that at time 
+t
+=
+0
+t=0
+ the metric ball 
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+B(x_{0},r_{0})
+ is compactly
+contained in 
+M
+.
+M.
+ Suppose that at each time 
+t
+,
+t
+0
+≤
+t
+≤
+0
+,
+t,t_{0}\leq t\leq 0,
+
+the metric 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ has nonnegative curvature operator, and
+
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+0
+,
+r
+0
+)
+≥
+w
+​
+r
+0
+n
+.
+VolB(x_{0},r_{0})\geq wr_{0}^{n}.
+ Then we have an estimate 
+R
+⁡
+(
+x
+,
+t
+)
+≤
+C
+​
+r
+0
+−
+2
++
+B
+​
+(
+t
+−
+t
+0
+)
+−
+1
+R(x,t)\leq Cr_{0}^{-2}+B(t-t_{0})^{-1}
+ whenever 
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+≤
+1
+4
+​
+r
+0
+.
+\mbox{dist}_{t}(x,x_{0})\leq\frac{1}{4}r_{0}.
+
+(b) If, rather than assuming a lower bound
+on volume for all 
+t
+,
+t,
+ we
+assume it only for 
+t
+=
+0
+,
+t=0,
+ then the same conclusion holds with
+
+−
+τ
+0
+​
+r
+0
+2
+-\tau_{0}r_{0}^{2}
+ in place of 
+t
+0
+,
+t_{0},
+ provided that 
+−
+t
+0
+≥
+τ
+0
+​
+r
+0
+2
+.
+-t_{0}\geq\tau_{0}r_{0}^{2}.
+
+Proof.
+ By scaling assume 
+r
+0
+=
+1
+.
+r_{0}=1.
+ (a) Arguing
+by contradiction, consider a sequence of 
+B
+,
+C
+→
+∞
+,
+B,C\to\infty,
+ of
+solutions 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ and points 
+(
+x
+,
+t
+)
+,
+(x,t),
+ such that
+
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+≤
+1
+4
+\mbox{dist}_{t}(x,x_{0})\leq\frac{1}{4}
+ and 
+R
+⁡
+(
+x
+,
+t
+)
+>
+C
++
+B
+​
+(
+t
+−
+t
+0
+)
+−
+1
+.
+R(x,t)>C+B(t-t_{0})^{-1}.
+ Then, arguing as in the proof of claims 1,2 in
+10.1, we can find a point 
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ satisfying
+
+dist
+t
+¯
+​
+(
+x
+¯
+,
+x
+0
+)
+<
+1
+3
+,
+Q
+=
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+>
+C
++
+B
+​
+(
+t
+¯
+−
+t
+0
+)
+−
+1
+,
+\mbox{dist}_{\bar{t}}(\bar{x},x_{0})<\frac{1}{3},Q=R(\bar{x},\bar{t})>C+B(\bar{t}-t_{0})^{-1},
+ and such that 
+R
+⁡
+(
+x
+′
+,
+t
+′
+)
+≤
+2
+​
+Q
+R(x^{\prime},t^{\prime})\leq 2Q
+
+whenever 
+t
+¯
+−
+A
+​
+Q
+−
+1
+≤
+t
+′
+≤
+t
+¯
+,
+dist
+t
+¯
+​
+(
+x
+′
+,
+x
+¯
+)
+<
+A
+​
+Q
+−
+1
+2
+,
+\bar{t}-AQ^{-1}\leq t^{\prime}\leq\bar{t},\mbox{dist}_{\bar{t}}(x^{\prime},\bar{x})<AQ^{-\frac{1}{2}},
+ where 
+A
+A
+ tends to
+infinity with 
+B
+,
+C
+.
+B,C.
+ Applying the previous corollary at
+
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ and using the relative volume comparison, we get a
+contradiction with the assumption involving 
+w
+.
+w.
+
+(b) Let
+
+B
+⁡
+(
+w
+)
+,
+C
+⁡
+(
+w
+)
+B(w),C(w)
+ be good for (a). We claim that
+
+B
+=
+B
+⁡
+(
+5
+−
+n
+​
+w
+)
+,
+C
+=
+C
+⁡
+(
+5
+−
+n
+​
+w
+)
+B=B(5^{-n}w),C=C(5^{-n}w)
+ are good for (b) , for an appropriate
+
+τ
+0
+​
+(
+w
+)
+>
+0
+.
+\tau_{0}(w)>0.
+ Indeed, let 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ be a solution with
+nonnegative curvature operator, such that 
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+0
+,
+1
+)
+≥
+w
+VolB(x_{0},1)\geq w
+ at
+
+t
+=
+0
+,
+t=0,
+ and let 
+[
+−
+τ
+,
+0
+]
+[-\tau,0]
+ be the maximal time interval, where
+the assumption of (a) still holds, with 
+5
+−
+n
+​
+w
+5^{-n}w
+ in place of 
+w
+w
+ and with 
+−
+τ
+-\tau
+ in
+place of 
+t
+0
+.
+t_{0}.
+ Then at time 
+t
+=
+−
+τ
+t=-\tau
+ we must have
+
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+0
+,
+1
+)
+≤
+5
+−
+n
+​
+w
+.
+VolB(x_{0},1)\leq 5^{-n}w.
+ On the other hand, from lemma 8.3 (b)
+we see that the ball 
+B
+⁡
+(
+x
+0
+,
+1
+4
+)
+B(x_{0},\frac{1}{4})
+ at time 
+t
+=
+−
+τ
+t=-\tau
+
+contains the ball
+
+B
+⁡
+(
+x
+0
+,
+1
+4
+−
+10
+​
+(
+n
+−
+1
+)
+​
+(
+τ
+​
+C
++
+2
+​
+B
+​
+τ
+)
+)
+B(x_{0},\frac{1}{4}-10(n-1)(\tau\sqrt{C}+2\sqrt{B\tau}))
+ at time
+
+t
+=
+0
+,
+t=0,
+ and the volume of the former is at least as large as the
+volume of the latter. Thus, it is enough to choose
+
+τ
+0
+=
+τ
+0
+​
+(
+w
+)
+\tau_{0}=\tau_{0}(w)
+ in such a way that the radius of the latter
+ball is 
+>
+1
+5
+.
+>\frac{1}{5}.
+
+Clearly, the proof also works if
+instead of assuming that curvature operator is nonnegative, we
+assumed that it is bounded below by 
+−
+r
+0
+−
+2
+-r_{0}^{-2}
+ in the
+(time-dependent) metric ball of radius 
+r
+0
+,
+r_{0},
+ centered at 
+x
+0
+.
+x_{0}.
+
+11.7
+.
+
+From now on we restrict our attention to oriented manifolds of dimension
+three. Under the assumptions in 11.1, the solutions on closed
+manifolds must be quotients of the round 
+𝕊
+3
+\mathbb{S}^{3}
+ or 
+𝕊
+2
+×
+ℝ
+\mathbb{S}^{2}\times\mathbb{R}
+ - this is proved
+in the same way as in two dimensions, since the gradient
+shrinking solitons are known from the work of Hamilton [H 1,10]. The
+noncompact solutions are described below.
+
+Theorem.
+The set of non-compact ancient solutions , satisfying the
+assumptions of 11.1, is compact modulo scaling. That is , from
+any sequence of such solutions and points 
+(
+x
+k
+,
+0
+)
+(x_{k},0)
+ with
+
+R
+⁡
+(
+x
+k
+,
+0
+)
+=
+1
+,
+R(x_{k},0)=1,
+ we can extract a smoothly converging subsequence,
+and the limit satisfies the same conditions.
+
+Proof.
+ To
+ensure a converging subsequence it is enough to show that
+whenever 
+R
+⁡
+(
+y
+k
+,
+0
+)
+→
+∞
+,
+R(y_{k},0)\to\infty,
+ the distances at 
+t
+=
+0
+t=0
+ between
+
+x
+k
+x_{k}
+ and 
+y
+k
+y_{k}
+ go to infinity as well. Assume the contrary.
+Define a sequence 
+z
+k
+z_{k}
+ by the requirement that 
+z
+k
+z_{k}
+ be the
+closest point to 
+x
+k
+x_{k}
+ (at 
+t
+=
+0
+t=0
+), satisfying
+
+R
+⁡
+(
+z
+k
+,
+0
+)
+​
+dist
+0
+2
+​
+(
+x
+k
+,
+z
+k
+)
+=
+1
+.
+R(z_{k},0)\mbox{dist}_{0}^{2}(x_{k},z_{k})=~1.
+ We claim that
+
+R
+⁡
+(
+z
+,
+0
+)
+/
+R
+⁡
+(
+z
+k
+,
+0
+)
+R(z,0)/R(z_{k},0)
+ is uniformly bounded for
+
+z
+∈
+B
+⁡
+(
+z
+k
+,
+2
+​
+R
+​
+(
+z
+k
+,
+0
+)
+−
+1
+2
+)
+.
+z\in B(z_{k},2R(z_{k},0)^{-\frac{1}{2}}).
+ Indeed, otherwise we could
+show, using 11.5 and relative volume comparison in nonnegative
+curvature, that the balls 
+B
+⁡
+(
+z
+k
+,
+R
+​
+(
+z
+k
+,
+0
+)
+−
+1
+2
+)
+B(z_{k},R(z_{k},0)^{-\frac{1}{2}})
+ are
+collapsing on the scale of their radii. Therefore, using the
+local derivative estimate, due to W.-X.Shi (see [H 4,
+§
+​
+13
+\S 13
+]), we get a bound on
+
+R
+t
+​
+(
+z
+k
+,
+t
+)
+R_{t}(z_{k},t)
+ of the order of 
+R
+2
+​
+(
+z
+k
+,
+0
+)
+.
+R^{2}(z_{k},0).
+ Then we can compare
+
+1
+=
+R
+⁡
+(
+x
+k
+,
+0
+)
+≥
+c
+​
+R
+​
+(
+z
+k
+,
+−
+c
+​
+R
+−
+1
+​
+(
+z
+k
+,
+0
+)
+)
+≥
+c
+​
+R
+​
+(
+z
+k
+,
+0
+)
+1=R(x_{k},0)\geq cR(z_{k},-cR^{-1}(z_{k},0))\geq cR(z_{k},0)
+ for some
+small 
+c
+>
+0
+,
+c>0,
+ where the first inequality comes from the Harnack
+inequality, obtained by integrating (11.1). Thus, 
+R
+⁡
+(
+z
+k
+,
+0
+)
+R(z_{k},0)
+ are
+bounded. But now the existence of the sequence 
+y
+k
+y_{k}
+ at bounded
+distance from 
+x
+k
+x_{k}
+ implies, via 11.5 and relative volume
+comparison, that balls 
+B
+⁡
+(
+x
+k
+,
+c
+)
+B(x_{k},c)
+ are collapsing - a
+contradiction.
+
+It remains to show that the limit has
+bounded curvature at 
+t
+=
+0
+.
+t=0.
+ If this was not the case, then we
+could find a sequence 
+y
+i
+y_{i}
+ going to infinity, such that
+
+R
+⁡
+(
+y
+i
+,
+0
+)
+→
+∞
+R(y_{i},0)\to\infty
+ and 
+R
+⁡
+(
+y
+,
+0
+)
+≤
+2
+​
+R
+​
+(
+y
+i
+,
+0
+)
+R(y,0)\leq 2R(y_{i},0)
+ for 
+y
+∈
+B
+⁡
+(
+y
+i
+,
+A
+i
+​
+R
+​
+(
+y
+i
+,
+0
+)
+−
+1
+2
+)
+,
+A
+i
+→
+∞
+.
+y\in B(y_{i},A_{i}R(y_{i},0)^{-\frac{1}{2}}),A_{i}\to\infty.
+ Then the
+limit of scalings at 
+(
+y
+i
+,
+0
+)
+(y_{i},0)
+ with factors 
+R
+⁡
+(
+y
+i
+,
+0
+)
+R(y_{i},0)
+ satisfies
+the assumptions in 11.1 and splits off a line. Thus by 11.3 it
+must be a round infinite cylinder. It follows that for large 
+i
+i
+
+each 
+y
+i
+y_{i}
+ is contained in a round cylindrical ”neck” of radius
+
+(
+1
+2
+​
+R
+​
+(
+y
+i
+,
+0
+)
+)
+−
+1
+2
+→
+0
+,
+(\frac{1}{2}R(y_{i},0))^{-\frac{1}{2}}\to 0,
+ - something that can not happen
+in an open manifold of nonnegative curvature.
+
+11.8
+.
+
+Fix
+
+ϵ
+>
+0
+.
+\epsilon>0.
+ Let 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ be an ancient solution on a noncompact
+oriented three-manifold 
+M
+,
+M,
+ satisfying the assumptions in
+11.1. We say that a point 
+x
+0
+∈
+M
+x_{0}\in M
+ is the center of an
+
+ϵ
+\epsilon
+-neck, if the solution 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ in the set 
+{
+(
+x
+,
+t
+)
+:
+−
+(
+ϵ
+Q
+)
+−
+1
+<
+t
+≤
+0
+,
+dist
+0
+2
+(
+x
+,
+x
+0
+)
+<
+(
+ϵ
+Q
+)
+−
+1
+}
+,
+\{(x,t):-(\epsilon Q)^{-1}<t\leq 0,\mbox{dist}_{0}^{2}(x,x_{0})<(\epsilon Q)^{-1}\},
+
+where 
+Q
+=
+R
+⁡
+(
+x
+0
+,
+0
+)
+,
+Q=R(x_{0},0),
+ is, after scaling with factor 
+Q
+,
+Q,
+
+ϵ
+\epsilon
+-close (in some fixed smooth topology) to the corresponding
+subset of the evolving round cylinder, having scalar curvature
+one at 
+t
+=
+0
+.
+t=0.
+
+Corollary
+ (from theorem 11.7 and its
+proof)
+
+For any 
+ϵ
+>
+0
+\epsilon>0
+ there exists 
+C
+=
+C
+⁡
+(
+ϵ
+,
+κ
+)
+>
+0
+,
+C=C(\epsilon,\kappa)>0,
+ such that if
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ satisfies the assumptions in 11.1, and 
+M
+ϵ
+M_{\epsilon}
+
+denotes the set of points in 
+M
+,
+M,
+ which are not centers of
+
+ϵ
+\epsilon
+-necks, then 
+M
+ϵ
+M_{\epsilon}
+ is compact and moreover,
+
+diam
+​
+M
+ϵ
+≤
+C
+​
+Q
+−
+1
+2
+,
+\mbox{diam}M_{\epsilon}\leq CQ^{-\frac{1}{2}},
+ and
+
+C
+−
+1
+​
+Q
+≤
+R
+⁡
+(
+x
+,
+0
+)
+≤
+C
+​
+Q
+C^{-1}Q\leq R(x,0)\leq CQ
+ whenever 
+x
+∈
+M
+ϵ
+,
+x\in M_{\epsilon},
+ where
+
+Q
+=
+R
+⁡
+(
+x
+0
+,
+0
+)
+Q=R(x_{0},0)
+ for some 
+x
+0
+∈
+∂
+M
+ϵ
+.
+x_{0}\in\partial M_{\epsilon}.
+
+11.9
+
+Remark.
+
+It can be shown that there exists
+
+κ
+0
+>
+0
+,
+\kappa_{0}>0,
+ such that if an ancient solution on a noncompact
+three-manifold satisfies the assumptions in 11.1 with some
+
+κ
+>
+0
+,
+\kappa>0,
+ then it would satisfy these assumptions with
+
+κ
+=
+κ
+0
+.
+\kappa=\kappa_{0}.
+ This follows from the arguments in 7.3,
+11.2, and the statement (which is not hard to prove) that
+there are no noncompact three-dimensional gradient shrinking
+solitons, satisfying 11.1, other than the round cylinder and
+its 
+ℤ
+2
+\mathbb{Z}_{2}
+-quotients.
+
+Furthermore, I believe
+that there is only one (up to scaling) noncompact
+three-dimensional 
+κ
+\kappa
+-noncollapsed ancient solution with
+bounded positive curvature - the rotationally symmetric
+gradient steady soliton, studied by R.Bryant. In this
+direction, I have a plausible, but not quite rigorous
+argument, showing that any such ancient solution can be made
+eternal, that is, can be extended for 
+t
+∈
+(
+−
+∞
+,
++
+∞
+)
+;
+t\in(-\infty,+\infty);
+ also I can prove uniqueness in the class of
+gradient steady solitons.
+
+11.10*
+ The earlier work on
+ancient solutions and all that can be found in [H 4, 
+§
+​
+16
+−
+22
+,
+25
+,
+26
+\S 16-22,25,26
+].
+
+12 
+Almost nonnegative curvature in dimension three
+
+12.1
+ Let 
+ϕ
+\phi
+ be a decreasing function of one variable, tending to
+zero at infinity. A solution to the Ricci flow is said to have
+
+ϕ
+\phi
+-almost nonnegative curvature if it satisfies
+
+R
+​
+m
+​
+(
+x
+,
+t
+)
+≥
+−
+ϕ
+⁡
+(
+R
+⁡
+(
+x
+,
+t
+)
+)
+​
+R
+⁡
+(
+x
+,
+t
+)
+Rm(x,t)\geq-\phi(R(x,t))R(x,t)
+ for each 
+(
+x
+,
+t
+)
+.
+(x,t).
+
+Theorem.
+
+Given 
+ϵ
+>
+0
+,
+κ
+>
+0
+\epsilon>0,\kappa>0
+ and a function 
+ϕ
+\phi
+ as
+above, one can find 
+r
+0
+>
+0
+r_{0}>0
+ with the following property. If
+
+g
+i
+​
+j
+​
+(
+t
+)
+,
+0
+≤
+t
+≤
+T
+g_{ij}(t),0\leq t\leq T
+ is a solution to the Ricci flow on a
+closed three-manifold 
+M
+,
+M,
+ which has 
+ϕ
+\phi
+-almost nonnegative
+curvature and is 
+κ
+\kappa
+-noncollapsed on scales 
+<
+r
+0
+,
+<r_{0},
+ then
+for any point 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ with 
+t
+0
+≥
+1
+t_{0}\geq 1
+ and 
+Q
+=
+R
+⁡
+(
+x
+0
+,
+t
+0
+)
+≥
+r
+0
+−
+2
+,
+Q=R(x_{0},t_{0})\geq r_{0}^{-2},
+ the solution in
+
+{
+(
+x
+,
+t
+)
+:
+dist
+t
+0
+2
+(
+x
+,
+x
+0
+)
+<
+(
+ϵ
+Q
+)
+−
+1
+,
+t
+0
+−
+(
+ϵ
+Q
+)
+−
+1
+≤
+t
+≤
+t
+0
+}
+\{(x,t):\mbox{dist}^{2}_{t_{0}}(x,x_{0})<(\epsilon Q)^{-1},t_{0}-(\epsilon Q)^{-1}\leq t\leq t_{0}\}
+ is , after scaling by the factor 
+Q
+,
+Q,
+
+ϵ
+\epsilon
+-close to the corresponding subset of some ancient
+solution, satisfying the assumptions in 11.1.
+
+Proof.
+ An
+argument by contradiction. Take a sequence of 
+r
+0
+r_{0}
+ converging
+to zero, and consider the solutions 
+g
+i
+​
+j
+​
+(
+t
+)
+,
+g_{ij}(t),
+ such that the
+conclusion does not hold for some 
+(
+x
+0
+,
+t
+0
+)
+;
+(x_{0},t_{0});
+ moreover, by
+tampering with the condition 
+t
+0
+≥
+1
+t_{0}\geq 1
+ a little bit,
+choose among all such 
+(
+x
+0
+,
+t
+0
+)
+,
+(x_{0},t_{0}),
+ in the solution under consideration, the one with nearly the smallest
+curvature 
+Q
+.
+Q.
+ (More precisely, we can
+choose 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ in such a way that the conclusion of
+the theorem holds for all 
+(
+x
+,
+t
+)
+,
+(x,t),
+ satisfying 
+R
+⁡
+(
+x
+,
+t
+)
+>
+2
+​
+Q
+,
+t
+0
+−
+H
+​
+Q
+−
+1
+≤
+t
+≤
+t
+0
+,
+R(x,t)>2Q,t_{0}-HQ^{-1}\leq t\leq t_{0},
+
+where 
+H
+→
+∞
+H\to\infty
+ as 
+OPEN
+r
+0
+→
+0
+)
+r_{0}\to 0)
+ Our goal is to show that the sequence of
+blow-ups of such solutions at such points with factors 
+Q
+Q
+
+would converge, along some subsequence of 
+r
+0
+→
+0
+,
+r_{0}\to 0,
+ to an
+ancient solution, satisfying 11.1.
+
+Claim 1.
+
+For each 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ with 
+t
+0
+−
+H
+​
+Q
+−
+1
+≤
+t
+¯
+≤
+t
+0
+t_{0}-HQ^{-1}\leq\bar{t}\leq t_{0}
+
+we have 
+R
+⁡
+(
+x
+,
+t
+)
+≤
+4
+​
+Q
+¯
+R(x,t)\leq 4\bar{Q}
+ whenever 
+t
+¯
+−
+c
+​
+Q
+¯
+−
+1
+≤
+t
+≤
+t
+¯
+\bar{t}-c\bar{Q}^{-1}\leq t\leq\bar{t}
+ and 
+dist
+t
+¯
+​
+(
+x
+,
+x
+¯
+)
+≤
+c
+​
+Q
+¯
+−
+1
+2
+,
+\mbox{dist}_{\bar{t}}(x,\bar{x})\leq c\bar{Q}^{-\frac{1}{2}},
+ where 
+Q
+¯
+=
+Q
++
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+\bar{Q}=Q+R(\bar{x},\bar{t})
+ and
+
+c
+=
+c
+⁡
+(
+κ
+)
+>
+0
+c=c(\kappa)>0
+ is a small constant.
+
+Proof of Claim 1.
+ Use the fact
+( following from the choice of 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ and the description
+of the ancient solutions) that for each 
+(
+x
+,
+t
+)
+(x,t)
+ with
+
+R
+⁡
+(
+x
+,
+t
+)
+>
+2
+​
+Q
+R(x,t)>2Q
+ and 
+t
+0
+−
+H
+​
+Q
+−
+1
+≤
+t
+≤
+t
+0
+t_{0}-HQ^{-1}\leq t\leq t_{0}
+ we have the estimates 
+|
+R
+t
+​
+(
+x
+,
+t
+)
+|
+≤
+C
+​
+R
+2
+​
+(
+x
+,
+t
+)
+|R_{t}(x,t)|\leq CR^{2}(x,t)
+, 
+|
+∇
+R
+|
+​
+(
+x
+,
+t
+)
+≤
+C
+​
+R
+3
+2
+​
+(
+x
+,
+t
+)
+.
+|\nabla R|(x,t)\leq CR^{\frac{3}{2}}(x,t).
+
+Claim 2.
+
+There
+exists 
+c
+=
+c
+⁡
+(
+κ
+)
+>
+0
+c=c(\kappa)>0
+ and for any 
+A
+>
+0
+A>0
+ there exist
+
+D
+=
+D
+⁡
+(
+A
+)
+<
+∞
+,
+ρ
+0
+=
+ρ
+0
+​
+(
+A
+)
+>
+0
+,
+D=D(A)<\infty,\rho_{0}=\rho_{0}(A)>0,
+ with the following
+property. Suppose that 
+r
+0
+<
+ρ
+0
+,
+r_{0}<\rho_{0},
+ and let 
+γ
+\gamma
+ be a
+shortest geodesic with endpoints 
+x
+¯
+,
+x
+\bar{x},x
+ in 
+g
+i
+​
+j
+​
+(
+t
+¯
+)
+,
+g_{ij}(\bar{t}),
+
+for some 
+t
+¯
+∈
+[
+t
+0
+−
+H
+​
+Q
+−
+1
+,
+t
+0
+]
+,
+\bar{t}\in[t_{0}-HQ^{-1},t_{0}],
+ such that 
+R
+⁡
+(
+y
+,
+t
+¯
+)
+>
+2
+​
+Q
+R(y,\bar{t})>2Q
+ for
+each 
+y
+∈
+γ
+.
+y\in\gamma.
+ Let 
+z
+∈
+γ
+z\in\gamma
+ satisfy
+
+c
+​
+R
+​
+(
+z
+,
+t
+¯
+)
+>
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+=
+Q
+¯
+.
+cR(z,\bar{t})>R(\bar{x},\bar{t})=\bar{Q}.
+ Then
+
+dist
+t
+¯
+​
+(
+x
+¯
+,
+z
+)
+≥
+A
+​
+Q
+¯
+−
+1
+2
+\mbox{dist}_{\bar{t}}(\bar{x},z)\geq A\bar{Q}^{-\frac{1}{2}}
+ whenever
+
+R
+⁡
+(
+x
+,
+t
+¯
+)
+≥
+D
+​
+Q
+¯
+.
+R(x,\bar{t})\geq D\bar{Q}.
+
+Proof of Claim 2.
+ Note that from the choice
+of 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ and the description of the ancient solutions it
+follows that an appropriate parabolic (backward in time)
+neighborhood of a point 
+y
+∈
+γ
+y\in\gamma
+ at 
+t
+=
+t
+¯
+t=\bar{t}
+ is 
+ϵ
+\epsilon
+-close to the
+evolving round cylinder, provided 
+c
+−
+1
+​
+Q
+¯
+≤
+R
+⁡
+(
+y
+,
+t
+¯
+)
+≤
+c
+​
+R
+​
+(
+x
+,
+t
+¯
+)
+c^{-1}\bar{Q}\leq R(y,\bar{t})\leq cR(x,\bar{t})
+ for an appropriate 
+c
+=
+c
+⁡
+(
+κ
+)
+.
+c=c(\kappa).
+ Now
+assume that the conclusion of the claim does not hold, take
+
+r
+0
+r_{0}
+ to zero, 
+R
+⁡
+(
+x
+,
+t
+¯
+)
+R(x,\bar{t})
+ - to infinity, and consider the
+scalings
+around 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ with factors 
+Q
+¯
+.
+\bar{Q}.
+ We can imagine two
+possibilities for the behavior of the curvature along 
+γ
+\gamma
+
+in the scaled metric: either it stays bounded at bounded
+distances from 
+x
+¯
+,
+\bar{x},
+ or not. In the first case we can take a
+limit (for a subsequence) of the scaled metrics along
+
+γ
+\gamma
+ and get a nonnegatively curved almost cylindrical
+metric, with 
+γ
+\gamma
+ going to infinity. Clearly, in this case
+the curvature at any point of the limit does not exceed
+
+c
+−
+1
+;
+c^{-1};
+ therefore, the point 
+z
+z
+ must have escaped to
+infinity, and the conclusion of the claim stands.
+
+In the
+second case, we can also take a limit along 
+γ
+;
+\gamma;
+ it is a
+smooth nonnegatively curved manifold near 
+x
+¯
+\bar{x}
+ and has
+cylindrical shape where curvature is large; the radius of the
+cylinder goes to zero as we approach the (first) singular
+point, which is located at finite distance from 
+x
+¯
+;
+\bar{x};
+ the
+region beyond the first singular point will be ignored. Thus,
+at 
+t
+=
+t
+¯
+t=\bar{t}
+ we have a metric, which is a smooth metric of
+nonnegative curvature away from a single singular point 
+o
+o
+.
+Since the metric is cylindrical at points close to 
+o
+,
+o,
+ and
+the radius of the cylinder is at most 
+ϵ
+\epsilon
+ times the distance
+from 
+o
+,
+o,
+ the curvature at 
+o
+o
+ is nonnegative in Aleksandrov
+sense. Thus, the metric near 
+o
+o
+ must be cone-like. In other
+words, the scalings of our metric at points 
+x
+i
+→
+o
+x_{i}\to o
+ with
+factors 
+R
+⁡
+(
+x
+i
+,
+t
+¯
+)
+R(x_{i},\bar{t})
+ converge to a piece of nonnegatively
+curved non-flat metric cone. Moreover, using claim 1, we see
+that we actually have the convergence of the solutions to the
+Ricci flow on some time interval, and not just metrics at
+
+t
+=
+t
+¯
+.
+t=\bar{t}.
+ Therefore, we get a contradiction with the strong
+maximum principle of Hamilton [H 2].
+
+Now continue the proof of theorem, and recall that we are
+considering scalings at 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ with factor 
+Q
+.
+Q.
+ It
+follows from claim 2 that at 
+t
+=
+t
+0
+t=t_{0}
+ the curvature of the
+scaled metric is bounded at bounded distances from 
+x
+0
+.
+x_{0}.
+
+This allows us to extract a smooth limit at 
+t
+=
+t
+0
+t=t_{0}
+ (of
+course, we use the 
+κ
+\kappa
+-noncollapsing assumption here). The
+limit has bounded nonnegative curvature (if the curvatures
+were unbounded, we would have a sequence of cylindrical necks
+with radii going to zero in a complete manifold of nonnegative
+curvature). Therefore, by claim 1, we have a limit not only at
+
+t
+=
+t
+0
+,
+t=t_{0},
+ but also in some interval of times smaller than
+
+t
+0
+.
+t_{0}.
+
+We want to show that the limit actually exists for all
+
+t
+<
+t
+0
+.
+t<t_{0}.
+ Assume that this is not the case, and let 
+t
+′
+t^{\prime}
+ be the
+smallest value of time, such that the blow-up limit can be
+taken on 
+(
+t
+′
+,
+t
+0
+]
+.
+(t^{\prime},t_{0}].
+ From the differential Harnack inequality
+of Hamilton [H 3] we have an estimate 
+R
+t
+​
+(
+x
+,
+t
+)
+≥
+−
+R
+⁡
+(
+x
+,
+t
+)
+​
+(
+t
+−
+t
+′
+)
+−
+1
+,
+R_{t}(x,t)\geq-R(x,t)(t-t^{\prime})^{-1},
+ therefore, if 
+Q
+~
+\tilde{Q}
+ denotes the
+maximum of scalar curvature at 
+t
+=
+t
+0
+,
+t=t_{0},
+ then 
+R
+⁡
+(
+x
+,
+t
+)
+≤
+Q
+~
+​
+t
+0
+−
+t
+′
+t
+−
+t
+′
+.
+R(x,t)\leq\tilde{Q}\frac{t_{0}-t^{\prime}}{t-t^{\prime}}.
+ Hence by lemma 8.3(b)
+
+dist
+t
+​
+(
+x
+,
+y
+)
+≤
+dist
+t
+0
+​
+(
+x
+,
+y
+)
++
+C
+\mbox{dist}_{t}(x,y)\leq\mbox{dist}_{t_{0}}(x,y)+C
+ for all 
+t
+,
+t,
+
+where 
+C
+=
+10
+​
+n
+​
+(
+t
+0
+−
+t
+′
+)
+​
+Q
+~
+.
+C=10n(t_{0}-t^{\prime})\sqrt{\tilde{Q}}.
+
+The next step is needed only if our limit is noncompact.
+In this case there exists 
+D
+>
+0
+,
+D>0,
+ such that for any 
+y
+y
+
+satisfying 
+d
+=
+dist
+t
+0
+​
+(
+x
+0
+,
+y
+)
+>
+D
+,
+d=\mbox{dist}_{t_{0}}(x_{0},y)>D,
+ one can find 
+x
+x
+
+satisfying 
+dist
+t
+0
+​
+(
+x
+,
+y
+)
+=
+d
+,
+dist
+t
+0
+​
+(
+x
+,
+x
+0
+)
+>
+3
+2
+​
+d
+.
+\mbox{dist}_{t_{0}}(x,y)=d,\mbox{dist}_{t_{0}}(x,x_{0})>\frac{3}{2}d.
+ We claim that the
+scalar curvature 
+R
+⁡
+(
+y
+,
+t
+)
+R(y,t)
+ is uniformly bounded for all such
+
+y
+y
+ and all 
+t
+∈
+(
+t
+′
+,
+t
+0
+]
+.
+t\in(t^{\prime},t_{0}].
+ Indeed, if 
+R
+⁡
+(
+y
+,
+t
+)
+R(y,t)
+ is large,
+then the neighborhood of 
+(
+y
+,
+t
+)
+(y,t)
+ is like in an ancient
+solution; therefore, (long) shortest geodesics 
+γ
+\gamma
+ and
+
+γ
+0
+,
+\gamma_{0},
+ connecting at time 
+t
+t
+ the point 
+y
+y
+ to 
+x
+x
+ and
+
+x
+0
+x_{0}
+ respectively, make the angle close to 
+0
+0
+ or 
+π
+\pi
+ at
+
+y
+;
+y;
+ the former case is ruled out by the assumptions on
+distances, if 
+D
+>
+10
+​
+C
+;
+D>10C;
+ in the latter case, 
+x
+x
+ and 
+x
+0
+x_{0}
+ are
+separated at time 
+t
+t
+ by a small neighborhood of 
+y
+,
+y,
+ with
+diameter of order 
+R
+​
+(
+y
+,
+t
+)
+−
+1
+2
+,
+R(y,t)^{-\frac{1}{2}},
+ hence the same must
+be true at time 
+t
+0
+,
+t_{0},
+ which is impossible if 
+R
+⁡
+(
+y
+,
+t
+)
+R(y,t)
+ is too
+large.
+
+Thus we have a uniform bound on curvature outside a certain compact set, which has uniformly
+bounded diameter for all 
+t
+∈
+(
+t
+′
+,
+t
+0
+]
+.
+t\in(t^{\prime},t_{0}].
+ Then claim 2 gives a uniform bound on
+curvature everywhere. Hence, by claim 1, we can extend our
+blow-up limit past 
+t
+′
+t^{\prime}
+ - a contradiction.
+
+12.2
+Theorem.
+
+Given a function 
+ϕ
+\phi
+ as above, for any 
+A
+>
+0
+A>0
+ there exists
+
+K
+=
+K
+⁡
+(
+A
+)
+<
+∞
+K=K(A)<\infty
+ with the following property. Suppose in dimension three we have a solution
+to the Ricci flow with 
+ϕ
+\phi
+-almost nonnegative curvature,
+which satisfies the assumptions of theorem 8.2 with 
+r
+0
+=
+1
+.
+r_{0}=1.
+
+Then 
+R
+⁡
+(
+x
+,
+1
+)
+≤
+K
+R(x,1)\leq K
+ whenever 
+dist
+1
+​
+(
+x
+,
+x
+0
+)
+<
+A
+.
+\mbox{dist}_{1}(x,x_{0})<A.
+
+Proof.
+ In the first step of the proof we check the following
+
+Claim.
+
+There exists 
+K
+=
+K
+⁡
+(
+A
+)
+<
+∞
+,
+K=K(A)<\infty,
+ such that a point 
+(
+x
+,
+1
+)
+(x,1)
+
+satisfies the conclusion of the previous theorem 12.1 (for
+some fixed small 
+ϵ
+>
+0
+\epsilon>0
+), whenever 
+R
+⁡
+(
+x
+,
+1
+)
+>
+K
+R(x,1)>K
+ and
+
+dist
+1
+​
+(
+x
+,
+x
+0
+)
+<
+A
+.
+\mbox{dist}_{1}(x,x_{0})<A.
+
+The proof of this statement
+essentially repeats the proof of the previous theorem (the
+
+κ
+\kappa
+-noncollapsing assumption is ensured by theorem 8.2).
+The only difference is in the beginning. So let us argue by
+contradiction, and suppose we have a sequence of solutions and
+points 
+x
+x
+ with 
+dist
+1
+​
+(
+x
+,
+x
+0
+)
+<
+A
+\mbox{dist}_{1}(x,x_{0})<A
+ and
+
+R
+⁡
+(
+x
+,
+1
+)
+→
+∞
+,
+R(x,1)\to\infty,
+ which do not satisfy the conclusion of
+12.1. Then an argument, similar to the one proving claims 1,2
+in 10.1, delivers points 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ with 
+1
+2
+≤
+t
+¯
+≤
+1
+,
+dist
+t
+¯
+​
+(
+x
+¯
+,
+x
+0
+)
+<
+2
+​
+A
+,
+\frac{1}{2}\leq\bar{t}\leq 1,\mbox{dist}_{\bar{t}}(\bar{x},x_{0})<2A,
+ with
+
+Q
+=
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+→
+∞
+,
+Q=R(\bar{x},\bar{t})\to\infty,
+ and such that 
+(
+x
+,
+t
+)
+(x,t)
+ satisfies the
+conclusion of 12.1 whenever 
+R
+⁡
+(
+x
+,
+t
+)
+>
+2
+​
+Q
+,
+t
+¯
+−
+D
+​
+Q
+−
+1
+≤
+t
+≤
+t
+¯
+,
+dist
+t
+¯
+​
+(
+x
+¯
+,
+x
+)
+<
+D
+​
+Q
+−
+1
+2
+,
+R(x,t)>2Q,\bar{t}-DQ^{-1}\leq t\leq\bar{t},\mbox{dist}_{\bar{t}}(\bar{x},x)<DQ^{-\frac{1}{2}},
+ where
+
+D
+→
+∞
+.
+D\to\infty.
+ (There is a little subtlety here in the
+application of lemma 8.3(b); nevertheless, it works, since we
+need to apply it only when the endpoint other than 
+x
+0
+x_{0}
+
+either satisfies the conclusion of 12.1, or has scalar
+curvature at most 
+2
+​
+Q
+2Q
+) After such 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ are
+found, the proof of 12.1 applies.
+
+Now, having checked the claim, we can prove the
+theorem by applying the claim 2 of the previous
+theorem to the appropriate segment of the shortest
+geodesic, connecting 
+x
+x
+ and 
+x
+0
+.
+x_{0}.
+
+12.3 Theorem.
+
+For any 
+w
+>
+0
+w>0
+ there exist
+
+τ
+=
+τ
+⁡
+(
+w
+)
+>
+0
+,
+K
+=
+K
+⁡
+(
+w
+)
+<
+∞
+,
+ρ
+=
+ρ
+⁡
+(
+w
+)
+>
+0
+\tau=\tau(w)>0,K=K(w)<\infty,\rho=\rho(w)>0
+ with
+the following property. Suppose we have a solution
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow, defined on 
+M
+×
+[
+0
+,
+T
+)
+,
+M\times[0,T),
+ where 
+M
+M
+ is a closed three-manifold, and a point 
+(
+x
+0
+,
+t
+0
+)
+,
+(x_{0},t_{0}),
+
+such that the ball 
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+B(x_{0},r_{0})
+ at 
+t
+=
+t
+0
+t=t_{0}
+ has volume
+
+≥
+w
+​
+r
+0
+n
+,
+\geq wr_{0}^{n},
+ and sectional curvatures 
+≥
+−
+r
+0
+−
+2
+\geq-r_{0}^{-2}
+
+at each point. Suppose that 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is
+
+ϕ
+\phi
+-almost nonnegatively curved for some function
+
+ϕ
+\phi
+ as above. Then we have an estimate
+
+R
+⁡
+(
+x
+,
+t
+)
+<
+K
+​
+r
+0
+−
+2
+R(x,t)<Kr_{0}^{-2}
+ whenever 
+t
+0
+≥
+4
+​
+τ
+​
+r
+0
+2
+,
+t
+∈
+[
+t
+0
+−
+τ
+​
+r
+0
+2
+,
+t
+0
+]
+,
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+≤
+1
+4
+​
+r
+0
+,
+t_{0}\geq 4\tau r_{0}^{2},t\in[t_{0}-\tau r_{0}^{2},t_{0}],\mbox{dist}_{t}(x,x_{0})\leq\frac{1}{4}r_{0},
+ provided that 
+ϕ
+⁡
+(
+r
+0
+−
+2
+)
+<
+ρ
+.
+\phi(r_{0}^{-2})<\rho.
+
+Proof.
+ If we knew that sectional curvatures are
+
+≥
+−
+r
+0
+−
+2
+\geq-r_{0}^{-2}
+ for all 
+t
+,
+t,
+ then we could just apply
+corollary 11.6(b) (with the remark after its proof) and take 
+τ
+⁡
+(
+w
+)
+=
+τ
+0
+​
+(
+w
+)
+/
+2
+,
+K
+⁡
+(
+w
+)
+=
+C
+⁡
+(
+w
+)
++
+2
+​
+B
+​
+(
+w
+)
+/
+τ
+0
+​
+(
+w
+)
+.
+\tau(w)=\tau_{0}(w)/2,K(w)=C(w)+2B(w)/\tau_{0}(w).
+ Now fix these values of
+
+τ
+,
+K
+,
+\tau,K,
+ consider a 
+ϕ
+\phi
+-almost nonnegatively
+curved solution 
+g
+i
+​
+j
+​
+(
+t
+)
+,
+g_{ij}(t),
+ a point 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+
+and a radius 
+r
+0
+>
+0
+,
+r_{0}>0,
+ such that the assumptions of the
+theorem do hold whereas the conclusion does not. We
+may assume that any other point 
+(
+x
+′
+,
+t
+′
+)
+(x^{\prime},t^{\prime})
+ and radius
+
+r
+′
+>
+0
+r^{\prime}>0
+ with that property has either 
+t
+′
+>
+t
+0
+t^{\prime}>t_{0}
+ or
+
+t
+′
+<
+t
+0
+−
+2
+​
+τ
+​
+r
+0
+2
+,
+t^{\prime}<t_{0}-2\tau r_{0}^{2},
+ or 
+2
+​
+r
+′
+>
+r
+0
+.
+2r^{\prime}>r_{0}.
+ Our goal is to
+show that 
+ϕ
+⁡
+(
+r
+0
+−
+2
+)
+\phi(r_{0}^{-2})
+ is bounded away from zero.
+
+Let 
+τ
+′
+>
+0
+\tau^{\prime}>0
+ be the largest time interval such
+that 
+R
+​
+m
+​
+(
+x
+,
+t
+)
+≥
+−
+r
+0
+−
+2
+Rm(x,t)\geq-r_{0}^{-2}
+ whenever 
+t
+∈
+[
+t
+0
+−
+τ
+′
+​
+r
+0
+2
+,
+t
+0
+]
+,
+dist
+t
+​
+(
+x
+,
+x
+0
+)
+≤
+r
+0
+.
+t\in[t_{0}-\tau^{\prime}r_{0}^{2},t_{0}],\mbox{dist}_{t}(x,x_{0})\leq r_{0}.
+ If 
+τ
+′
+≥
+2
+​
+τ
+,
+\tau^{\prime}\geq 2\tau,
+ we are done by corollary 11.6(b). Otherwise,
+by elementary Aleksandrov space theory, we can find at
+time 
+t
+′
+=
+t
+0
+−
+τ
+′
+​
+r
+0
+2
+t^{\prime}=t_{0}-\tau^{\prime}r_{0}^{2}
+ a ball 
+B
+⁡
+(
+x
+′
+,
+r
+′
+)
+⊂
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+B(x^{\prime},r^{\prime})\subset B(x_{0},r_{0})
+ with 
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+′
+,
+r
+′
+)
+≥
+1
+2
+​
+ω
+n
+​
+(
+r
+′
+)
+n
+,
+VolB(x^{\prime},r^{\prime})\geq\frac{1}{2}\omega_{n}(r^{\prime})^{n},
+ and with radius 
+r
+′
+≥
+c
+​
+r
+0
+r^{\prime}\geq cr_{0}
+ for some small constant 
+c
+=
+c
+⁡
+(
+w
+)
+>
+0
+.
+c=c(w)>0.
+ By the
+choice of 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ and 
+r
+0
+,
+r_{0},
+ the conclusion of our
+theorem holds for 
+(
+x
+′
+,
+t
+′
+)
+,
+r
+′
+.
+(x^{\prime},t^{\prime}),r^{\prime}.
+ Thus we have an
+estimate 
+R
+⁡
+(
+x
+,
+t
+)
+≤
+K
+​
+(
+r
+′
+)
+−
+2
+R(x,t)\leq K(r^{\prime})^{-2}
+ whenever 
+t
+∈
+[
+t
+′
+−
+τ
+​
+(
+r
+′
+)
+2
+,
+t
+′
+]
+,
+dist
+t
+​
+(
+x
+,
+x
+′
+)
+≤
+1
+4
+​
+r
+′
+.
+t\in[t^{\prime}-\tau(r^{\prime})^{2},t^{\prime}],\mbox{dist}_{t}(x,x^{\prime})\leq\frac{1}{4}r^{\prime}.
+ Now we can apply the previous theorem
+(or rather its scaled version) and get an estimate on
+
+R
+⁡
+(
+x
+,
+t
+)
+R(x,t)
+ whenever 
+t
+∈
+[
+t
+′
+−
+1
+2
+​
+τ
+​
+(
+r
+′
+)
+2
+,
+t
+′
+]
+,
+dist
+t
+​
+(
+x
+′
+,
+x
+)
+≤
+10
+​
+r
+0
+.
+t\in[t^{\prime}-\frac{1}{2}\tau(r^{\prime})^{2},t^{\prime}],\mbox{dist}_{t}(x^{\prime},x)\leq 10r_{0}.
+ Therefore,
+if 
+r
+0
+>
+0
+r_{0}>0
+ is small enough, we have 
+R
+​
+m
+​
+(
+x
+,
+t
+)
+≥
+−
+r
+0
+−
+2
+Rm(x,t)\geq-r_{0}^{-2}
+ for those 
+(
+x
+,
+t
+)
+,
+(x,t),
+ which is a contradiction
+to the choice of 
+τ
+′
+.
+\tau^{\prime}.
+
+12.4 Corollary
+ (from 12.2 and 12.3) 
+Given a
+function 
+ϕ
+\phi
+ as above, for any 
+w
+>
+0
+w>0
+ one can find
+
+ρ
+>
+0
+\rho>0
+ such that if 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is a 
+ϕ
+\phi
+-almost
+nonnegatively curved solution to the Ricci flow,
+defined on 
+M
+×
+[
+0
+,
+T
+)
+,
+M\times[0,T),
+ where 
+M
+M
+ is a closed three-manifold, and
+if 
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+B(x_{0},r_{0})
+ is a metric ball at time 
+t
+0
+≥
+1
+,
+t_{0}\geq 1,
+
+with 
+r
+0
+<
+ρ
+,
+r_{0}<\rho,
+ and such that 
+min
+⁡
+R
+​
+m
+⁡
+(
+x
+,
+t
+0
+)
+\min Rm(x,t_{0})
+
+over 
+x
+∈
+B
+⁡
+(
+x
+0
+,
+r
+0
+)
+x\in B(x_{0},r_{0})
+ is equal to 
+−
+r
+0
+−
+2
+,
+-r_{0}^{-2},
+ then
+
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+0
+,
+r
+0
+)
+≤
+w
+​
+r
+0
+n
+.
+VolB(x_{0},r_{0})\leq wr_{0}^{n}.
+
+13 
+The global picture of the Ricci flow in
+dimension three
+
+13.1
+ Let 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ be a smooth solution to the Ricci
+flow on 
+M
+×
+[
+1
+,
+∞
+)
+,
+M\times[1,\infty),
+ where 
+M
+M
+ is a closed
+oriented three-manifold. Then, according to [H 6, theorem 4.1], the
+normalized curvatures 
+R
+​
+m
+~
+​
+(
+x
+,
+t
+)
+=
+t
+​
+R
+​
+m
+​
+(
+x
+,
+t
+)
+\tilde{Rm}(x,t)=tRm(x,t)
+ satisfy an estimate of the
+form 
+R
+​
+m
+~
+​
+(
+x
+,
+t
+)
+≥
+−
+ϕ
+⁡
+(
+R
+~
+​
+(
+x
+,
+t
+)
+)
+​
+R
+~
+​
+(
+x
+,
+t
+)
+,
+\tilde{Rm}(x,t)\geq-\phi(\tilde{R}(x,t))\tilde{R}(x,t),
+ where 
+ϕ
+\phi
+
+behaves at infinity as 
+1
+log
+.
+\frac{1}{\mbox{log}}.
+ This
+estimate allows us to apply the results 12.3,12.4, and
+obtain the following
+
+Theorem.
+
+For any 
+w
+>
+0
+w>0
+
+there exist 
+K
+=
+K
+⁡
+(
+w
+)
+<
+∞
+,
+ρ
+=
+ρ
+⁡
+(
+w
+)
+>
+0
+,
+K=K(w)<\infty,\rho=\rho(w)>0,
+ such
+that for sufficiently large times 
+t
+t
+ the manifold 
+M
+M
+
+admits a thick-thin decomposition 
+M
+=
+M
+t
+​
+h
+​
+i
+​
+c
+​
+k
+​
+⋃
+M
+t
+​
+h
+​
+i
+​
+n
+M=M_{thick}\bigcup M_{thin}
+ with the following properties. (a) For every
+
+x
+∈
+M
+t
+​
+h
+​
+i
+​
+c
+​
+k
+x\in M_{thick}
+ we have an estimate 
+|
+R
+​
+m
+~
+|
+≤
+K
+|\tilde{Rm}|\leq K
+ in the ball 
+B
+⁡
+(
+x
+,
+ρ
+⁡
+(
+w
+)
+​
+t
+)
+.
+B(x,\rho(w)\sqrt{t}).
+ and the volume
+of this ball is at least 
+1
+10
+​
+w
+​
+(
+ρ
+⁡
+(
+w
+)
+​
+t
+)
+n
+.
+\frac{1}{10}w(\rho(w)\sqrt{t})^{n}.
+ (b) For every
+
+y
+∈
+M
+t
+​
+h
+​
+i
+​
+n
+y\in M_{thin}
+ there exists 
+r
+=
+r
+⁡
+(
+y
+)
+,
+0
+<
+r
+<
+ρ
+⁡
+(
+w
+)
+​
+t
+,
+r=r(y),0<r<\rho(w)\sqrt{t},
+ such that for all points in the
+ball 
+B
+⁡
+(
+y
+,
+r
+)
+B(y,r)
+ we have 
+R
+​
+m
+≥
+−
+r
+−
+2
+,
+Rm\geq-r^{-2},
+ and the volume
+of this ball is 
+<
+w
+​
+r
+n
+.
+<wr^{n}.
+
+Now the arguments in
+[H 6] show that either 
+M
+t
+​
+h
+​
+i
+​
+c
+​
+k
+M_{thick}
+ is empty for large
+
+t
+,
+t,
+ or , for an appropriate sequence of 
+t
+→
+0
+t\to 0
+ and
+
+w
+→
+0
+,
+w\to 0,
+ it converges to a (possibly, disconnected)
+complete hyperbolic manifold of finite volume, whose
+cusps (if there are any) are incompressible in 
+M
+.
+M.
+ On
+the other hand, collapsing with lower curvature bound
+in dimension three is understood well enough to claim
+that, for sufficiently small 
+w
+>
+0
+,
+w>0,
+
+M
+t
+​
+h
+​
+i
+​
+n
+\ M_{thin}
+ is homeomorphic to a graph
+manifold.
+
+The natural questions that remain open
+are whether the normalized curvatures must stay
+bounded as 
+t
+→
+∞
+,
+t\to\infty,
+ and whether reducible
+manifolds and manifolds with finite fundamental group
+can have metrics which evolve smoothly by the Ricci
+flow on the infinite time interval.
+
+13.2
+ Now suppose that 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is defined on
+
+M
+×
+[
+1
+,
+T
+)
+,
+T
+<
+∞
+,
+M\times[1,T),T<\infty,
+ and goes singular as 
+t
+→
+T
+.
+t\to T.
+ Then using 12.1 we see that, as 
+t
+→
+T
+,
+t\to T,
+ either
+the curvature goes to infinity everywhere, and then
+
+M
+M
+ is a quotient of either 
+𝕊
+3
+\mathbb{S}^{3}
+ or
+
+𝕊
+2
+×
+ℝ
+,
+\mathbb{S}^{2}\times\mathbb{R},
+ or the region of
+high curvature in 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is the union of several
+necks and capped necks, which in the limit turn into
+horns (the horns most likely have finite diameter, but
+at the moment I don’t have a proof of that). Then at
+the time 
+T
+T
+ we can replace the tips of the horns by
+smooth caps and continue running the Ricci flow until
+the solution goes singular for the next time, e.t.c.
+It turns out that those tips can be chosen in such a
+way that the need for the surgery will arise only
+finite number of times on every finite time interval.
+The proof of this is in the same spirit,
+as our proof of 12.1; it is technically quite complicated,
+but requires no essentially new ideas. It is likely
+that by passing to the limit in this construction one
+would get a canonically defined Ricci flow through
+singularities, but at the moment I don’t have a proof
+of that. (The positive answer to the conjecture in 11.9 on the
+uniqueness of ancient solutions would help here)
+
+Moreover, it can be shown, using an argument based on
+12.2, that every maximal horn at any time 
+T
+,
+T,
+ when the
+solution goes singular, has volume at least 
+c
+​
+T
+n
+;
+cT^{n};
+
+this easily implies that the solution is smooth (if nonempty) from
+some finite time on. Thus the topology of the original
+manifold can be reconstructed as a connected sum of
+manifolds, admitting a thick-thin decomposition as in
+13.1, and quotients of 
+𝕊
+3
+\mathbb{S}^{3}
+ and
+
+𝕊
+2
+×
+ℝ
+.
+\mathbb{S}^{2}\times\mathbb{R}.
+
+13.3*
+ Another differential-geometric approach to the geometrization conjecture
+is being developed by Anderson [A]; he studies the elliptic
+equations, arising as Euler-Lagrange equations for certain functionals of the
+riemannian metric, perturbing the total scalar curvature
+functional, and one can observe certain parallelism between his work and
+that of Hamilton, especially taking into account that, as we have shown in 1.1,
+Ricci flow is the gradient flow for a functional, that closely resembles
+the total scalar curvature.
+
+References
+
+[A] M.T.Anderson Scalar curvature and geometrization
+conjecture for three-manifolds. Comparison Geometry
+(Berkeley, 1993-94), MSRI Publ. 30 (1997), 49-82.
+
+[B-Em] D.Bakry, M.Emery Diffusions hypercontractives.
+Seminaire de Probabilites XIX, 1983-84, Lecture Notes
+in Math. 1123 (1985), 177-206.
+
+[Cao-C] H.-D. Cao, B.Chow Recent developments on the
+Ricci flow. Bull. AMS 36 (1999), 59-74.
+
+[Ch-Co] J.Cheeger, T.H.Colding On the structure of
+spaces with Ricci curvature bounded below I. Jour.
+Diff. Geom. 46 (1997), 406-480.
+
+[C] B.Chow Entropy estimate for Ricci flow on
+compact two-orbifolds. Jour. Diff. Geom. 33
+(1991), 597-600.
+
+[C-Chu 1] B.Chow, S.-C. Chu A geometric
+interpretation of Hamilton’s Harnack inequality for
+the Ricci flow. Math. Res. Let. 2 (1995), 701-718.
+
+[C-Chu 2] B.Chow, S.-C. Chu A geometric
+approach to the linear trace Harnack inequality for
+the Ricci flow. Math. Res. Let. 3 (1996), 549-568.
+
+[D] E.D’Hoker String theory. Quantum fields
+and strings: a course for mathematicians
+(Princeton, 1996-97), 807-1011.
+
+[E 1] K.Ecker Logarithmic Sobolev inequalities
+on submanifolds of euclidean space. Jour. Reine
+Angew. Mat. 522 (2000), 105-118.
+
+[E 2] K.Ecker A local monotonicity formula for mean
+curvature flow. Ann. Math. 154 (2001), 503-525.
+
+[E-Hu] K.Ecker, G.Huisken In terior estimates
+for hypersurfaces moving by mean curvature. Invent.
+Math. 105 (1991), 547-569.
+
+[Gaw] K.Gawedzki Lectures on conformal field
+theory. Quantum fields and strings: a course for
+mathematicians (Princeton, 1996-97), 727-805.
+
+[G] L.Gross Logarithmic Sobolev inequalities and
+contractivity properties of semigroups. Dirichlet
+forms (Varenna, 1992) Lecture Notes in Math. 1563
+(1993), 54-88.
+
+[H 1] R.S.Hamilton Three manifolds with positive
+Ricci curvature. Jour. Diff. Geom. 17 (1982),
+255-306.
+
+[H 2] R.S.Hamilton Four manifolds with positive
+curvature operator. Jour. Diff. Geom. 24 (1986),
+153-179.
+
+[H 3] R.S.Hamilton The Harnack estimate for the
+Ricci flow. Jour. Diff. Geom. 37 (1993), 225-243.
+
+[H 4] R.S.Hamilton Formation of singularities
+in the Ricci flow. Surveys in Diff. Geom. 2 (1995),
+7-136.
+
+[H 5] R.S.Hamilton Four-manifolds with positive
+isotropic curvature. Commun. Anal. Geom. 5 (1997),
+1-92.
+
+[H 6] R.S.Hamilton Non-singular solutions of the
+Ricci flow on three-manifolds. Commun. Anal. Geom.
+7 (1999), 695-729.
+
+[H 7] R.S.Hamilton A matrix Harnack estimate for
+the heat equation. Commun. Anal. Geom. 1 (1993),
+113-126.
+
+[H 8] R.S.Hamilton Monotonicity formulas for
+parabolic flows on manifolds. Commun. Anal. Geom. 1
+(1993), 127-137.
+
+[H 9] R.S.Hamilton A compactness property for
+solutions of the Ricci flow. Amer. Jour. Math. 117
+(1995), 545-572.
+
+[H 10] R.S.Hamilton The Ricci flow on surfaces.
+Contemp. Math. 71 (1988), 237-261.
+
+[Hu] G.Huisken Asymptotic behavior for
+singularities of the mean curvature flow. Jour.
+Diff. Geom. 31 (1990), 285-299.
+
+[I] T.Ivey Ricci solitons on compact
+three-manifolds. Diff. Geo. Appl. 3 (1993),
+301-307.
+
+[L-Y] P.Li, S.-T. Yau On the parabolic kernel
+of the Schrodinger operator. Acta Math. 156 (1986),
+153-201.
+
+[Lott] J.Lott Some geometric properties of the
+Bakry-Emery-Ricci tensor. arXiv:math.DG/0211065.
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+

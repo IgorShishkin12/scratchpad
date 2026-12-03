@@ -1,0 +1,3786 @@
+
+
+[math/0604563] Local syzygies of multiplier ideals
+
+Local syzygies of multiplier ideals
+Research of the first author partially supported by NSF grant DMS
+0139713
+
+Robert Lazarsfeld
+
+Address: 
+Department of Mathematics, University of Michigan, Ann Arbor, MI
+48109
+
+Email address: 
+rlaz@umich.edu
+
+ and 
+
+Kyungyong Lee
+
+Address: 
+Department of Mathematics, University of Michigan, Ann Arbor, MI
+48109
+
+Email address: 
+kyungl@umich.edu
+
+Introduction
+
+The purpose of this note is to prove an elementary but somewhat
+surprising result concerning the syzygies of multiplier ideals. It follows
+in particular that in dimensions three or higher, multiplier ideals are
+very special among all integrally closed ideals.
+
+Let 
+X
+X
+ be a smooth complex algebraic variety of dimension 
+d
+d
+,
+and let
+
+𝔟
+⊆
+𝒪
+X
+\mathfrak{b}\subseteq\mathcal{O}_{X}
+ be an ideal sheaf. Given a rational or real number
+
+c
+>
+0
+c>0
+ one can construct the 
+multiplier ideal
+
+𝒥
+⁡
+(
+𝔟
+c
+)
+=
+𝒥
+⁡
+(
+X
+,
+𝔟
+c
+)
+⊆
+𝒪
+X
+\mathcal{J}({\mathfrak{b}^{c}})\ =\mathcal{J}({X,\mathfrak{b}^{c}})\ \subseteq\ \mathcal{O}_{X}
+
+of 
+𝔟
+\mathfrak{b}
+ with weighting coefficient 
+c
+c
+. This is a new ideal on 
+X
+X
+ that
+measures in a somewhat subtle manner the singularities of functions 
+f
+∈
+𝔟
+f\in\mathfrak{b}
+. In recent years, multiplier ideals have
+found many applications in local and global algebraic geometry (cf. 
+[
+2
+]
+,
+
+[
+1
+]
+, 
+[
+4
+]
+, 
+[
+13
+]
+, 
+[
+5
+]
+, 
+[
+14
+]
+, 
+[
+16
+]
+, 
+[
+7
+]
+, 
+[
+8
+]
+, 
+[
+3
+]
+, 
+[
+9
+]
+).
+
+Because of their importance, there has been some interest in trying to
+understand how general or special multiplier ideals may be among all
+ideal sheaves. Multiplier ideals are always integrally closed, but up to
+now they have not been known to satisfy any other local properties. In
+fact, Favre–Jonsson 
+[
+6
+]
+ and Lipman–Watanabe 
+[
+11
+]
+ proved that in
+dimension 
+d
+=
+2
+d=2
+, every integrally closed ideal can locally be realized
+as a multiplier ideal.
+
+The first examples of integrally closed non-multiplier
+ideals in dimension
+
+≥
+3
+\geq 3
+ were discovered by the second author, who recently gave some
+quite delicate geometric arguments to show that the ideal of a suitable
+number of general lines through the origin in 
+𝐂
+3
+\mathbf{C}^{3}
+ couldn’t arise as a
+multiplier ideal. However the construction didn’t pinpoint any general
+features of multiplier ideals that might be violated: rather the idea
+was to follow a potential resolution of singularities of the data with
+enough care that one could eventually get a
+contradiction.
+1
+1
+
+1
+
+ We remark that these examples are in fact not covered by
+Theorem 
+A
+.
+
+Our main result shows that multiplier ideals satisfy some possibly unexpected
+properties of an algebraic nature. In the following, we work in the local
+ring
+
+(
+𝒪
+,
+𝔪
+)
+(\mathcal{O},\mathfrak{m})
+ of
+
+X
+X
+ at a point 
+x
+∈
+X
+x\in X
+, and as above 
+d
+=
+dim
+X
+d=\dim X
+.
+
+Theorem A
+.
+
+Let 
+𝒥
+=
+𝒥
+​
+(
+𝔟
+c
+)
+x
+⊆
+𝒪
+\mathcal{J}=\mathcal{J}({\mathfrak{b}^{c}})_{x}\subseteq\mathcal{O}
+ be 
+(
+the germ at 
+x
+x
+ of
+)
+ any multiplier ideal. If 
+p
+≥
+1
+p\geq 1
+, then no minimal
+
+p
+th
+p^{\text{th}}
+ syzygy of 
+𝒥
+\mathcal{J}
+ vanishes
+modulo
+
+𝔪
+d
++
+1
+−
+p
+\mathfrak{m}^{d+1-p}
+.
+
+Let us explain the statement more precisely.
+For the case 
+p
+=
+1
+p=1
+, fix minimal generators 
+f
+1
+,
+…
+,
+f
+b
+∈
+𝒥
+f_{1},\ldots,f_{b}\in\mathcal{J}
+, and let 
+g
+1
+,
+…
+,
+g
+b
+∈
+𝔪
+g_{1},\ldots,g_{b}\in\mathfrak{m}
+ be
+functions giving a minimal syzygy
+
+∑
+g
+i
+​
+f
+i
+=
+ 0
+\sum g_{i}f_{i}\ =\ 0
+
+among the 
+f
+i
+f_{i}
+. Then the claim is that
+
+ord
+x
+​
+(
+g
+i
+)
+≤
+d
+−
+1
+\textnormal{ord}_{x}(g_{i})\leq d-1
+
+for at least one index 
+i
+i
+. In general, consider a minimal
+free resolution
+
+…
+\textstyle{\ldots}
+u
+3
+\scriptstyle{u_{3}}
+𝒪
+b
+2
+\textstyle{\mathcal{O}^{b_{2}}}
+u
+2
+\scriptstyle{u_{2}}
+𝒪
+b
+1
+\textstyle{\mathcal{O}^{b_{1}}}
+u
+1
+\scriptstyle{u_{1}}
+𝒪
+b
+0
+\textstyle{\mathcal{O}^{b_{0}}}
+𝒥
+\textstyle{\mathcal{J}}
+0
+\textstyle{0}
+
+of 
+𝒥
+\mathcal{J}
+, where each 
+u
+p
+u_{p}
+ is a matrix of elements in 
+𝔪
+\mathfrak{m}
+ whose
+columns minimally generate the module of 
+p
+th
+p^{\text{th}}
+ syzygies
+of
+
+𝒥
+\mathcal{J}
+. The assertion of the theorem is that no column
+of
+
+u
+p
+u_{p}
+ (or any
+
+𝐂
+\mathbf{C}
+-linear combination thereof) can consist entirely of functions
+vanishing to order 
+≥
+d
++
+1
+−
+p
+\geq d+1-p
+ at 
+x
+x
+. Equivalently, no mimimal
+generator of the 
+p
+th
+p^{\text{th}}
+ syzygy module
+
+Syz
+p
+​
+(
+𝒥
+)
+=
+def
+Im
+​
+(
+u
+p
+)
+⊆
+𝒪
+b
+p
+−
+1
+\textnormal{Syz}_{p}(\mathcal{J})\ =_{\text{def}}\ \textnormal{Im}(u_{p})\ \subseteq\ \mathcal{O}^{b_{p-1}}
+
+of 
+𝒥
+\mathcal{J}
+ lies in 
+𝔪
+d
++
+1
+−
+p
+⋅
+𝒪
+b
+p
+−
+1
+\mathfrak{m}^{d+1-p}\cdot\mathcal{O}^{b_{p-1}}
+.
+
+The theorem implies that if 
+d
+≥
+3
+d\geq 3
+, then many integrally closed
+ideals cannot arise as multiplier ideals. For example consider
+
+2
+≤
+m
+≤
+d
+−
+1
+2\leq m\leq d-1
+ functions
+
+f
+1
+,
+…
+,
+f
+m
+∈
+𝒪
+f_{1},\ldots,f_{m}\ \in\ \mathcal{O}
+
+vanishing to order
+
+≥
+d
+\geq d
+ at
+
+x
+x
+. If the 
+f
+i
+f_{i}
+ are chosen generally, then the complete
+intersection ideal
+
+ℐ
+=
+(
+f
+1
+,
+…
+,
+f
+m
+)
+\mathcal{I}=(f_{1},\ldots,f_{m})
+ that they generate will be radical,
+hence integrally closed. On the other hand, the Koszul syzygies among the
+
+f
+i
+f_{i}
+ violate the condition in Theorem 
+A
+, and hence
+
+ℐ
+\mathcal{I}
+ is not a multiplier ideal. If 
+d
+≥
+3
+d\geq 3
+ a modification
+of this construction (Example 
+2.2
+) yields 
+𝔪
+\mathfrak{m}
+-primary integrally
+closed
+ideals having a syzygy vanishing to high order. The theorem is optimal
+when 
+p
+=
+1
+p=1
+ (Example 
+2.3
+), but by taking into account all the 
+u
+i
+u_{i}
+ we give in §2 an extension of Theorem
+
+A
+ that is generally stronger when 
+p
+≥
+2
+p\geq 2
+.
+Note however that there aren’t any restrictions
+on the order of vanishing of
+
+generators
+ of a multiplier ideal, since for instance all powers
+of 
+𝔪
+\mathfrak{m}
+ occur as multiplier ideals.
+
+Theorem 
+A
+ follows from a more technical statement involving
+the vanishing of a map on Koszul cohomology groups. Specifically,
+let 
+h
+1
+,
+…
+,
+h
+r
+∈
+𝔪
+h_{1},\ldots,h_{r}\in\mathfrak{m}
+ be any
+collection of non-zero elements generating an ideal 
+𝔞
+⊆
+𝒪
+\mathfrak{a}\subseteq\mathcal{O}
+,
+and let
+
+K
+∙
+​
+(
+h
+1
+,
+…
+,
+h
+r
+)
+K_{\bullet}(h_{1},\ldots,h_{r})
+ be the Koszul complex on the 
+h
+i
+h_{i}
+. We prove:
+
+Theorem B
+.
+
+For
+every 
+0
+≤
+p
+≤
+r
+0\leq p\leq r
+, the natural map
+
+H
+p
+​
+(
+K
+∙
+​
+(
+h
+1
+,
+…
+,
+h
+r
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+)
+⟶
+H
+p
+​
+(
+K
+∙
+​
+(
+h
+1
+,
+…
+,
+h
+r
+)
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+)
+H_{p}\big(K_{\bullet}(h_{1},\ldots,h_{r})\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})\big)\longrightarrow H_{p}\big(K_{\bullet}(h_{1},\ldots,h_{r})\otimes\mathcal{J}({\mathfrak{b}^{c}})\big)
+
+vanishes.
+
+Now fix generators 
+z
+1
+,
+…
+,
+z
+d
+∈
+𝔪
+z_{1},\ldots,z_{d}\in\mathfrak{m}
+, and write 
+𝐂
+=
+𝒪
+/
+𝔪
+\mathbf{C}=\mathcal{O}/\mathfrak{m}
+ for the residue field at 
+x
+x
+, viewed as an 
+𝒪
+\mathcal{O}
+-module.
+Taking 
+r
+=
+d
+r=d
+ and 
+h
+i
+=
+z
+i
+h_{i}=z_{i}
+, the theorem implies
+
+Corollary C
+.
+
+The natural maps
+
+Tor
+p
+​
+(
+𝔪
+d
+−
+p
+​
+𝒥
+,
+𝐂
+)
+⟶
+Tor
+p
+​
+(
+𝒥
+,
+𝐂
+)
+\textnormal{Tor}_{p}\big(\mathfrak{m}^{d-p}\mathcal{J},\mathbf{C}\big)\longrightarrow\textnormal{Tor}_{p}\big(\mathcal{J},\mathbf{C}\big)
+
+vanish for all 
+0
+≤
+p
+≤
+d
+0\leq p\leq d
+.
+
+Theorem 
+A
+ is deduced from this statement.
+As for Theorem 
+B
+, the proof is simply to note that an
+exact “Skoda complex” 
+[
+9
+, Section 9.6.C]
+ sits inbetween the two Koszul
+complexes
+in question.
+
+We are grateful to J. Lipman, M. Mustaţǎ and K. Watanabe for
+valuable discussions and correspondence.
+
+1. 
+Proofs
+
+In this section we prove the results stated in the Introduction.
+
+Proof of Theorem 
+B
+.
+
+Write
+
+K
+∙
+​
+(
+h
+)
+=
+K
+∙
+​
+(
+h
+1
+,
+…
+,
+h
+r
+)
+K_{\bullet}(h)=K_{\bullet}(h_{1},\ldots,h_{r})
+ for the Koszul complex on the
+
+h
+i
+h_{i}
+, and recall that 
+𝔞
+=
+(
+h
+1
+,
+…
+,
+h
+r
+)
+\mathfrak{a}=(h_{1},\ldots,h_{r})
+ is the ideal they
+generate. This Koszul complex
+contains as a subcomplex the
+
+Skoda complex
+ appearing in
+
+[
+9
+, Section 9.6.C]
+:
+
+(
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+)
+
+…
+
+𝒪
+(
+r
+2
+)
+⊗
+𝒥
+⁡
+(
+𝔞
+r
+−
+2
+​
+𝔟
+c
+)
+
+𝒪
+r
+⊗
+𝒥
+⁡
+(
+𝔞
+r
+−
+1
+​
+𝔟
+c
+)
+
+𝒥
+⁡
+(
+𝔞
+r
+​
+𝔟
+c
+)
+
+0
+
+.
+\lx@xy@svg{\hbox{\raise 2.5pt\hbox{\kern 6.75pt\hbox{\hbox{\vtop{\kern 0.0pt\halign{\entry@#!@&&\entry@@#!@\cr&&&&\crcr}}}{\hbox{\kern-6.75pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{\ldots}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 30.75pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 30.75pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{\mathcal{O}^{\binom{r}{2}}\otimes\mathcal{J}({\mathfrak{a}^{r-2}\mathfrak{b}^{c}})}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 141.5568pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 141.5568pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{\mathcal{O}^{r}\otimes\mathcal{J}({\mathfrak{a}^{r-1}\mathfrak{b}^{c}})}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 230.19553pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 230.19553pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{\mathcal{J}({\mathfrak{a}^{r}\mathfrak{b}^{c}})}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 292.1698pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 292.1698pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{0}$}}}}}}}}}}}.
+
+The fact that 
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+ is a subcomplex of 
+K
+∙
+​
+(
+h
+)
+K_{\bullet}(h)
+
+follows from its construction in 
+[
+9
+]
+, but more concretely one can
+think of
+
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+ as being the subcomplex of 
+K
+∙
+​
+(
+h
+)
+K_{\bullet}(h)
+ arising
+by virtue of the inclusions 
+𝔞
+⋅
+𝒥
+⁡
+(
+𝔞
+ℓ
+−
+1
+​
+𝔟
+c
+)
+⊆
+𝒥
+⁡
+(
+𝔞
+ℓ
+​
+𝔟
+c
+)
+\mathfrak{a}\cdot\mathcal{J}({\mathfrak{a}^{\ell-1}\mathfrak{b}^{c}})\subseteq\mathcal{J}({\mathfrak{a}^{\ell}\mathfrak{b}^{c}})
+ deduced from equation (*) below. The basic
+fact for our purposes is that
+
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+ is 
+exact
+
+[
+9
+, Theorem 9.6.36]
+: this
+is an elementary consequence of the local vanishing theorems for
+multiplier ideals.
+
+Recall next that for any ideals 
+𝔮
+,
+𝔟
+⊆
+𝒪
+\mathfrak{q},\mathfrak{b}\subseteq\mathcal{O}
+, one
+has 
+𝔮
+⋅
+𝒥
+⁡
+(
+𝔟
+c
+)
+⊆
+𝒥
+⁡
+(
+𝔮
+​
+𝔟
+c
+)
+\mathfrak{q}\cdot\mathcal{J}({\mathfrak{b}^{c}})\subseteq\mathcal{J}({\mathfrak{q}\mathfrak{b}^{c}})
+. In the case at hand, if we fix 
+ℓ
+\ell
+
+this gives inclusions
+
+(*)
+
+𝔞
+ℓ
+​
+𝒥
+​
+(
+𝔟
+c
+)
+⊆
+𝒥
+⁡
+(
+𝔞
+ℓ
+​
+𝔟
+c
+)
+⊆
+𝒥
+⁡
+(
+𝔞
+ℓ
+−
+i
+​
+𝔟
+c
+)
+⊆
+𝒥
+⁡
+(
+𝔟
+c
+)
+\mathfrak{a}^{\ell}\mathcal{J}({\mathfrak{b}^{c}})\ \subseteq\ \mathcal{J}({\mathfrak{a}^{\ell}\mathfrak{b}^{c}})\ \subseteq\ \mathcal{J}({\mathfrak{a}^{\ell-i}\mathfrak{b}^{c}})\,\subseteq\,\mathcal{J}({\mathfrak{b}^{c}})
+
+for any 
+i
+≤
+ℓ
+i\leq\ell
+. It follows in the first place that 
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+ is a subcomplex of 
+K
+∙
+​
+(
+h
+)
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+K_{\bullet}(h)\otimes\mathcal{J}({\mathfrak{b}^{c}})
+.
+Assuming for the time being that 
+p
+≥
+1
+p\geq 1
+, let
+
+Trunc
+p
+=
+Trunc
+p
+​
+(
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+)
+⊆
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+\textnormal{Trunc}_{p}\ =\ \textnormal{Trunc}_{p}\big(K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})\big)\ \subseteq\ K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})
+
+be the 
+p
+th
+p^{\text{th}}
+ truncation of 
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+p
+)
+K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{p}})
+, i.e. the complex
+obtained from 
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})
+ by replacing the term 
+𝒪
+(
+r
+p
+−
+1
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+\mathcal{O}^{\binom{r}{p-1}}\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})
+ by the image 
+I
+p
+−
+1
+I_{p-1}
+ of the incoming map, and
+the lower terms by 
+0
+0
+. Then it also
+follows from (*) that
+
+Trunc
+p
+\textnormal{Trunc}_{p}
+ is actually a subcomplex of
+
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+. Thus all told we have inclusions
+
+(**)
+
+Trunc
+p
+​
+(
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+)
+⊆
+Skod
+∙
+⊆
+K
+∙
+​
+(
+h
+)
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+,
+\textnormal{Trunc}_{p}\big(K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})\big)\ \subseteq\ \textnormal{Skod}_{\bullet}\ \subseteq\ K_{\bullet}(h)\otimes\mathcal{J}({\mathfrak{b}^{c}}),
+
+which are pictured concretely in the following commutative diagram.
+
+…
+\textstyle{\ldots}
+𝒪
+(
+r
+p
++
+1
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p+1}}\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})}
+𝒪
+(
+r
+p
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p}}\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})}
+I
+p
+−
+1
+\textstyle{I_{p-1}}
+…
+\textstyle{\ldots}
+…
+\textstyle{\ldots}
+𝒪
+(
+r
+p
++
+1
+)
+⊗
+𝒥
+⁡
+(
+𝔞
+r
+−
+p
+−
+1
+​
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p+1}}\otimes\mathcal{J}({\mathfrak{a}^{r-p-1}\mathfrak{b}^{c}})}
+𝒪
+(
+r
+p
+)
+⊗
+𝒥
+⁡
+(
+𝔞
+r
+−
+p
+​
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p}}\otimes\mathcal{J}({\mathfrak{a}^{r-p}\mathfrak{b}^{c}})}
+𝒪
+(
+r
+p
+−
+1
+)
+⊗
+𝒥
+⁡
+(
+𝔞
+r
+−
+p
++
+1
+​
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p-1}}\otimes\mathcal{J}({\mathfrak{a}^{r-p+1}\mathfrak{b}^{c}})}
+…
+\textstyle{\ldots}
+…
+\textstyle{\ldots}
+𝒪
+(
+r
+p
++
+1
+)
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p+1}}\otimes\mathcal{J}({\mathfrak{b}^{c}})}
+𝒪
+(
+r
+p
+)
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p}}\otimes\mathcal{J}({\mathfrak{b}^{c}})}
+𝒪
+(
+r
+p
+−
+1
+)
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+\textstyle{\mathcal{O}^{\binom{r}{p-1}}\otimes\mathcal{J}({\mathfrak{b}^{c}})}
+…
+\textstyle{\ldots}
+
+Theorem 
+B
+ now follows at once from the exactness
+of the Skoda complex. Indeed,
+
+H
+p
+​
+(
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+)
+=
+H
+p
+​
+(
+Trunc
+p
+​
+(
+K
+∙
+​
+(
+h
+)
+⊗
+𝔞
+r
+−
+p
+​
+𝒥
+​
+(
+𝔟
+p
+)
+)
+)
+H_{p}\big(K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{c}})\big)\ =\ H_{p}\big(\textnormal{Trunc}_{p}\big(K_{\bullet}(h)\otimes\mathfrak{a}^{r-p}\mathcal{J}({\mathfrak{b}^{p}})\big)\big)
+
+and the map appearing in Theorem 
+B
+ is induced by the
+inclusion of the two outer complexes in (**). But this inclusion factors
+through the exact complex 
+Skod
+∙
+\textnormal{Skod}_{\bullet}
+, and so the map on
+homology vanishes. When 
+p
+=
+0
+p=0
+ the same argument works ignoring the
+truncations (although the statement is tautologous when 
+p
+=
+0
+p=0
+).
+∎
+
+Proof of Corollary 
+C
+.
+
+Denote by
+
+K
+∙
+=
+K
+∙
+​
+(
+z
+1
+,
+…
+,
+z
+d
+)
+K_{\bullet}\ =\ K_{\bullet}(z_{1},\ldots,z_{d})
+
+the Koszul complex on the generators 
+z
+1
+,
+…
+,
+z
+d
+∈
+𝔪
+z_{1},\ldots,z_{d}\in\mathfrak{m}
+. Then
+
+Tor
+p
+​
+(
+𝔪
+d
+−
+p
+​
+𝒥
+​
+(
+𝔟
+c
+)
+,
+𝐂
+)
+\displaystyle\textnormal{Tor}_{p}\big(\mathfrak{m}^{d-p}\mathcal{J}({\mathfrak{b}^{c}}),\mathbf{C}\big)\ 
+
+=
+H
+p
+​
+(
+K
+∙
+⊗
+𝔪
+d
+−
+p
+​
+𝒥
+​
+(
+𝔟
+p
+)
+)
+\displaystyle=\ H_{p}\big(K_{\bullet}\otimes\mathfrak{m}^{d-p}\mathcal{J}({\mathfrak{b}^{p}})\big)
+
+Tor
+p
+​
+(
+𝒥
+⁡
+(
+𝔟
+c
+)
+,
+𝐂
+)
+\displaystyle\textnormal{Tor}_{p}\big(\mathcal{J}({\mathfrak{b}^{c}}),\mathbf{C}\big)\ 
+
+=
+H
+p
+​
+(
+K
+∙
+⊗
+𝒥
+⁡
+(
+𝔟
+c
+)
+)
+,
+\displaystyle=\ H_{p}\big(K_{\bullet}\otimes\mathcal{J}({\mathfrak{b}^{c}})\big),
+
+and so the assertion is a special case of Theorem 
+B
+.
+∎
+
+Turning to Theorem 
+A
+, consider any ideal 
+ℐ
+⊆
+𝒪
+\mathcal{I}\subseteq\mathcal{O}
+,
+and choose a minimal free resolution
+
+R
+∙
+R_{\bullet}
+ of 
+ℐ
+\mathcal{I}
+:
+
+(1)
+
+…
+
+u
+3
+
+R
+2
+
+u
+2
+
+R
+1
+
+u
+1
+
+R
+0
+
+π
+
+ℐ
+
+0
+
+,
+\lx@xy@svg{\hbox{\raise 2.5pt\hbox{\kern 6.75pt\hbox{\hbox{\vtop{\kern 0.0pt\halign{\entry@#!@&&\entry@@#!@\cr&&&&&\crcr}}}{\hbox{\kern-6.75pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{\ldots}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 12.59862pt\raise 5.00694pt\hbox{{}\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\hbox{\hbox{\kern 0.0pt\raise-1.00694pt\hbox{$\scriptstyle{u_{3}}$}}}\kern 3.0pt}}}}}}{\hbox{\kern 30.75pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 30.75pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{R_{2}}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 53.59084pt\raise 5.00694pt\hbox{{}\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\hbox{\hbox{\kern 0.0pt\raise-1.00694pt\hbox{$\scriptstyle{u_{2}}$}}}\kern 3.0pt}}}}}}{\hbox{\kern 72.90628pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 72.90628pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{R_{1}}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 95.74712pt\raise 5.00694pt\hbox{{}\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\hbox{\hbox{\kern 0.0pt\raise-1.00694pt\hbox{$\scriptstyle{u_{1}}$}}}\kern 3.0pt}}}}}}{\hbox{\kern 115.06256pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 115.06256pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{R_{0}}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 137.7444pt\raise 4.50694pt\hbox{{}\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\hbox{\hbox{\kern 0.0pt\raise-1.50694pt\hbox{$\scriptstyle{\pi}$}}}\kern 3.0pt}}}}}}{\hbox{\kern 157.21884pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 157.21884pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{\mathcal{I}}$}}}}}}}{}{\hbox{\lx@xy@droprule}}{\hbox{\kern 190.82996pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\lx@xy@tip{1}\lx@xy@tip{-1}}}}}}{\hbox{\lx@xy@droprule}}{\hbox{\lx@xy@droprule}}{\hbox{\kern 190.82996pt\raise 0.0pt\hbox{\hbox{\kern 0.0pt\raise 0.0pt\hbox{\hbox{\kern 3.0pt\raise-2.5pt\hbox{$\textstyle{0}$}}}}}}}}}}},
+
+where 
+R
+i
+=
+𝒪
+b
+i
+R_{i}=\mathcal{O}^{b_{i}}
+.
+Fix 
+p
+≥
+1
+p\geq 1
+, and let 
+e
+∈
+R
+p
+=
+𝒪
+b
+p
+{e}\in R_{p}=\mathcal{O}^{b_{p}}
+ be a generator, so that
+
+e
+e
+ determines a non-zero class in
+
+Tor
+p
+​
+(
+ℐ
+,
+𝐂
+)
+=
+H
+p
+​
+(
+R
+∙
+⊗
+𝐂
+)
+=
+𝐂
+b
+p
+.
+\textnormal{Tor}_{p}(\mathcal{I},\mathbf{C})\ =\ H_{p}\big(R_{\bullet}\otimes\mathbf{C}\big)\ =\ \mathbf{C}^{b_{p}}.
+
+In view of Corollary 
+C
+, Theorem 
+A
+ follows
+from:
+
+Proposition 1.1
+.
+
+Suppose that there is an integer 
+a
+≥
+2
+a\geq 2
+ such that
+
+(2)
+
+u
+p
+​
+(
+e
+)
+∈
+𝔪
+a
+⋅
+R
+p
+−
+1
+=
+𝔪
+a
+⋅
+𝒪
+b
+p
+−
+1
+.
+u_{p}(e)\ \in\ \mathfrak{m}^{a}\cdot R_{p-1}\ =\ \mathfrak{m}^{a}\cdot\mathcal{O}^{b_{p-1}}.
+
+Then 
+e
+e
+ represents a class lying in the image of
+
+Tor
+p
+​
+(
+𝔪
+a
+−
+1
+​
+ℐ
+,
+𝐂
+)
+⟶
+Tor
+p
+​
+(
+ℐ
+,
+𝐂
+)
+\textnormal{Tor}_{p}(\mathfrak{m}^{a-1}\mathcal{I},\mathbf{C})\longrightarrow\textnormal{Tor}_{p}(\mathcal{I},\mathbf{C})
+.
+
+Proof.
+
+We
+propose to work explicitly with the identifications
+
+H
+p
+​
+(
+R
+∙
+⊗
+𝐂
+)
+=
+Tor
+p
+​
+(
+ℐ
+,
+𝐂
+)
+=
+H
+p
+​
+(
+ℐ
+⊗
+K
+∙
+)
+,
+H_{p}\big(R_{\bullet}\otimes\mathbf{C}\big)\ =\ \textnormal{Tor}_{p}(\mathcal{I},\mathbf{C})\ =\ H_{p}\big(\mathcal{I}\otimes K_{\bullet}),
+
+where as above 
+K
+∙
+=
+K
+⁡
+(
+z
+1
+,
+…
+,
+z
+d
+)
+K_{\bullet}=K(z_{1},\ldots,z_{d})
+ is the Koszul complex
+
+…
+\textstyle{\ldots}
+∂
+3
+\scriptstyle{\partial_{3}}
+K
+2
+\textstyle{K_{2}}
+∂
+2
+\scriptstyle{\partial_{2}}
+K
+1
+\textstyle{K_{1}}
+∂
+1
+\scriptstyle{\partial_{1}}
+K
+0
+\textstyle{K_{0}}
+𝐂
+\textstyle{\mathbf{C}}
+0
+\textstyle{0}
+
+on
+generators 
+z
+1
+,
+…
+,
+z
+d
+∈
+𝔪
+z_{1},\ldots,z_{d}\in\mathfrak{m}
+, so that 
+K
+i
+=
+𝒪
+(
+d
+i
+)
+K_{i}=\mathcal{O}^{\binom{d}{i}}
+. Specifically, consider the double complex
+
+R
+∙
+⊗
+K
+∙
+R_{\bullet}\otimes K_{\bullet}
+. Then one has isomorphisms
+
+(3)
+
+H
+p
+​
+(
+R
+∙
+⊗
+𝐂
+)
+\displaystyle H_{p}\big(R_{\bullet}\otimes\mathbf{C}\big)
+
+≅
+H
+p
+​
+(
+Tot
+​
+(
+R
+∙
+⊗
+K
+∙
+)
+)
+\displaystyle\cong\ H_{p}\big(\textnormal{Tot}(R_{\bullet}\otimes K_{\bullet})\big)
+
+H
+p
+​
+(
+Tot
+​
+(
+R
+∙
+⊗
+K
+∙
+)
+)
+\displaystyle H_{p}\big(\textnormal{Tot}(R_{\bullet}\otimes K_{\bullet})\big)
+
+≅
+H
+p
+​
+(
+ℐ
+⊗
+K
+∙
+)
+.
+\displaystyle\cong\ H_{p}\big(\mathcal{I}\otimes K_{\bullet}\big).
+
+As explained in 
+[
+12
+, Chapter 3.3]
+,
+the first isomorphism in (
+3
+) is obtained by using a “zig-zag”
+construction to lift a generator
+
+e
+∈
+R
+p
+=
+𝒪
+b
+p
+e\in R_{p}=\mathcal{O}^{b_{p}}
+ to a
+
+p
+p
+-cycle
+
+(4)
+
+e
+~
+=
+(
+e
+0
+,
+e
+1
+,
+…
+,
+e
+p
+)
+∈
+Tot
+​
+(
+R
+∙
+⊗
+K
+∙
+)
+,
+\widetilde{e}\ =\ \big(e_{0},e_{1},\ldots,e_{p}\big)\ \in\ \textnormal{Tot}(R_{\bullet}\otimes K_{\bullet}),
+
+where 
+e
+i
+∈
+R
+p
+−
+i
+⊗
+K
+i
+e_{i}\in R_{p-i}\otimes K_{i}
+ and 
+e
+0
+=
+e
+⊗
+1
+∈
+R
+p
+⊗
+K
+0
+e_{0}=e\otimes 1\in R_{p}\otimes K_{0}
+. The second isomorphism in (
+3
+) arises by
+associating to a 
+p
+p
+-cycle 
+f
+~
+=
+(
+f
+0
+,
+…
+,
+f
+p
+)
+∈
+Tot
+​
+(
+R
+∙
+⊗
+K
+∙
+)
+\widetilde{f}=(f_{0},\ldots,f_{p})\in\textnormal{Tot}(R_{\bullet}\otimes K_{\bullet})
+ the homology class of the image
+
+f
+¯
+p
+=
+(
+π
+⊗
+1
+)
+​
+(
+f
+p
+)
+∈
+ℐ
+⊗
+K
+p
+\overline{f}_{p}\ =\ (\pi\otimes 1)(f_{p})\ \in\ \mathcal{I}\otimes K_{p}
+
+of
+
+f
+p
+∈
+R
+0
+⊗
+K
+p
+f_{p}\in R_{0}\otimes K_{p}
+. It suffices to prove:
+
+If 
+u
+p
+​
+(
+e
+)
+∈
+𝔪
+a
+​
+R
+p
+−
+1
+u_{p}(e)\in\mathfrak{m}^{a}R_{p-1}
+, then for 
+i
+≥
+1
+i\geq 1
+
+one can arrange in (
+4
+) that
+
+(5)
+
+e
+i
+∈
+𝔪
+a
+−
+1
+​
+(
+R
+p
+−
+i
+⊗
+K
+i
+)
+e_{i}\ \in\ \mathfrak{m}^{a-1}\big(R_{p-i}\otimes K_{i}\big)
+
+Indeed, granting this one can take 
+e
+¯
+p
+∈
+𝔪
+a
+−
+1
+​
+ℐ
+⊗
+K
+p
+\overline{e}_{p}\in\mathfrak{m}^{a-1}\mathcal{I}\otimes K_{p}
+. This is a 
+p
+p
+-cycle in 
+𝔪
+a
+−
+1
+​
+ℐ
+⊗
+K
+∙
+\mathfrak{m}^{a-1}\mathcal{I}\otimes K_{\bullet}
+, and it gives the required lifting of
+
+e
+e
+ to a class in
+
+Tor
+p
+​
+(
+𝔪
+a
+−
+1
+​
+ℐ
+,
+𝐂
+)
+=
+H
+p
+​
+(
+𝔪
+a
+−
+1
+​
+ℐ
+⊗
+K
+∙
+)
+\textnormal{Tor}_{p}(\mathfrak{m}^{a-1}\mathcal{I},\mathbf{C})=H_{p}\big(\mathfrak{m}^{a-1}\mathcal{I}\otimes K_{\bullet}\big)
+.
+
+As for (
+5
+), consider the commutative diagram
+
+…
+\textstyle{\ldots}
+R
+p
+⊗
+K
+2
+\textstyle{R_{p}\otimes K_{2}}
+1
+⊗
+∂
+2
+\scriptstyle{1\otimes\partial_{2}}
+u
+p
+⊗
+1
+\scriptstyle{u_{p}\otimes 1}
+R
+p
+−
+1
+⊗
+K
+2
+\textstyle{R_{p-1}\otimes K_{2}}
+1
+⊗
+∂
+2
+\scriptstyle{1\otimes\partial_{2}}
+u
+p
+−
+1
+⊗
+1
+\scriptstyle{u_{p-1}\otimes 1}
+R
+p
+−
+2
+⊗
+K
+2
+\textstyle{R_{p-2}\otimes K_{2}}
+1
+⊗
+∂
+2
+\scriptstyle{1\otimes\partial_{2}}
+…
+\textstyle{\ldots}
+…
+\textstyle{\ldots}
+R
+p
+⊗
+K
+1
+\textstyle{R_{p}\otimes K_{1}}
+1
+⊗
+∂
+1
+\scriptstyle{1\otimes\partial_{1}}
+u
+p
+⊗
+1
+\scriptstyle{u_{p}\otimes 1}
+R
+p
+−
+1
+⊗
+K
+1
+\textstyle{R_{p-1}\otimes K_{1}}
+1
+⊗
+∂
+1
+\scriptstyle{1\otimes\partial_{1}}
+u
+p
+−
+1
+⊗
+1
+\scriptstyle{u_{p-1}\otimes 1}
+R
+p
+−
+2
+⊗
+K
+1
+\textstyle{R_{p-2}\otimes K_{1}}
+1
+⊗
+∂
+1
+\scriptstyle{1\otimes\partial_{1}}
+…
+\textstyle{\ldots}
+…
+\textstyle{\ldots}
+R
+p
+⊗
+K
+0
+\textstyle{R_{p}\otimes K_{0}}
+u
+p
+⊗
+1
+\scriptstyle{u_{p}\otimes 1}
+R
+p
+−
+1
+⊗
+K
+0
+\textstyle{R_{p-1}\otimes K_{0}}
+u
+p
+−
+1
+⊗
+1
+\scriptstyle{u_{p-1}\otimes 1}
+R
+p
+−
+2
+⊗
+K
+0
+\textstyle{R_{p-2}\otimes K_{0}}
+…
+\textstyle{\ldots}
+
+One starts by lifting 
+±
+(
+u
+p
+⊗
+1
+)
+​
+(
+e
+⊗
+1
+)
+∈
+R
+p
+−
+1
+⊗
+K
+0
+\pm(u_{p}\otimes 1)(e\otimes 1)\in R_{p-1}\otimes K_{0}
+
+to an element 
+e
+1
+∈
+R
+p
+−
+1
+⊗
+K
+1
+e_{1}\in R_{p-1}\otimes K_{1}
+, i.e. choosing an element
+
+e
+1
+∈
+R
+p
+−
+1
+⊗
+K
+1
+e_{1}\in R_{p-1}\otimes K_{1}
+ such that
+
+(
+1
+⊗
+∂
+1
+)
+​
+(
+e
+1
+)
+=
+(
+−
+1
+)
+p
+⋅
+(
+u
+p
+⊗
+1
+)
+​
+(
+e
+⊗
+1
+)
+.
+\big(1\otimes\partial_{1}\big)(e_{1})\ =\ (-1)^{p}\cdot(u_{p}\otimes 1)(e\otimes 1).
+
+The hypothesis on 
+u
+p
+​
+(
+e
+)
+u_{p}(e)
+ implies that the element on the right lies in
+
+𝔪
+a
+​
+(
+R
+p
+−
+1
+⊗
+K
+0
+)
+\mathfrak{m}^{a}(R_{p-1}\otimes K_{0})
+. Since 
+∂
+1
+\partial_{1}
+ maps
+
+𝔪
+a
+−
+1
+​
+K
+1
+\mathfrak{m}^{a-1}K_{1}
+ onto 
+𝔪
+a
+​
+K
+0
+\mathfrak{m}^{a}K_{0}
+, one can
+take
+
+e
+1
+∈
+R
+p
+−
+1
+⊗
+𝔪
+a
+−
+1
+​
+K
+1
+=
+𝔪
+a
+−
+1
+​
+(
+R
+p
+−
+1
+⊗
+K
+1
+)
+.
+e_{1}\ \in\ R_{p-1}\otimes\mathfrak{m}^{a-1}K_{1}\ =\ \mathfrak{m}^{a-1}\big(R_{p-1}\otimes K_{1}\big).
+
+The next step is to lift 
+∓
+(
+u
+p
+−
+1
+⊗
+1
+)
+​
+(
+e
+1
+)
+\mp(u_{p-1}\otimes 1)(e_{1})
+ to an element 
+e
+2
+∈
+R
+p
+−
+2
+⊗
+K
+2
+e_{2}\in R_{p-2}\otimes K_{2}
+.
+The minimality of
+
+u
+p
+−
+1
+:
+R
+p
+−
+1
+⟶
+R
+p
+−
+2
+u_{p-1}:R_{p-1}\longrightarrow R_{p-2}
+ implies that
+
+(
+u
+p
+−
+1
+⊗
+1
+)
+​
+(
+e
+1
+)
+∈
+𝔪
+a
+​
+(
+R
+p
+−
+2
+⊗
+K
+1
+)
+=
+(
+R
+p
+−
+2
+⊗
+𝔪
+a
+​
+K
+1
+)
+.
+\big(u_{p-1}\otimes 1\big)(e_{1})\ \in\ \mathfrak{m}^{a}\big(R_{p-2}\otimes K_{1}\big)\ =\ \big(R_{p-2}\otimes\mathfrak{m}^{a}K_{1}\big).
+
+Thanks to the exactness of
+
+𝔪
+a
+−
+1
+​
+K
+i
++
+1
+⟶
+𝔪
+a
+​
+K
+i
+⟶
+𝔪
+a
++
+1
+​
+K
+i
+−
+1
+\mathfrak{m}^{a-1}K_{i+1}\longrightarrow\mathfrak{m}^{a}K_{i}\longrightarrow\mathfrak{m}^{a+1}K_{i-1}
+ for 
+i
+≥
+1
+i\geq 1
+,
+as above we can take
+
+e
+2
+∈
+R
+p
+−
+2
+⊗
+𝔪
+a
+−
+1
+​
+K
+2
+.
+e_{2}\ \in\ R_{p-2}\otimes\mathfrak{m}^{a-1}K_{2}.
+
+Continuing in this manner one arrives eventually at
+(
+5
+), completing the proof.
+∎
+
+Remark 1.2
+.
+
+A stronger statement is possible if one takes into account the least
+order of vanishing of any of the non-zero entries in a matrix for 
+u
+i
+u_{i}
+
+in the minimal resolution (
+1
+). Specifically, for
+
+1
+≤
+i
+≤
+p
+−
+1
+1\leq i\leq p-1
+ let
+
+ε
+i
+=
+ε
+i
+​
+(
+ℐ
+)
+\varepsilon_{i}=\varepsilon_{i}(\mathcal{I})
+ be the largest integer such that
+
+(6)
+
+Syz
+i
+​
+(
+ℐ
+)
+=
+Im
+​
+(
+u
+i
+)
+⊆
+𝔪
+ε
+i
+​
+R
+i
+−
+1
+.
+\textnormal{Syz}_{i}(\mathcal{I})\ =\ \textnormal{Im}(u_{i})\ \subseteq\ \mathfrak{m}^{\varepsilon_{i}}R_{i-1}.
+
+Then with evident modifications, the argument just completed shows that
+in the situation of Proposition 
+1.1
+,
+
+e
+∈
+Tor
+p
+​
+(
+ℐ
+,
+𝐂
+)
+e\in\textnormal{Tor}_{p}(\mathcal{I},\mathbf{C})
+ lifts to a class in 
+Tor
+p
+​
+(
+𝔪
+δ
+​
+ℐ
+,
+𝐂
+)
+\textnormal{Tor}_{p}(\mathfrak{m}^{\delta}\mathcal{I},\mathbf{C})
+
+with
+
+δ
+=
+δ
+⁡
+(
+ℐ
+)
+=
+(
+a
+−
+1
+)
++
+(
+ε
+p
+−
+1
+−
+1
+)
++
+(
+ε
+p
+−
+2
+−
+1
+)
++
+…
++
+(
+ε
+1
+−
+1
+)
+.
+∎
+\delta\ =\ \delta(\mathcal{I})\ =\ (a-1)\,+\,(\varepsilon_{p-1}-1)\,+\,(\varepsilon_{p-2}-1)\,+\,\ldots\,+\,(\varepsilon_{1}-1).\qed
+
+2. 
+Examples and Complements
+
+This section is devoted to some examples and further information
+concerning the syzygies of multiplier and other integrally closed ideals.
+We begin by outlining a construction of
+
+𝔪
+\mathfrak{m}
+-primary integrally closed ideals having a minimal first syzygy
+that vanishes to high order. The starting point is
+
+Lemma 2.1
+.
+
+Let 
+J
+⊆
+𝐂
+⁡
+[
+x
+1
+,
+…
+,
+x
+d
+]
+J\subseteq\mathbf{C}[x_{1},\dots,x_{d}]
+ be a homogeneous radical ideal,
+and let 
+𝔪
+=
+(
+x
+1
+,
+…
+,
+x
+d
+)
+\mathfrak{m}=(x_{1},\ldots,x_{d})
+ be the maximal ideal of
+polynomials vanishing at the origin. Then for 
+k
+≥
+1
+k\geq 1
+ the ideal
+
+J
+k
+=
+def
+J
++
+𝔪
+k
+J_{k}\ =_{\textnormal{def}}\ J\,+\,\mathfrak{m}^{k}
+
+is integrally closed.
+
+Proof.
+
+Given a homogeneous polynomial 
+f
+∈
+J
+k
+¯
+f\in\overline{J_{k}}
+, we need to show
+that 
+f
+∈
+J
+k
+f\in J_{k}
+. If 
+deg
+⁡
+(
+f
+)
+≥
+k
+\deg(f)\geq k
+ this is trivial, so we can assume
+that 
+f
+f
+ has degree 
+a
+<
+k
+a<k
+. By definition 
+f
+f
+ satisfies a polynomial
+
+f
+n
++
+a
+1
+​
+f
+n
+−
+1
++
+…
++
+a
+n
+=
+ 0
+,
+with
+a
+i
+∈
+(
+J
++
+𝔪
+k
+)
+i
+.
+f^{n}\,+\,a_{1}f^{n-1}\,+\,\ldots\,+\,a_{n}\ =\ 0,\ \ \text{with}\ \ a_{i}\in\big(J+\mathfrak{m}^{k}\big)^{i}.
+
+We can suppose
+that each 
+a
+i
+a_{i}
+ is homogeneous of degree 
+a
+​
+i
+ai
+, and then by considerations
+of degree we find that 
+a
+i
+∈
+J
+a_{i}\in J
+. Thus 
+f
+n
+∈
+J
+f^{n}\in J
+, and since 
+J
+J
+ is
+radical this implies that 
+f
+∈
+J
+f\in J
+.
+∎
+
+Example 2.2
+.
+
+(Integrally closed ideal supported at a point with
+a syzygy vanishing to high order).
+
+Keeping notation as in the previous
+lemma, let
+
+J
+=
+(
+f
+,
+g
+)
+⊆
+𝐂
+⁡
+[
+x
+1
+,
+…
+,
+x
+d
+]
+J\ =\ (f,g)\ \subseteq\ \mathbf{C}[x_{1},\ldots,x_{d}]
+
+be
+the complete intersection ideal generated by two general homogeneous
+polynomials of degree 
+a
+a
+. Provided that 
+d
+≥
+3
+d\geq 3
+ we can suppose
+that 
+J
+J
+ is radical. Now take 
+k
+≫
+0
+k\gg 0
+ and set 
+I
+=
+J
++
+𝔪
+k
+I=J+\mathfrak{m}^{k}
+. Thanks to the lemma 
+I
+I
+ is integrally closed, and hence so too
+is its localization
+
+ℐ
+⊆
+𝒪
+=
+𝐂
+​
+[
+x
+1
+,
+…
+,
+x
+d
+]
+𝔪
+.
+\mathcal{I}\ \subseteq\ \mathcal{O}=\mathbf{C}[x_{1},\ldots,x_{d}]_{\mathfrak{m}}.
+
+On the other hand, when 
+k
+k
+ is sufficiently
+large the Koszul syzygy between 
+f
+f
+ and 
+g
+g
+ remains a minimal first
+syzygy of
+
+ℐ
+\mathcal{I}
+. Thus if 
+d
+≥
+3
+d\geq 3
+
+we have an 
+𝔪
+\mathfrak{m}
+-primary integrally closed ideal with a syzygy
+vanishing to arbitrary order
+
+a
+a
+ at the origin. ∎
+
+We next give an example to show that the statement in Theorem
+
+A
+ is optimal when 
+p
+=
+1
+p=1
+.
+
+Example 2.3
+.
+
+(A multiplier ideal on the boundary of Theorem
+A).
+
+Let
+
+𝔟
+=
+(
+f
+,
+g
+)
+⊆
+𝐂
+⁡
+[
+x
+1
+,
+…
+,
+x
+d
+]
+\mathfrak{b}\ =\ (f,g)\ \subseteq\ \mathbf{C}[x_{1},\ldots,x_{d}]
+
+be the complete intersection ideal generated by two general polynomials
+vanishing to order 
+d
+−
+1
+d-1
+ at the origin, which we view as defining an ideal
+sheaf on 
+X
+=
+𝐂
+d
+X=\mathbf{C}^{d}
+. As above, provided that 
+d
+≥
+3
+d\geq 3
+ we can take
+
+𝔟
+\mathfrak{b}
+ to be radical. We claim that
+
+(*)
+
+𝔟
+=
+𝒥
+⁡
+(
+X
+,
+𝔟
+2
+)
+,
+\mathfrak{b}\ =\ \mathcal{J}({X,\mathfrak{b}^{2}}),
+
+so that we have a multiplier ideal with a first syzygy vanishing to
+maximal possible order
+
+d
+−
+1
+d-1
+ at the origin. To verify (*), let 
+μ
+:
+X
+′
+⟶
+X
+\mu:X^{\prime}\longrightarrow X
+ be the
+blow-up of the origin, with exceptional divisor 
+E
+E
+. By choosing 
+f
+f
+ and
+
+g
+g
+ sufficiently generally, we can suppose that
+
+𝔟
+⋅
+𝒪
+X
+′
+=
+𝔟
+′
+⋅
+𝒪
+X
+′
+​
+(
+−
+(
+d
+−
+1
+)
+​
+E
+)
+,
+\mathfrak{b}\cdot\mathcal{O}_{X^{\prime}}\ =\ \mathfrak{b}^{\prime}\cdot\mathcal{O}_{X^{\prime}}(-(d-1)E),
+
+where 
+𝔟
+′
+⊆
+𝒪
+X
+′
+\mathfrak{b}^{\prime}\subseteq\mathcal{O}_{X^{\prime}}
+ is the ideal sheaf of a smooth
+codimension two subvariety meeting 
+E
+E
+ transversely. In particular,
+
+𝔟
+′
+=
+𝒥
+⁡
+(
+X
+′
+,
+(
+𝔟
+′
+)
+2
+)
+\mathfrak{b}^{\prime}=\mathcal{J}({X^{\prime},(\mathfrak{b}^{\prime})^{2}})
+. On the other hand, the
+birational transformation rule 
+[
+9
+, 9.2.33]
+ gives that
+
+𝒥
+⁡
+(
+X
+,
+𝔟
+2
+)
+\displaystyle\mathcal{J}({X,\mathfrak{b}^{2}})\ 
+
+=
+μ
+∗
+​
+(
+𝒥
+⁡
+(
+X
+′
+,
+(
+𝔟
+⋅
+𝒪
+X
+′
+)
+2
+)
+⊗
+𝒪
+X
+′
+​
+(
+K
+X
+′
+/
+X
+)
+)
+\displaystyle=\ \mu_{*}\Big(\mathcal{J}({{X^{\prime}}\,,\,{(\mathfrak{b}\cdot\mathcal{O}_{X^{\prime}})^{2}}})\otimes\mathcal{O}_{X^{\prime}}(K_{X^{\prime}/X})\Big)
+
+=
+μ
+∗
+​
+(
+𝔟
+′
+⋅
+𝒪
+X
+′
+​
+(
+−
+(
+d
+−
+1
+)
+​
+E
+)
+)
+\displaystyle=\ \mu_{*}\Big(\mathfrak{b}^{\prime}\cdot\mathcal{O}_{X^{\prime}}(-(d-1)E)\Big)
+
+=
+𝔟
+.
+∎
+\displaystyle=\ \mathfrak{b}.\qed
+
+However when 
+p
+≥
+2
+p\geq 2
+, an extension of Theorem 
+A
+ generally
+gives a stronger bound. Specifically, combining Corollary 
+C
+
+with Remark 
+1.2
+, one arrives at:
+
+Variant 2.4
+.
+
+In the situation of Theorem 
+A
+, suppose that 
+𝒥
+\mathcal{J}
+
+has a minimal 
+p
+th
+p^{\text{th}}
+ syzygy vanishing to order 
+a
+p
+a_{p}
+ at 
+x
+x
+, and
+for 
+1
+≤
+i
+≤
+p
+−
+1
+1\leq i\leq p-1
+ denote by
+
+ε
+i
+=
+ε
+i
+​
+(
+𝒥
+)
+\varepsilon_{i}\ =\ \varepsilon_{i}(\mathcal{J})
+
+the least order
+of vanishing at 
+x
+x
+ of all non-zero entries in the matrix 
+u
+i
+u_{i}
+ appearing
+in the minimal resolution of 
+𝒥
+\mathcal{J}
+. Then
+
+(*)
+
+a
+p
++
+ε
+p
+−
+1
++
+…
++
+ε
+1
+≤
+d
+−
+1
+.
+∎
+a_{p}+\varepsilon_{p-1}+\ldots+\varepsilon_{1}\ \leq\ d-1.\qed
+
+For example, consider when 
+d
+=
+4
+d=4
+ the complete intersection ideal
+
+ℐ
+=
+(
+f
+1
+,
+f
+2
+,
+f
+3
+)
+⊆
+𝒪
+\mathcal{I}\ =\ (f_{1},f_{2},f_{3})\ \subseteq\ \mathcal{O}
+
+generated by three functions vanishing to order 
+2
+2
+ at the
+origin. Then 
+a
+2
+=
+ε
+1
+=
+2
+a_{2}=\varepsilon_{1}=2
+, so 
+ℐ
+\mathcal{I}
+ cannot be a multiplier
+ideal, but this does not follow from the statement of Theorem
+
+A
+ alone. We do not know how close (*) comes to being optimal.
+However the second author constructs in 
+[
+10
+]
+ a number of
+examples lying on the boundary of Corollary 
+C
+.
+
+Finally, we say a word about adjoint ideals. Let 
+X
+X
+ be a smooth complex
+variety, and let
+
+𝔞
+=
+𝒪
+X
+​
+(
+−
+D
+)
+⊆
+𝒪
+X
+\mathfrak{a}\ =\ \mathcal{O}_{X}(-D)\ \subseteq\mathcal{O}_{X}
+
+be the ideal sheaf of an integral divisor on 
+X
+X
+. Then 
+𝒥
+⁡
+(
+X
+,
+𝔞
+)
+=
+𝒪
+X
+​
+(
+−
+D
+)
+\mathcal{J}({X,\mathfrak{a}})=\mathcal{O}_{X}(-D)
+, so that the multiplier ideal of 
+D
+D
+ is uninteresting. On the
+other hand, assuming that 
+D
+D
+ is reduced, one can define the
+
+adjoint ideal
+
+adj
+​
+(
+D
+)
+⊆
+𝒪
+X
+\textnormal{adj}(D)\ \subseteq\ \mathcal{O}_{X}
+
+of 
+D
+D
+, which does contain significant information about singularities of
+
+D
+D
+ (see
+
+[
+9
+, Section 9.3.E]
+). One can ask whether these adjont ideals
+satisfy the same syzygetic conditions as multiplier ideals. It is a
+consequence of the following proposition that this is indeed the case:
+
+Proposition 2.5
+.
+
+Given a reduced divisor 
+D
+⊆
+X
+D\subseteq X
+, there is an ideal sheaf
+
+𝔟
+⊆
+𝒪
+X
+\mathfrak{b}\subseteq\mathcal{O}_{X}
+ such that
+
+adj
+​
+(
+D
+)
+=
+𝒥
+⁡
+(
+𝔟
+)
+.
+\textnormal{adj}(D)\ =\ \mathcal{J}({\mathfrak{b}}).
+
+One can view this as a converse of 
+[
+9
+, Example 9.3.49]
+. The
+Proposition grew out of discussions with Karen Smith and Howard Thompson,
+and we thank them for allowing us to include it here. See 
+[
+15
+]
+ for further applications.
+
+Sketch of Proof.
+
+Let 
+μ
+:
+X
+′
+⟶
+X
+\mu:X^{\prime}\longrightarrow X
+ be a log resolution of 
+D
+D
+, with
+
+μ
+∗
+​
+(
+D
+)
+=
+D
+′
++
+F
+,
+\mu^{*}(D)\ =\ D^{\prime}+F,
+
+D
+′
+D^{\prime}
+ being the proper transform of 
+D
+D
+. Set 
+𝔟
+=
+μ
+∗
+​
+𝒪
+X
+​
+(
+−
+F
+)
+\mathfrak{b}=\mu_{*}\mathcal{O}_{X}(-F)
+. We leave it to the reader to check that in fact 
+adj
+​
+(
+D
+)
+=
+𝒥
+⁡
+(
+𝔟
+)
+\textnormal{adj}(D)=\mathcal{J}({\mathfrak{b}})
+.
+∎
+
+References
+
+[1]
+
+Urban Angehrn and Yum-Tong Siu, Effective freeness and point separation for adjoint bundles, Invent. Math. 
+122
+ (1995), pp 291–308.
+
+[2]
+
+Jean-Pierre Demailly, A numerical criterion for very ample line bundles, J. Differential Geom. 
+37
+ (1993), pp. 323–374.
+
+[3]
+
+Jean-Pierre Demailly, Multiplier ideal sheaves and analytic methods in algebraic geometry, in 
+School on Vanishing Theorems and Effective Results in Algebraic Geometry (Trieste, 2000)
+, 1–148, Abdus Salam Int. Cent. Theoret. Phys., Trieste, 2001.
+
+[4]
+
+Lawrence Ein and Robert Lazarsfeld, A geometric effective Nullstellensatz, Invent. Math. 
+137
+ (1999), pp. 427–448.
+
+[5]
+
+Lawrence Ein, Robert Lazarsfeld and Karen E. Smith, Uniform bounds and symmetric powers on a smooth variety, Invent. Math. 
+144
+ (2001), pp. 241–252
+
+[6]
+
+Charles Favre and Mattias Jonsson, Valuations and multiplier ideals, J. Amer. Math. Soc. 
+18
+ (2005), pp. 655–684
+
+[7]
+
+Christopher Hacon and James McKernan, Boundedness of pluricanonical maps of varieties of general type, preprint 2005.
+
+[8]
+
+Christopher Hacon and James McKernan, On the existence of flips, preprint 2005.
+
+[9]
+
+Robert Lazarsfeld,
+
+Positivity in Algebraic Geometry, I.-II.
+ Ergebnisse
+der Mathematik und ihrer
+Grenzgebiete, Vols. 48-49., Springer Verlag, Berlin,
+2004.
+
+[10]
+
+Kyungyong Lee, PhD Thesis, University of Michigan, in preparation.
+
+[11]
+
+Joseph Lipman and Keichi Watanabe, Integrally closed ideals in two-dimensional regular local rings are multiplier ideals, Math. Res. Lett. 
+10
+ (2003), pp. 423–434;
+
+[12]
+
+M. Scott Osborne, 
+Basic Homological Algebra
+, Springer, New York, 2000
+
+[13]
+
+ Yum-Tong Siu, Invariance of plurigenera, Invent. Math. 
+134
+ (1998), pp. 661–673.
+
+[14]
+
+Yum-Tong Siu, Extension of twisted pluricanonical sections with plurisubharmonic weight and invariance of plurigenera for manifolds not necessarily of general type, in 
+Complex Geometry, Göttingen 2000
+, Springer, Berlin (2002), pp. 223–277.
+
+[15]
+
+Karen E. Smith and Howard Thompson, Multiplier ideals of schemes admitting a monomial factorizing resolution, in preparation.
+
+[16]
+
+Shigeharu Takayama, Pluricanonical systems on algebraic varieties of general type, preprint 2005.
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+

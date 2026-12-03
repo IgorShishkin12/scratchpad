@@ -1,0 +1,497 @@
+
+
+===== page 1 =====
+arXiv:math/0703171v2  [math.OA]  7 Aug 2008
+Derivations on the Algebra of Measurable
+Operators Aﬃliated with a Type I von
+Neumann Algebra
+S. Albeverio 1, Sh. A. Ayupov 2, K. K. Kudaybergenov 3
+April 8, 2018
+Abstract
+Let M be a type I von Neumann algebra with the center Z, and let LS(M ) be
+the algebra of all locally measurable operators aﬃliated with M. We prove that
+every Z-linear derivation on LS(M ) is inner. In particular all Z-linear derivations
+on the algebras of measurable and respectively totally measurable operators are
+spatial and implemented by elements from LS(M ).
+1 Institut f¨ur Angewandte Mathematik, Universit¨at Bonn, Wegelerstr. 6, D-53115
+Bonn (Germany); SFB 611, BiBoS; CERFIM (Locarno); Acc. Arch. (USI), e-mail:
+albeverio@uni-bonn.de
+2 Institute of Mathematics and information technologies, Uzbekistan Academy of
+Science, F. Hodjaev str. 29, 100125, Tashkent (Uzbekistan), e-mail: sh ayupov@mail.ru
+3 Institute of Mathematics and information technologies, Uzbekistan Academy
+of Science, F. Hodjaev str. 29, 100125, Tashkent (Uzbekistan), e-mail:
+karim2006@mail.ru
+AMS Subject Classiﬁcations (2000): 46L57, 46L50, 46L55, 46L60
+Key words: von Neumann algebras, measurable operator, locally measurable op-
+erator, Kaplansky — Hilbert module, type I algebra, derivation, inner derivation.
+1
+
+===== page 2 =====
+1. Introduction
+The present paper is devoted to study of derivations on the algebra of locally measurable
+operators LS(M ) aﬃliated with a type I von Neumann algebra M.
+Given a (complex) algebra A, a linear operator D : A → A is called a derivation if
+D(xy) = D(x)y + xD(y) for all x, y ∈ A. Each element a ∈ A generates a derivation
+Da : A → A deﬁned as Da(x) = ax − xa, x ∈ A. Such derivations are called inner
+derivations.
+It is well known that any derivation on a von Neumann algebra is inner and therefore
+is norm continuous. But the properties of derivations on the unbounded operator
+algebra LS(M ) seem to be very far from being similar. Indeed, the results of [2] and
+[4] show that in the commutative case when M = L∞(Ω, Σ, µ), where (Ω, Σ, µ) is a
+non atomic measure space with a ﬁnite measure µ, the algebra LS(M ) ∼= L0(Ω, Σ, µ)
+of all classes of complex measurable functions on (Ω, Σ, µ) admits non zero derivations.
+It is clear that these derivations are discontinuous in the measure topology (i. e. the
+topology of convergence in measure), and thus are non inner. In order to avoid such
+pathological examples we consider derivations on LS(M ) which are Z-linear, where Z is
+the center of the von Neumann algebra M. The main result of the present paper states
+that if M is a type I von Neumann algebra, then any Z-linear derivation D on the
+algebra LS(M ) is inner, i. e. Da(x) = ax − xa for an appropriate element a ∈ LS(M ).
+In Section 2 we give some preliminaries from the theory of lattice-normed modules
+and Kaplansky — Hilbert modules over the algebra of measurable functions and recall
+a result from [1] which gives a description of l-linear derivations on the algebra of all
+l-bounded l-linear operators on a Banach — Kantorovich space over l = L0(Ω, Σ, µ).
+In Section 3 we prove that for any type I von Neumann algebra M with the center
+Z, every Z-linear derivation on the algebra LS(M ) of locally measurable operators
+aﬃliated with M is inner. As a corollary we obtain that all Z-linear derivations on the
+algebras of measurable and respectively totally measurable operators aﬃliated with M
+are spatial and implemented by elements from LS(M ).
+2. Preliminaries
+Let (Ω, Σ, µ) be a measurable space and suppose that the measure µ has the direct
+sum property, i. e. there is a family {Ωi}i∈J ⊂ Σ, 0 < µ(Ωi) < ∞, i ∈ J, such that for
+any A ∈ Σ, µ(A) < ∞, there exist a countable subset J0 ⊂ J and a set B with zero
+measure such that A = ⋃
+i∈J0
+(A ∩ Ωi) ∪ B.
+2
+
+===== page 3 =====
+We denote by l = L0(Ω, Σ, µ) the algebra of all (classes of) complex measurable
+functions on (Ω, Σ, µ) equipped with the topology of convergence in measure. Then
+l is a complete metrizable commutative regular algebra with the unit 1Ω given by
+1Ω(ω) = 1, ω ∈ Ω.
+Recall that a net {λα} in L0 (o)-converges to λ ∈ L0 if there exists a net {ξα}
+monotone decreasing to zero such that |λα − λ| ≤ ξα for all α.
+Denote by ∇ the complete Boolean algebra of all idempotents from l, i. e. ∇ =
+{ ˜χA : A ∈ Σ}, where ˜χA is the element from l which contains the characteristic function
+of the set A.
+A complex linear space E is said to be normed by l if there is a map ‖ · ‖ : E −→ l
+such that for any x, y ∈ E, λ ∈ C, the following conditions are fulﬁlled:
+1) ‖x‖ ≥ 0; ‖x‖ = 0 ⇐⇒ x = 0;
+2) ‖λx‖ = |λ|‖x‖;
+3) ‖x + y‖ ≤ ‖x‖ + ‖y‖.
+The pair (E, ‖ · ‖) is called a lattice-normed space over l. A lattice-normed space
+E is called d-decomposable, if for any x ∈ E with ‖x‖ = λ1 + λ2, λi ∈ l, λi ≥ 0, i =
+1, 2, λ1λ2 = 0, there exist x1, x2 ∈ E such that x = x1 + x2 and ‖xi‖ = λi, i = 1, 2. A
+net (xα) in E is said to be (bo)-convergent to x ∈ E, if the net {‖xα − x‖} (o)-converges
+to zero in l. A lattice-normed space E which is d-decomposable and complete with
+respect to the (bo)-convergence is called a Banach — Kantorovich space.
+It is known that every Banach — Kantorovich space E over l is a module over l and
+‖λx‖ = |λ|‖x‖ for all λ ∈ l, x ∈ E (see [5]).
+Any Banach — Kantorovich space E over l is orthocomplete, i. e. given any net
+(xα) ⊂ E and a partition of the unit (πα) in ∇ the series ∑
+α
+παxα (bo)-converges in E.
+A module F over l is said to be ﬁnite-generated, if there exist elements x1, x2, ..., xn
+in F such that any x ∈ F can be decomposed as x = λ1x1 + ... + λnxn for appropriate
+λi ∈ l (i = 1, n). The elements x1, x2, ..., xn are called generators of F. We denote by d(F )
+the minimal number of generators of F. A module F over l is called σ-ﬁnite-generated,
+if there exists a partition (πα)α∈A of the unit in ∇ such that παF is ﬁnite-generated for
+any α. A ﬁnite-generated module F over l is called homogeneous of type n, if d(eF ) = n
+for every nonzero e ∈ ∇.
+Let K be a module over l. A map ⟨·, ·⟩ : K × K → l is called an l-valued inner
+product, if for all x, y, z ∈ K, λ ∈ l, it satisﬁes the following conditions:
+1) ⟨x, x⟩ ≥ 0; ⟨x, x⟩ = 0 ⇔ x = 0;
+2) ⟨x, y⟩ = ⟨y, x⟩;
+3) ⟨λx, y⟩ = λ⟨x, y⟩;
+4) ⟨x + y, z⟩ = ⟨x, z⟩ + ⟨y, z⟩.
+3
+
+===== page 4 =====
+If ⟨·, ·⟩ : K × K → l is an l-valued inner product, then ‖x‖ =
+√
+⟨x, x⟩ deﬁnes an
+l-valued norm on K. The pair (K, ⟨·, ·⟩) is called a Kaplansky — Hilbert module over l,
+if (K, ‖ · ‖) is a Banach — Kantorovich space over l (see [5]).
+Let X be a Banach space. A map s : Ω → X is said to be simple, if s(ω) =
+n∑
+k=1
+χAk (ω)ck, where Ak ∈ Σ, Ai ∩ Aj = ∅, i ⁄= j, ck ∈ X, k = 1, n, n ∈ N. A map
+u : Ω → X is said to be measurable, if there is a sequence (sn) of simple maps such
+that ‖sn(ω) − u(ω)‖ → 0 almost everywhere on any A ∈ ∑ with µ(A) < ∞.
+Let L(Ω, X) be the set of all measurable maps from Ω into X, and let L0(Ω, X)
+denote the space of all equivalence classes in L(Ω, X) with respect to the equality
+almost everywhere. Denote by ˆu the equivalence class from L0(Ω, X) which contains
+the measurable map u ∈ L(Ω, X). Further we shall identify the element u ∈ L(Ω, X)
+and the class ˆu. Note that the function ω → ‖u(ω)‖ is measurable for any u ∈ L(Ω, X).
+The equivalence class containing the function ‖u(ω)‖ is denoted by ‖ˆu‖. For ˆu, ˆv ∈
+L0(Ω, X), λ ∈ l put ˆu + ˆv = ˆu(ω) + v(ω), λˆu = ˆλ(ω)u(ω).
+It is known [5] that (L0(Ω, X), ‖ · ‖) is a Banach — Kantorovich space over l.
+Put
+L∞(Ω) = {f ∈ L0 : ∃c ∈ R, c > 0, |f | ≤ c1}
+and
+L∞(Ω, X) = {x ∈ L0(Ω, X) : ‖x‖ ∈ L∞(Ω)}.
+Then L∞(Ω, X) is a Banach space with respect to the norm
+‖x‖∞ = ‖‖x‖‖L∞(Ω), x ∈ L∞(Ω, X).
+If H is a Hilbert space, then L0(Ω, H) can be equipped with an l-valued inner prod-
+uct ⟨x, y⟩ = ˆ(x(ω), y(ω)), where (·, ·) is the inner product on H. Then (L0(Ω, H), ⟨·, ·⟩)
+is a Kaplansky — Hilbert module over l and (L∞(Ω, H), ⟨·, ·⟩) is a Kaplansky — Hilbert
+module over L∞(Ω).
+Let E be a Banach — Kantorovich space over l. An operator T : E → E is l-
+linear if T (λ1x1 + λ2x2) = λ1T (x1) + λ2T (x2) for all λ1, λ2 ∈ l, x1, x2 ∈ E. An l-linear
+operator T : E → E is said to be l-bounded if there exists an element c ∈ l such
+that ‖T (x)‖ ≤ c‖x‖ for any x ∈ E. For an l-bounded l-linear operator T we put
+‖T ‖ = sup{‖T (x)‖ : ‖x‖ ≤ 1}.
+An l-bounded l-linear operator T : E → E is called ﬁnite-generated (respectively
+σ-ﬁnite-generated) if T (E) = {T (x) : x ∈ E} is a ﬁnite-generated (respectively σ-ﬁnite-
+generated) submodule in E.
+Denote by B(E) the algebra of all l-bounded l-linear operators on E and let Fσ (E)
+be the set of all σ-ﬁnite-generated operators on E.
+4
+
+===== page 5 =====
+Let B(L∞(Ω, H)) be the set of all L∞(Ω)-bounded L∞(Ω)-linear operators on
+L∞(Ω, H).
+Put
+B(L0(Ω, H))b = {x ∈ B(L0(Ω, H)) : ‖x‖ ∈ L∞(Ω)}.
+Note that the correspondence
+x ↦→ x|L∞ (Ω,H)
+gives a ∗-isomorphism between the ∗-algebras B(L0(Ω, H))b and B(L∞(Ω, H)). Fur-
+ther we shall identify B(L0(Ω, H))b with B(L∞(Ω, H)) (i. e. the operator x from
+B(L0(Ω, H))b is identiﬁed with its restriction x|L∞(Ω,H)).
+We shall conclude this section with the following theorem from [1], which is necessary
+for the proof of the main result of the present paper.
+Theorem 2.1. [1]. Let E be a Banach — Kantorovich space over l and let D :
+B(E) → B(E) be an l-linear derivation. Then there is T ∈ B(E) such that
+D(A) = T A − AT
+for all A ∈ B(E).
+3. Derivations on the algebra of locally measurable operators for type I
+von Neumann algebras
+Let B(H) be the algebra of all bounded linear operators on a Hilbert space H and
+let M be a von Neumann algebra in B(H). Denote by P(M ) the lattice of projections
+in M.
+A linear subspace D in H is said to be aﬃliated with M (denoted as DηM ), if
+u(D) ⊂ D for any unitary operator u from the commutant
+M ′ = {y ∈ B(H) : xy = yx, ∀x ∈ M }
+of the algebra M.
+A linear operator x on H with the domain D(x) is said to be aﬃliated with M
+(denoted as xηM ) if u(D(x)) ⊂ D(x) and ux(ξ) = xu(ξ) for every unitary operator
+u ∈ M ′ and all ξ ∈ D(x).
+A linear subspace D in H is said to be strongly dense in H with respect to the von
+Neumann algebra M, if
+1) DηM ;
+2) there exists a sequence of projections {pn}∞ n=1 ⊂ P (M ), such that pn ↑ 1, pn(H) ⊂
+D and p⊥ n = 1 − pn is ﬁnite in M for all n ∈ N, where 1 is the identity in M.
+5
+
+===== page 6 =====
+A closed linear operator x on a Hilbert space H is said to be measurable with respect
+to the von Neumann algebra M, if xηM and D(x) is strongly dense in H. Denote by
+S(M ) the set of all measurable operators aﬃliated with M (see [8]).
+A closed linear operator x on a Hilbert space H is said to be locally measurable with
+respect to the von Neumann algebra M, if xηM and there exists a sequence {zn}∞ n=1 of
+central projections in M such that zn ↑ 1 and znx ∈ S(M ) for all n ∈ N (see [10]).
+It is known [10] that the set LS(M ) of all locally measurable operators aﬃliated
+with M forms a unital ∗-algebra with respect to the strong algebraic operations and
+the natural involution. Moreover S(M ) is a solid ∗-subalgebra in LS(M ).
+The following result describes one of the most important properties of the algebra
+LS(M ) (see [6], [7]).
+Proposition 3.1. Suppose that the von Neumann algebra M is the C ∗-product of
+the von Neumann algebras Mi, i ∈ I, where I is an arbitrary set of indices, i .e.
+M =
+⊕∑
+i∈I
+Mi = {{xi}i∈I : xi ∈ Mi, i ∈ I, sup
+i∈I
+‖xi‖Mi < ∞}
+with coordinate-wise algebraic operations and involution and with the C ∗-norm
+‖{xi}i∈I ‖M = sup
+i∈I
+‖xi‖Mi . Then the algebra LS(M ) is ∗-isomorphic to the algebra ∏
+i∈I
+LS(Mi) (with the coordinate-wise operations and involution).
+This proposition implies that given any family {zi}i∈I of mutually orthogonal central
+projections in M with ⋁
+i∈I
+zi = 1 and any family {xi} ⊂ LS(M ) there exists a unique
+element x ∈ LS(M ) such that zix = zixi for all i ∈ I. This element is denoted by
+x = ∑
+i∈I
+zixi.
+Recall that a von Neumann algebra M is an algebra of type I if it is isomorphic to
+a von Neumann algebra with an abelian commutant.
+The main result of the present paper is the following
+Theorem 3.2. Let M be a type I von Neumann algebra with the center Z. Then
+every Z-linear derivation on the algebra LS(M ) is inner.
+The main tool in the proof of this theorem is the decomposition of the given von
+Neumann algebra in to the direct sum of homogeneous components and the represen-
+tation of homogeneous type I von Neumann algebras as algebras of bounded Z-linear
+operators on a Kaplansky — Hilbert module over the center Z of the given von Neu-
+mann algebra.
+For details we refer the reader to the monograph of A.G. Kusraev [5].
+First, let us consider the case of a homogeneous type I von Neumann algebra.
+Let M be a homogeneous von Neumann algebra of type Iα, where α is a cardinal
+number, and let L∞(Ω) be the center of M. Then it is known that M is ∗-isomorphic
+6
+
+===== page 7 =====
+to the algebra B(L∞(Ω, H)), where dim H = α (see [3], [5]).
+Let (Ω, Σ, µ) be a measure space such that the measure µ has the direct sum prop-
+erty, and let {Ωi}i∈N be a countable partition of the set Ω into measurable subsets. Let
+Hni denote a ﬁnite dimensional Hilbert space with the dimension ni, i ∈ N.
+Put
+⊕∑
+i∈N
+L∞(Ωi, Hni ) = {{ϕi}i∈N : ϕi ∈ L∞(Ωi, Hni ), {‖ϕi‖i}i∈N ∈
+⊕∑
+i∈N
+L∞(Ωi)},
+where ‖ · ‖i is L∞(Ωi)-valued norm on L∞(Ωi, Hni ). Equipped with coordinate-wise
+algebraic operations and inner product the set
+⊕∑
+i∈N
+L∞(Ωi, Hni ) becomes a Kaplansky —
+Hilbert module over
+⊕∑
+i∈N
+L∞(Ωi) ∼= L∞(Ω) (∼= standing for ∗-isomorphism).
+Similarly, the set ∏
+i∈N
+L0(Ωi, Hni )
+is a Kaplansky — Hilbert module over ∏
+i∈N
+L0(Ωi) ∼= l.
+Note that ∏
+i∈N
+L0(Ωi, Hni ) and
+⊕∑
+i∈N
+L∞(Ωi, Hni ) are the general forms of σ-ﬁnite-
+generated Kaplansky — Hilbert modules over L0 and over L∞(Ω), respectively.
+It should be noted that each ﬁnite von Neumann algebra of type I with the center
+L∞(Ω) is ∗-isomorphic to an appropriate algebra of the form B(
+⊕∑
+i∈N
+L∞(Ωi, Hni )), where
+dim Hni = ni, ni ∈ N, and moreover
+LS(M ) = S(M ) ∼= B( ∏
+i∈N
+(L0(Ωi, Hni ))).
+Proposition 3.3. A projection p ∈ B(L∞(Ω, H)) is ﬁnite if and only if p is σ-
+ﬁnite-generated.
+Proof. Let p ∈ B(L∞(Ω, H)) be a projection. Since pB(L∞(Ω, H))p ∼=
+B(p(L∞(Ω, H))), p is ﬁnite if and only if the algebra B(p(L∞(Ω, H))) is ﬁnite. But
+this exactly means that p(L∞(Ω, H)) is σ-ﬁnite-generated module, i. e. p is σ-ﬁnite-
+generated projection. The proof is complete.
+Denote by B(L∞(Ω, H)) + Fσ (L0(Ω, H)) the ∗-subalgebra in B(L0(Ω, H)) which
+consists of elements of the form x = x1+x2, with x1 ∈ B(L∞(Ω, H)), x2 ∈ Fσ (L0(Ω, H)).
+Proposition 3.4. The algebra S(B(L∞(Ω, H))) is ∗-isomorphic to the algebra
+B(L∞(Ω, H)) + Fσ (L0(Ω, H)).
+Proof. Take x ∈ S(B(L∞(Ω, H))) and let {eλ}λ∈R be the spectral family of the
+element |x|. By [6, Propsition 1] there exists λ0 such that e⊥ λ0 is a ﬁnite projection. We
+have
+xe⊥ λ0 = e⊥ λ0 xe⊥ λ0 ∈ e⊥ λ0 S(B(L∞(Ω, H)))e⊥ λ0
+7
+
+===== page 8 =====
+and
+e⊥ λ0 S(B(L∞(Ω, H)))e⊥ λ0 ∼= S(e⊥ λ0 B(L∞(Ω, H))e⊥ λ0 ) ∼= S(B(e⊥ λ0 (L∞(Ω, H))).
+By Proposition 3.3 e⊥ λ0 is a σ-ﬁnite-generated projection and therefore
+S(B(e⊥ λ0 (L∞(Ω, H))) ∼= B(e⊥ λ0 (L0(Ω, H))).
+Thus, under the obtained ∗-isomorphism
+e⊥ λ0 S(B(L∞(Ω, H)))e⊥ λ0 ∼= B(e⊥ λ0 (L0(Ω, H)))
+the element xe⊥ λ0 corresponds to some σ-ﬁnite-generated operator from B(e⊥ λ0 (L0(Ω, H))),
+which is denoted by ~xe⊥ λ0 . Since xeλ0 ∈ B(L∞(Ω, H)), we have that the mapping
+Φ : x ↦→ xeλ0 + ~xe⊥ λ0
+gives a ∗-embedding of the algebra S(B(L∞(Ω, H))) into B(L∞(Ω, H)) + Fσ(L0(Ω, H)).
+Now let x ∈ Fσ (L0(Ω, H)). Take a σ-ﬁnite-generated projection p ∈ B(L∞(Ω, H))
+such that x = pxp. Then x = pxp ∈ pB(L0(Ω, H))p.
+Since p is a σ-ﬁnite-generated projection, B(p(L∞(Ω, H))) is a ﬁnite von Neumann
+algebra. Hence
+pB(L0(Ω, H))p ∼= B(p(L0(Ω, H))) ∼= S(B(p(L∞(Ω, H))) ∼=
+∼= S(pB(L∞(Ω, H))p) ∼= pS(B(L∞(Ω, H)))p.
+Thus pB(L0(Ω, H))p ∼= pS(B(L∞(Ω, H)))p. Hence, under this ∗-isomorphism the oper-
+ator x corresponds to some element from pS(B(L∞(Ω, H)))p ⊂ S(B(L∞(Ω, H))), and
+therefore the mapping Φ is surjective.
+This means that Φ is a ∗-isomorphism between S(B(L∞(Ω, H))) and B(L∞(Ω, H))+
+Fσ (L0(Ω, H)). The proof is complete.
+Proposition 3.5. The algebras LS(B(L∞(Ω, H))) and B(L0(Ω, H)) are ∗-
+isomorphic.
+Proof. Let us show that the ∗-isomorphism Φ between S(B(L∞(Ω, H)))
+and B(L∞(Ω, H)) + Fσ (L0(Ω, H)) can be extended to a ∗-isomorphism between
+LS(B(L∞(Ω, H))) and B(L0(Ω, H)).
+Let x ∈ LS(B(L∞(Ω, H))). Consider a sequence {zn} of central projections such
+that zn ↑ 1 and xzn ∈ S(B(L∞(Ω, H))) for all n ∈ N. Put π1 = z1, πn = zn ∧ z⊥ n−1
+n ≥ 2, and
+Ψ(x) = (bo) −
+∑
+n∈N
+πnΦ(πnxn).
+8
+
+===== page 9 =====
+Since B(L0(Ω, H)) is orthocomplete, Ψ is an imbedding of the algebra LS(B(L∞(Ω, H)))
+into the algebra B(L0(Ω, H)).
+Let now y ∈ B(L0(Ω, H)). Take a sequence {zn} of mutually orthogonal central
+projections such that ⋁
+n∈N
+zn = 1 and ‖y‖zn ∈ L∞(Ω). Then yzn ∈ B(L∞(Ω, H)). Put
+x = ∑
+n∈N
+zny. Then Ψ(x) = y and therefore Ψ is a surjective map. This means that Ψ is
+a ∗-isomorphism between LS(B(L∞(Ω, H))) and B(L0(Ω, H)). The proof is complete.
+The assertions of Propositions 3.4 and 3.5 become more clear in the following case
+of homogeneous type I∞ von Neumann algebra with the discrete center.
+Let M be the C ∗-product of a countable family of copies of the von Neumann algebra
+B(H) with dim H = ∞, i. e.
+M =
+⊕∑
+n∈N
+B(H).
+Proposition 3.5 and 3.4 imply that
+LS(M ) ∼= ∏
+n∈N
+B(H)
+and
+S(M ) ∼= M + ∏
+n∈N
+F (H),
+where F (H) is the ideal of ﬁnite-dimensional operators from B(H).
+Now let us consider general von Neumann algebras of type I.
+It is well-known [9] that if M is a type I von Neumann algebra then there is
+a unique (cardinal-indexed) orthogonal family of projections (qα)α∈I ⊂ P(M ) with∑
+α∈I
+qα = 1 such that qαM is a homogeneous type Iα von Neumann algebra, i. e.
+qαM ∼= B(L∞(Ωα, Hα)), dim Hα = α, and
+M ∼=
+⊕∑
+α∈I
+B(L∞(Ωα, Hα)).
+Note that if L∞(Ω) is the center of the von Neumann algebra M then qαL∞(Ω) ∼=
+L∞(Ωα) for all α ∈ I.
+The product ∏
+α∈I
+L0(Ωα, Hα)
+is a Kaplansky — Hilbert module over L0 with respect to the coordinate-wise algebraic
+operations and inner product.
+The product ∏
+α∈I
+B(L0(Ωα, Hα))
+9
+
+===== page 10 =====
+with the coordinate-wise algebraic operations and involution forms a ∗-algebra and
+moreover ∏
+α∈I
+B(L0(Ωα, Hα)) ∼= B( ∏
+α∈I
+L0(Ωα, Hα)). (1)
+Now Propositions 3.1, 3.5 and the isomorphism (1) imply
+Proposition 3.6. For M ∼=
+⊕∑
+α∈I
+B(L∞(Ωα, Hα)) the algebra LS(M ) is ∗-isomorphic
+to the algebra B( ∏
+α∈I
+L0(Ωα, Hα)).
+From Proposition 3.6 it follows that if M is a type I von Neumann algebra then given
+any x ∈ LS(M ) there exists a sequence {zn} of mutually orthogonal central projections
+with ⋁
+n∈N
+zn = 1 and znx ∈ M for all n ∈ N;
+Proof of the Theorem 3.2. Let D : LS(M ) → LS(M ) be a Z-linear derivation and
+λ ∈ l. Take a sequence (en) of projections in Z such that enλ ∈ L∞(Ω) = Z and en ↑ 1.
+Then for any n and x ∈ LS(M ) we have enD(λx) = D(enλx) = enλD(x) and therefore
+D(λx) = λD(x), i. e. any Z-linear derivation on LS(M ) is also l-linear. By Proposition
+3.6 and Theorem 2.1 we have D is inner. The proof is complete.
+Remark 3.7. The condition on the derivation to be Z-linear is crucial in general.
+This follows from the examples of non zero derivations on the commutative algebra
+L0(0; 1) ∼= LS(L∞(0; 1)) given in [2] (see also [4]). These derivations are not inner,
+and moreover they are not continuous in the measure topology. Another example
+of discontinuous (and hence non inner) derivation is the following non commutative
+generalization of the above one.
+Example 3.8. Let δ be any of non zero derivations on L0(0; 1) constructed in [2].
+Consider the von Neumann algebra M = L∞(0; 1)⊗Mn(C), which can be identiﬁed
+with the algebra of all n × n matrices (fi,j )n i,j=1 with entries from L∞(0; 1). Then the
+algebra LS(M ) is ∗-isomorphic to the algebra Mn(L0(0; 1)) of all n × n matrices with
+entries fi,j from the algebra L0(0; 1).
+Deﬁne the mapping Dδ : Mn(L0(0; 1)) → Mn(L0(0; 1)) by
+Dδ ((fi,j )n i,j=1) = (δ(fi,j ))n i,j=1.
+Then it is easy to check that Dδ is a derivation on Mn(L0(0; 1)) which is not Z-linear
+(where Z = L∞(0; 1)), and that Dδ is discontinuous and hence can not be inner.
+Now let M be a type I von Neumann algebra and let A be an arbitrary subalgebra
+of LS(M ) containing M. Consider a derivation D : A → A and let us show that D can
+be extended to a derivation ˜D on the whole LS(M ).
+For an arbitrary element x ∈ LS(M ) take a sequence {zn} of mutually orthogonal
+central projections with ⋁
+n∈N
+zn = 1 and znx ∈ M for all n ∈ N.
+10
+
+===== page 11 =====
+Put
+˜D(x) = ∑ znD(znx). (2)
+Since every derivation D : A → A is identically zero on central projections of M,
+the equality (2) gives a well-deﬁned Z-linear derivation ˜D : LS(M ) → LS(M ) which
+coincides with D on A. By Theorem 3.2 the derivation ˜D is inner and therefore D is a
+spatial derivation on A, i. e. there exists an element a ∈ LS(M ) such that
+D(x) = ax − xa
+for all x ∈ A.
+Therefore we obtain the following
+Theorem 3.9. Let M be a type I von Neumann algebra with the center Z, and let
+A be an arbitrary subalgebra in LS(M ) containing M. Then any Z-linear derivation on
+A is spatial and implemented by an element of LS(M ).
+Now let τ be a faithful normal semi-ﬁnite trace on the von Neumann algebra M.
+Recall that a closed linear operator x is said to be τ -measurable (or totally measurable)
+with respect to the von Neumann algebra M, if xηM and its domain D(x) is τ -dense
+in H (i. e. D(x)ηM and given any ε > 0 there exists a projection p ∈ P(M ) such that
+p(H) ⊂ D(x) and τ (p⊥) ≤ ε).
+The set S(M, τ ) of all τ -measurable operators with respect to M is a solid ∗-
+subalgebra in S(M ) (see [6]). Therefore Theorem 3.9 implies
+Corollary 3.10. Let M be a type I von Neumann algebra with the center Z and let
+D be a Z-linear derivation on S(M ) or on S(M, τ ). Then D is spatial and implemented
+by an element from LS(M ).
+Now let M be a type I von Neumann algebra with the atomic center Z, and let {qi}i∈I
+be the set of all atoms from Z. Consider a derivation D on S(M, τ ). Since qiZ ∼= qiC
+for all i ∈ I, we have qiD(λx) = D(qiλx) = qiλD(x) for all i ∈ I, λ ∈ Z, x ∈ S(M, τ ).
+Thus D(λx) = λD(x) for any λ ∈ Z. This means that in the case of atomic Z any
+derivation on S(M, τ ) is automatically Z-linear. From this and from Corollary 3.10 we
+have the following result, which is a strengthening of a result of Weigt [11].
+Corollary 3.11. If M is a von Neumann algebra with the atomic lattice of pro-
+jections, then every derivation on the algebra S(M, τ ) is spatial, and in particular is
+continuous in the measure topology.
+Acknowledgments. The second and third named authors would like to acknowl-
+edge the hospitality of the ”Institut f¨ur Angewandte Mathematik”, Universit¨at Bonn
+(Germany). This work is supported in part by the DFG 436 USB 113/10/0-1 project
+11
+
+===== page 12 =====
+(Germany) and the Fundamental Research Foundation of the Uzbekistan Academy of
+Sciences.
+The authors are indebted to the reviewer for useful comments.
+References
+[1] Sh. A. Ayupov, K. K. Kudaybergenov, Derivations and automorphisms of algebras
+of bounded operators on Banach-Kantorovich spaces, Central Asian Journal Math.,
+– 2007, – V. 1, – No 1, – P. 1-6.
+[2] A. F. Ber, V. I. Chilin, F. A. Sukochev, Non-trivial derivation on commutative
+regular algebras. Extracta mathematicae, – 2006, – V. 21, – No 2, – P. 107-147.
+[3] I. Kaplansky, Modules over operator algebras // Amer. J. Math., – 1953, – V. 75,
+– No 4, – P. 839-859.
+[4] A. G. Kusraev, Automorphisms and Derivations on a Universally Complete Com-
+plex f-Algebra, Sib. Math. Jour. – 2006, – V. 47, – No 2, – P. 77-85.
+[5] A. G. Kusraev, Dominated Operators, Kluwer Academic Publishers, Dordrecht,
+2000.
+[6] M. A. Muratov, V. I. Chilin, *-algebras of unbounded operators aﬃliated with a
+von Neumann algebra, Zapiski Nauchnyh Seminarov POMI, – 2005, – V. 326, – P.
+183-197.
+[7] K. Saito, On the algebra of measurable operators for a general AW ∗-algebra, –
+Tohoku. Math. J. – 1971. – V. 23. – P. 525-534.
+[8] I. Segal, A non commutative extension of abstract integration, Ann. Math. – 1953,
+– V. 57, – P. 401-457.
+[9] M. Takesaki, Theory of Operator Algebras. I, Springer-Verlag, New York; Heildel-
+berg; Berlin, 1991.
+[10] F. J. Yeadon, Convergence of measurable operators, – Proc. Camb. Phil. Soc., –
+1973. – V. 74. – P. 257-268.
+[11] M. Weigt, On automatic continuity of derivations on algebras of measurable op-
+erators, Abstracts of the conference ”Great Plains Operator Theory Symposium”.
+Iowa, USA. 2006.
+12

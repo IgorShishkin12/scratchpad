@@ -1,0 +1,1160 @@
+
+
+===== page 1 =====
+arXiv:math/0505545v2  [math.DS]  12 Jul 2005
+Pillowcases and quasimodular forms
+Alex Eskin∗ and Andrei Okounkov∗∗
+To Vladimir Drinfeld on his 50th birthday
+Abstract
+We prove that natural generating functions for enumeration of
+branched coverings of the pillowcase orbifold are level 2 quasimod-
+ular forms. This gives a way to compute the volumes of the strata of
+the moduli space of quadratic diﬀerentials.
+1 Introduction
+1.1 Pillowcase covers and quadratic diﬀerentials
+Consider a complex torus T2 = C/L, where L ⊂ C is a lattice. Its quotient
+P = T2/±
+by the automorphism z ↦→ −z is a sphere with four (Z/2)-orbifold points
+which is sometimes called the pillowcase orbifold. The map T2 → P is
+essentially the Weierstraß ℘-function. The quadratic diﬀerential (dz)2 on T2
+descends to a quadratic diﬀerential on P. Viewed as a quadratic diﬀerential
+on the Riemann sphere, (dz)2 has simple poles at corner points.
+Let µ be a partition and ν a partition of an even number into odd parts.
+We are interested in enumeration of degree 2d maps
+π : C → P (1)
+∗Department of Mathematics, University of Chicago, 5734 South University Avenue
+Chicago, Illinois 60637
+∗∗Department of Mathematics, Princeton University, Fine Hall, Washington Road,
+Princeton New Jersey 08544
+The authors were partially supported by NSF and Packard foundation
+1
+
+===== page 2 =====
+with the following ramiﬁcation data. Viewed as a map to the sphere, π has
+proﬁle (ν, 2d−|ν|/2) over 0 ∈ P and proﬁle (2d) over the other three corners
+of P. Additionally, π has proﬁle (µi, 12d−µi ) over some ℓ(µ) given points of
+P and unramiﬁed elsewhere. Here ℓ(µ) is the number of parts in µ. This
+ramiﬁcation data determines the genus of C by
+χ(C) = ℓ(µ) + ℓ(ν) − |µ| − |ν|/2 .
+In principle, one could allow more general ramiﬁcations over 0 and the
+nonorbifold points, but this more general problem is readily reduced to the
+one above1.
+Pulling back (dz)2 via π gives a quadratic diﬀerential on C with zeros of
+multiplicities {νi − 2} and {2µi − 2}. The periods of this diﬀerential, by con-
+struction, lie in a translate of a certain lattice. The enumeration of covers π
+is thus related to lattice point enumeration in the natural strata of the moduli
+space of quadratic diﬀerentials. In particular, the d → ∞ asymptotics gives
+the volumes of these strata. These volumes are of considerable interest in
+ergodic theory, in particular in connection with billiards in rational polygons,
+see [6, 18]. Their computation was the main motivation for the present work.
+A diﬀerent way to compute the volume of the principal stratum was found
+by M. Mirzakhani [19].
+We thank H. Masur, M. Mirzakhani, N. Nekrasov, R. Pandharipande, and
+A. Zorich for discussions and the anonymous referee for helpful suggestions.
+1.2 Generating functions
+1.2.1
+Two covers πi : Ci → P, i = 1, 2, are identiﬁed if there is an isomorphism
+f : C1 → C2 such that π1 = f ◦ π2. In particular, associated to every cover π
+is a ﬁnite group Aut(π). This group is trivial for most connected covers, see
+e.g. Section 3.1 in [7]. We form the following generating function
+Z(µ,ν; q) =
+∑
+π
+qdeg π
+| Aut(π)| , (2)
+1From ﬁrst principles, the count of the branched coverings does not change if one
+replaces two ramiﬁcation conditions by the product of the corresponding conjugacy classes
+in the class algebra of the symmetric group. In this way, one can generate complicated
+ramiﬁcations from simpler ones.
+2
+
+===== page 3 =====
+where π ranges over all inequivalent covers (1) with ramiﬁcation data µ and
+ν as above. Note that the degree of any such π is even.
+In particular, for µ = ν = ∅ any connected cover has the form
+π : T2 π′ −→ T2 → T2/±
+with π′ unramiﬁed. We have | Aut(π)| = 2| Aut(π′)| corresponding to the lift
+of ±. From the enumeration of possible π′ we obtain,
+Z(∅, ∅; q) =
+∏
+n
+(1 − q2n)−1/2 .
+By deﬁnition, we set
+Z ′(µ,ν; q) = Z(µ,ν; q) Z(∅, ∅; q) . (3)
+This enumerates covers without unramiﬁed connected components. By the
+usual inclusion-exclusion, one can extract from (3) a generating function
+for connected covers. This generating function for connected covers will be
+denoted by Z ◦(µ,ν; q).
+1.2.2
+Recall the classical level 1 Eisenstein series
+E2k(q) = ζ(1 − 2k) 2 +
+∞∑
+n=1
+
+∑
+d|n
+d2k−1
+
+qn , k = 1, 2,... .
+The algebra they generate is called the algebra QM(Γ(1)) of quasimodular
+forms for Γ(1) = SL2(Z), see [16] and also below in Section 3.3.7. It is
+known that E2, E4, and E6 are free commutative generators of QM(Γ(1)).
+The algebra QM(Γ(1)) is naturally graded by weight, where wt E2k = 2k.
+Clearly, for any integer N , E2k(qN ) is a quasimodular form of weight 2k for
+the group
+Γ0(N ) =
+{(a b
+c d
+)⏐⏐⏐ c ≡ 0 mod N } ⊂ SL2(Z) .
+The quasimodular forms that will appear in this paper will typically be
+inhomogeneous, so instead of weight grading we will only keep track of the
+corresponding ﬁltration. We deﬁne the weight of a partition by
+wt µ = |µ| + ℓ(µ)
+The main result of this paper is the following
+3
+
+===== page 4 =====
+Theorem 1 The series Z ′(µ,ν; q) is a polynomial in E2(q2), E2(q4), and
+E4(q4) of weight wt µ + |ν|/2.
+Several explicit examples of the forms Z ′(µ,ν; q) are given in the Ap-
+pendix.
+1.2.3
+Quasimodular forms occur in nature, for example, as coeﬃcients of the ex-
+pansion of the odd genus 1 theta-function
+ϑ(x) = (x1/2 − x−1/2)
+∞∏
+i=1
+(1 − qix)(1 − qi/x)
+(1 − qi)2
+at the origin x = 1. The techniques developed below give a certain formula for
+(3) in terms of derivatives of ϑ(x) at x = ±1, from which the quasimodularity
+follows.
+1.2.4
+The following discussion closely parallels the corresponding discussion for the
+case of holomorphic diﬀerentials in [7, §1.2].
+Let Q(µ,ν) denote the moduli space of pairs (Σ,φ), where φ is a quadratic
+diﬀerential on a curve Σ with zeroes of multiplicities {νi − 2, 2µi − 2}. Note
+that we allow νi = 1 hence our quadratic diﬀerentials can have simple poles.
+For (Σ,φ) ∈ Q(µ,ν), let ~Σ denote the double cover of Σ on which the diﬀer-
+ential
+ω =
+√
+φ
+is well deﬁned. The pair (~Σ,ω) belongs to the corresponding space of holo-
+morphic diﬀerentials with zeroes of multiplicity
+{νi − 1,µi − 1,µi − 1} .
+By construction, Σ is the quotient of ~Σ by an involution σ. Let P denote the
+set of zeroes of ω; it is clearly stable under σ. Then σ acts as an involution
+on the relative homology group H1(~Σ,P, Z). Let H − denote the subspace
+of H1(~Σ,P, Z) on which σ acts as multiplication by −1. Choose a basis
+4
+
+===== page 5 =====
+{γ1,...,γn} for H −, and consider the period map Φ : Q(µ,ν) → Cn deﬁned
+by
+Φ(Σ,φ) =
+(∫
+γ1
+ω,...,
+∫
+γn
+ω
+)
+.
+It is known [18] that Φ(Σ,φ) is a local coordinate system on Q(µ,ν) and, in
+particular, n = dimC H − = dimC Q(µ,ν).
+Pulling back the Lebesgue measure from Cn yields a well-deﬁned measure
+on Q(µ,ν). However, this measure is inﬁnite since φ can be multiplied by
+any complex number. Thus we deﬁne Q1(µ,ν) to be the subset satisfying
+Area(~Σ) ≡
+√−1
+2
+∫
+~Σ
+ω ∧ω = 2
+As in the case of holomorphic diﬀerentials, the area function is a quadratic
+form in the local coordinates on Q(µ,ν), and thus the image under Φ of
+Q1(µ,ν) can be identiﬁed with an open subset of a hyperboloid in Cn.
+Now let E ⊂ Q1(µ,ν) be a set lying in the domain of a coordinate chart,
+and let CΦ(E) ⊂ Cn denote the cone over Φ(E) with vertex 0. Then, we can
+deﬁne a measure ρ on Q1(µ,ν) via
+ρ(E) = vol(CΦ(E)),
+where vol is the Lebesgue measure. The proof of [7, Proposition 1.6] shows
+the following analogue:
+ρ(Q1(µ,ν)) = lim D→∞ D− dimC Q(µ,ν)
+2D∑
+d=1
+Cov0 d(µ,ν),
+where Cov0 d(µ,ν) is the number of inequivalent degree d connected covers
+C → P. Thus, the volume ρ(Q1(µ,ν)) can be read oﬀ from the q → 1
+asymptotics of the connected generating function Z ◦(µ,ν; q).
+Note that the moduli spaces Q(µ,ν) may be disconnected. Ergodic theory
+applications require the knowledge of volumes of each connected component.
+Fortunately, connected components of Q(µ,ν) have been classiﬁed by E. Lan-
+neau [17] and these spaces turn out to be connected except for hyperelliptic
+components (whose volume can be computed separately) and ﬁnitely many
+sporadic cases.
+5
+
+===== page 6 =====
+1.2.5
+The modular transformation
+q = e2πiτ ↦→ e−2πi/τ
+relates q = 0 and q = 1 and thus gives an easy handle on the q → 1 asymp-
+totics of (3). This gives an asymptotic enumeration of pillowcase covers and,
+hence, computes the volume of the moduli spaces of quadratic diﬀerentials.
+1.2.6
+In spirit, Theorem 1 is parallel to the results of [1, 8, 13], see also [2, 3, 5] for
+earlier results in the physics literature. The main novelty is the occurrence
+of quasimodular forms of higher level. One might speculate whether similar
+lattice point enumeration in the space of N th order diﬀerentials leads to level
+N quasimodular forms. Those spaces, however, do not admit an SL2(R)-
+action and a natural interpretation of their volumes is not known.
+1.2.7
+The following enumerative problem is naturally a building block of the enu-
+merative problem that we consider. Consider branched covers of the sphere
+ramiﬁed over 3 points 0, 1, ∞ with proﬁle (ν, 2d−|ν|/2), (2d), and µ, respec-
+tively, where µ is an arbitrary partition of 2d.
+The preimage of the segment [0, 1] on the sphere is a graph G on a Rie-
+mann surface (also known as a ribbon graph) with a plenty of 2-valent vertices
+(that can be ignored) and a few odd valent vertices (namely, with valencies
+νi). The complement of G is a union of ℓ(µ) disks (known as cells) with
+perimeters 2µi in the natural metric on G. The asymptotic enumeration of
+such combinatorial objects is, almost by deﬁnition, given by integrals of ψ-
+classes against Kontsevitch’s combinatorial cycles in Mg,ℓ(µ), see [15]. There
+is a useful expression for these integrals in terms of Schur Q-functions ob-
+tained in [4, 11]. In fact, our original approach to the results presented in
+this paper was based on these ideas.
+While the proof that we give here is more direct, it is still interesting to
+investigate the connection with combinatorial classes further, especially since
+a natural geometric interpretation of combinatorial classes is still missing.
+Perhaps the Gromov-Witten theory of the orbifold P is the natural place to
+look for it. This will be further discussed in [22].
+6
+
+===== page 7 =====
+2 Character sums
+2.1 Characters of near-involutions
+2.1.1
+There is a classical way to enumerate branched coverings in terms of irre-
+ducible characters which is reviewed, for example, in [10] or in [21]. Special-
+ized to our case, it gives
+Z(µ,ν; q) =
+∑
+λ
+q|λ|/2
+( dim λ
+|λ|!
+)2
+fν,2,2,...(λ) f2,2,...(λ)3
+∏
+i
+fµi (λ) (4)
+where summation is over all partitions, dim λ is the dimension of the cor-
+responding representation of the symmetric group, and fη (λ) is the central
+character of an element with cycle type η in representation λ. Recall that
+the sum of all permutations with cycle type η acts as a scalar operator in any
+representation λ and, by deﬁnition, this number is fη (λ). In (4), as usual, we
+abbreviate fk,1,1,... to fk.
+2.1.2
+A lot is known about the characters of the symmetric group S(2d) in the
+situation when the representation is arbitrary but the support of the permu-
+tation is bounded by some number independent of d. In particular, explicit
+formulas exist for the functions fk.
+Understanding the function fν,2,2,... is the key to evaluation of (4). That
+is, we must study characters of permutations that are a product of a per-
+mutation with ﬁnite support and a ﬁxed-point-free involution. We call such
+permutations near-involutions.
+2.1.3
+By a result of Kerov and Olshanski [14], the functions fk belong to the algebra
+Λ∗ generated by
+pk(λ) = (1 − 2−k)ζ(−k) + ∑
+i
+[
+(λi − i + 1 2 )k − (−i + 1 2 )k] , (5)
+moreover fk has weight k + 1 in the weight ﬁltration on Λ∗ deﬁned by setting
+wt pk = k + 1 .
+7
+
+===== page 8 =====
+The functions pk are central characters of certain distinguished elements in
+the group algebra of symmetric group known as completed cycles. See [21]
+for the discussion of the relation between pk and fk from the viewpoint of
+Gromov-Witten theory.
+2.1.4
+Our next goal is to generalize the results of [14] to characters of near-
+involutions. This will require enlarging the algebra of functions. In addition
+to the polynomials pk, we will need quasi-polynomial functions ¯pk deﬁned in
+(6) below.
+It is convenient to work with the following generating function
+e(λ,z)
+def
+=
+∑
+i
+ez(λi−i+ 1 2 ) = 1 z + ∑ k pk(λ) zk k! .
+By deﬁnition, set
+¯pk(λ) = ik![zk] e(λ,z + πi) (6)
+=
+∑
+i
+[
+(−1)λi−i+1(λi − i + 1 2 )k − (−1)−i+1(−i + 1 2 )k] + const ,
+where the constant terms are determined by the expansion
+∑
+k
+zk
+k! ¯pk(∅) = 1 ez/2 + e−z/2 .
+Up to powers of 2, they are Euler numbers.
+2.1.5
+Deﬁne
+¯Λ = Q [pk, ¯pk]k≥1 .
+Setting
+wt ¯pk = k
+gives the algebra ¯Λ the weight grading. Note that if f is homogeneous then
+f (λ′) = (−1)wt f f (λ) , (7)
+where λ′ denotes the conjugate partition.
+8
+
+===== page 9 =====
+2.1.6
+In the deﬁnition of ¯Λ, we excluded the function
+¯p0(λ) = 1 2 + ∑ i [ (−1)λi−i+1 − (−1)−i+1] ,
+which measures the diﬀerence between number of even and odd numbers
+among {λi − i + 1}, also known as the 2-charge of a partition λ.
+Every partition λ uniquely deﬁnes two partitions α and β, known as its
+2-quotients, such that
+{
+λi − i + 1 2 } = { 2(αi − i + 1 2 ) + ¯p0(λ) } ⊔ { 2(βi − i + 1 2 ) − ¯p0(λ) } .
+A partition λ will be called balanced if ¯p0(λ) = 1 2 .
+Several constructions related to 2-quotients will play an important role
+in this paper. A modern review of these ideas can be found, for example, in
+[9]. In particular, it is known that the character χλ 2,2,... of a ﬁxed-point free
+involution in the representation λ vanishes unless λ is balanced, in which
+case ⏐⏐χλ 2,2,... ⏐⏐ = ( |λ|/2 |α|, |β| ) dim α dim β. (8)
+It follows that only balanced partitions contribute to the sum (4).
+2.1.7
+For a balanced partition λ, deﬁne
+gν (λ) = f(ν,2,2,... )(λ) f(2,2,... )(λ) . (9)
+We will prove that this function lies in ¯Λ in the following sense:
+Theorem 2 The ratio (9) is the restriction of a unique function gν ∈ ¯Λ of
+weight |ν|/2 to the set of balanced partitions.
+Several examples of the polynomials gν can be found in the Appendix.
+9
+
+===== page 10 =====
+2.1.8
+In view of Theorem 2, it is natural to introduce the following pillowcase
+weight
+w(λ) =
+( dim λ
+|λ|!
+)2
+f2,2,...(λ)4 .
+Theorem 1 follows from (4), Theorem 2, and the following result:
+Theorem 3 For any F ∈ ¯Λ, the following average
+⟨F ⟩w = 1 Z(∅, ∅; q) ∑ λ q|λ| w(λ) F (λ) (10)
+is a polynomial in E2(q2), E2(q4), and E4(q4) of weight wt F .
+Note that if F is homogeneous of odd weight then ⟨F ⟩w = 0. This can
+be seen directly from (7). Also note that (10) will not in general be of pure
+weight even if F is a monomial in the generators pk and ¯pk. This contrast
+with [1, 8] hints to the existence of a better set of generators of the algebra
+¯Λ. Probably such generators are related to descendents of orbifold points in
+the Gromov-Witten theory of P.
+2.1.9
+It will be convenient to work with the following generating functions for the
+sums (10)
+F (x1,...,xn) =
+⟨∏
+e(λ, ln xi)
+⟩
+w
+. (11)
+The function (11) will be called the n-point function.
+2.2 Proof of Theorem 2
+2.2.1
+In the proof of theorems 2 and 3 it will be very convenient to use fermionic
+Fock space formalism. This formalism is standard and [12, 20] can be rec-
+ommended as a reference. A quick review of these techniques can be found,
+for example, in Section 2 of [21]. We follow the notation of [21].
+10
+
+===== page 11 =====
+2.2.2
+By deﬁnition, the space Λ
+∞
+2 0V is spanned by the following inﬁnite wedge
+products
+vλ = λ1 − 1 2 ∧ λ2 − 3 2 ∧ λ3 − 5 2 ∧ ... , (12)
+where k, k ∈ Z + 1 2 is a basis of the underlying space V and λ is a partition.
+The subscript 0 in Λ
+∞
+2 0V refers to the charge zero condition: the ith factor
+in (12) is −i + 1 2 for all suﬃciently large i.
+There is a natural projective representation of the Lie algebra gl(V ) on
+Λ
+∞
+2 0V . For us, the following elements of gl(V ) will be especially important:
+Ek [f (x)] i = f (i − k 2 ) i − k, (13)
+where f is a function on the real line. To deﬁne the action of E0 [f (x)] on
+Λ
+∞
+2 0V one needs to regularize the inﬁnite sum ∑ i<0 f ( 1 2 − i). This regular-
+ization is the source of the central extension in the gl(V ) action. When f is
+an exponential as in
+Ek(z) = Ek [ezx] ,
+this inﬁnite sum is a geometric series and thus has a natural regularization.
+By diﬀerentiation, this leads to the ζ-regularization for operators Ek[f ] with
+a polynomial function f .
+2.2.3
+Other very useful operators are
+αk = Ek[1] , k ⁄= 0 .
+The operator H deﬁned by
+Hvλ = |λ| vλ
+is known as the energy operator. It diﬀers only by a constant from the
+operator E0[x]. The operator H deﬁnes a natural grading on Λ
+∞
+2 0V and
+gl(V ).
+11
+
+===== page 12 =====
+2.2.4
+A function F (λ) on partitions of n can be viewed as a vector
+∑
+|λ|=n
+F (λ) vλ ∈ Λ
+∞
+2 0V
+of energy n. For example, the vectors
+|µ⟩
+def
+= 1 z(µ) ∏ α−µi v∅ = 1 z(µ) ∑ λ χλ µ vλ , (14)
+where
+z(µ) = | Aut µ|
+∏
+µi ,
+correspond to irreducible characters normalized by the order of the central-
+izer.
+2.2.5
+The operator E0(z) is the generating function
+E0(z) = E0[ezx] = 1 z + ∑ k zk k! Pk ,
+for the operators Pk acting by
+Pk vλ = pk(λ) vλ .
+In parallel to (6), we deﬁne operators ¯Pk by
+i E0(z + πi) =
+∑
+k
+zk
+k!
+¯Pk .
+Translated into the operator language, the the statement of Theorem 2 is
+the following: the orthogonal projection of
+⏐⏐ν, 2d−|ν|/2⟩ onto the subspace
+spanned by the vλ with λ balanced is a linear combination of vectors
+∏
+Pµi
+∏ ¯P¯µi ⏐⏐2d⟩ (15)
+with
+wt µ + |¯µ| ≤ |ν|/2
+and coeﬃcients independent of d.
+12
+
+===== page 13 =====
+2.2.6
+Let us call the span of vλ with λ balanced the balanced subspace of Λ
+∞
+2 0V .
+A convenient orthogonal basis of it is provided by the following vectors
+|ρ; ¯ρ⟩
+def
+= 1 z(ρ)z(¯ρ) ∏ α−ρi ∏ ¯α−¯ρi v∅ , ρi, ¯ρi ∈ 2Z , (16)
+where the operators ¯αk are deﬁned by
+¯αk = ik+1Ek(πi) = ∑
+n
+(−1)n+ 1 2 En−k,n + δk
+2 , (17)
+the operators Ei,j being the matrix units of gl(V ). From the commutation
+relations for the operators Ek(z) we compute
+[ ¯αk, ¯αm] =
+[
+(−1)k − (−1)m] αk+m + k(−1)kδk+m , (18)
+[αk, ¯αm] =
+[
+1 − (−1)k]( ¯αk+m + δk+m 2 ) . (19)
+In particular, when both k and m are even, all these operators commute
+apart from the central term in [ ¯αk, ¯α−k].
+The adjoint of ¯αk is
+¯α∗ k = (−1)k ¯α−k ,
+which gives the following inner products
+⟨
+ρ; ¯ρ
+⏐⏐ρ′; ¯ρ′⟩ = δρ,ρ′ δ¯ρ,¯ρ′
+z(ρ) z(¯ρ) , (20)
+provided all parts of all partitions in (20) are even. In particular, the vectors
+(16) are orthogonal. It is clear that they lie in the balanced subspace and
+their number equals the dimension of the space. Therefore, they form a basis.
+2.2.7
+The projection of
+⏐⏐ν, 2d−|ν|/2⟩ onto the balanced subspace is given in term of
+inner products of the form
+⟨
+ν, 2d−|ν|/2⏐⏐(ρ, 2d−|ρ|/2−|¯ρ|/2); ¯ρ ⟩
+13
+
+===== page 14 =====
+where all parts of ν are odd, all parts of ρ and ¯ρ are even, and ρ has no parts
+equal to 2. From the commutation relations (18) and (19) we conclude that
+this inner product vanishes unless
+ρ = ∅ .
+The nonvanishing inner products are the following
+⟨
+ν, 2k⏐⏐2k; ¯ρ ⟩ = 2ℓ(ν)−ℓ(¯ρ)
+2kk!z(ν)z(¯ρ) C(ν, ¯ρ) , (21)
+where the combinatorial coeﬃcient C(ν, ¯ρ) equals the number of ways to
+represent the parts of ¯ρ as sums of parts of ν. For example
+C((3, 1, 1, 1), (4, 2)) = 3 , C((3, 1, 1, 1), (6)) = 1 .
+2.2.8
+The matrix elements
+⟨
+2d
+⏐⏐⏐ ∏ Pµi ∏ ¯P¯µi ⏐⏐⏐ (ρ, 2d−|ρ|/2−|¯ρ|/2); ¯ρ ⟩ , ρi ⁄= 2 , (22)
+describe the decomposition of the vectors (15) in the basis (16). Since
+P1
+⏐⏐2d⟩ = (d − 1 24 ) ⏐⏐2d⟩ , (23)
+we can also assume that µi ⁄= 1.
+We claim that (22) vanishes unless
+wt µ + |¯µ| ≥ wt ρ/2 + |¯ρ|/2 , (24)
+where ρ/2 is the partition with parts ρi/2 (recall that all parts of ρ are even).
+2.2.9
+The usual way to evaluate a matrix element like (22) is to use commutation
+relations to commute all lowering operators to the right until they reach the
+vacuum (which they annihilate) and, similarly, commute the raising operators
+to the left.
+We will exploit the following property of the operators Pk and ¯Pk: their
+commutator with enough operators of the form α−2ρi and ¯α−2¯ρi vanishes. All
+14
+
+===== page 15 =====
+such commutators have the form Ek[f ] with f (x) = (±1)xp(x), where p(x)
+is a polynomial. Commutation with α−2ρi takes a ﬁnite diﬀerence of p(x);
+commutation with ¯α−2¯ρi additionally ﬂips the sign of ±1.
+Since a (k + 1)-fold ﬁnite diﬀerence of a degree k polynomial vanishes,
+the commutator of of Pk with more than k + 1 operators of the form α−2ρi
+or ¯α−2¯ρi vanishes. In fact, a (k + 1)-fold commutator may be nonvanishing
+only because of the central extension term. To pick up this central term, the
+total energy of all operators involved should be zero and the number of ¯α’s
+should be even. Same reasoning applies to ¯Pk, but now the the number of
+¯α’s should be odd to produce a nontrivial (k + 1)-fold commutator.
+2.2.10
+Now look at one of the raising operators involved in (22), say ¯α−¯ρi . This
+operator commutes with α2 and its adjoint annihilates the vacuum, so only
+the terms involving the commutator of ¯α−¯ρi with one of the Pµi or ¯P¯µi give a
+nonzero contribution to (22). The commutator [Pµi , ¯α−¯ρi ] has energy (−ρi)
+and so its adjoint again annihilates the vacuum. The same is true for the
+commutation with ¯P¯µi . To bring these commutators back to zero energy, one
+needs to commute it ¯ρi/2 times with α2. Given the above bounds on how
+many commutators we can aﬀord, this implies (24).
+2.2.11
+When the bound (24) is saturated, then a further condition
+ℓ(ρ) + ℓ(¯ρ) ≥ ℓ(µ) + ℓ(¯µ)
+is clearly necessary for nonvanishing of (22). The unique nonzero coeﬃcient
+saturating both bounds corresponds to
+ρ = 2µ, ¯ρ = 2¯µ.
+Moreover, when divided by the norm squared of the vector
+⏐⏐(ρ, 2d−|ρ|/2−|¯ρ|/2); ¯ρ ⟩ ,
+this coeﬃcient is independent of d.
+2.2.12
+For general ρ and ¯ρ, the similarly normalized coeﬃcient will be a polynomial
+in d of degree
+1
+2 (wt µ + |¯µ| − wt ρ/2 − |¯ρ|/2) (25)
+15
+
+===== page 16 =====
+because so many operators α−2 can commute with Pµi ’s or ¯P¯µi ’s instead of
+commuting directly with α2’s.
+By induction on weight and length, we can express the basis vectors (16)
+in terms of (15) with µi ⁄= 1 and coeﬃcients being polynomial in d of degree
+at most minus the diﬀerence (25). By (23), to have d-dependent coeﬃcients
+and µi ⁄= 1 is the same as to allow µi = 1 and make coeﬃcients independent
+of d. The bound of degree in d ensures that this transition preserves weight.
+This concludes the proof of Theorem 2.
+3 Proof of Theorem 3
+3.1 The pillowcase operator
+3.1.1
+Consider the following operator
+/CF = exp
+(∑
+n>0
+α−2n−1
+2n + 1
+)
+exp
+(
+−
+∑
+n>0
+α2n+1
+2n + 1
+)
+. (26)
+Because this operator is normally ordered, its matrix elements (/CF v,w) are
+well deﬁned for any vectors v and w of ﬁnite energy. The relevance of this
+operator for our purposes lies in the following
+Theorem 4 The diagonal matrix elements of /CF are the following:
+(/CF vλ,vλ) =
+{
+w(λ) , λ is balanced
+0 , otherwise .
+The proof of this theorem will occupy the rest of Section 3.1.
+3.1.2
+Let N be chosen so large that λ2N +1 = 0. Then because the operator (26)
+is a product of an upper unitriangular and lower unitriangular operator, the
+vectors λi − i + 1 2 with i> 2N in
+vλ = λ1 − 1 2 ∧ λ2 − 3 2 ∧ λ3 − 5 2 ∧ ...
+16
+
+===== page 17 =====
+are inert bystanders for the evaluation of (/CF vλ,vλ). The whole computation
+is therefore a computation of a matrix element of an operator in a ﬁnite
+exterior power of a ﬁnite dimensional vector space V [N ] with basis
+ek = −2N + k + 1 2, k = 0 ...,λ1 + 2N − 1 .
+By deﬁnition, matrix elements of /CF in exterior powers of V [N ] are determi-
+nants of the matrix elements of /CF acting on the space V [N ] itself. The latter
+matrix elements are determined in the following
+Proposition 1 We have
+(/CF ek,el)
+b(k)b(l) =
+
+
+
+1 , k ≡ l ≡ 0 mod 2
+0 , k ≡ l ≡ 1 mod 2
+2/(k − l) , otherwise ,
+(27)
+where
+b(k) = k! 2k ⌊k/2⌋!2 .
+3.1.3
+For the proof of Proposition 1, form the following generating function
+f (x,y) =
+∑
+k,l
+xkyl (/CF ek,el) .
+From the equality
+exp
+(∑
+n>0
+x2n+1
+2n + 1
+)
+=
+√
+1 + x
+1 − x
+and deﬁnitions, we compute
+f (x,y) = 1 1 − xy
+√
+1 + x
+1 − x
+√ 1 − y
+1 + y.
+The following factorization
+(
+x ∂ ∂x − y ∂ ∂y ) f (x,y) = (x + y)(1 + x)(1 − y) (1 − x2)3/2(1 − y2)3/2 ,
+17
+
+===== page 18 =====
+by elementary binomial coeﬃcient manipulations proves (27) for k ⁄= l. To
+compute the diagonal matrix elements observe that the above diﬀerential
+equation uniquely determines f (x,y) from its values on the diagonal x = y.
+On the diagonal, the skew-symmetric terms in (27) cancel out and evaluation
+is immediate.
+3.1.4
+We now proceed to the computation of the matrix element (/CF vλ,vλ). We
+have the following
+Proposition 2 We have
+(/CF vλ,vλ) =
+(
+2N
+2N∏
+i=1
+b(λi − i + 2N )
+∏
+i<j≤2N
+(λi − λj + j − i)(−1)λi−λj +j−i
+)2
+,
+provided λ is balanced and (/CF vλ,vλ) = 0 otherwise.
+The proof of this proposition is the following. Observe that by Proposition
+1 the matrix element (/CF vλ,vλ) is a determinant of a 2N × 2N block matrix
+in which the odd-odd block is identically zero, the even-even block is a rank 1
+matrix with all elements equal to 1 and the oﬀ-diagonal blocks have the form(
+2
+xi−yj
+)
+, where {xi} and {yi} are the odd and even subsets of {λi − i + 2N }.
+Since the odd-odd block is identically zero, its size has to be ≤ N for the
+determinant to be nonvanishing. Similarly, if the size of the even-even block
+is larger than N then the determinant is easily seen to vanish. It follows
+that both blocks have size N , which precisely means that the partition λ is
+balanced. It remains to use Cauchy determinant
+det
+( 1
+xi + yj
+)
+=
+∏
+i<j (xi − xj ) ∏ i<j (yi − yj )∏(xi + yj )
+to ﬁnish the proof.
+3.1.5
+Note that decomposition of {λi −i+2N } into the even and odd subsets is the
+same as the 2-quotient construction from Section 2.1.6. Theorem 4 follows
+18
+
+===== page 19 =====
+from formula (8) and the following classical formula
+dim λ
+|λ|! =
+∏
+i<j≤N (λi − λj + j − i)∏(λi + N − i)! ,
+where N is any number such that λN +1 = 0.
+3.1.6
+It would be interesting to ﬁnd an interpretation of the operator /CF in confor-
+mal ﬁeld theory. Note that
+exp
+(∑
+n>0
+z−2n−1
+2n + 1
+)
+exp
+(
+−
+∑
+n>0
+z2n+1
+2n + 1
+)
+=
+√
+1 + z−1
+1 − z−1
+√
+1 − z
+1 + z
+is the Wiener-Hopf factorization of the function taking the value ∓i on the
+upper/lower half-plane.
+3.2 Formula for the n-point function
+3.2.1
+Theorem 4 yields the following operator formula for the n-point function (11)
+F (x1,...,xn) = 1 Z(∅, ∅; q) tr qH ∏ E0(ln xi) /CF , (28)
+where the trace is taken in the charge zero subspace of the inﬁnite wedge and
+H is the energy operator
+Hvλ = |λ| vλ .
+We have the following expression for the operator E0 in terms of the fermionic
+currents:
+E0(ln x) = [y0] ψ(xy) ψ∗(y) ,
+where [y0] denotes the constant coeﬃcient in the Laurent series expansion in
+the variable y. Therefore,
+F (x1,...,xn) = 1 Z(∅, ∅; q)×
+[y0 1 ...y0 n] tr qH ψ(x1y1) ψ∗(y1) ...ψ(xnyn) ψ∗(yn) /CF . (29)
+19
+
+===== page 20 =====
+3.2.2
+By the main result of [9], we have
+w(λ) ≤ 1 (30)
+for any partition λ. In other words, all diagonal matrix elements of /CF are
+bounded by 1. For the oﬀ-diagonal elements, we prove the following cruder
+bound
+Proposition 3 Let M = max{|λ|, |µ|}. Then
+(/CF vλ,vµ) ≤ exp
+
+ 1
+2
+⌊ M−1 2 ⌋∑
+n=0
+1
+2n + 1
+
+ ∼ const M 1/4 . (31)
+To see this note that
+(/CF vλ,vµ) =
+(
+/CF
+[M ] vλ,vµ
+)
+where /CF
+[M ] is the following truncated operator
+exp
+( ∑
+2n+1≤M
+α−2n−1
+2n + 1
+)
+exp
+(
+−
+∑
+2n+1≤M
+α2n+1
+2n + 1
+)
+.
+We claim that the operator /CF
+[M ] is a multiple of a unitary operator. Indeed,
+(
+/CF
+[M ]∗)−1 = exp
+
+−
+⌊ M−1 2 ⌋∑
+n=0
+1
+2n + 1
+
+
+/CF
+[M ] ,
+whence the result.
+In fact, we will only use that (31) is bounded by a polynomial in the sizes
+of the partitions.
+3.2.3
+By normally ordering all fermionic operators in (29) and using the estimate
+(31) one sees that the trace converges if
+|yn/q| > |x1y1| > |y1| > · · · > |xnyn| > |yn| > 1 . (32)
+20
+
+===== page 21 =====
+3.2.4
+The proof of the following identity is given in [12], theorem 14.10:
+ψ(xy) ψ∗(y) = 1 x1/2 − x−1/2 ×
+exp
+(∑
+n
+(xy)n − yn
+n α−n
+)
+exp
+(∑
+n
+y−n − (xy)−n
+n αn
+)
+. (33)
+It allows to express the operator in (29) in terms of bosonic operators αn.
+With respect to the action of the operators αn, the charge zero subspace of
+the inﬁnite wedge space decomposes as the following inﬁnite tensor product
+Λ
+∞
+2 0V ∼=
+∞⨂
+n=1
+∞⨁
+k=0
+αk −n v∅ ,
+the distinguished vector in each factor being v∅. This gives a factorization of
+the trace in (29). The trace in each tensor factor is computed as follows:
+tr eAα−n eBαn
+⏐⏐⏐⨁∞
+k=0 αk −n v∅
+= 1 1 − qn exp (nABqn 1 − qn ) .
+For example, this shows that
+tr qH /CF = (q2)−1/2 ∞ = Z(∅, ∅; q) ,
+where
+(a)∞ =
+∏
+n≥0
+(1 − aqn) ,
+and so the 0-point function is F () = 1, as expected. For the n-point function
+this gives the following
+Theorem 5 We have
+F (x1,...,xn) =
+∏ 1
+ϑ(xi) ×
+[y0 1 ...y0 n] ∏
+i<j
+ϑ(yi/yj ) ϑ(xiyi/xj yj )
+ϑ(xiyi/yj ) ϑ(yi/xj yj )
+∏
+i
+√
+ϑ(−yi) ϑ(xiyi)
+ϑ(yi) ϑ(−xiyi) , (34)
+where the series expansion is performed in the domain (32).
+21
+
+===== page 22 =====
+3.3 Quasimodular forms
+3.3.1
+In the computation of (34), we can assume that 1 < |xi| ≪ |q−1| for all i and
+hence
+|yi| > |yj |
+∏
+|xk|±1 > |qyi| , i<j.
+The series expansion in (34) can then be performed using the following ele-
+mentary
+Lemma 4 We have
+1
+2πi
+∮
+|y|=c
+dy
+y
+n∏
+i=1
+ϑ(y/ai)
+ϑ(y/bi) =
+(
+1 −
+∏ai
+bi
+)−1 n∑
+i=1
+∏
+j ϑ(bi/aj )∏
+j⁄=i ϑ(bi/bj ) , (35)
+provided c> |bi| > |q|c for i = 1,...,n.
+This is obtained by computing the diﬀerence of
+∮
+|y|=c and
+∮
+|y|=|q|c as a
+sum of residues using
+ϑ′(1) = 1 .
+3.3.2
+There are two obstacles to literary applying this lemma to the evaluation
+of (34). The ﬁrst are the square roots in (34). However, we are ultimately
+interested in the expansion of (34) about xi = ±1. The expansion of the
+integrand about xi = ±1 contains no square roots, only theta function and
+its derivatives. Formulas for integrating derivatives can be obtained from
+(35) by diﬀerentiating with respect to parameters.
+3.3.3
+The other issues is that at xi = 1 the integrand is an elliptic function of the
+corresponding yi, and so the left hand side of (35) gives inﬁnity times zero.
+This can be circumvented, for example, by replacing each factor of xi in the
+argument of each theta function an independent variable and specializing
+them all back to xi only after integration. By the L’Hospital rule, this will
+produce an additional diﬀerentiation any time we expand around xi = 1 for
+some i.
+22
+
+===== page 23 =====
+3.3.4
+In the end, we will get some rather complicated polynomial in theta functions
+and their derivatives evaluated at ±1 divided by a power of ϑ(−1). This
+means that we will get a combination of Eisenstein series arising from
+ln z ϑ(ez ) = 2 ∑ k≥1 z2k (2k)! E2k(q) , (36)
+and
+ln ϑ(−ez ) ϑ(−1) = 2 ∑ k≥1 z2k (2k)! [ E2k(q) − 22kE2k(q2) ] , (37)
+together with the following product
+ϑ(−1) = 2i
+(∏
+n
+1 + qn
+1 − qn
+)2
+= η(q2)2
+η(q)4 . (38)
+Note that (38) has weight −1.
+3.3.5
+Without knowing the precise form of the answer, one can still make some
+qualitative observations about it.
+Suppose we are interested in the coeﬃcient of zk1 1 ...zkn n in the expansion
+of
+F (ez1 ,...,ezr , −ezr+1 ,..., −ezn )
+in powers of zi. We claim that the weight of this coeﬃcient is at most ∑ki +r.
+Indeed, we from (36) and (37) we have
+wt
+(
+x d dx )k ϑ(x) ⏐⏐⏐ x=±1 = k − 1 .
+This gives the following count for the weight
+n − n +
+∑
+ki + r,
+where the ﬁrst n is added because of the prefactor in (34), the second n is
+subtracted due to integration in yi (which, by Lemma 4 changes the balance
+of θ-factors by 1), ∑ki is the number of times we need to diﬀerentiate the
+integrand, and, ﬁnally, r additional diﬀerentiations are needed for reasons
+explained in Section 3.3.3.
+23
+
+===== page 24 =====
+3.3.6
+We further claim that (34) is, in fact, a polynomial in the coeﬃcients of (36),
+(37) and
+1
+ϑ(−1)2 = − 1 4 η(q)8 η(q2)4 = 2E2(q) − 12E2(q2) + 16E2(q4) . (39)
+First observe only even powers of (38) appear in the answer. This is because
+the formula (34) has a balance of minus signs in the arguments of theta
+functions in the numerator and denominator. Every time we specialize yi
+to one of the poles in (35), the balance of minus signs changes by an even
+number.
+Inverse powers of (39) cannot appear in the answer because they grow
+exponentially as q → 1 and there are no other exponentially large terms to
+cancel this growth out. The averages (10) may grow only polynomially as
+q → 1 because of the bound (30).
+3.3.7
+Recall from [16] that a quasimodular form for a congruence subgroup Γ ⊂
+SL2(Z) is, by deﬁnition, the holomorphic part of an almost holomorphic
+modular form for Γ. A function of |q| < 1 is called almost holomorphic if it
+is a polynomial in (ln |q|)−1 with coeﬃcients in holomorphic functions of q.
+Quasimodular forms for Γ forms a graded algebra denoted by QM(Γ). By a
+theorem of Kaneko and Don Zagier [16],
+QM(Γ) = Q[E2] ⊗ M(Γ) .
+In particular,
+E2(q),E2(q2),E2(q4) ∈ QM(Γ0(4)) (40)
+where
+Γ0(4) =
+{(
+a b
+c d
+)⏐⏐⏐ c ≡ 0 mod 4 } ⊂ SL2(Z) .
+Hence all averages (10) lie in QM(Γ0(4)).
+In fact, the series (40) generate the subalgebra QM2∗(Γ0(4)) of even weight
+quasimodular forms. This is because M2∗(Γ0(4)) is freely generated by two
+24
+
+===== page 25 =====
+generators of weight two, for example, by Eodd 2 (q) and Eodd 2 (q2), where
+Eodd 2 (q) = E2(q) − 2E2(q2) = 1 24 +
+∞∑
+n=1
+
+ ∑
+d|n, d odd
+d
+
+qn .
+3.3.8
+Note that because w(λ) = 0 for any partition λ of odd size, the series (10)
+is in fact a series in q2. It follows that it is quasimodular with respect to a
+bigger group, namely
+(1 0
+0 2
+)
+Γ0(2)
+(1 0
+0 2
+)−1
+⊃ Γ0(4) .
+In other words, (10) is, in fact, obtained by substituting q ↦→ q2 into an
+element of QM(Γ0(2)). We have
+M(Γ0(2)) = Q[Eodd 2 (q),E4(q2)]
+and hence
+QM(Γ0(2)) = Q[E2(q),E2(q2),E4(q2)] .
+This concludes the proof of Theorem 3.
+A Examples
+In this appendix, we list some simple examples of the quasimodular forms
+Z ′(µ,ν; q) appearing in Theorem 1 and polynomials gν from Theorem 2.
+A.1 Quasimodular forms Z ′(µ,ν; q)
+Z ′((1, 1), (2)) = 20 E2(q4) 2 − 20 E2(q4) E2(q2) + 4 E2(q2) 2 − 5/3 E4(q4) .
+Z ′((3, 1), (3)) = − 2112 5 E2(q4) 3 + 3888 5 E2(q4) 2 E2(q2)− 2304 5 E2(q4) E2(q2) 2
++ 384 5 E2(q2) 3 + 48 E4(q4) E2(q4) − 36 E4(q4) E2(q2) .
+25
+
+===== page 26 =====
+Z ′((3, 3), (2)) = 1056 5 E2(q4) 3 − 1044 5 E2(q4) 2 E2(q2)
++ 252 5 E2(q4) E2(q2) 2 − 12 5 E2(q2) 3 − 24 E4(q4) E2(q4) + 3 E4(q4) E2(q2)
++ 15/2 E2(q4) 2 − 15/2 E2(q4) E2(q2) + 3/2 E2(q2) 2 − 5/8 E4(q4) .
+Z ′((5, 1), (2)) = 3520 3 E2(q4) 3 − 1160 E2(q4) 2 E2(q2) + 280 E2(q4) E2(q2) 2
+− 40 3 E2(q2) 3 − 400 3 E4(q4) E2(q4) + 50 3 E4(q4) E2(q2) + 125 3 E2(q4) 2
+− 125 3 E2(q4) E2(q2) + 25 3 E2(q2) 2 − 125 36 E4(q4) .
+Z ′((1, 1, 1, 1), ∅) = 1/4 E2(q4) + 1 96 .
+Z ′((3, 3, 1, 1), ∅) = 9 256 − 12 E2(q4) 2 + 27 2 E2(q4) E2(q2)
+− 9/4 E2(q2) 2 + 5/4 E4(q4) + 9 16 E2(q4) + 3/8 E2(q2) .
+Z ′((5, 1, 1, 1), ∅) = 125 1152 − 10 E2(q4) 2 + 15 E2(q4) E2(q2)
+− 5/2 E2(q2) 2 + 55 24 E2(q4) + 5 12 E2(q2) .
+Z ′((3, 3, 3, 3), ∅) = − 24 5 E2(q4) 3 − 84 5 E2(q4) 2 E2(q2) + 423 20 E2(q4) E2(q2) 2
+− 39 10 E2(q2) 3 +E4(q4) E2(q4)+7 4 E4(q4) E2(q2)− 33 4 E2(q4) 2 +141 16 E2(q4) E2(q2)
+− 21 32 E2(q2) 2 + 25 32 E4(q4) + 27 256 E2(q4) + 9 32 E2(q2) + 27 2048 .
+26
+
+===== page 27 =====
+Z ′((5, 3, 3, 1), ∅) = 132 E2(q4) 3 − 708 E2(q4) 2 E2(q2) + 639 E2(q4) E2(q2) 2
+− 114 E2(q2) 3 − 15 E4(q4) E2(q4) + 55 E4(q4) E2(q2) − 310 E2(q4) 2
++1365 4 E2(q4) E2(q2)− 285 8 E2(q2) 2 +175 6 E4(q4)+615 64 E2(q4)+85 8 E2(q2)+375 512 .
+A.2 Polynomials gν
+g1,1 = 1/2 ¯p1 .
+g3,1 = 1/6 ¯p2 1 + 1/6 ¯p2 − 1/2 p1 .
+g3,3 = − 1 54 ¯p3 1 + 1/18 ¯p1¯p2 + 1 54 ¯p3 − 1/4 p2 + 3/16 ¯p1 .
+g5,1 = 1/30 ¯p3 1 + 1/10 ¯p1¯p2 − 1/2 ¯p1p1 + 1/15 ¯p3 − 1/2 p2 + 25 24 ¯p1 .
+g5,3 = − 1 360 ¯p4 1 − 1 60 ¯p2 1 ¯p2 − 1/12 ¯p2 1p1 + 2 45 ¯p3 ¯p1 + 25 36 ¯p2 1 + 1/40 ¯p2 2
+− 1/12 ¯p2p1 + 5/8 p1 2 + 1 60 ¯p4 − 1/2 p3 + 25 36 ¯p2 − 25 12 p1 .
+g1,1,1,1 = −1/24 ¯p2 1 + 1/12 ¯p2 + 1 96 .
+g3,1,1,1 = 1 108 ¯p3 1 − 1/36 ¯p1¯p2 − 1/4 ¯p1p1 + 2 27 ¯p3 + 3/8 ¯p1 .
+g3,3,1,1 = 1 216 ¯p4 1 − 1/12 ¯p2 1p1 + 1 108 ¯p3 ¯p1 − 1/8 p2 ¯p1 + 9 32 ¯p2 1 − 1 72 ¯p2 2
+− 1/12 ¯p2p1 + 1/8 p1 2 + 1/36 ¯p4 + 9 16 ¯p2 − 3/4 p1 + 9 256 .
+27
+
+===== page 28 =====
+g3,3,3,1 = 1 4860 ¯p5 1 + 1 486 ¯p3 1 ¯p2 + 1 108 ¯p3 1p1 − 5 972 ¯p3 ¯p2 1 − 1/24 p2 ¯p2 1 − 1 96 ¯p3 1
++ 1 324 ¯p1 ¯p2 2 − 1/36 ¯p1¯p2p1 + 1 162 ¯p4 ¯p1 − 5 972 ¯p3 ¯p2 − 1 108 ¯p3p1 − 1/24 p2¯p2
++ 1/8 p2p1 + 31 96 ¯p1 ¯p2 − 19 32 ¯p1p1 + 1/4 ¯p3 − p2 + 2 405 ¯p5 + 153 128 ¯p1 .
+g3,3,3,3 = 1 29160 ¯p6 1 − 1 2916 ¯p3 ¯p3 1 + 1 216 p2 ¯p3 1 − 1 432 ¯p4 1 + 1 1944 ¯p2 1 ¯p2 2 − 1 972 ¯p4 ¯p2 1
++ 1 972 ¯p3 ¯p1 ¯p2 − 1 72 p2 ¯p1 ¯p2 − 7 288 ¯p2 1 ¯p2 − 1/12 ¯p2 1p1 − 1 2916 ¯p3 2 − 1 1944 ¯p2 3
+− 1 216 ¯p3p2 + 59 864 ¯p3 ¯p1 + 1/32 p2 2 − 3 64 p2 ¯p1 + 1 1215 ¯p5 ¯p1 + 231 512 ¯p2 1 + 1/32 ¯p2 2
+− 1/12 ¯p2p1 + 3/8 p1 2 + 5 144 ¯p4 − 5 12 p3 + 1 2916 ¯p6 + 129 256 ¯p2 − 9 8 p1 + 27 2048 .
+References
+[1] S. Bloch and A. Okounkov, The Character of the Inﬁnite Wedge Repre-
+sentation, Adv. Math. 149 (2000), no. 1, 1–60.
+[2] R. Dijkgraaf, Mirror symmetry and elliptic curves, The Moduli Space
+of Curves, R. Dijkgraaf, C. Faber, G. van der Geer (editors), Progress
+in Mathematics, 129, Birkh¨auser, 1995.
+[3] R. Dijkgraaf, Chiral deformations of conformal ﬁeld theories, Chiral de-
+formations of conformal ﬁeld theories, Nuclear Phys, B 493 (1997), no.
+3, 588–612.
+[4] Ph. Di Francesco, C. Itzykson, J.-B. Zuber, Polynomial averages in the
+Kontsevich model, Comm. Math. Phys. 151 (1993), no. 1, 193–219.
+[5] M. Douglas, Conformal ﬁeld theory techniques in large N Yang-Mills
+theory, Quantum ﬁeld theory and string theory (Carg`ese, 1993), 119–
+135, NATO Adv. Sci. Inst. Ser. B Phys., 328, Plenum, New York, 1995.
+28
+
+===== page 29 =====
+[6] A. Eskin, H. Masur, and A. Zorich, Moduli spaces of abelian diﬀeren-
+tials: the principal boundary, counting problems, and the Siegel-Veech
+constants, Publ. Math. Inst. Hautes ´Etudes Sci. 97 (2003), 61–179.
+[7] A. Eskin, A. Okounkov, Asymptotics of numbers of branched coverings
+of a torus and volumes of moduli spaces of holomorphic diﬀerentials,
+Invent. Math. 145 (2001), no. 1, 59–103.
+[8] A. Eskin, A. Okounkov, and R. Pandharipande, The theta characteristic
+of a branched covering, math.AG/0312186.
+[9] S. Fomin and N. Lulov, On the number of rim hook tableaux, Zap.
+Nauchn. Sem. S.-Peterburg. Otdel. Mat. Inst. Steklov (POMI) 223
+(1995), 219–226, translation in J. Math. Sci. 87 (1997), no. 6, 4118–
+4123.
+[10] G. Jones, Characters and surfaces: a survey The atlas of ﬁnite groups:
+ten years on (Birmingham, 1995), 90–118, London Math. Soc. Lecture
+Note Ser., 249, Cambridge Univ. Press, Cambridge, 1998.
+[11] T. J´ozeﬁak, Symmetric functions in the Kontsevich-Witten intersection
+theory of the moduli space of curves, Lett. Math. Phys. 33 (1995), no. 4,
+347–351.
+[12] V. Kac, Inﬁnite dimensional Lie algebras, Cambridge University Press.
+[13] M. Kaneko, D. Zagier, A generalized Jacobi theta function and quasimod-
+ular forms, The moduli space of curves (Texel Island, 1994), 165–172,
+Progr. Math., 129, Birkhuser Boston, Boston, MA, 1995.
+[14] S. Kerov and G. Olshanski, Polynomial functions on the set of Young
+diagrams, C. R. Acad. Sci. Paris S´er. I Math., 319, no. 2, 1994, 121–126.
+[15] M. Kontsevich, Intersection theory on the moduli space of curves and
+the matrix Airy function, Comm. Math. Phys. 147 (1992), 1-23.
+[16] M. Kontsevich, A. Zorich Connected components of the moduli spaces of
+abelian diﬀerentials with prescribed singularities, math.GT/0201292.
+[17] E. Lanneau, Classiﬁcation des composantes connexes des strates de
+l’espace des modules des diﬀerentielles quadratiques, Ph.D. Universit´e
+Rennes I 2003.
+29
+
+===== page 30 =====
+[18] H. Masur and A. Zorich, Multiple Saddle Connections on Flat Surfaces
+and Principal Boundary of the Moduli Spaces of Quadratic Diﬀerentials,
+math.GT/0402197.
+[19] M. Mirzakhani, see http://math.harvard.edu/∼mirzak/.
+[20] T. Miwa, M. Jimbo, E. Date, Solitons. Diﬀerential equations, symme-
+tries and inﬁnite-dimensional algebras, Cambridge Tracts in Mathemat-
+ics, 135. Cambridge University Press, Cambridge, 2000.
+[21] A. Okounkov and R. Pandharipande, Gromov-Witten theory, Hurwitz
+theory, and completed cycles, math.AG/0204305.
+[22] A. Okounkov and R. Pandharipande, in preparation.
+30

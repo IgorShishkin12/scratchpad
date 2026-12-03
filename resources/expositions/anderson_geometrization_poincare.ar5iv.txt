@@ -1,0 +1,5267 @@
+
+
+[math/0604579] Asymptotics of the Gaussian Curvatures of the Canonical Metric on the Surface
+
+Asymptotics of the Gaussian Curvatures of the
+Canonical Metric on the Surface
+
+Zheng Huang
+
+Abstract
+
+We study the canonical metric on a compact Riemann surface of genus at least two. This natural
+metric is the pullback, via the period map, from the Euclidean metric on the Jacobian variety of
+the surface. While it is known that the canonical metric is of nonpositive curvature, we show that
+its Gaussian curvatures are not bounded away from zero nor negative infinity when the surface is
+close to the compactification divisor of Riemann’s moduli space.
+
+0
+0
+footnotetext: 
+Zheng Huang: Department of Mathematics,
+University of Michigan, Ann Arbor, MI 48109, USA. Email: zhengh@umich.edu
+0
+0
+footnotetext: 
+AMS subject classification 30F60, 32G15
+
+1 
+Introduction
+
+Throughout this paper 
+Σ
+\Sigma
+ is a compact, smooth, oriented, closed Riemann surface of
+genus 
+g
+≥
+1
+g\geq 1
+. The period map 
+p
+:
+Σ
+→
+J
+Σ
+p:\Sigma\rightarrow J_{\Sigma}
+ embeds
+the surface 
+Σ
+\Sigma
+ to its Jacobian 
+J
+Σ
+J_{\Sigma}
+. The pullback metric of the
+Euclidean metric on 
+J
+Σ
+J_{\Sigma}
+ via this period map thus defines the so-called
+
+canonical metric
+ or 
+Bergman metric
+ on 
+Σ
+\Sigma
+, denoted by 
+ρ
+B
+\rho_{B}
+. This metric
+
+ρ
+B
+\rho_{B}
+ is of nonpositive Gaussian curvature, and when 
+g
+≥
+2
+g\geq 2
+, the curvature vanishes if
+and only if the surface is hyperelliptic and only at 
+2
+​
+g
++
+2
+2g+2
+ Weierstrass points
+(
+[
+5
+]
+, 
+[
+9
+]
+), in other words, amazingly, the Gaussian curvatures characterize
+hyperelliptic surfaces.
+
+In this short article, we study the asymptotics of the Gaussian curvatures of the canonical metric, when the
+surface is degenerating towards the compactification divisor of the moduli space. We show
+that, using pinching coordinates and classical techniques on asymptotics of Abelian differentials,
+
+Theorem 1.1
+.
+
+If 
+g
+⁡
+(
+Σ
+)
+>
+2
+g(\Sigma)>2
+, the Gaussian curvatures of the canonical metric are not bounded from below, nor from above,
+by any negative constants independent of the conformal structure of the surface.
+
+This unboundedness result is not surprising, however, it is not clear about the rates of the asymptotic
+behavior of the curvatures. We will make the theorem more precise by providing quantitative
+estimates on the Gaussian curvatures in theorems 2.4 and 2.6.
+
+This paper is organized as follows. We give a quick exposition of moduli space and pinching coordinate in
+
+§
+​
+2.1
+\S 2.1
+, and discuss the canonical metric on a compact Riemann surface in 
+§
+​
+2.2
+\S 2.2
+, then proceed
+to calculate the asymptotics of its Gaussian curvature and prove theorem 1.1 in 
+§
+​
+2.3
+\S 2.3
+.
+
+The author acknowledges several enjoyable and helpful conversations
+with Jiaqiang Mei and Ralf Spatzier.
+
+2 
+Proof of the Main Theorem
+
+We give some background on moduli space, pinching coordinates, Masur’s frame of regular quadratic
+differentials and its modification in 
+§
+​
+2.1
+\S 2.1
+; we introduce the canonical metric on a
+Riemann surface in 
+§
+​
+2.2
+\S 2.2
+; and then calculate the asymptotics of its Gaussian curvatures in
+
+§
+​
+2.3
+\S 2.3
+, where we prove theorem 1.1 as a consequence of our calculation.
+
+2.1 
+Differentials and Pinching Coordinates
+
+We recall that Teichmüller space 
+𝒯
+g
+{\mathcal{T}}_{g}
+ is the space of conformal structures on
+
+Σ
+\Sigma
+, where two conformal structures 
+σ
+\sigma
+ and 
+ρ
+\rho
+ are equivalent if there is a
+biholomorphic map between 
+(
+Σ
+,
+σ
+)
+(\Sigma,\sigma)
+ and 
+(
+Σ
+,
+ρ
+)
+(\Sigma,\rho)
+ in the
+homotopy class of the identity. Riemann’s moduli space 
+ℳ
+g
+\mathcal{M}_{g}
+ of Riemann surfaces is
+obtained as the quotient of Teichmüller space by the mapping class group. Teichmüller space is a complex manifold of
+complex dimension 
+3
+​
+g
+−
+3
+>
+1
+3g-3>1
+ when 
+g
+>
+1
+g>1
+, and the cotangent space at 
+Σ
+\Sigma
+ is
+identified with 
+Q
+​
+D
+​
+(
+Σ
+)
+QD(\Sigma)
+, the space of holomorphic quadratic differentials while the tangent
+space consists of harmonic Beltrami differentials.
+
+We will use the pinching coordinates to describe the degeneration of the surface, following
+
+[
+2
+]
+, 
+[
+10
+]
+, and the construction of Wolpert (
+[
+12
+]
+).
+To this goal, we consider the Deligne-Mumford compactification of 
+ℳ
+g
+\mathcal{M}_{g}
+,
+and any element of the compactifying divisor is a Riemann surface with nodes (
+[
+1
+]
+).
+
+Let 
+Σ
+0
+\Sigma_{0}
+ be a Riemann surface obtained from pinching disjoint, nonhomotopic and
+noncontractible simple closed curves 
+γ
+1
+,
+⋯
+,
+γ
+m
+\gamma_{1},\cdots,\gamma_{m}
+ on
+
+Σ
+\Sigma
+ to a point, then 
+Σ
+0
+\Sigma_{0}
+ has paired punctures
+
+a
+1
+,
+b
+1
+,
+⋯
+,
+a
+m
+,
+b
+m
+a_{1},b_{1},\cdots,a_{m},b_{m}
+ corresponding to the curves
+
+γ
+1
+,
+⋯
+,
+γ
+m
+\gamma_{1},\cdots,\gamma_{m}
+. Thus 
+Σ
+0
+\Sigma_{0}
+ corresponds to a point at the
+compactifying divisor. For simplicity, we assume 
+Σ
+0
+\Sigma_{0}
+ does not have spheres
+or tori as components.
+
+Let 
+a
+j
+a_{j}
+ and 
+b
+j
+b_{j}
+ be two paired punctures of 
+Σ
+0
+\Sigma_{0}
+, then one node on
+
+Σ
+0
+\Sigma_{0}
+ is obtained by identifying 
+a
+j
+a_{j}
+ and 
+b
+j
+b_{j}
+. Let
+
+D
+=
+{
+z
+∈
+C
+:
+|
+z
+|
+<
+1
+}
+D=\{z\in C:|z|<1\}
+, and 
+U
+j
+U_{j}
+ and 
+V
+j
+V_{j}
+ be small disjoint
+neighborhoods of 
+a
+j
+a_{j}
+ and 
+b
+j
+b_{j}
+, respectively, where 
+j
+=
+1
+,
+⋯
+,
+m
+j=1,\cdots,m
+, we have
+local coordinates 
+z
+j
+:
+U
+j
+→
+D
+z_{j}:U_{j}\rightarrow D
+ and 
+w
+j
+:
+V
+j
+→
+D
+w_{j}:V_{j}\rightarrow D
+ such
+that 
+z
+j
+​
+(
+a
+j
+)
+=
+0
+z_{j}(a_{j})=0
+ and 
+w
+j
+​
+(
+b
+j
+)
+=
+0
+w_{j}(b_{j})=0
+. Given 
+t
+j
+∈
+C
+t_{j}\in C
+ with 
+0
+<
+|
+t
+j
+|
+<
+1
+0<|t_{j}|<1
+, we
+obtain a new Riemann surface with nodes by removing the discs 
+{
+|
+z
+j
+|
+<
+|
+t
+j
+|
+}
+\{|z_{j}|<|t_{j}|\}
+ and
+
+{
+|
+w
+j
+|
+<
+|
+t
+j
+|
+}
+\{|w_{j}|<|t_{j}|\}
+ and then identifying 
+z
+j
+z_{j}
+ with 
+w
+j
+=
+t
+j
+/
+z
+j
+w_{j}={t_{j}}/{z_{j}}
+. This is
+the process of opening the node. Therefore
+
+{
+t
+=
+(
+t
+1
+,
+⋯
+,
+t
+m
+)
+∈
+C
+m
+:
+|
+t
+j
+|
+<
+1
+}
+\{t=(t_{1},\cdots,t_{m})\in C^{m}:|t_{j}|<1\}
+ forms the complex parameters for
+opening the nodes.
+
+We choose a basis of Beltrami differentials 
+{
+μ
+1
+,
+⋯
+,
+μ
+3
+​
+g
+−
+3
+−
+m
+}
+\{\mu_{1},\cdots,\mu_{3g-3-m}\}
+ for the space
+
+T
+Σ
+0
+​
+𝒯
+​
+(
+Σ
+0
+)
+T_{\Sigma_{0}}{\mathcal{T}}(\Sigma_{0})
+ with support in
+
+Σ
+0
+\
+⋃
+j
+=
+1
+m
+(
+U
+j
+∪
+V
+j
+)
+\Sigma_{0}\backslash\bigcup_{j=1}^{m}(U_{j}\cup V_{j})
+, then
+
+τ
+=
+(
+τ
+1
+,
+⋯
+,
+τ
+3
+​
+g
+−
+3
+−
+m
+)
+\tau=(\tau_{1},\cdots,\tau_{3g-3-m})
+ in an open set 
+U
+⊂
+C
+3
+​
+g
+−
+3
+−
+m
+U\subset C^{3g-3-m}
+
+about the origin provides local coordinates for the neighborhood of 
+Σ
+0
+\Sigma_{0}
+
+in 
+𝒯
+⁡
+(
+Σ
+0
+)
+{\mathcal{T}}(\Sigma_{0})
+. These parameters 
+(
+t
+,
+τ
+)
+(t,\tau)
+ define a local covering for the
+compactified moduli space 
+ℳ
+¯
+g
+\bar{\mathcal{M}}_{g}
+ around 
+Σ
+0
+\Sigma_{0}
+, and we call them
+
+pinching coordinates
+. For 
+{
+|
+t
+j
+|
+>
+0
+}
+\{|t_{j}|>0\}
+, we have a compact Riemann surface
+
+Σ
+(
+t
+,
+τ
+)
+\Sigma_{(t,\tau)}
+. In these coordinates, the compactifying divisor
+
+D
+=
+ℳ
+¯
+g
+−
+ℳ
+g
+D=\bar{\mathcal{M}}_{g}-{\mathcal{M}}_{g}
+ is represented by the equation 
+∏
+j
+=
+1
+m
+t
+j
+=
+0
+\prod_{j=1}^{m}t_{j}=0
+.
+
+For 
+(
+t
+,
+τ
+)
+(t,\tau)
+ near 
+(
+0
+,
+0
+)
+(0,0)
+, let 
+γ
+1
+,
+⋯
+,
+γ
+m
+\gamma_{1},\cdots,\gamma_{m}
+ be 
+m
+m
+ short
+geodesics on the surface. Among those curves, we assume
+
+γ
+1
+,
+⋯
+,
+γ
+m
+1
+\gamma_{1},\cdots,\gamma_{m_{1}}
+ are nonseparating (
+m
+1
+≤
+m
+m_{1}\leq m
+) while the
+rest are separating curves. Masur constructed a local frame
+
+{
+ϕ
+i
+}
+i
+=
+1
+3
+​
+g
+−
+3
+​
+(
+t
+,
+τ
+)
+\{\phi_{i}\}_{i=1}^{3g-3}(t,\tau)
+ of regular quadratic differentials which
+is holomorphic in the pinching coordinates 
+(
+t
+,
+τ
+)
+(t,\tau)
+ and represents the canonical coframe
+
+(
+𝑑
+t
+,
+𝑑
+τ
+)
+(dt,d\tau)
+ in pinching coordinates. In other words,
+
+{
+ϕ
+j
+​
+𝑑
+z
+2
+,
+ϕ
+ν
+​
+𝑑
+z
+2
+}
+1
+≤
+j
+≤
+m
+;
+ν
+≥
+m
++
+1
+\{\phi_{j}dz^{2},\phi_{\nu}dz^{2}\}_{1\leq j\leq m;\nu\geq m+1}
+ is a basis
+dual to the basis formed by
+
+{
+∂
+/
+∂
+t
+j
+,
+∂
+/
+∂
+τ
+ν
+}
+1
+≤
+j
+≤
+m
+;
+ν
+≥
+m
++
+1
+\{\partial/\partial t_{j},\partial/\partial\tau_{\nu}\}_{1\leq j\leq m;\nu\geq m+1}
+
+[
+10
+]
+.
+
+More specifically, by 
+[
+10
+]
+, on 
+U
+j
+U_{j}
+, for 
+1
+≤
+i
+≤
+m
+1\leq i\leq m
+ and 
+ν
+≥
+m
++
+1
+\nu\geq m+1
+,
+
+ϕ
+i
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+=
+−
+t
+i
+π
+​
+{
+δ
+i
+​
+j
+z
+j
+2
++
+a
+−
+1
+​
+(
+z
+j
+,
+t
+,
+τ
+)
++
+1
+z
+j
+2
+​
+∑
+k
+=
+1
+∞
+[
+t
+j
+z
+j
+]
+k
+​
+t
+j
+m
+⁡
+(
+k
+)
+​
+a
+k
+​
+(
+t
+,
+τ
+)
+}
+\displaystyle\phi_{i}(z_{j},t,\tau)=-{\frac{t_{i}}{\pi}}\{{\frac{\delta_{ij}}{z_{j}^{2}}}+a_{-1}(z_{j},t,\tau)+{\frac{1}{z_{j}^{2}}}\sum_{k=1}^{\infty}[\frac{t_{j}}{z_{j}}]^{k}t_{j}^{m(k)}a_{k}(t,\tau)\}
+
+(1)
+
+where 
+m
+⁡
+(
+k
+)
+≥
+0
+m(k)\geq 0
+, and 
+a
+−
+1
+a_{-1}
+ with at most a simple pole at 
+z
+j
+=
+0
+z_{j}=0
+
+and 
+a
+k
+a_{k}
+ is holomorphic in 
+t
+t
+ and 
+τ
+\tau
+ for 
+k
+≥
+1
+k\geq 1
+. And
+
+ϕ
+ν
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+=
+ϕ
+ν
+​
+(
+z
+j
+,
+0
+,
+0
+)
++
+1
+z
+j
+2
+​
+∑
+k
+=
+1
+∞
+[
+t
+j
+z
+j
+]
+k
+​
+t
+j
+m
+′
+​
+(
+k
+)
+​
+b
+k
++
+∑
+k
+=
+−
+1
+∞
+z
+j
+k
+​
+c
+k
+\displaystyle\phi_{\nu}(z_{j},t,\tau)=\phi_{\nu}(z_{j},0,0)+{\frac{1}{z_{j}^{2}}}\sum_{k=1}^{\infty}[\frac{t_{j}}{z_{j}}]^{k}t_{j}^{m^{\prime}(k)}b_{k}+\sum_{k=-1}^{\infty}z_{j}^{k}c_{k}
+
+(2)
+
+where 
+m
+′
+​
+(
+k
+)
+≥
+0
+m^{\prime}(k)\geq 0
+, and 
+ϕ
+ν
+​
+(
+z
+j
+,
+0
+,
+0
+)
+\phi_{\nu}(z_{j},0,0)
+ has at most a simple pole,
+functions 
+b
+k
+=
+b
+k
+​
+(
+t
+,
+τ
+)
+b_{k}=b_{k}(t,\tau)
+ and 
+c
+k
+=
+c
+k
+​
+(
+t
+,
+τ
+)
+c_{k}=c_{k}(t,\tau)
+ are holomorphic
+around 0. We have similar formulas for regular quadratic differentials on
+
+V
+j
+V_{j}
+ in 
+(
+w
+j
+,
+t
+,
+τ
+)
+(w_{j},t,\tau)
+ coordinates. Therefore, for 
+1
+≤
+i
+≠
+j
+≤
+m
+1\leq i\not=j\leq m
+,
+and if 
+K
+K
+ is any compact set on the surface that contains no singularity,
+we find that for 
+1
+≤
+j
+≤
+m
+1\leq j\leq m
+:
+
+|
+ϕ
+j
+|
+\displaystyle|\phi_{j}|
+
+∼
+\displaystyle\sim
+
+|
+t
+j
+|
+/
+|
+z
+j
+|
+2
+​
+ on 
+​
+U
+j
+\displaystyle|t_{j}|/|z_{j}|^{2}\mbox{ on }U_{j}
+
+|
+ϕ
+j
+|
+\displaystyle|\phi_{j}|
+
+=
+\displaystyle=
+
+O
+⁡
+(
+|
+t
+j
+|
+/
+|
+z
+i
+|
++
+|
+t
+i
+​
+t
+j
+|
+/
+|
+z
+i
+|
+3
+)
+​
+ on 
+​
+U
+i
+,
+1
+≤
+i
+≠
+j
+≤
+m
+\displaystyle O(|t_{j}|/|z_{i}|+|t_{i}t_{j}|/|z_{i}|^{3})\mbox{ on }U_{i},1\leq i\not=j\leq m
+
+|
+ϕ
+j
+|
+\displaystyle|\phi_{j}|
+
+=
+\displaystyle=
+
+O
+⁡
+(
+|
+t
+j
+|
+)
+​
+ on 
+​
+K
+\displaystyle O(|t_{j}|)\mbox{ on }K
+
+(3)
+
+where 
+A
+∼
+B
+A\sim B
+ means 
+A
+/
+C
+≤
+B
+≤
+C
+​
+A
+A/C\leq B\leq CA
+ for some constant 
+C
+>
+0
+C>0
+.
+
+Habermann and Jost (
+[
+7
+]
+) modified Masur’s local frame to obtain a new coframe
+
+{
+ψ
+j
+​
+𝑑
+z
+2
+,
+ψ
+ν
+​
+𝑑
+z
+2
+}
+1
+≤
+j
+≤
+m
+;
+ν
+≥
+m
++
+1
+\{\psi_{j}dz^{2},\psi_{\nu}dz^{2}\}_{1\leq j\leq m;\nu\geq m+1}
+:
+
+ψ
+j
+​
+(
+t
+,
+τ
+)
+=
+{
+ϕ
+j
+​
+(
+t
+,
+τ
+)
+−
+t
+j
+​
+∑
+k
+=
+1
+3
+​
+m
+λ
+j
+​
+k
+​
+(
+t
+,
+τ
+)
+​
+ϕ
+k
+​
+(
+t
+,
+τ
+)
+ if 
+​
+1
+≤
+j
+≤
+m
+∑
+k
+=
+m
++
+1
+3
+​
+g
+−
+3
+λ
+j
+​
+k
+​
+(
+t
+,
+τ
+)
+​
+ϕ
+k
+​
+(
+t
+,
+τ
+)
+,
+ if 
+​
+j
+>
+m
+\psi_{j}(t,\tau)=\left\{\begin{array}[]{cc}\phi_{j}(t,\tau)-t_{j}\sum_{k=1}^{3m}\lambda_{jk}(t,\tau)\phi_{k}(t,\tau)&\mbox{ if }1\leq j\leq m\\
+\sum_{k=m+1}^{3g-3}\lambda_{jk}(t,\tau)\phi_{k}(t,\tau),&\mbox{ if }j>m\end{array}\right.
+
+where functions 
+λ
+j
+​
+k
+​
+(
+t
+,
+τ
+)
+\lambda_{jk}(t,\tau)
+ are holomorphic in 
+(
+t
+,
+τ
+)
+(t,\tau)
+ while
+
+λ
+j
+​
+k
+​
+(
+0
+,
+0
+)
+=
+δ
+j
+​
+k
+\lambda_{jk}(0,0)=\delta_{jk}
+ if 
+j
+>
+m
+j>m
+. We notice that each node corresponds
+to three quadratic differentials: one differential corresponds to the
+
+t
+t
+-direction while two other correspond to change of the position of the paired
+punctures associated to this node. We collect the properties of this modified frame from
+(
+[
+7
+]
+), for 
+1
+≤
+j
+≤
+m
+1\leq j\leq m
+:
+
+|
+ψ
+j
+|
+\displaystyle|\psi_{j}|
+
+∼
+\displaystyle\sim
+
+|
+t
+j
+|
+/
+|
+z
+j
+|
+2
+​
+ on 
+​
+U
+j
+\displaystyle|t_{j}|/|z_{j}|^{2}\mbox{ on }U_{j}
+
+|
+ψ
+j
+|
+\displaystyle|\psi_{j}|
+
+=
+\displaystyle=
+
+O
+⁡
+(
+|
+t
+j
+|
+)
+​
+ on 
+​
+U
+i
+,
+1
+≤
+i
+≠
+j
+≤
+m
+\displaystyle O(|t_{j}|)\mbox{ on }U_{i},1\leq i\not=j\leq m
+
+|
+ψ
+m
++
+2
+​
+j
+−
+1
+|
+\displaystyle|\psi_{m+2j-1}|
+
+∼
+\displaystyle\sim
+
+|
+ψ
+m
++
+2
+​
+j
+|
+∼
+(
+1
+/
+|
+z
+j
+|
+)
+​
+ on 
+​
+U
+j
+\displaystyle|\psi_{m+2j}|\sim(1/|z_{j}|)\mbox{ on }U_{j}
+
+|
+ψ
+ν
+|
+\displaystyle|\psi_{\nu}|
+
+=
+\displaystyle=
+
+O
+⁡
+(
+|
+t
+j
+|
+)
+​
+ on 
+​
+U
+j
+,
+ for 
+​
+3
+​
+m
++
+1
+≤
+ν
+\displaystyle O(|t_{j}|)\mbox{ on }U_{j},\mbox{ for }3m+1\leq\nu
+
+|
+ψ
+j
+|
+\displaystyle|\psi_{j}|
+
+=
+\displaystyle=
+
+O
+⁡
+(
+|
+t
+j
+|
+)
+​
+ on 
+​
+K
+\displaystyle O(|t_{j}|)\mbox{ on }K
+
+(4)
+
+2.2 
+The Canonical Metric
+
+We now introduce the canonical metric on a Riemann surface, and investigate the asymptotic behavior
+of its Gaussian curvatures.
+
+On a compact Riemann surface 
+Σ
+\Sigma
+ of genus 
+g
+>
+1
+g>1
+, the dimension of the space of
+Abelian differentials of the first kind, or holomorphic one forms, is 
+g
+g
+. There is a natural
+pairing of Abelian differentials defined on this space:
+
+<
+μ
+,
+ν
+>
+=
+−
+1
+2
+​
+∫
+Σ
+μ
+∧
+ν
+¯
+<\mu,\nu>={\frac{\sqrt{-1}}{2}}\int_{\Sigma}\mu\wedge\bar{\nu}
+
+Let 
+{
+ω
+1
+,
+ω
+2
+,
+⋯
+,
+ω
+g
+}
+\{\omega_{1},\omega_{2},\cdots,\omega_{g}\}
+ be a basis of Abelian differentials, normalized
+with respect to the 
+A
+A
+-cycles of some symplectic homology basis
+
+{
+A
+i
+,
+B
+i
+}
+1
+≤
+i
+≤
+g
+\{A_{i},B_{i}\}_{1\leq i\leq g}
+, i.e., 
+∫
+A
+i
+ω
+j
+=
+δ
+i
+​
+j
+\int_{A_{i}}\omega_{j}=\delta_{ij}
+.
+Thus the period matrix 
+Ω
+i
+​
+j
+=
+∫
+B
+i
+ω
+j
+\Omega_{ij}=\int_{B_{i}}\omega_{j}
+. One finds that, since
+not all Abelian differentials vanish at the same point according to Riemann-Roch, the period
+matrix is then symmetric with positive definite imaginary part:
+
+I
+​
+m
+​
+Ω
+i
+​
+j
+=
+<
+ω
+i
+,
+ω
+j
+>
+Im\Omega_{ij}=<\omega_{i},\omega_{j}>
+ (
+[
+3
+]
+) .
+
+The canonical metric 
+ρ
+B
+\rho_{B}
+ on surface 
+Σ
+\Sigma
+ is the metric associated to the 
+(
+1
+,
+1
+)
+(1,1)
+
+form given by
+
+−
+1
+2
+​
+∑
+i
+,
+j
+=
+1
+g
+(
+I
+​
+m
+​
+Ω
+)
+i
+​
+j
+−
+1
+​
+ω
+i
+​
+(
+z
+)
+​
+ω
+¯
+j
+​
+(
+z
+¯
+)
+{\frac{\sqrt{-1}}{2}}\sum_{i,j=1}^{g}(Im\Omega)_{ij}^{-1}\omega_{i}(z){\bar{\omega}}_{j}(\bar{z})
+.
+
+It is not hard to see that this metric is the pull-back of the Euclidean metric
+from the Jacobian variety 
+J
+⁡
+(
+Σ
+)
+J(\Sigma)
+ via the period map (
+[
+3
+]
+).
+
+Remark 2.1
+.
+
+It is easy to see that the area of the surface 
+Σ
+\Sigma
+ with respect to the canonical metric
+is a constant, i.e., 
+∫
+Σ
+ρ
+B
+=
+g
+\int_{\Sigma}\rho_{B}=g
+. Sometimes the canonical metric is also
+refered to 
+ρ
+B
+g
+{\frac{\rho_{B}}{g}}
+ to unify the surface area.
+
+Grauert-Reckziegel (
+[
+5
+]
+), and Lewittes (
+[
+9
+]
+) showed the Gaussian curvatures
+are nonpositive, when 
+g
+≥
+2
+g\geq 2
+, and Lewittes determined further that 
+K
+c
+​
+(
+p
+)
+=
+0
+K_{c}(p)=0
+
+for some 
+p
+∈
+Σ
+p\in\Sigma
+ if and only if 
+Σ
+\Sigma
+ is hyperelliptic and 
+p
+p
+ is one of
+the 
+2
+​
+g
++
+2
+2g+2
+ classical Weierstrass points of 
+Σ
+\Sigma
+. One can perturb this metric to
+obtain a metric of negative curvature on a compact Riemann surface in an elementary fashion,
+without using the uniformization theorem (see 
+[
+6
+]
+).
+
+As in 
+§
+​
+2.1
+\S 2.1
+, let 
+(
+t
+,
+τ
+)
+=
+(
+t
+1
+,
+⋯
+,
+t
+m
+,
+τ
+1
+,
+⋯
+,
+τ
+3
+​
+g
+−
+3
+−
+m
+)
+(t,\tau)=(t_{1},\cdots,t_{m},\tau_{1},\cdots,\tau_{3g-3-m})
+ be
+the pinching coordinates, and 
+Σ
+0
+\Sigma_{0}
+ be the surface corresponding to pinching 
+m
+m
+ short
+curves 
+γ
+1
+,
+⋯
+,
+γ
+m
+\gamma_{1},\cdots,\gamma_{m}
+ on 
+Σ
+\Sigma
+, moreover, the curves
+
+γ
+1
+,
+⋯
+,
+γ
+m
+1
+\gamma_{1},\cdots,\gamma_{m_{1}}
+ are nonseparating with 
+1
+≤
+m
+1
+≤
+m
+1\leq m_{1}\leq m
+. Now
+we have paired punctures 
+a
+1
+,
+b
+1
+,
+⋯
+,
+a
+m
+,
+b
+m
+a_{1},b_{1},\cdots,a_{m},b_{m}
+.
+
+We adapt some notations from 
+[
+7
+]
+, defining sets:
+
+B
+j
+,
+t
+j
+=
+{
+z
+j
+:
+|
+t
+j
+|
+1
+/
+2
+<
+|
+z
+j
+|
+<
+1
+}
+B_{j,t_{j}}=\{z_{j}:|t_{j}|^{1/2}<|z_{j}|<1\}
+
+B
+~
+j
+,
+t
+j
+=
+{
+w
+j
+:
+|
+t
+j
+|
+1
+/
+2
+<
+|
+w
+j
+|
+<
+1
+}
+{\tilde{B}}_{j,t_{j}}=\{w_{j}:|t_{j}|^{1/2}<|w_{j}|<1\}
+
+Let 
+ρ
+B
+0
+\rho_{B}^{0}
+ be the canonical metric on 
+Σ
+0
+\Sigma_{0}
+ and 
+ρ
+B
+​
+(
+t
+,
+τ
+)
+\rho_{B}(t,\tau)
+ be the canonical metric
+on the surface 
+Σ
+(
+t
+,
+τ
+)
+\Sigma_{(t,\tau)}
+, we define 
+ρ
+j
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+\rho_{j}(z_{j},t,\tau)
+ by
+
+ρ
+B
+​
+(
+t
+,
+τ
+)
+=
+ρ
+j
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+​
+d
+​
+z
+j
+​
+d
+​
+z
+¯
+j
+\rho_{B}(t,\tau)=\rho_{j}(z_{j},t,\tau)dz_{j}d{\bar{z}}_{j}
+ on 
+B
+j
+,
+t
+j
+B_{j,t_{j}}
+.
+
+Proposition 2.2
+.
+
+(
+[
+7
+]
+)
+
+•
+
+On any compact set
+
+K
+⊂
+Σ
+0
+\
+{
+a
+1
+,
+b
+1
+,
+⋯
+,
+a
+m
+,
+b
+m
+}
+K\subset\Sigma_{0}\backslash\{a_{1},b_{1},\cdots,a_{m},b_{m}\}
+,
+
+ρ
+B
+​
+(
+t
+,
+τ
+)
+→
+ρ
+B
+0
+\rho_{B}(t,\tau)\rightarrow\rho_{B}^{0}
+ as 
+(
+t
+,
+τ
+)
+→
+(
+0
+,
+0
+)
+(t,\tau)\rightarrow(0,0)
+;
+
+•
+
+For 
+1
+≤
+j
+≤
+m
+1
+1\leq j\leq m_{1}
+, there exist positive constants 
+c
+j
+c_{j}
+ such that when
+
+z
+j
+∈
+B
+j
+,
+t
+j
+′
+=
+{
+z
+j
+:
+|
+t
+j
+|
+1
+/
+2
+<
+|
+z
+j
+|
+<
+|
+l
+​
+o
+​
+g
+​
+|
+t
+j
+|
+|
+−
+1
+/
+2
+}
+⊂
+B
+j
+,
+t
+j
+z_{j}\in B^{\prime}_{j,t_{j}}=\{z_{j}:|t_{j}|^{1/2}<|z_{j}|<|log|t_{j}||^{-1/2}\}\subset B_{j,t_{j}}
+,
+
+1
+c
+j
+​
+|
+l
+​
+o
+​
+g
+​
+|
+t
+j
+|
+|
+​
+|
+z
+j
+|
+2
+≤
+ρ
+j
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+≤
+c
+j
+|
+l
+​
+o
+​
+g
+​
+|
+t
+j
+|
+|
+​
+|
+z
+j
+|
+2
+;
+\displaystyle{\frac{1}{c_{j}|log|t_{j}|||z_{j}|^{2}}}\leq\rho_{j}(z_{j},t,\tau)\leq{\frac{c_{j}}{|log|t_{j}|||z_{j}|^{2}}};
+
+(5)
+
+and when 
+z
+j
+∈
+B
+j
+,
+t
+j
+′′
+=
+{
+z
+j
+:
+|
+l
+​
+o
+​
+g
+​
+|
+t
+j
+|
+|
+−
+1
+/
+2
+<
+|
+z
+j
+|
+<
+1
+}
+⊂
+B
+j
+,
+t
+j
+z_{j}\in B^{\prime\prime}_{j,t_{j}}=\{z_{j}:|log|t_{j}||^{-1/2}<|z_{j}|<1\}\subset B_{j,t_{j}}
+,
+
+1
+c
+j
+≤
+ρ
+j
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+≤
+c
+j
+;
+\displaystyle{\frac{1}{c_{j}}}\leq\rho_{j}(z_{j},t,\tau)\leq{c_{j}};
+
+(6)
+
+•
+
+For 
+z
+j
+∈
+B
+j
+,
+t
+j
+z_{j}\in B_{j,t_{j}}
+ and 
+m
+1
+≤
+j
+≤
+m
+m_{1}\leq j\leq m
+, we have
+
+1
+c
+j
+≤
+ρ
+j
+​
+(
+z
+j
+,
+t
+,
+τ
+)
+≤
+c
+j
+.
+\displaystyle{\frac{1}{c_{j}}}\leq\rho_{j}(z_{j},t,\tau)\leq{c_{j}}.
+
+(7)
+
+We note here the pinching region corresponding to a nonseparating node becomes
+long and thin, so the above proposition actually compares the canonical metric to a flat
+long and thin cylinder for 
+z
+j
+∈
+B
+j
+,
+t
+j
+′
+z_{j}\in B^{\prime}_{j,t_{j}}
+.
+
+Remark 2.3
+.
+
+There is a so-called Arakelov metric on a Riemann surface whose Gaussian curvature is proportional to
+the canonical metric, studied by Jorgenson (
+[
+8
+]
+), Wentworth (
+[
+11
+]
+), and others.
+
+2.3 
+Asymptotics of the Gaussian Curvatures
+
+We now calculate the Gaussian curvatures 
+K
+c
+K_{c}
+ of the canonical metric on degenerating surface 
+Σ
+\Sigma
+
+where various simple closed curves are shortening. For the sake of exposition,
+at this point, we assume 
+the genus 
+g
+>
+2
+g>2
+ and there is exactly a nonseparating
+simple closed curve 
+γ
+1
+\gamma_{1}
+ is shortening
+.
+
+Let 
+(
+t
+,
+τ
+)
+=
+(
+t
+1
+,
+τ
+1
+,
+⋯
+,
+τ
+3
+​
+g
+−
+4
+)
+(t,\tau)=(t_{1},\tau_{1},\cdots,\tau_{3g-4})
+ be the pinching coordinates in this
+situation. We note that different 
+t
+t
+ means different conformal structure. To consider
+asmptotics of the Gaussian curvatures 
+K
+c
+K_{c}
+, we fix 
+t
+1
+t_{1}
+, hence fix conformal structure on 
+Σ
+\Sigma
+, then
+study how 
+K
+c
+K_{c}
+ depends on 
+t
+1
+t_{1}
+.
+
+The Gaussian curvature is given by
+
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+=
+−
+2
+ρ
+B
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+​
+∂
+2
+∂
+z
+​
+∂
+z
+¯
+​
+l
+​
+o
+​
+g
+​
+ρ
+B
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+K_{c}(z,t_{1},\tau)=-{\frac{2}{\rho_{B}(z,t_{1},\tau)}}{\frac{\partial^{2}}{\partial z\partial\bar{z}}}log\rho_{B}(z,t_{1},\tau)
+.
+
+Theorem 2.4
+.
+
+Let 
+g
+>
+2
+g>2
+, and 
+z
+∈
+B
+1
+,
+t
+1
+′′
+=
+{
+z
+:
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+<
+|
+z
+|
+<
+1
+}
+z\in B^{\prime\prime}_{1,t_{1}}=\{z:|log|t_{1}||^{-1/2}<|z|<1\}
+,
+then 
+K
+c
+​
+(
+z
+)
+∼
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+K_{c}(z)\sim log|t_{1}|
+ as 
+z
+→
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+z\rightarrow|log|t_{1}||^{-1/2}
+ in 
+B
+1
+,
+t
+1
+′′
+B^{\prime\prime}_{1,t_{1}}
+.
+Here
+
+K
+c
+​
+(
+z
+)
+∼
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+K_{c}(z)\sim log|t_{1}|
+ means 
+|
+K
+c
+​
+(
+z
+)
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+|{\frac{K_{c}(z)}{log|t_{1}|}}|
+ is comparable to
+a positive constant independent of 
+t
+1
+t_{1}
+, for 
+|
+t
+1
+|
+|t_{1}|
+ small. Consequently, the
+Gaussian curvature of the canonical metric on 
+Σ
+\Sigma
+ is unbounded.
+
+Proof.
+
+We assume meromorphic 1-forms
+
+ω
+1
+​
+(
+t
+1
+,
+τ
+)
+,
+⋯
+,
+ω
+g
+​
+(
+t
+1
+,
+τ
+)
+\omega_{1}(t_{1},\tau),\cdots,\omega_{g}(t_{1},\tau)
+ form a basis for the regular
+one forms on surface 
+Σ
+(
+t
+1
+,
+τ
+)
+\Sigma_{(t_{1},\tau)}
+, for 
+(
+t
+1
+,
+τ
+)
+(t_{1},\tau)
+ near 
+(
+0
+,
+0
+)
+(0,0)
+.
+
+Let 
+A
+=
+(
+a
+i
+​
+j
+)
+1
+≤
+i
+,
+j
+≤
+g
+A=(a^{ij})_{1\leq i,j\leq g}
+ be the inverse matrix of
+
+I
+​
+m
+​
+Ω
+​
+(
+t
+1
+,
+τ
+)
+Im\Omega(t_{1},\tau)
+, where 
+Ω
+\Omega
+ is the period matrix for the basis
+
+ω
+1
+​
+(
+t
+1
+,
+τ
+)
+,
+⋯
+,
+ω
+g
+​
+(
+t
+1
+,
+τ
+)
+\omega_{1}(t_{1},\tau),\cdots,\omega_{g}(t_{1},\tau)
+, then the canonical metric can be written
+as 
+ρ
+B
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+=
+∑
+i
+,
+j
+=
+1
+g
+a
+i
+​
+j
+​
+ω
+i
+​
+(
+z
+)
+​
+ω
+¯
+j
+​
+(
+z
+¯
+)
+\rho_{B}(z,t_{1},\tau)=\sum_{i,j=1}^{g}a^{ij}\omega_{i}(z){\bar{\omega}}_{j}(\bar{z})
+. The asymptotics of the period matrix has been
+extensively studied by Fay (
+[
+4
+]
+), Yamada (
+[
+13
+]
+), and others.
+One finds that (
+[
+4
+]
+ or 
+[
+13
+]
+), when the surface is developping a
+single, nonseparating node,
+
+<
+ω
+1
+,
+ω
+1
+>
+\displaystyle<\omega_{1},\omega_{1}>
+
+=
+\displaystyle=
+
+c
+−
+1
+​
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
++
+c
+0
++
+c
+1
+​
+|
+t
+1
+|
++
+O
+⁡
+(
+|
+t
+1
+|
+2
+)
+;
+\displaystyle c_{-1}|log|t_{1}||+c_{0}+c_{1}|t_{1}|+O(|t_{1}|^{2});
+
+<
+ω
+j
+,
+ω
+j
+>
+\displaystyle<\omega_{j},\omega_{j}>
+
+∼
+\displaystyle\sim
+
+1
++
+O
+⁡
+(
+|
+t
+1
+|
+)
+,
+j
+≠
+1
+;
+\displaystyle 1+O(|t_{1}|),j\not=1;
+
+|
+<
+ω
+1
+,
+ω
+j
+>
+|
+\displaystyle|<\omega_{1},\omega_{j}>|
+
+=
+\displaystyle=
+
+O
+⁡
+(
+1
+)
+,
+j
+≠
+1
+,
+\displaystyle O(1),j\not=1,
+
+where 
+c
+−
+1
+≠
+0
+,
+c
+0
+,
+c
+1
+c_{-1}\not=0,c_{0},c_{1}
+ are constants independent of 
+t
+1
+t_{1}
+.
+
+One writes
+
+ω
+i
+​
+(
+t
+1
+,
+τ
+)
+=
+ω
+i
+​
+1
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+​
+𝑑
+z
+1
+\omega_{i}(t_{1},\tau)=\omega_{i1}(z,t_{1},\tau)dz_{1}
+ on
+
+A
+1
+,
+t
+1
+=
+{
+z
+:
+|
+t
+1
+|
+<
+|
+z
+|
+<
+1
+}
+A_{1,t_{1}}=\{z:|t_{1}|<|z|<1\}
+, for 
+1
+≤
+i
+≤
+g
+1\leq i\leq g
+,
+
+where
+
+ω
+i
+​
+1
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+=
+∑
+k
+=
+−
+1
+∞
+b
+i
+​
+1
+,
+k
+​
+(
+t
+1
+,
+τ
+)
+​
+z
+k
++
+∑
+k
+=
+−
+∞
+−
+2
+b
+i
+​
+1
+,
+k
+​
+(
+t
+1
+,
+τ
+)
+​
+1
+t
+1
+​
+(
+z
+t
+1
+)
+k
+\displaystyle\omega_{i1}(z,t_{1},\tau)=\sum_{k=-1}^{\infty}b_{i1,k}(t_{1},\tau)z^{k}+\sum_{k=-\infty}^{-2}b_{i1,k}(t_{1},\tau){\frac{1}{t_{1}}}({\frac{z}{t_{1}}})^{k}
+
+(8)
+
+with 
+b
+11
+,
+−
+1
+​
+(
+0
+,
+τ
+)
+=
+1
+b_{11,-1}(0,\tau)=1
+, and 
+b
+i
+​
+1
+,
+−
+1
+​
+(
+0
+,
+τ
+)
+=
+0
+b_{i1,-1}(0,\tau)=0
+ for 
+1
+<
+i
+≤
+g
+1<i\leq g
+,
+and 
+b
+i
+​
+1
+,
+k
+​
+(
+t
+1
+,
+τ
+)
+b_{i1,k}(t_{1},\tau)
+ are holomorphic in both 
+t
+1
+t_{1}
+ and 
+τ
+\tau
+.
+
+A straightforward calculation shows that the Gaussian curvature is
+
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+\displaystyle K_{c}(z,t_{1},\tau)
+
+=
+\displaystyle=
+
+−
+2
+ρ
+B
+3
+{
+(
+∑
+i
+,
+j
+=
+1
+g
+a
+i
+​
+j
+ω
+i
+(
+z
+)
+ω
+¯
+j
+(
+z
+¯
+)
+)
+(
+∑
+i
+​
+j
+=
+1
+g
+a
+i
+​
+j
+∂
+ω
+i
+​
+(
+z
+)
+∂
+z
+∂
+ω
+¯
+j
+​
+(
+z
+¯
+)
+∂
+z
+¯
+)
+\displaystyle{\frac{-2}{\rho_{B}^{3}}}\{(\sum_{i,j=1}^{g}a^{ij}\omega_{i}(z){\bar{\omega}}_{j}(\bar{z}))(\sum_{ij=1}^{g}a^{ij}{\frac{\partial\omega_{i}(z)}{\partial z}}{\frac{\partial\bar{\omega}_{j}(\bar{z})}{\partial\bar{z}}})
+
+(9)
+
+−
+\displaystyle-
+
+(
+∑
+i
+​
+j
+=
+1
+g
+a
+i
+​
+j
+∂
+ω
+i
+​
+(
+z
+)
+∂
+z
+ω
+¯
+j
+(
+z
+¯
+)
+)
+(
+∑
+i
+​
+j
+=
+1
+g
+a
+i
+​
+j
+ω
+i
+(
+z
+)
+∂
+ω
+¯
+j
+​
+(
+z
+¯
+)
+∂
+z
+¯
+)
+}
+\displaystyle(\sum_{ij=1}^{g}a^{ij}{\frac{\partial\omega_{i}(z)}{\partial z}}\bar{\omega}_{j}(\bar{z}))(\sum_{ij=1}^{g}a^{ij}\omega_{i}(z){\frac{\partial\bar{\omega}_{j}(\bar{z})}{\partial\bar{z}}})\}
+
+One notices that 
+ρ
+B
+\rho_{B}
+ is bounded independent of 
+t
+1
+t_{1}
+ in 
+B
+1
+,
+t
+1
+′′
+B^{\prime\prime}_{1,t_{1}}
+, as
+indicated in (6). Also one recalls that the matrix 
+I
+​
+m
+​
+Ω
+Im\Omega
+ is symmetric,
+positive definite, hence its inverse matrix 
+A
+=
+(
+a
+i
+​
+j
+)
+A=(a^{ij})
+ satisfies:
+
+a
+11
+>
+0
+a^{11}>0
+, and 
+a
+11
+∼
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+a^{11}\sim|log|t_{1}||^{-1}
+,
+
+a
+j
+​
+j
+>
+0
+a^{jj}>0
+ and 
+a
+j
+​
+j
+=
+O
+⁡
+(
+1
+)
+a^{jj}=O(1)
+ for 
+j
+≠
+1
+j\not=1
+,
+
+a
+j
+​
+k
+=
+O
+⁡
+(
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+)
+a^{jk}=O(|log|t_{1}||^{-1})
+ for 
+j
+≠
+k
+j\not=k
+.
+
+Therefore, using these estimates, we have
+
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+\displaystyle K_{c}(z,t_{1},\tau)
+
+=
+\displaystyle=
+
+−
+2
+ρ
+B
+3
+{
+∑
+j
+=
+2
+g
+a
+11
+a
+j
+​
+j
+|
+ω
+1
+ω
+j
+,
+z
+−
+ω
+1
+,
+z
+ω
+j
+|
+2
+\displaystyle{\frac{-2}{\rho_{B}^{3}}}\{\sum_{j=2}^{g}a^{11}a^{jj}|\omega_{1}\omega_{j,z}-\omega_{1,z}\omega_{j}|^{2}
+
++
+\displaystyle+
+
+∑
+j
+=
+2
+g
+(
+a
+1
+​
+j
+)
+2
+|
+ω
+1
+ω
+j
+,
+z
+−
+ω
+1
+,
+z
+ω
+j
+|
+2
++
+ lower order terms
+}
+\displaystyle\sum_{j=2}^{g}(a^{1j})^{2}|\omega_{1}\omega_{j,z}-\omega_{1,z}\omega_{j}|^{2}+\mbox{ lower order terms}\}
+
+∼
+\displaystyle\sim
+
+∑
+j
+=
+2
+g
+a
+11
+​
+a
+j
+​
+j
+​
+|
+ω
+1
+​
+ω
+j
+,
+z
+−
+ω
+1
+,
+z
+​
+ω
+j
+|
+2
++
+ lower order terms
+\displaystyle\sum_{j=2}^{g}a^{11}a^{jj}|\omega_{1}\omega_{j,z}-\omega_{1,z}\omega_{j}|^{2}+\mbox{ lower order terms}
+
+Now using the expansion (8) and above estimates on 
+A
+=
+(
+a
+i
+​
+j
+)
+A=(a^{ij})
+, one finds that,
+in this region 
+B
+1
+,
+t
+1
+′′
+B^{\prime\prime}_{1,t_{1}}
+, for 
+j
+≠
+1
+j\not=1
+,
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+\displaystyle|K_{c}(z,t_{1},\tau)|
+
+∼
+\displaystyle\sim
+
+1
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+​
+(
+|
+b
+j
+​
+1
+,
+0
+|
+2
+​
+|
+b
+11
+,
+−
+1
+|
+2
+|
+z
+|
+4
+)
++
+O
+⁡
+(
+1
+)
+.
+\displaystyle{\frac{1}{|log|t_{1}||}}({\frac{|b_{j1,0}|^{2}|b_{11,-1}|^{2}}{|z|^{4}}})+O(1).
+
+Here 
+b
+j
+​
+1
+,
+0
+​
+(
+t
+1
+,
+τ
+)
+b_{j1,0}(t_{1},\tau)
+ is the constant term in the expansion (8) of
+
+ω
+j
+​
+1
+\omega_{j1}
+ where 
+j
+≠
+1
+,
+k
+=
+0
+j\not=1,k=0
+, so 
+|
+b
+j
+​
+1
+,
+0
+|
+|b_{j1,0}|
+ is bounded (not zero),
+independent of 
+t
+1
+t_{1}
+, since 
+ω
+j
+​
+(
+t
+1
+,
+τ
+)
+\omega_{j}(t_{1},\tau)
+ is close to a basis element on
+the space of regular one forms on a surface of genus 
+g
+−
+1
+g-1
+ when 
+t
+1
+t_{1}
+ is
+sufficiently small, for 
+j
+≠
+1
+j\not=1
+ (see 
+[
+4
+]
+ or 
+[
+13
+]
+). And
+
+|
+b
+11
+,
+−
+1
+​
+(
+t
+1
+,
+τ
+)
+|
+|b_{11,-1}(t_{1},\tau)|
+ is bounded (positive), indendent of 
+t
+1
+t_{1}
+, as
+
+b
+11
+,
+−
+1
+​
+(
+0
+,
+τ
+)
+=
+1
+b_{11,-1}(0,\tau)=1
+ and 
+b
+11
+,
+−
+1
+​
+(
+t
+1
+,
+τ
+)
+b_{11,-1}(t_{1},\tau)
+ is holomorphic in 
+t
+1
+t_{1}
+ and
+
+τ
+\tau
+. Therefore,
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+\displaystyle|K_{c}(z,t_{1},\tau)|
+
+∼
+\displaystyle\sim
+
+1
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+​
+(
+1
+|
+z
+|
+4
+)
++
+O
+⁡
+(
+1
+)
+\displaystyle{\frac{1}{|log|t_{1}||}}({\frac{1}{|z|^{4}}})+O(1)
+
+where 
+z
+∈
+B
+1
+,
+t
+1
+′′
+=
+{
+z
+:
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+<
+|
+z
+|
+<
+1
+}
+z\in B^{\prime\prime}_{1,t_{1}}=\{z:|log|t_{1}||^{-1/2}<|z|<1\}
+. Thus, we have
+
+•
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+|K_{c}(z,t_{1},\tau)|
+ is bounded when 
+z
+z
+ is close to the outer circle 
+|
+z
+|
+=
+1
+|z|=1
+;
+
+•
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+∼
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+|K_{c}(z,t_{1},\tau)|\sim|log|t_{1}||
+, if 
+z
+z
+ is close to the inner circle
+
+|
+z
+|
+=
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+|z|=|log|t_{1}||^{-1/2}
+.
+
+This completes the proof.
+∎
+
+Remark 2.5
+.
+
+We assume that 
+g
+≥
+3
+g\geq 3
+ in theorem 2.4. If 
+g
+=
+2
+g=2
+, then the shrinking of a
+nonseparating closed curve on 
+Σ
+\Sigma
+ will reduce the surface to a torus,
+where the space of Abelian differentials is one dimensional.
+
+Theorem 2.4 proves the first half of theorem 1.1, i.e., we proved the Gaussian curvatures
+of the canonical metric on 
+Σ
+\Sigma
+ are unbounded by estimating the Gaussian curvatures in the outer
+annuli region 
+B
+1
+,
+t
+1
+′′
+=
+{
+z
+:
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+<
+|
+z
+|
+<
+1
+}
+B^{\prime\prime}_{1,t_{1}}=\{z:|log|t_{1}||^{-1/2}<|z|<1\}
+.
+
+Now we continue to calculate 
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+K_{c}(z,t_{1},\tau)
+ in the inner annuli region
+
+B
+1
+,
+t
+1
+′
+=
+{
+z
+:
+|
+t
+1
+|
+<
+|
+z
+|
+<
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+}
+B^{\prime}_{1,t_{1}}=\{z:\sqrt{|t_{1}|}<|z|<|log|t_{1}||^{-1/2}\}
+, where 
+z
+z
+ is
+closer to the node. The key difference of the estimates in 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+ and
+
+B
+1
+,
+t
+1
+′′
+B^{\prime\prime}_{1,t_{1}}
+ is that the canonical metric 
+ρ
+B
+\rho_{B}
+ is no longer bounded in 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+.
+Now the inner circle 
+|
+z
+|
+=
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+|z|=|log|t_{1}||^{-1/2}
+ of 
+B
+1
+,
+t
+1
+′′
+B^{\prime\prime}_{1,t_{1}}
+ becomes the
+outer circle of 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+. The inner circle of 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+ is now
+
+|
+z
+|
+=
+|
+t
+1
+|
+|z|=\sqrt{|t_{1}|}
+.
+
+Theorem 2.6
+.
+
+Let 
+g
+>
+2
+g>2
+, and 
+z
+∈
+B
+1
+,
+t
+1
+′
+=
+{
+z
+:
+|
+t
+1
+|
+<
+|
+z
+|
+<
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+}
+z\in B^{\prime}_{1,t_{1}}=\{z:\sqrt{|t_{1}|}<|z|<|log|t_{1}||^{-1/2}\}
+, then 
+K
+c
+​
+(
+z
+)
+∼
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+K_{c}(z)\sim log|t_{1}|
+ as 
+z
+→
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+z\rightarrow|log|t_{1}||^{-1/2}
+, and 
+|
+K
+c
+|
+=
+O
+⁡
+(
+|
+t
+1
+|
+​
+l
+​
+o
+​
+g
+2
+​
+|
+t
+1
+|
+)
+|K_{c}|=O(|t_{1}|log^{2}|t_{1}|)
+ as 
+z
+→
+|
+t
+1
+|
+z\rightarrow\sqrt{|t_{1}|}
+ in 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+.
+
+Proof.
+
+From formula (5), in 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+, the canonical metric
+
+ρ
+B
+∼
+1
+|
+z
+|
+2
+​
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+\rho_{B}\sim{\frac{1}{|z|^{2}|log|t_{1}||}}
+, hence we have
+
+1
+ρ
+B
+3
+∼
+|
+z
+|
+6
+​
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+3
+{\frac{1}{\rho_{B}^{3}}}\sim|z|^{6}|log|t_{1}||^{3}
+.
+Applying this to
+formula (9) and following the calculation in proving theorem 2.4, we find that
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+\displaystyle|K_{c}(z,t_{1},\tau)|
+
+∼
+\displaystyle\sim
+
+|
+z
+|
+6
+|
+l
+o
+g
+|
+t
+1
+|
+|
+3
+{
+∑
+j
+=
+2
+g
+a
+11
+a
+j
+​
+j
+|
+ω
+1
+ω
+j
+,
+z
+−
+ω
+1
+,
+z
+ω
+j
+|
+2
+\displaystyle|z|^{6}|log|t_{1}||^{3}\{\sum_{j=2}^{g}a^{11}a^{jj}|\omega_{1}\omega_{j,z}-\omega_{1,z}\omega_{j}|^{2}
+
++
+\displaystyle+
+
+∑
+j
+=
+2
+g
+(
+a
+1
+​
+j
+)
+2
+|
+ω
+1
+ω
+j
+,
+z
+−
+ω
+1
+,
+z
+ω
+j
+|
+2
++
+ lower order terms
+}
+\displaystyle\sum_{j=2}^{g}(a^{1j})^{2}|\omega_{1}\omega_{j,z}-\omega_{1,z}\omega_{j}|^{2}+\mbox{ lower order terms}\}
+
+∼
+\displaystyle\sim
+
+|
+z
+|
+6
+​
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+3
+​
+{
+1
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+​
+1
+|
+z
+|
+4
+​
+(
+1
++
+o
+⁡
+(
+1
+)
+)
++
+O
+⁡
+(
+1
+)
+}
+\displaystyle|z|^{6}|log|t_{1}||^{3}\{{\frac{1}{|log|t_{1}||}}{\frac{1}{|z|^{4}}}(1+o(1))+O(1)\}
+
+where 
+z
+∈
+B
+1
+,
+t
+1
+′
+=
+{
+z
+:
+|
+t
+1
+|
+<
+|
+z
+|
+<
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+}
+z\in B^{\prime}_{1,t_{1}}=\{z:\sqrt{|t_{1}|}<|z|<|log|t_{1}||^{-1/2}\}
+.
+Thus,
+
+•
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+∼
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+|K_{c}(z,t_{1},\tau)|\sim|log|t_{1}||
+ if 
+z
+z
+ is close to the outer circle
+
+|
+z
+|
+=
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+−
+1
+/
+2
+|z|=|log|t_{1}||^{-1/2}
+;
+
+•
+
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+=
+O
+⁡
+(
+|
+t
+1
+|
+​
+l
+​
+o
+​
+g
+2
+​
+|
+t
+1
+|
+)
+|K_{c}(z,t_{1},\tau)|=O(|t_{1}|log^{2}|t_{1}|)
+ when 
+z
+z
+ is close to inner
+circle 
+|
+z
+|
+=
+|
+t
+1
+|
+|z|=\sqrt{|t_{1}|}
+.
+
+∎
+
+Theorems 2.4 and 2.6 immediately imply Theorem 1.1, where we claimed that the
+Gaussian curvatures of the canonical metric are not bounded from below, nor from above by any negative
+constants, if one deforms the conformal structure of the surface.
+
+Remark 2.7
+.
+
+It is not hard to see that 
+|
+K
+c
+​
+(
+z
+,
+t
+1
+,
+τ
+)
+|
+|K_{c}(z,t_{1},\tau)|
+ cannot blow up at the rate of
+
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+|log|t_{1}||
+ uniformly in region 
+B
+1
+,
+t
+1
+′
+B^{\prime}_{1,t_{1}}
+, from Gauss-Bonnet. In fact, a
+straightforward calculation shows
+
+|
+∫
+B
+1
+,
+t
+1
+′
+l
+​
+o
+​
+g
+​
+1
+|
+t
+1
+|
+​
+ρ
+B
+|
+\displaystyle|\int_{B^{\prime}_{1,t_{1}}}log{\frac{1}{|t_{1}|}}\rho_{B}|
+
+∼
+\displaystyle\sim
+
+|
+∫
+B
+1
+,
+t
+1
+′
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+|
+z
+|
+2
+​
+|
+l
+​
+o
+​
+g
+​
+|
+t
+1
+|
+|
+​
+|
+𝑑
+z
+|
+2
+|
+\displaystyle|\int_{B^{\prime}_{1,t_{1}}}{\frac{|log|t_{1}||}{|z|^{2}|log|t_{1}||}}|dz|^{2}|
+
+∼
+\displaystyle\sim
+
+|
+l
+​
+o
+​
+g
+|
+​
+t
+1
+​
+‖
+−
+l
+​
+o
+​
+g
+​
+|
+l
+​
+o
+​
+g
+|
+​
+t
+1
+‖
+.
+\displaystyle|log|t_{1}||-log|log|t_{1}||.
+
+We end this section with a brief discussion of the case where a single separating
+closed curve on 
+Σ
+\Sigma
+ is shortening. A such node will then disconnect the
+surface into two components 
+Σ
+1
+\Sigma_{1}
+ and 
+Σ
+2
+\Sigma_{2}
+, with
+
+g
+⁡
+(
+Σ
+1
+)
++
+g
+⁡
+(
+Σ
+2
+)
+=
+g
+⁡
+(
+Σ
+)
+g(\Sigma_{1})+g(\Sigma_{2})=g(\Sigma)
+. Since we are still assuming none of the
+limiting components are torus or sphere, we actually assume 
+g
+⁡
+(
+Σ
+)
+≥
+4
+g(\Sigma)\geq 4
+.
+
+In this case, one notices that, from formula (7), the metric 
+ρ
+B
+\rho_{B}
+ stays
+bounded. Meanwhile, the upper 
+g
+⁡
+(
+Σ
+1
+)
+×
+g
+⁡
+(
+Σ
+1
+)
+g(\Sigma_{1})\times g(\Sigma_{1})
+ block of the matrix
+
+I
+​
+m
+​
+Ω
+Im\Omega
+ is approaching 
+I
+​
+m
+​
+Ω
+1
+Im\Omega_{1}
+, and the lower
+
+g
+⁡
+(
+Σ
+2
+)
+×
+g
+⁡
+(
+Σ
+2
+)
+g(\Sigma_{2})\times g(\Sigma_{2})
+ block of the matrix 
+I
+​
+m
+​
+Ω
+Im\Omega
+ is approaching
+
+I
+​
+m
+​
+Ω
+2
+Im\Omega_{2}
+, where 
+Ω
+1
+\Omega_{1}
+ and 
+Ω
+2
+\Omega_{2}
+ are period matrices of the surfaces
+
+Σ
+1
+\Sigma_{1}
+ and 
+Σ
+2
+\Sigma_{2}
+, respectively, for small 
+(
+t
+,
+τ
+)
+(t,\tau)
+.
+
+As we follow the proof of theorem 2.4, for the basis of meromorphic abelian
+differentials 
+{
+ω
+1
+,
+⋯
+,
+ω
+g
+}
+\{\omega_{1},\cdots,\omega_{g}\}
+ and their expansions in (8), we
+find that 
+b
+i
+​
+1
+,
+−
+1
+​
+(
+0
+,
+τ
+)
+=
+0
+b_{i1,-1}(0,\tau)=0
+, and 
+b
+i
+​
+1
+,
+−
+1
+​
+(
+t
+1
+,
+τ
+)
+b_{i1,-1}(t_{1},\tau)
+ are holomorphic in
+
+t
+1
+t_{1}
+ and 
+τ
+\tau
+, for all 
+1
+≤
+i
+≤
+g
+1\leq i\leq g
+. Then one sees that the
+Gaussian curvatures stay bounded, independent of 
+t
+1
+t_{1}
+.
+
+Remark 2.8
+.
+
+The canonical metric on the surface naturally induces an Hermitian metric of the Weil-Petersson type on Teichmüller space. It is
+incomplete (
+[
+7
+]
+), and we shall re-estabilish this metric via an approach of calculus of
+varaition in a separate paper.
+
+References
+
+[1]
+
+ L. Bers, Spaces of degenerating Riemann surfaces, Discontinous
+Groups and Riemann Surfaces, 
+Ann. of Math Studies
+, 
+79
+ Princeton
+University Press, Princeton, New Jersey 1974
+
+[2]
+
+ C. Earle, A. Marden, Geometric complex coordinates for
+Teichmüller space, 
+Manuscript
+
+[3]
+
+ H. Farkas, I. Kra, Riemann surfaces, 
+Graduate Texts in
+Mathematics
+, 
+71
+, New York, Springer-Verlag, 1980
+
+[4]
+
+ J. Fay, Theta functions on Riemann surfaces, 
+Lecture Notes in
+Mathematics
+, 
+352
+, New York, Springer-Verlag, 1973
+
+[5]
+
+ H. Grauert, H. Reckziegel, Hermitesche Metriken und normale
+Familien holomorpher Abbildungen, 
+Math. Z.
+
+89
+ (1965) 108-125
+
+[6]
+
+ H. Grauert, R. Remmert, Plurisubharmonische funktionen in
+komplexen räume, 
+Math. Z.
+
+65
+ (1956) 175-194
+
+[7]
+
+ L. Habermann, J. Jost, Riemannian metrics on Teichmüller space,
+
+Manusciripta Math.
+
+89
+ (1996) No. 3, 281-306
+
+[8]
+
+ J. Jorgenson, Asymptotic behavior of Falting’s delta function,
+
+Duke Math. J.
+, 
+61
+ (1990) 221-254
+
+[9]
+
+ J. Lewittes, Differentials and metrics on Riemann surfaces,
+
+Trans. Amer. Math. Soc.
+
+139
+ (1969) 311-318
+
+[10]
+
+ H. Masur, The extension of the Weil-Petersson metric to the
+boundary of Teichmüller space, 
+Duke Math J
+. 
+43
+ (1976) 623-635
+
+[11]
+
+ R. Wentworth, The asymptotics of the Arakelov-Green’s function
+and Faltings’ delta invariant, 
+Comm. Math. Phys.
+, 
+137
+ (1991)427-459
+
+[12]
+
+ S. Wolpert, Geometry of the Weil-Petersson completion of
+Teichmüller space, 
+Surveys in Differential Geometry, VIII: Papers in Honor
+of Calabi, Lawson, Siu and Uhlenbeck
+, Inter. Press 2003
+
+[13]
+
+ A. Yamada, Precise variational formulas for Abelian differentials,
+
+Kodai. Math. J.
+
+3
+, (1980) no. 1, 114-143
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+

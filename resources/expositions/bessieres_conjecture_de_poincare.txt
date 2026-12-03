@@ -1,0 +1,370 @@
+
+
+===== page 1 =====
+arXiv:math/0604563v1  [math.AG]  26 Apr 2006
+LOCAL SYZYGIES OF MULTIPLIER IDEALS
+ROBERT LAZARSFELD AND KYUNGYONG LEE
+Introduction
+The purpose of this note is to prove an elementary but somewhat surprising result
+concerning the syzygies of multiplier ideals. It follows in particular that in dimensions three
+or higher, multiplier ideals are very special among all integrally closed ideals.
+Let X be a smooth complex algebraic variety of dimension d, and let b ⊆ OX be an
+ideal sheaf. Given a rational or real number c > 0 one can construct the multiplier ideal
+J (bc) = J (X, bc) ⊆ OX
+of b with weighting coeﬃcient c. This is a new ideal on X that measures in a somewhat
+subtle manner the singularities of functions f ∈ b. In recent years, multiplier ideals have
+found many applications in local and global algebraic geometry (cf. [2], [1], [4], [13], [5], [14],
+[16], [7], [8], [3], [9]).
+Because of their importance, there has been some interest in trying to understand how
+general or special multiplier ideals may be among all ideal sheaves. Multiplier ideals are
+always integrally closed, but up to now they have not been known to satisfy any other local
+properties. In fact, Favre–Jonsson [6] and Lipman–Watanabe [11] proved that in dimension
+d = 2, every integrally closed ideal can locally be realized as a multiplier ideal.
+The ﬁrst examples of integrally closed non-multiplier ideals in dimension ≥ 3 were
+discovered by the second author, who recently gave some quite delicate geometric arguments
+to show that the ideal of a suitable number of general lines through the origin in C3 couldn’t
+arise as a multiplier ideal. However the construction didn’t pinpoint any general features of
+multiplier ideals that might be violated: rather the idea was to follow a potential resolution
+of singularities of the data with enough care that one could eventually get a contradiction.1
+Our main result shows that multiplier ideals satisfy some possibly unexpected properties
+of an algebraic nature. In the following, we work in the local ring (O, m) of X at a point
+x ∈ X, and as above d = dim X.
+Theorem A. Let J = J (bc)x ⊆ O be (the germ at x of ) any multiplier ideal. If p ≥ 1,
+then no minimal pth syzygy of J vanishes modulo md+1−p.
+Research of the ﬁrst author partially supported by NSF grant DMS 0139713.
+1We remark that these examples are in fact not covered by Theorem A.
+1
+
+===== page 2 =====
+2 ROBERT LAZARSFELD AND KYUNGYONG LEE
+Let us explain the statement more precisely. For the case p = 1, ﬁx minimal generators
+f1, . . . , fb ∈ J , and let g1, . . . , gb ∈ m be functions giving a minimal syzygy∑
+gifi = 0
+among the fi. Then the claim is that
+ordx(gi) ≤ d − 1
+for at least one index i. In general, consider a minimal free resolution
+. . . u3 /d47/d47 Ob2 u2 /d47/d47 Ob1 u1 /d47/d47 Ob0 /d47/d47 J /d47/d47 0
+of J , where each up is a matrix of elements in m whose columns minimally generate the
+module of pth syzygies of J . The assertion of the theorem is that no column of up (or any
+C-linear combination thereof) can consist entirely of functions vanishing to order ≥ d + 1 − p
+at x. Equivalently, no mimimal generator of the pth syzygy module
+Syzp(J ) =def Im(up) ⊆ Obp−1
+of J lies in md+1−p · Obp−1 .
+The theorem implies that if d ≥ 3, then many integrally closed ideals cannot arise as
+multiplier ideals. For example consider 2 ≤ m ≤ d − 1 functions
+f1, . . . , fm ∈ O
+vanishing to order ≥ d at x. If the fi are chosen generally, then the complete intersection
+ideal I = (f1, . . . , fm) that they generate will be radical, hence integrally closed. On the
+other hand, the Koszul syzygies among the fi violate the condition in Theorem A, and hence
+I is not a multiplier ideal. If d ≥ 3 a modiﬁcation of this construction (Example 2.2) yields
+m-primary integrally closed ideals having a syzygy vanishing to high order. The theorem is
+optimal when p = 1 (Example 2.3), but by taking into account all the ui we give in §2 an
+extension of Theorem A that is generally stronger when p ≥ 2. Note however that there
+aren’t any restrictions on the order of vanishing of generators of a multiplier ideal, since for
+instance all powers of m occur as multiplier ideals.
+Theorem A follows from a more technical statement involving the vanishing of a map
+on Koszul cohomology groups. Speciﬁcally, let h1, . . . , hr ∈ m be any collection of non-zero
+elements generating an ideal a ⊆ O, and let K•(h1, . . . , hr) be the Koszul complex on the
+hi. We prove:
+Theorem B. For every 0 ≤ p ≤ r, the natural map
+Hp
+(
+K•(h1, . . . , hr) ⊗ ar−pJ (bc) ) −→ Hp ( K•(h1, . . . , hr) ⊗ J (bc) )
+vanishes.
+Now ﬁx generators z1, . . . , zd ∈ m, and write C = O/m for the residue ﬁeld at x, viewed as
+an O-module. Taking r = d and hi = zi, the theorem implies
+Corollary C. The natural maps
+Torp
+(
+md−pJ , C ) −→ Torp ( J , C )
+vanish for all 0 ≤ p ≤ d.
+
+===== page 3 =====
+LOCAL SYZYGIES OF MULTIPLIER IDEALS 3
+Theorem A is deduced from this statement. As for Theorem B, the proof is simply to note
+that an exact “Skoda complex” [9, Section 9.6.C] sits inbetween the two Koszul complexes
+in question.
+We are grateful to J. Lipman, M. Mustat¸ˇa and K. Watanabe for valuable discussions
+and correspondence.
+1. Proofs
+In this section we prove the results stated in the Introduction.
+Proof of Theorem B. Write K•(h) = K•(h1, . . . , hr) for the Koszul complex on the hi, and
+recall that a = (h1, . . . , hr) is the ideal they generate. This Koszul complex contains as a
+subcomplex the Skoda complex appearing in [9, Section 9.6.C]:
+(Skod•) . . . /d47/d47 O(r 2) ⊗ J (ar−2bc) /d47/d47 Or ⊗ J (ar−1bc) /d47/d47 J (arbc) /d47/d47 0 .
+The fact that Skod• is a subcomplex of K•(h) follows from its construction in [9], but more
+concretely one can think of Skod• as being the subcomplex of K•(h) arising by virtue of the
+inclusions a · J (aℓ−1bc) ⊆ J (aℓbc) deduced from equation (*) below. The basic fact for our
+purposes is that Skod• is exact [9, Theorem 9.6.36]: this is an elementary consequence of the
+local vanishing theorems for multiplier ideals.
+Recall next that for any ideals q, b ⊆ O, one has q · J (bc) ⊆ J (qbc). In the case at
+hand, if we ﬁx ℓ this gives inclusions
+(*) aℓJ (bc) ⊆ J (aℓbc) ⊆ J (aℓ−ibc) ⊆ J (bc)
+for any i ≤ ℓ. It follows in the ﬁrst place that Skod• is a subcomplex of K•(h) ⊗ J (bc).
+Assuming for the time being that p ≥ 1, let
+Truncp = Truncp
+(
+K•(h) ⊗ ar−pJ (bc) ) ⊆ K•(h) ⊗ ar−pJ (bc)
+be the pth truncation of K•(h)⊗ar−pJ (bp), i.e. the complex obtained from K•(h)⊗ar−pJ (bc)
+by replacing the term O( r p−1) ⊗ ar−pJ (bc) by the image Ip−1 of the incoming map, and the
+lower terms by 0. Then it also follows from (*) that Truncp is actually a subcomplex of
+Skod•. Thus all told we have inclusions
+(**) Truncp
+(
+K•(h) ⊗ ar−pJ (bc) ) ⊆ Skod• ⊆ K•(h) ⊗ J (bc),
+which are pictured concretely in the following commutative diagram.
+. . . /d47/d47 O( r p+1) ⊗ ar−pJ (bc) /d47/d47 /d127 /d95
+/d15/d15
+O(r p) ⊗ ar−pJ (bc) /d47/d47 /d127 /d95
+/d15/d15
+Ip−1/d127 /d95
+/d15/d15
+/d47/d47 . . .
+. . . /d47/d47 O( r p+1) ⊗ J (ar−p−1bc) /d47/d47 /d127 /d95
+/d15/d15
+O(r p) ⊗ J (ar−pbc) /d47/d47 /d127 /d95
+/d15/d15
+O( r p−1) ⊗ J (ar−p+1bc) /d47/d47 /d127 /d95
+/d15/d15
+. . .
+. . . /d47/d47 O( r p+1) ⊗ J (bc) /d47/d47 O(r p) ⊗ J (bc) /d47/d47 O( r p−1) ⊗ J (bc) /d47/d47 . . .
+
+===== page 4 =====
+4 ROBERT LAZARSFELD AND KYUNGYONG LEE
+Theorem B now follows at once from the exactness of the Skoda complex. Indeed,
+Hp
+(
+K•(h) ⊗ ar−pJ (bc) ) = Hp ( Truncp ( K•(h) ⊗ ar−pJ (bp) ))
+and the map appearing in Theorem B is induced by the inclusion of the two outer complexes
+in (**). But this inclusion factors through the exact complex Skod•, and so the map on
+homology vanishes. When p = 0 the same argument works ignoring the truncations (although
+the statement is tautologous when p = 0). □
+Proof of Corollary C. Denote by K• = K•(z1, . . . , zd) the Koszul complex on the generators
+z1, . . . , zd ∈ m. Then
+Torp
+(
+md−pJ (bc), C ) = Hp ( K• ⊗ md−pJ (bp) )
+Torp
+(
+J (bc), C ) = Hp ( K• ⊗ J (bc) ) ,
+and so the assertion is a special case of Theorem B. □
+Turning to Theorem A, consider any ideal I ⊆ O, and choose a minimal free resolution
+R• of I:
+(1) . . . u3 /d47/d47 R2 u2 /d47/d47 R1 u1 /d47/d47 R0 π /d47/d47 I /d47/d47 0 ,
+where Ri = Obi . Fix p ≥ 1, and let e ∈ Rp = Obp be a generator, so that e determines a
+non-zero class in
+Torp(I, C) = Hp
+(
+R• ⊗ C
+)
+= Cbp .
+In view of Corollary C, Theorem A follows from:
+Proposition 1.1. Suppose that there is an integer a ≥ 2 such that
+(2) up(e) ∈ ma · Rp−1 = ma · Obp−1 .
+Then e represents a class lying in the image of Torp(ma−1I, C) −→ Torp(I, C).
+Proof. We propose to work explicitly with the identiﬁcations
+Hp
+(
+R• ⊗ C
+)
+= Torp(I, C) = Hp
+(
+I ⊗ K•),
+where as above K• = K(z1, . . . , zd) is the Koszul complex
+. . . ∂3 /d47/d47 K2 ∂2 /d47/d47 K1 ∂1 /d47/d47 K0 /d47/d47 C /d47/d47 0
+on generators z1, . . . , zd ∈ m, so that Ki = O(d i ). Speciﬁcally, consider the double complex
+R• ⊗ K•. Then one has isomorphisms
+(3)
+Hp
+(
+R• ⊗ C
+) ∼= Hp ( Tot(R• ⊗ K•) )
+Hp
+(
+Tot(R• ⊗ K•)
+) ∼= Hp ( I ⊗ K• ) .
+As explained in [12, Chapter 3.3], the ﬁrst isomorphism in (3) is obtained by using a “zig-zag”
+construction to lift a generator e ∈ Rp = Obp to a p-cycle
+(4) ~e =
+(
+e0, e1, . . . , ep
+)
+∈ Tot(R• ⊗ K•),
+
+===== page 5 =====
+LOCAL SYZYGIES OF MULTIPLIER IDEALS 5
+where ei ∈ Rp−i ⊗ Ki and e0 = e ⊗ 1 ∈ Rp ⊗ K0. The second isomorphism in (3) arises by
+associating to a p-cycle ~f = (f0, . . . , fp) ∈ Tot(R• ⊗ K•) the homology class of the image
+f p = (π ⊗ 1)(fp) ∈ I ⊗ Kp
+of fp ∈ R0 ⊗ Kp. It suﬃces to prove:
+If up(e) ∈ maRp−1, then for i ≥ 1 one can arrange in (4) that
+(5) ei ∈ ma−1( Rp−i ⊗ Ki )
+Indeed, granting this one can take ep ∈ ma−1I ⊗ Kp. This is a p-cycle in ma−1I ⊗ K•, and
+it gives the required lifting of e to a class in Torp(ma−1I, C) = Hp ( ma−1I ⊗ K• ) .
+As for (5), consider the commutative diagram
+. . . /d47/d47 Rp ⊗ K2
+1⊗∂2
+/d15/d15
+up⊗1 /d47/d47 Rp−1 ⊗ K2
+1⊗∂2
+/d15/d15
+up−1 ⊗1 /d47/d47 Rp−2 ⊗ K2
+1⊗∂2
+/d15/d15
+/d47/d47 . . .
+. . . /d47/d47 Rp ⊗ K1
+1⊗∂1
+/d15/d15
+up⊗1 /d47/d47 Rp−1 ⊗ K1
+1⊗∂1
+/d15/d15
+up−1 ⊗1 /d47/d47 Rp−2 ⊗ K1
+1⊗∂1
+/d15/d15
+/d47/d47 . . .
+. . . /d47/d47 Rp ⊗ K0 up⊗1 /d47/d47 Rp−1 ⊗ K0 up−1 ⊗1 /d47/d47 Rp−2 ⊗ K0 /d47/d47 . . .
+One starts by lifting ±(up ⊗1)(e⊗1) ∈ Rp−1 ⊗K0 to an element e1 ∈ Rp−1 ⊗K1, i.e. choosing
+an element e1 ∈ Rp−1 ⊗ K1 such that (
+1 ⊗ ∂1
+)
+(e1) = (−1)p · (up ⊗ 1)(e ⊗ 1).
+The hypothesis on up(e) implies that the element on the right lies in ma(Rp−1 ⊗ K0). Since
+∂1 maps ma−1K1 onto maK0, one can take
+e1 ∈ Rp−1 ⊗ ma−1K1 = ma−1( Rp−1 ⊗ K1 ) .
+The next step is to lift ∓(up−1 ⊗ 1)(e1) to an element e2 ∈ Rp−2 ⊗ K2. The minimality of
+up−1 : Rp−1 −→ Rp−2 implies that (
+up−1 ⊗ 1
+)
+(e1) ∈ ma( Rp−2 ⊗ K1 ) = ( Rp−2 ⊗ maK1 ) .
+Thanks to the exactness of ma−1Ki+1 −→ maKi −→ ma+1Ki−1 for i ≥ 1, as above we can
+take
+e2 ∈ Rp−2 ⊗ ma−1K2.
+Continuing in this manner one arrives eventually at (5), completing the proof. □
+Remark 1.2. A stronger statement is possible if one takes into account the least order of
+vanishing of any of the non-zero entries in a matrix for ui in the minimal resolution (1).
+Speciﬁcally, for 1 ≤ i ≤ p − 1 let εi = εi(I) be the largest integer such that
+(6) Syzi(I) = Im(ui) ⊆ mεi Ri−1.
+Then with evident modiﬁcations, the argument just completed shows that in the situation
+of Proposition 1.1, e ∈ Torp(I, C) lifts to a class in Torp(mδ I, C) with
+δ = δ(I) = (a − 1) + (εp−1 − 1) + (εp−2 − 1) + . . . + (ε1 − 1). □
+
+===== page 6 =====
+6 ROBERT LAZARSFELD AND KYUNGYONG LEE
+2. Examples and Complements
+This section is devoted to some examples and further information concerning the syzygies
+of multiplier and other integrally closed ideals. We begin by outlining a construction of m-
+primary integrally closed ideals having a minimal ﬁrst syzygy that vanishes to high order.
+The starting point is
+Lemma 2.1. Let J ⊆ C[x1, . . . , xd] be a homogeneous radical ideal, and let m = (x1, . . . , xd)
+be the maximal ideal of polynomials vanishing at the origin. Then for k ≥ 1 the ideal
+Jk =def J + mk
+is integrally closed.
+Proof. Given a homogeneous polynomial f ∈ Jk, we need to show that f ∈ Jk. If deg(f ) ≥ k
+this is trivial, so we can assume that f has degree a < k. By deﬁnition f satisﬁes a polynomial
+f n + a1f n−1 + . . . + an = 0, with ai ∈ ( J + mk)i .
+We can suppose that each ai is homogeneous of degree ai, and then by considerations of
+degree we ﬁnd that ai ∈ J. Thus f n ∈ J, and since J is radical this implies that f ∈ J. □
+Example 2.2. (Integrally closed ideal supported at a point with a syzygy vanish-
+ing to high order). Keeping notation as in the previous lemma, let
+J = (f, g) ⊆ C[x1, . . . , xd]
+be the complete intersection ideal generated by two general homogeneous polynomials of
+degree a. Provided that d ≥ 3 we can suppose that J is radical. Now take k ≫ 0 and set
+I = J + mk. Thanks to the lemma I is integrally closed, and hence so too is its localization
+I ⊆ O = C[x1, . . . , xd]m.
+On the other hand, when k is suﬃciently large the Koszul syzygy between f and g remains
+a minimal ﬁrst syzygy of I. Thus if d ≥ 3 we have an m-primary integrally closed ideal with
+a syzygy vanishing to arbitrary order a at the origin. □
+We next give an example to show that the statement in Theorem A is optimal when
+p = 1.
+Example 2.3. (A multiplier ideal on the boundary of Theorem A). Let
+b = (f, g) ⊆ C[x1, . . . , xd]
+be the complete intersection ideal generated by two general polynomials vanishing to order
+d − 1 at the origin, which we view as deﬁning an ideal sheaf on X = Cd. As above, provided
+that d ≥ 3 we can take b to be radical. We claim that
+(*) b = J (X, b2),
+so that we have a multiplier ideal with a ﬁrst syzygy vanishing to maximal possible order
+d − 1 at the origin. To verify (*), let µ : X ′ −→ X be the blow-up of the origin, with
+exceptional divisor E. By choosing f and g suﬃciently generally, we can suppose that
+b · OX ′ = b′ · OX ′ (−(d − 1)E),
+
+===== page 7 =====
+LOCAL SYZYGIES OF MULTIPLIER IDEALS 7
+where b′ ⊆ OX ′ is the ideal sheaf of a smooth codimension two subvariety meeting E trans-
+versely. In particular, b′ = J (X ′, (b′)2). On the other hand, the birational transformation
+rule [9, 9.2.33] gives that
+J (X, b2) = µ∗
+(
+J (X ′ , (b · OX ′ )2) ⊗ OX ′ (KX ′/X ) )
+= µ∗
+(
+b′ · OX ′ (−(d − 1)E) )
+= b. □
+However when p ≥ 2, an extension of Theorem A generally gives a stronger bound.
+Speciﬁcally, combining Corollary C with Remark 1.2, one arrives at:
+Variant 2.4. In the situation of Theorem A, suppose that J has a minimal pth syzygy
+vanishing to order ap at x, and for 1 ≤ i ≤ p − 1 denote by
+εi = εi(J )
+the least order of vanishing at x of all non-zero entries in the matrix ui appearing in the
+minimal resolution of J . Then
+(*) ap + εp−1 + . . . + ε1 ≤ d − 1. □
+For example, consider when d = 4 the complete intersection ideal
+I = (f1, f2, f3) ⊆ O
+generated by three functions vanishing to order 2 at the origin. Then a2 = ε1 = 2, so I
+cannot be a multiplier ideal, but this does not follow from the statement of Theorem A
+alone. We do not know how close (*) comes to being optimal. However the second author
+constructs in [10] a number of examples lying on the boundary of Corollary C.
+Finally, we say a word about adjoint ideals. Let X be a smooth complex variety, and let
+a = OX (−D) ⊆ OX
+be the ideal sheaf of an integral divisor on X. Then J (X, a) = OX (−D), so that the
+multiplier ideal of D is uninteresting. On the other hand, assuming that D is reduced, one
+can deﬁne the adjoint ideal
+adj(D) ⊆ OX
+of D, which does contain signiﬁcant information about singularities of D (see [9, Section
+9.3.E]). One can ask whether these adjont ideals satisfy the same syzygetic conditions as
+multiplier ideals. It is a consequence of the following proposition that this is indeed the case:
+Proposition 2.5. Given a reduced divisor D ⊆ X, there is an ideal sheaf b ⊆ OX such that
+adj(D) = J (b).
+One can view this as a converse of [9, Example 9.3.49]. The Proposition grew out of dis-
+cussions with Karen Smith and Howard Thompson, and we thank them for allowing us to
+include it here. See [15] for further applications.
+
+===== page 8 =====
+8 ROBERT LAZARSFELD AND KYUNGYONG LEE
+Sketch of Proof. Let µ : X ′ −→ X be a log resolution of D, with
+µ∗(D) = D′ + F,
+D′ being the proper transform of D. Set b = µ∗OX (−F ). We leave it to the reader to check
+that in fact adj(D) = J (b). □
+References
+[1] Urban Angehrn and Yum-Tong Siu, Eﬀective freeness and point separation for adjoint bundles, Invent.
+Math. 122 (1995), pp 291–308.
+[2] Jean-Pierre Demailly, A numerical criterion for very ample line bundles, J. Diﬀerential Geom. 37 (1993),
+pp. 323–374.
+[3] Jean-Pierre Demailly, Multiplier ideal sheaves and analytic methods in algebraic geometry, in School on
+Vanishing Theorems and Eﬀective Results in Algebraic Geometry (Trieste, 2000), 1–148, Abdus Salam
+Int. Cent. Theoret. Phys., Trieste, 2001.
+[4] Lawrence Ein and Robert Lazarsfeld, A geometric eﬀective Nullstellensatz, Invent. Math. 137 (1999),
+pp. 427–448.
+[5] Lawrence Ein, Robert Lazarsfeld and Karen E. Smith, Uniform bounds and symmetric powers on a
+smooth variety, Invent. Math. 144 (2001), pp. 241–252
+[6] Charles Favre and Mattias Jonsson, Valuations and multiplier ideals, J. Amer. Math. Soc. 18 (2005),
+pp. 655–684
+[7] Christopher Hacon and James McKernan, Boundedness of pluricanonical maps of varieties of general
+type, preprint 2005.
+[8] Christopher Hacon and James McKernan, On the existence of ﬂips, preprint 2005.
+[9] Robert Lazarsfeld, Positivity in Algebraic Geometry, I.-II. Ergebnisse der Mathematik und ihrer Gren-
+zgebiete, Vols. 48-49., Springer Verlag, Berlin, 2004.
+[10] Kyungyong Lee, PhD Thesis, University of Michigan, in preparation.
+[11] Joseph Lipman and Keichi Watanabe, Integrally closed ideals in two-dimensional regular local rings are
+multiplier ideals, Math. Res. Lett. 10 (2003), pp. 423–434;
+[12] M. Scott Osborne, Basic Homological Algebra, Springer, New York, 2000
+[13] Yum-Tong Siu, Invariance of plurigenera, Invent. Math. 134 (1998), pp. 661–673.
+[14] Yum-Tong Siu, Extension of twisted pluricanonical sections with plurisubharmonic weight and invariance
+of plurigenera for manifolds not necessarily of general type, in Complex Geometry, G¨ottingen 2000,
+Springer, Berlin (2002), pp. 223–277.
+[15] Karen E. Smith and Howard Thompson, Multiplier ideals of schemes admitting a monomial factorizing
+resolution, in preparation.
+[16] Shigeharu Takayama, Pluricanonical systems on algebraic varieties of general type, preprint 2005.
+Department of Mathematics, University of Michigan, Ann Arbor, MI 48109
+E-mail address: rlaz@umich.edu
+Department of Mathematics, University of Michigan, Ann Arbor, MI 48109
+E-mail address: kyungl@umich.edu

@@ -1,0 +1,8660 @@
+
+
+[math/0507604] Maximum Distance Separable Codes and Arcs in Projective Spaces
+
+Maximum Distance Separable Codes
+
+and Arcs in Projective Spaces
+
+T. L. Alderson
+*
+*
+thanks: 
+The author acknowledges support from the N.S.E.R.C. of Canada
+
+Affiliation: 
+Mathematical Sciences
+
+Affiliation: 
+University of New Brunswick
+
+Affiliation: 
+Saint John, NB.
+
+Affiliation: 
+E2L 4L5
+
+Affiliation: 
+Canada
+
+A. A. Bruen
+†
+†
+thanks: 
+The author acknowledges support from the N.S.E.R.C. of Canada
+
+Affiliation: 
+Mathematics and Statistics
+
+Affiliation: 
+University of Calgary
+
+Affiliation: 
+Calgary, AB
+
+Affiliation: 
+T2N 1N4
+
+Affiliation: 
+Canada
+
+R. Silverman
+
+Affiliation: 
+Mathematics
+
+Affiliation: 
+Wright State University
+
+Affiliation: 
+Dayton, OH.
+
+Affiliation: 
+45431
+
+Affiliation: 
+U.S.A.
+
+Abstract
+
+Given any linear code 
+C
+C
+ over a finite field 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ we
+show how 
+C
+C
+ can be described in a transparent and geometrical
+way by using the associated Bruen-Silverman code.
+
+Then, specializing to the case of MDS codes we use our new approach
+to offer improvements to the main results currently available
+concerning MDS extensions of linear MDS codes. We also sharply limit
+the possibilities for constructing long non-linear MDS codes. Our
+proofs make use of the connection between the work of Rédei
+
+[
+17
+]
+ and the Rédei blocking sets that was first pointed
+out over thirty years ago in 
+[
+8
+]
+. The main results of this
+paper significantly strengthen those in 
+[
+3
+]
+,
+[
+10
+]
+.
+
+1 
+Introduction
+
+Maximum distance separable codes (MDS codes) are at the heart of
+combinatorics and finite geometries. In their book 
+[
+15
+]
+
+MacWilliams and Sloane describe MDS codes as “one of the most
+fascinating chapters in all of coding theory”. These codes can be
+linear or non-linear. We define them as follows.
+
+Definition 1.1
+.
+
+An 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code 
+C
+C
+ is a collection of 
+q
+k
+q^{k}
+
+n
+n
+-tuples (or
+code words) over an alphabet 
+𝒜
+\mathcal{A}
+ of size 
+q
+q
+ satisfying the
+following condition: No two words of 
+C
+C
+ agree in as many as 
+k
+k
+
+coordinate positions.
+
+In the special case that 
+𝒜
+=
+G
+​
+F
+​
+(
+q
+)
+\mathcal{A}=GF(q)
+ the finite field of order 
+q
+q
+
+and 
+C
+C
+ is a linear vector space of dimension 
+k
+k
+ and length 
+n
+n
+, we
+say that 
+C
+C
+ is a 
+linear
+
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code. These linear
+MDS codes are fundamental in error correction. In part this is due
+to the fact that they are precisely the linear codes meeting the
+Singleton bound (see 
+[
+7
+]
+) which states that the minimum
+Hamming distance 
+d
+d
+ of a linear 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code satisfies
+
+d
+=
+n
+−
+k
++
+1
+d=n-k+1
+. In particular, a class of these MDS codes, the so-called
+Reed-Solomon codes, are a mainstay of modern industrial
+applications. Geometrically, these Reed-Solomon codes are precisely
+the normal rational curves. Fundamental new algorithmic results on
+decoding Reed-Solomon codes are described in the work of Madhu
+Sudan, the winner of the 2002 Nevanlinna Prize (see 
+[
+28
+]
+).
+Concerning the possible applications of error correction we should
+also mention the important recent results of Calderbank and Shor
+
+[
+11
+]
+ relating to the emerging area of quantum error correcting
+codes.
+
+The following combinatorial result is shown in 
+[
+20
+]
+.
+
+Lemma 1.2
+.
+
+Let 
+C
+C
+ be an 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code over the alphabet 
+𝒜
+\mathcal{A}
+.
+
+(a)
+
+Fix any 
+t
+t
+ coordinate positions
+
+a
+1
+<
+a
+2
+<
+⋯
+<
+a
+t
+a_{1}<a_{2}<\cdots<a_{t}
+, 
+t
+≤
+k
+t\leq k
+, and choose 
+α
+1
+,
+α
+2
+,
+…
+,
+α
+t
+∈
+𝒜
+\alpha_{1},\alpha_{2},\ldots,\alpha_{t}\in\mathcal{A}
+ (not necessarily distinct). Then
+there are exactly 
+q
+k
+−
+t
+q^{k-t}
+ code words in 
+C
+C
+ such that the entry
+in position 
+a
+i
+a_{i}
+ equals 
+α
+i
+\alpha_{i}
+, 
+1
+≤
+i
+≤
+t
+1\leq i\leq t
+.
+
+(b)
+
+Fix 
+α
+∈
+𝒜
+\alpha\in\mathcal{A}
+ and fix some coordinate
+position 
+j
+j
+. Let 
+C
+1
+C_{1}
+ denote the set of all code words in 
+C
+C
+
+having 
+α
+\alpha
+ in position 
+j
+j
+. Then by deleting the 
+j
+j
+’th
+coordinate position from 
+C
+1
+C_{1}
+ we obtain an 
+(
+n
+−
+1
+,
+k
+−
+1
+,
+q
+)
+(n-1,k-1,q)
+-MDS
+code.
+
+(c)
+
+If 
+q
+q
+ is even then 
+n
+≤
+q
++
+k
+−
+1
+n\leq q+k-1
+, if 
+q
+q
+ is odd
+and 
+k
+>
+2
+k>2
+ then 
+n
+≤
+q
++
+k
+−
+2
+n\leq q+k-2
+.
+
+The existence question for codes meeting the combinatorial bound in
+Lemma 
+1.2
+ (
+c
+) is largely an open one. For 
+k
+=
+2
+k=2
+ we
+have 
+n
+≤
+q
++
+1
+n\leq q+1
+, with 
+n
+=
+q
++
+1
+n=q+1
+ if and only if there exists an affine
+plane of order 
+q
+q
+. Such planes exist if 
+q
+q
+ is a prime power.
+Whether or not this condition is necessary (i.e. “ the prime power
+conjecture”) has been one of the most important and outstanding open
+questions in finite geometries for over 50 years, since the
+publication of the Bruck-Ryser theorem. For 
+k
+=
+3
+k=3
+, equality is also
+possible.
+
+For 
+k
+=
+4
+k=4
+ the only known result is that in the case of equality,
+36 divides 
+q
+q
+
+[
+9
+]
+, (so that 
+q
+q
+ could not be a prime
+power in this case). From the results of 
+[
+1
+]
+ it follows
+that for 
+k
+≥
+4
+k\geq 4
+, if 
+q
+q
+ is even and 36 does not divide 
+q
+q
+ then
+
+n
+≤
+q
++
+k
+−
+3
+n\leq q+k-3
+.
+
+In searching for “long” MDS codes a natural approach is to begin
+with a fixed code 
+C
+C
+ and attempt to “lengthen” the code, while
+preserving the MDS property.
+
+Definition 1.3
+.
+
+Let 
+C
+C
+ be an 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code.
+A code 
+C
+′
+\,C^{\prime}
+ is said to be an 
+extension
+ of 
+C
+\,C
+ if
+
+C
+′
+C^{\prime}
+ is an 
+(
+m
+,
+k
+,
+q
+)
+(m,k,q)
+-MDS code where 
+m
+>
+n
+m>n
+ and upon deleting some
+fixed set of 
+m
+−
+n
+m-n
+ coordinate positions from each word of 
+C
+′
+\,C^{\prime}
+
+the code 
+C
+\,C
+ is obtained. Equivalently, 
+C
+C
+ is said to be
+
+extendable
+ (to the code 
+C
+′
+C^{\prime}
+). An MDS code is said to be
+
+maximal
+ if it admits no extensions.
+
+The following is an immediate consequence of Lemma 
+1.2
+
+(b)
+.
+
+Lemma 1.4
+.
+
+An 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code 
+C
+C
+ is extendable to an 
+(
+n
++
+1
+,
+k
+,
+q
+)
+(n+1,k,q)
+-MDS code
+if and only if there exists a partition
+
+𝒫
+=
+{
+C
+1
+,
+C
+2
+,
+…
+,
+C
+q
+}
+\mathcal{P}=\{C_{1},C_{2},\ldots,C_{q}\}
+ of 
+C
+C
+ such that each 
+C
+i
+C_{i}
+ is an
+
+(
+n
+,
+k
+−
+1
+,
+q
+)
+(n,k-1,q)
+-MDS code.
+
+Definition 1.5
+.
+
+An 
+n
+n
+-arc
+
+𝒦
+\mathcal{K}
+ in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+ is a collection of 
+n
+≥
+k
++
+1
+n\geq k+1
+ points no 
+k
++
+1
+k+1
+ of which are incident with a common hyperplane.
+A 
+dual 
+n
+n
+-arc
+ in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+ is a collection of 
+n
+≥
+k
++
+1
+n\geq k+1
+
+hyperplanes no 
+k
++
+1
+k+1
+ of which are incident with a common point.
+
+Suppose 
+C
+C
+ is a linear 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code (so 
+𝒜
+=
+G
+​
+F
+​
+(
+q
+)
+\mathcal{A}=GF(q)
+) and
+choose a generator matrix 
+G
+G
+ for 
+C
+C
+ of size 
+k
+×
+n
+k\times n
+. The MDS
+property of 
+C
+C
+ is equivalent to the condition that every collection
+of 
+k
+k
+ columns of 
+G
+G
+ is linearly independent (see 
+[
+7
+]
+). As
+observed by B. Segre one can multiply the columns of 
+G
+G
+ by nonzero
+scalars and still preserve the MDS property. The columns of 
+G
+G
+ can
+therefore be regarded as points (or, by duality, as hyperplanes)
+belonging to an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+k
+−
+1
+,
+q
+)
+PG(k-1,q)
+. 
+Hence any results on
+linear MDS codes can be translated to an equivalent theorem on
+arcs.
+ A 
+normal rational curve
+ in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+, 
+2
+≤
+k
+≤
+q
+−
+2
+2\leq k\leq q-2
+ is a 
+(
+q
++
+1
+)
+(q+1)
+-arc projectively equivalent to the 
+(
+q
++
+1
+)
+(q+1)
+-arc
+
+{
+(
+1
+,
+t
+,
+…
+,
+t
+k
+)
+|
+t
+∈
+G
+​
+F
+​
+(
+q
+)
+}
+∪
+{
+(
+0
+,
+…
+,
+0
+,
+1
+)
+}
+\{(1,t,\ldots,t^{k})\,|\,t\in GF(q)\,\}\cup\{(0,\ldots,0,1)\}
+. The
+
+n
+n
+-arcs which are subsets of normal rational curves correspond to
+
+generalized Reed-Solomon
+ (GRS) codes. Linear
+
+(
+q
++
+1
+,
+k
+,
+q
+)
+(q+1,k,q)
+-MDS codes are therefore easily constructed.
+
+Denote by 
+m
+⁡
+(
+k
+,
+q
+)
+m(k,q)
+ the size of the largest (dual) arc in
+
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+. Finding the value of 
+m
+⁡
+(
+k
+,
+q
+)
+m(k,q)
+ has been the focus of
+much research (see 
+[
+3
+, 
+10
+, 
+12
+, 
+25
+, 
+18
+]
+). The Main
+Conjecture for linear MDS codes, always taking 
+q
+>
+k
+q>k
+, is the
+following:
+
+m
+⁡
+(
+k
+−
+1
+,
+q
+)
+=
+{
+q
++
+2
+ if 
+k
+=
+3
+ and 
+k
+=
+q
+−
+1
+ both with 
+q
+ even
+q
++
+1
+ in all other cases
+m(k-1,q)=\left\{\begin{array}[]{ll}q+2&\text{ if $k=3$ and $k=q-1$ both with $q$ even}\\
+q+1&\text{ in all other cases}\end{array}\right.
+
+The Main Conjecture has not been proved in general. It has been
+verified in many cases. In their paper 
+[
+10
+]
+ Bruen, Thas, and
+Blokhuis show it to hold at least asymptotically. The existence and
+possible structure of long MDS codes was a central theme in the
+address of J.A. Thas to the International Congress of Mathematicians
+in 1998 
+[
+25
+]
+. The question of the existence of MDS codes
+meeting the combinatorial bound remains largely an open one. In his
+engineering textbook, (
+[
+27
+]
+, page 193), Wicker describes the
+analogous question for arcs as “one of the more interesting
+problems in projective geometry over Galois fields”.
+
+Consider a linear 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code 
+C
+C
+ over 
+ℱ
+=
+G
+​
+F
+​
+(
+q
+)
+\mathcal{F}=GF(q)
+ with
+associated generator matrix 
+G
+G
+. A linear extension of 
+C
+C
+ arises
+by augmenting 
+G
+G
+ with an appropriate column vector. Over 
+ℱ
+\mathcal{F}
+
+there are in total 
+q
+k
+q^{k}
+ column vectors to check using (perhaps
+naively) an exhaustive search. In order to consider general (not
+necessarily linear) extensions of 
+C
+C
+ we let 
+M
+M
+ be a 
+q
+k
+×
+n
+q^{k}\times n
+ array whose rows are precisely the words of 
+C
+C
+. This is called
+the 
+matrix form
+ of 
+C
+C
+. A general extension of 
+C
+C
+
+arises by augmenting 
+M
+M
+ with an appropriate column vector. Over
+
+ℱ
+\mathcal{F}
+ there are a total of 
+q
+q
+k
+q^{q^{k}}
+ possible column vectors.
+Hence, the search for an extension of 
+C
+C
+ grows exponentially when
+one considers general as well as linear extensions.
+
+Our main result (Theorem 
+6.6
+) shows that linear MDS codes of
+reasonable length do not admit non-linear extensions. In
+particular this gives a strengthening of results in the two papers
+mentioned above. Consequently, in the search for MDS codes close
+to the combinatorial bound, the approach of extending long linear
+codes in a non-linear fashion is fruitless. Moreover, by results
+such as those of Bruen, Thas and Blokhuis 
+[
+10
+]
+, there are
+many linear MDS codes of reasonable length that admit no linear
+extensions. Now we can show that these codes admit no extensions
+whatsoever.
+
+2 
+2-Dimensional MDS Codes, Bruck Nets
+
+A 
+Bruck net
+ (see 
+[
+7
+]
+) 
+𝒩
+\mathcal{N}
+ is a finite incidence
+structure of points and certain subsets of points called lines
+satisfying the following axioms.
+
+(a)
+
+Any two points are contained in (lie on) at most one line.
+
+(b)
+
+Given a line 
+ℓ
+\ell
+ and point 
+P
+P
+ off 
+ℓ
+\ell
+, there is a
+unique line through 
+P
+P
+ failing to meet 
+ℓ
+\ell
+.
+
+(c)
+
+There exists a triangle in 
+𝒩
+\mathcal{N}
+ i.e. a set of three
+non-collinear points 
+A
+,
+B
+,
+C
+A,B,C
+ such that the point pairs 
+A
+​
+B
+AB
+, 
+A
+​
+C
+AC
+,
+and 
+B
+​
+C
+BC
+ are joined in 
+𝒩
+\mathcal{N}
+.
+
+Let us suppose that some line of 
+𝒩
+\mathcal{N}
+ contains exactly 
+q
+q
+ points.
+Then all lines of 
+𝒩
+\mathcal{N}
+ contain exactly 
+q
+q
+ points and 
+q
+q
+ is called
+the 
+order
+ of 
+𝒩
+\mathcal{N}
+. From axiom (b) it follows that the lines
+of 
+𝒩
+\mathcal{N}
+ fall into 
+n
+n
+
+parallel classes
+. Each parallel
+class has exactly 
+q
+q
+ lines no two of which meet. Two lines from
+distinct parallel classes meet in a unique point. The total number
+of points in 
+𝒩
+\mathcal{N}
+ is 
+q
+2
+q^{2}
+ and the total number of lines is 
+n
+​
+q
+nq
+.
+The parameter 
+n
+n
+ is called the 
+degree
+ of 
+𝒩
+\mathcal{N}
+. To extend a
+net 
+𝒩
+\mathcal{N}
+ is to append one or more parallel classes of lines (thereby
+increasing the degree). It can be shown that 
+n
+≤
+q
++
+1
+n\leq q+1
+ with
+equality if and only if 
+𝒩
+\mathcal{N}
+ consists of the points and lines of an
+affine plane of order 
+q
+q
+. In particular, a net of order 
+q
+q
+ and
+degree 
+q
++
+1
+q+1
+ can not be extended.
+
+Lemma 2.1
+.
+
+A Bruck net of order 
+q
+q
+ and degree 
+n
+n
+ is equivalent to a
+
+(
+n
+,
+2
+,
+q
+)
+(n,2,q)
+-MDS code.
+
+This is shown in 
+[
+7
+]
+. Briefly, each of the 
+q
+2
+q^{2}
+ points
+
+P
+P
+ of 
+𝒩
+\mathcal{N}
+ give a code word as follows. Label the 
+n
+n
+ parallel
+classes of 
+𝒩
+\mathcal{N}
+ as 
+{
+1
+,
+2
+,
+…
+,
+n
+}
+\{1,2,\ldots,n\}
+ where 
+n
+≥
+3
+n\geq 3
+. Within each
+parallel class, label the lines from 
+{
+1
+,
+2
+,
+…
+,
+q
+}
+\{1,2,\ldots,q\}
+. If the
+point 
+P
+P
+ lies on the line 
+α
+i
+\alpha_{i}
+ from parallel class number
+
+i
+i
+, 
+1
+≤
+i
+≤
+n
+1\leq i\leq n
+, we associate with 
+P
+P
+ the code word
+
+(
+α
+1
+,
+α
+2
+,
+…
+,
+α
+n
+)
+(\alpha_{1},\alpha_{2},\ldots,\alpha_{n})
+. Two points are joined in
+the net if and only if the corresponding code words share a common
+entry.
+
+Each coordinate of an 
+(
+n
+,
+2
+,
+q
+)
+(n,2,q)
+-MDS code corresponds to a parallel
+class of lines in the related net and so we have a natural
+correspondence between extending the code and extending the net.
+
+3 
+Linear Codes, BRS Codes
+
+In the sequel we need to discuss equivalence of codes. Let 
+C
+1
+C_{1}
+ and
+
+C
+2
+C_{2}
+ be codes of length 
+n
+n
+ over an alphabet 
+𝒜
+\mathcal{A}
+. Identify each
+code with a matrix, the rows of each matrix being the code words.
+Then 
+C
+2
+C_{2}
+ is said to be 
+equivalent
+ to 
+C
+1
+C_{1}
+ if 
+C
+2
+C_{2}
+ can
+be obtained from 
+C
+1
+C_{1}
+ by a sequence of operations of the following
+three types:
+
+1.
+
+A permutation of the rows of 
+C
+1
+C_{1}
+ ;
+
+2.
+
+A permutation of the columns of 
+C
+1
+C_{1}
+ ;
+
+3.
+
+A permutation of the alphabet 
+𝒜
+\mathcal{A}
+ is applied (entry-wise) to a column of 
+C
+C
+.
+
+If two codes are equivalent then corresponding parameters such as
+minimum distance are equal, so the codes are essentially
+identical. A code that is equivalent to a linear code is referred
+to as a code of 
+type LE
+, or an 
+LE code
+. An LE
+code need not be linear. For example, if we suitably permute the
+symbols in a given column of a linear code, the resulting code
+will not contain the zero vector and will therefore not be linear.
+
+Let 
+C
+C
+ be any linear code of length 
+n
+n
+ and dimension 
+k
+k
+ over
+the finite field 
+ℱ
+=
+G
+​
+F
+​
+(
+q
+)
+\mathcal{F}=GF(q)
+. Associated with 
+C
+C
+ is a 
+k
+×
+n
+k\times n
+
+generator matrix 
+G
+G
+ of rank 
+k
+k
+ over 
+ℱ
+\mathcal{F}
+. Each vector of 
+C
+C
+ is
+a linear combination of the rows of 
+G
+G
+. Denote the entries of
+
+G
+G
+ as follows.
+
+G
+=
+[
+a
+11
+a
+12
+⋯
+a
+1
+​
+n
+a
+21
+a
+22
+⋯
+a
+2
+​
+n
+⋮
+⋮
+⋱
+⋮
+a
+k
+​
+1
+a
+k
+​
+2
+⋯
+a
+k
+​
+n
+]
+G=\left[\begin{array}[]{cccc}a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{k1}&a_{k2}&\cdots&a_{kn}\\
+\end{array}\right]
+
+Then a code word 
+w
+w
+ of 
+C
+C
+ can be written as
+
+w
+=
+∑
+i
+=
+1
+k
+α
+i
+​
+R
+i
+w=\sum_{i=1}^{k}\alpha_{i}R_{i}
+
+(3.1)
+
+where 
+R
+i
+R_{i}
+ denotes the 
+i
+t
+​
+h
+i^{th}
+ row of 
+G
+G
+.
+
+We want to get a better geometrical picture of 
+C
+C
+. This can be
+done as follows.
+
+Associate with 
+C
+C
+ a projective space 
+Σ
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+\Sigma=PG(k,q)
+ having
+homogeneous coordinates 
+(
+x
+1
+,
+x
+2
+,
+…
+,
+x
+k
++
+1
+)
+(x_{1},x_{2},\ldots,x_{k+1})
+. Assume the
+hyperplane at infinity 
+Σ
+∞
+\Sigma_{\infty}
+ has equation 
+x
+k
++
+1
+=
+0
+x_{k+1}=0
+.
+So 
+Σ
+∞
+\Sigma_{\infty}
+ has projective dimension 
+k
+−
+1
+k-1
+. Each column in
+
+G
+G
+, say the 
+i
+t
+​
+h
+i^{th}
+ column, gives rise to a hyperplane 
+Π
+i
+\Pi_{i}
+ in
+
+Σ
+∞
+\Sigma_{\infty}
+. The subspace 
+Π
+i
+\Pi_{i}
+ of projective dimension
+
+k
+−
+2
+k-2
+ is defined to be the solution set of the following system of
+equations:
+
+{
+x
+k
++
+1
+=
+0
+,
+a
+1
+​
+i
+​
+x
+1
++
+a
+2
+​
+i
+​
+x
+2
++
+⋯
+​
+a
+k
+​
+i
+​
+x
+k
+=
+0
+.
+\left\{\begin{array}[]{l}x_{k+1}=0,\\
+a_{1i}x_{1}+a_{2i}x_{2}+\cdots a_{ki}x_{k}=0.\\
+\end{array}\right.
+
+Let 
+E
+=
+Σ
+∖
+Σ
+∞
+E=\Sigma\setminus\Sigma_{\infty}
+ denote the associated
+affine (or vector) space of dimension 
+k
+k
+. Thus 
+E
+E
+ has 
+q
+k
+q^{k}
+
+points or vectors. Each point 
+P
+P
+ in 
+E
+E
+ has homogeneous
+coordinates 
+(
+α
+1
+,
+α
+2
+,
+…
+,
+α
+k
+,
+1
+)
+(\alpha_{1},\alpha_{2},\ldots,\alpha_{k},1)
+. We wish
+to associate with 
+P
+P
+ a code word
+
+(
+λ
+1
+,
+λ
+2
+,
+…
+,
+λ
+n
+)
+(\lambda_{1},\lambda_{2},\ldots,\lambda_{n})
+. We have that 
+P
+P
+ lies
+on a certain hyperplane labelled 
+H
+i
+​
+(
+P
+)
+H_{i}(P)
+ containing the subspace
+
+Π
+i
+\Pi_{i}
+ for each 
+i
+i
+, 
+1
+≤
+i
+≤
+n
+1\leq i\leq n
+. If we label the 
+q
+q
+
+hyperplanes of 
+Σ
+\Sigma
+ other than 
+Σ
+∞
+\Sigma_{\infty}
+ containing
+
+Π
+i
+\Pi_{i}
+, then 
+P
+P
+ will lie on say the hyperplane labelled
+
+λ
+i
+\lambda_{i}
+. In this way we will end up with a code 
+C
+1
+C_{1}
+
+consisting of 
+q
+k
+q^{k}
+ code words
+
+(
+λ
+1
+,
+λ
+2
+,
+…
+,
+λ
+n
+)
+(\lambda_{1},\lambda_{2},\ldots,\lambda_{n})
+ of length 
+n
+n
+ over 
+ℱ
+\mathcal{F}
+.
+
+C
+1
+C_{1}
+ will be a 
+Bruen-Silverman code
+ (BRS code)
+associated with 
+C
+C
+.
+
+Note that the construction of 
+C
+1
+C_{1}
+ is analogous to the
+construction of the MDS code associated with a Bruck net in the
+previous section. The idea of BRS type codes was first
+introduced in 
+[
+9
+]
+.
+
+The code 
+C
+1
+C_{1}
+ will depend on the labelling of 
+H
+i
+​
+(
+P
+)
+H_{i}(P)
+. To fix
+coordinates, let us proceed in the following way. Assume that the
+point 
+U
+=
+(
+0
+,
+1
+,
+0
+,
+…
+,
+0
+)
+U=(0,1,0,\ldots,0)
+ is not contained in any of the
+subspaces 
+Π
+i
+\Pi_{i}
+, 
+1
+≤
+i
+≤
+n
+1\leq i\leq n
+. It follows that in 
+G
+G
+,
+
+a
+2
+​
+i
+a_{2i}
+ is nonzero 
+1
+≤
+i
+≤
+n
+1\leq i\leq n
+. Multiplying any column of
+
+G
+G
+ by a nonzero constant yields a generator matrix for a code
+equivalent to 
+C
+C
+. Hence, we may assume 
+a
+2
+​
+i
+=
+1
+a_{2i}=1
+, 
+1
+≤
+i
+≤
+n
+1\leq i\leq n
+. Let 
+V
+V
+ denote the point 
+(
+0
+,
+0
+,
+…
+,
+0
+,
+1
+)
+(0,0,\ldots,0,1)
+ so that 
+V
+V
+ is a
+point of 
+E
+E
+. Then any point of 
+E
+E
+ on the line 
+ℓ
+=
+U
+​
+V
+\ell=UV
+ has
+coordinates 
+(
+0
+,
+γ
+,
+0
+,
+…
+,
+0
+,
+1
+)
+(0,\gamma,0,\ldots,0,1)
+. Let
+
+P
+=
+(
+α
+1
+,
+α
+2
+,
+…
+,
+α
+k
+,
+1
+)
+P=(\alpha_{1},\alpha_{2},\ldots,\alpha_{k},1)
+ be an affine point. The
+hyperplane 
+H
+i
+​
+(
+P
+)
+H_{i}(P)
+ containing 
+P
+P
+ and 
+Π
+i
+\Pi_{i}
+ meets 
+ℓ
+\ell
+ in a
+point 
+(
+0
+,
+γ
+i
+,
+0
+,
+…
+,
+0
+,
+1
+)
+(0,\gamma_{i},0,\ldots,0,1)
+ and 
+γ
+i
+\gamma_{i}
+ gives the
+
+i
+t
+​
+h
+i^{th}
+ coordinate entry of the code word
+
+(
+γ
+1
+,
+γ
+2
+,
+…
+,
+γ
+n
+)
+(\gamma_{1},\gamma_{2},\ldots,\gamma_{n})
+ in 
+C
+C
+ associated with the
+point 
+P
+P
+.
+
+Let us calculate 
+γ
+i
+\gamma_{i}
+. Any hyperplane other than
+
+Σ
+∞
+\Sigma_{\infty}
+ containing 
+Π
+i
+\Pi_{i}
+ has an equation of the form
+
+a
+1
+​
+i
+​
+x
+1
++
+a
+2
+​
+i
+​
+x
+2
++
+⋯
++
+a
+k
+​
+i
+​
+x
+k
++
+b
+​
+x
+k
++
+1
+=
+0
+a_{1i}x_{1}+a_{2i}x_{2}+\cdots+a_{ki}x_{k}+bx_{k+1}=0
+
+(3.2)
+
+If the hyperplane contains
+
+P
+=
+(
+α
+1
+,
+α
+2
+,
+…
+,
+α
+k
+,
+1
+)
+P=(\alpha_{1},\alpha_{2},\ldots,\alpha_{k},1)
+ then we have
+
+a
+1
+​
+i
+​
+α
+1
++
+a
+2
+​
+i
+​
+α
+2
++
+⋯
++
+a
+k
+​
+i
+​
+α
+k
++
+b
+=
+0
+a_{1i}\alpha_{1}+a_{2i}\alpha_{2}+\cdots+a_{ki}\alpha_{k}+b=0
+
+which gives
+
+b
+=
+−
+(
+a
+1
+​
+i
+​
+α
+1
++
+a
+2
+​
+i
+​
+α
+2
++
+⋯
++
+a
+k
+​
+i
+​
+α
+k
+)
+b=-\left(a_{1i}\alpha_{1}+a_{2i}\alpha_{2}+\cdots+a_{ki}\alpha_{k}\right)
+
+(3.3)
+
+The hyperplane given by (
+3.2
+) meets the line 
+ℓ
+\ell
+ in the
+point 
+(
+0
+,
+γ
+i
+,
+0
+,
+…
+,
+0
+,
+1
+)
+(0,\gamma_{i},0,\ldots,0,1)
+ so that 
+γ
+i
+​
+a
+2
+​
+i
++
+b
+=
+0
+\gamma_{i}a_{2i}+b=0
+.
+Since we have 
+a
+2
+​
+i
+=
+1
+a_{2i}=1
+ we get
+
+γ
+i
+=
+−
+b
+=
+a
+1
+​
+i
+​
+α
+1
++
+a
+2
+​
+i
+​
+α
+2
++
+⋯
++
+a
+k
+​
+i
+​
+α
+k
+\gamma_{i}=-b=a_{1i}\alpha_{1}+a_{2i}\alpha_{2}+\cdots+a_{ki}\alpha_{k}
+
+But then the code word of 
+C
+1
+C_{1}
+ associated with
+
+P
+P
+ is precisely the code word of 
+C
+C
+ in (
+3.1
+) associated
+with the coefficients 
+α
+1
+,
+α
+2
+,
+…
+,
+α
+k
+\alpha_{1},\alpha_{2},\ldots,\alpha_{k}
+. We
+have shown the following.
+
+Theorem 3.1
+.
+
+The code 
+C
+1
+C_{1}
+ is identical to the original code 
+C
+C
+. In particular
+
+C
+1
+C_{1}
+ is linear.
+
+To summarize, we now have a completely new way of looking at the
+original code 
+C
+C
+, as follows. We can identify a code word 
+w
+w
+ in
+
+C
+C
+ with the set of coefficients
+
+α
+1
+,
+α
+2
+,
+…
+,
+α
+k
+\alpha_{1},\alpha_{2},\ldots,\alpha_{k}
+ as in formula 
+3.1
+.
+Alternatively, the code word can be thought of as a point
+
+P
+=
+(
+α
+1
+,
+α
+2
+,
+…
+,
+α
+k
+,
+1
+)
+P=(\alpha_{1},\alpha_{2},\ldots,\alpha_{k},1)
+ in an affine space. To
+find the 
+i
+t
+​
+h
+i^{th}
+ coordinate of 
+w
+w
+, given 
+P
+P
+, we calculate the
+label of the unique hyperplane 
+H
+i
+H_{i}
+ of 
+Σ
+\Sigma
+ (the underlying
+projective space) containing 
+Π
+i
+\Pi_{i}
+ and 
+P
+P
+ (using 
+ℓ
+\ell
+) as
+above. Here 
+Π
+i
+\Pi_{i}
+ is a subspace of 
+Σ
+\Sigma
+ of codimension 2
+corresponding to the 
+i
+t
+​
+h
+i^{th}
+ column of 
+G
+G
+, the generator matrix
+of 
+C
+C
+.
+
+The power of this new approach will be demonstrated in section
+
+5
+. From this picture it is clear that the set of code
+words with a given symbol in the 
+i
+t
+​
+h
+i^{th}
+ coordinate position
+corresponds to the points of 
+E
+E
+ contained in a certain hyperplane
+
+H
+i
+H_{i}
+ of 
+Σ
+\Sigma
+. The code words with given symbols in two fixed
+positions 
+i
+i
+ and 
+j
+j
+ correspond to the intersection 
+H
+i
+∩
+H
+j
+H_{i}\cap H_{j}
+
+of two hyperplanes, and so on. Hence, two code words 
+w
+1
+w_{1}
+ and
+
+w
+2
+w_{2}
+ corresponding to the affine points 
+P
+P
+ and 
+Q
+Q
+ will have 
+t
+t
+
+common entries if and only if the line 
+P
+​
+Q
+PQ
+ intersects
+
+Σ
+∞
+\Sigma_{\infty}
+ in a point belonging to 
+t
+t
+ of the 
+Π
+i
+\Pi_{i}
+’s.
+
+In the sequel we will need the following concept.
+
+Definition 3.2
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual arc
+in 
+Π
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+\Pi=PG(k,q)
+, 
+k
+≥
+2
+k\geq 2
+ and let 
+Σ
+=
+P
+​
+G
+​
+(
+k
++
+1
+,
+q
+)
+\Sigma=PG(k+1,q)
+. A point
+set 
+S
+S
+ in 
+Σ
+−
+Π
+\Sigma-\Pi
+ is called a 
+transversal set
+ of
+
+𝒦
+\mathcal{K}
+ if every line of 
+Σ
+\Sigma
+ on a 
+k
+k
+-fold point of 
+𝒦
+\mathcal{K}
+
+intersects 
+S
+S
+ in at most one point. Here, a 
+k
+k
+-fold point of
+
+𝒦
+\mathcal{K}
+ is a point incident with precisely 
+k
+k
+ members of 
+𝒦
+\mathcal{K}
+.
+
+In the special case that the columns of 
+G
+G
+ correspond to a dual
+arc we see that a transversal set corresponds to a collection of
+code words, no two of which agree in as many as 
+k
+k
+ coordinates.
+
+4 
+Primitive Sets, Slope Sets, Directions.
+
+Let 
+π
+\pi
+ be any projective plane of order 
+q
+q
+ say and let 
+ℓ
+\ell
+ be
+a line of 
+π
+\pi
+. Let 
+S
+S
+ be a set of points of 
+π
+\pi
+ not on 
+ℓ
+\ell
+,
+so 
+S
+⊂
+π
+∖
+{
+ℓ
+}
+S\subset\pi\setminus\{\ell\}
+. The 
+Rédei set
+ of
+
+S
+S
+ with respect to 
+ℓ
+\ell
+, denoted by 
+R
+ℓ
+​
+(
+S
+)
+R_{\ell}(S)
+, is defined to
+be the set of all points of the form 
+P
+​
+Q
+∩
+ℓ
+PQ\cap\ell
+, where 
+P
+P
+ and
+
+Q
+Q
+ are distinct points of 
+S
+S
+ and 
+P
+​
+Q
+PQ
+ denotes the line joining
+them.
+
+Definition 4.1
+.
+
+Let 
+π
+\pi
+, 
+ℓ
+\ell
+ and 
+S
+S
+ be as above with
+
+|
+S
+|
+=
+q
+|S|=q
+. Let 
+A
+A
+ be a subset of the points of 
+ℓ
+\ell
+. Then 
+A
+A
+ is
+said to be 
+primitive
+ if whenever 
+R
+ℓ
+​
+(
+S
+)
+⊂
+A
+R_{\ell}(S)\subset A
+,
+the set 
+S
+S
+ must be contained in a line of 
+π
+\pi
+.
+
+Theorem 4.2
+.
+
+Let 
+π
+\pi
+ be a projective plane of order 
+q
+q
+ (not necessarily a
+prime power) with a distinguished line 
+l
+∞
+l_{\infty}
+. Let 
+A
+A
+ be a
+subset of 
+l
+∞
+l_{\infty}
+ and 
+S
+S
+ a set of 
+q
+q
+ points of
+
+π
+∖
+{
+l
+∞
+}
+\pi\setminus\{l_{\infty}\}
+ with the following property. The
+line joining any two points of 
+S
+S
+ intersects 
+l
+∞
+l_{\infty}
+ within
+
+A
+A
+ i.e. 
+R
+ℓ
+​
+(
+S
+)
+⊂
+A
+R_{\ell}(S)\subset A
+ . If 
+|
+A
+|
+<
+q
++
+1
+|A|<\sqrt{q}+1
+, then 
+S
+S
+
+is a subset of a line of 
+π
+\pi
+.
+
+Proof.
+
+See: 
+[
+5
+]
+, 
+[
+6
+]
+ and 
+[
+8
+]
+. The result is also
+implicit in earlier work of R.H. Bruck and T.G. Ostrom.
+∎
+
+Corollary 4.3
+.
+
+Let 
+π
+\pi
+ be a projective plane of order 
+q
+q
+ with a distinguished
+line 
+l
+∞
+l_{\infty}
+. Let 
+A
+A
+ be a subset of 
+l
+∞
+l_{\infty}
+. If
+
+|
+A
+|
+<
+q
++
+1
+|A|<\sqrt{q}+1
+, then 
+A
+A
+ is primitive.
+
+Theorem 4.4
+.
+
+Let 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+p
+)
+\pi=PG(2,p)
+, 
+p
+p
+ a prime with a distinguished line 
+ℓ
+\ell
+ at
+infinity. Let 
+S
+S
+ be a set of 
+p
+p
+ affine points and let 
+A
+⊂
+ℓ
+A\subset\ell
+ with 
+R
+ℓ
+​
+(
+S
+)
+⊂
+A
+R_{\ell}(S)\subset A
+. Then if 
+|
+A
+|
+<
+(
+p
++
+3
+)
+/
+2
+|A|<(p+3)/2
+, S is a
+subset of a line of 
+π
+\pi
+.
+
+Proof.
+
+See: 
+[
+14
+]
+.
+∎
+
+Definition 4.5
+.
+
+For 
+q
+q
+ a prime power we denote by 
+𝒫
+⁡
+(
+q
+)
+\mathcal{P}(q)
+ the size of
+the smallest non-primitive set of (collinear) points in 
+P
+​
+G
+​
+(
+2
+,
+q
+)
+PG(2,q)
+.
+
+Theorem 4.6
+.
+
+Let 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ with a distinguished line 
+l
+∞
+l_{\infty}
+. Let
+
+q
+=
+p
+h
+q=p^{h}
+, 
+p
+p
+ a prime and let 
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides
+
+h
+h
+. Let 
+S
+S
+ be a set of 
+q
+q
+ affine points and let 
+A
+⊂
+ℓ
+A\subset\ell
+
+with 
+R
+ℓ
+​
+(
+S
+)
+⊂
+A
+R_{\ell}(S)\subset A
+. Then if 
+|
+A
+|
+<
+p
+t
+−
+h
++
+1
+|A|<p^{t-h}+1
+, S is a subset
+of a line of 
+π
+\pi
+.
+
+Proof.
+
+See: 
+[
+4
+]
+,
+[
+2
+]
+.
+∎
+
+From Theorems 
+4.4
+ and 
+4.6
+ we get the following.
+
+Corollary 4.7
+.
+
+Let 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ where
+
+q
+=
+p
+h
+q=p^{h}
+, 
+p
+p
+ prime, and let 
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides
+
+h
+h
+. Let 
+A
+A
+ be a set of points on a line 
+ℓ
+\ell
+. If 
+|
+A
+|
+<
+ϵ
+|A|<\epsilon
+
+where
+
+ϵ
+=
+{
+q
++
+3
+2
+h
+=
+1
+p
+h
+−
+t
++
+1
+ otherwise.
+\epsilon=\left\{\begin{array}[]{ll}\frac{q+3}{2}&h=1\\
+p^{h-t}+1&\text{ otherwise.}\end{array}\right.
+
+(4.1)
+
+then 
+A
+A
+ is primitive. In particular we have
+
+𝒫
+⁡
+(
+q
+)
+≥
+{
+q
++
+3
+2
+h
+=
+1
+p
+h
+−
+t
++
+1
+ otherwise.
+\mathcal{P}(q)\geq\left\{\begin{array}[]{ll}\frac{q+3}{2}&h=1\\
+p^{h-t}+1&\text{ otherwise.}\end{array}\right.
+
+Let 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ with a distinguished line 
+ℓ
+\ell
+ and let 
+S
+S
+ be a
+set of 
+q
+q
+ points in 
+π
+∖
+{
+ℓ
+}
+\pi\setminus\{\ell\}
+. If the points of 
+S
+S
+
+do not determine all directions (i.e. if 
+R
+ℓ
+​
+(
+S
+)
+⊊
+ℓ
+R_{\ell}(S)\subsetneq\ell
+) then 
+S
+S
+ may be regarded as a function on 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+. (Briefly,
+let 
+ℒ
+\mathcal{L}
+ be the set of all lines incident with at least two points
+of 
+S
+S
+. By assumption there exists a point 
+Q
+∈
+ℓ
+Q\in\ell
+ not incident
+with any line of 
+ℒ
+\mathcal{L}
+. Assign homogeneous coordinates
+
+(
+x
+1
+,
+x
+2
+,
+x
+3
+)
+(x_{1},x_{2},x_{3})
+ in such a way that 
+ℓ
+\ell
+ is given by 
+x
+3
+=
+0
+x_{3}=0
+ and
+
+Q
+=
+(
+0
+,
+1
+,
+0
+)
+Q=(0,1,0)
+. Then 
+S
+=
+{
+(
+a
+i
+,
+b
+i
+,
+1
+)
+|
+i
+=
+1
+​
+…
+​
+q
+}
+S=\{(a_{i},b_{i},1)\,|\,i=1\ldots q\}
+ yields a
+function 
+f
+⁡
+(
+x
+)
+f(x)
+ where 
+f
+⁡
+(
+a
+i
+)
+=
+b
+i
+f(a_{i})=b_{i}
+.) Conversely, any function can be
+regarded as such a set 
+S
+S
+. Associated with a function 
+f
+f
+ is the
+corresponding Rédei set 
+ℛ
+\mathcal{R}
+ where
+
+ℛ
+=
+{
+f
+⁡
+(
+a
+i
+)
+−
+f
+⁡
+(
+a
+j
+)
+a
+i
+−
+a
+j
+|
+i
+≠
+j
+}
+\mathcal{R}=\left.\left\{\frac{f(a_{i})-f(a_{j})}{a_{i}-a_{j}}\,\right|\,i\neq j\right\}
+
+(4.2)
+
+Thus, according to the Definition 
+4.1
+ we have
+the following lemma.
+
+Lemma 4.8
+.
+
+Let 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ with a distinguished line 
+l
+∞
+l_{\infty}
+. Let 
+A
+A
+
+be a subset of 
+l
+∞
+l_{\infty}
+. If the only functions for which 
+A
+A
+
+contains the associated Rédei set are linear functions, then 
+A
+A
+
+is primitive.
+
+Remark 4.9
+.
+
+We can also think of 
+ℛ
+\mathcal{R}
+ as the slope set (including infinity) or
+the set of directions associated with 
+f
+f
+.
+
+Using Theorems 
+4.4
+ and 
+4.6
+ we get the
+following.
+
+Corollary 4.10
+.
+
+Let 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ with a distinguished line 
+l
+∞
+l_{\infty}
+. Suppose
+
+q
+=
+p
+h
+q=p^{h}
+, 
+p
+p
+ prime, and let 
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides
+
+h
+h
+. Let 
+A
+A
+ be a subset of 
+l
+∞
+l_{\infty}
+ contain the Rédei set
+of the function 
+f
+f
+. If 
+|
+A
+|
+<
+ϵ
+|A|<\epsilon
+ where
+
+ϵ
+=
+{
+q
++
+3
+2
+h
+=
+1
+p
+h
+−
+t
++
+1
+ otherwise.
+\epsilon=\left\{\begin{array}[]{ll}\frac{q+3}{2}&h=1\\
+p^{h-t}+1&\text{ otherwise.}\end{array}\right.
+
+(4.3)
+
+then 
+f
+f
+ is a linear function.
+
+There is voluminous literature discussing Rédei sets
+beginning with 
+[
+8
+]
+. We mention also 
+[
+4
+]
+,
+
+[
+2
+]
+, and 
+[
+22
+]
+. The case where the set is a group is
+discussed in 
+[
+8
+]
+.
+
+Theorem 4.11
+.
+
+Let 
+ℓ
+\ell
+ be a line in 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ containing the
+primitive set 
+A
+A
+. Embed 
+π
+\pi
+ in 
+Σ
+=
+P
+​
+G
+​
+(
+3
+,
+q
+)
+\Sigma=PG(3,q)
+. Then 
+A
+A
+ is
+primitive in each plane of 
+Σ
+\Sigma
+ containing 
+ℓ
+\ell
+.
+
+Proof.
+
+Let 
+π
+′
+\pi^{\prime}
+ be a plane of 
+Σ
+\Sigma
+ containing 
+ℓ
+\ell
+. Suppose by
+way of contradiction that 
+S
+⊆
+π
+′
+∖
+{
+ℓ
+}
+S\subseteq\pi^{\prime}\setminus\{\ell\}
+ is
+a set of 
+q
+q
+ points such that the line through any two points of
+
+S
+S
+ intersects 
+ℓ
+\ell
+ in 
+A
+A
+ and that 
+S
+S
+ is not a subset of a
+line. Select any point 
+P
+P
+ in 
+Σ
+∖
+{
+π
+∪
+π
+′
+}
+\Sigma\setminus\{\pi\cup\pi^{\prime}\}
+.
+Let 
+ϕ
+\phi
+ be the projection through 
+P
+P
+ mapping 
+π
+′
+\pi^{\prime}
+ to 
+π
+\pi
+.
+Then 
+ϕ
+\phi
+ is a collineation fixing 
+ℓ
+\ell
+. Hence 
+ϕ
+⁡
+(
+S
+)
+\phi(S)
+ is
+not a subset of a line, yet any line on two points of 
+ϕ
+⁡
+(
+S
+)
+\phi(S)
+
+intersects 
+ℓ
+\ell
+ within 
+A
+A
+. This contradicts the assumption that
+
+A
+A
+ is primitive in 
+π
+\pi
+.
+∎
+
+We generalize the property of being primitive to higher
+dimensions as follows. Let 
+Σ
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+\Sigma=PG(k,q)
+ let 
+Π
+\Pi
+ be a
+hyperplane of 
+Σ
+\Sigma
+ and let 
+E
+=
+Σ
+∖
+Π
+E=\Sigma\setminus\Pi
+ be the
+associated affine space. Let 
+S
+S
+ be a set of points of 
+E
+E
+. The
+
+Rédei set
+ of 
+S
+S
+ with respect to 
+Π
+\Pi
+, denoted by
+
+R
+Π
+​
+(
+S
+)
+R_{\Pi}(S)
+, is defined to be the set of all points of the form
+
+P
+​
+Q
+∩
+Π
+PQ\cap\Pi
+, where 
+P
+,
+Q
+∈
+E
+P,Q\in E
+.
+
+Definition 4.12
+.
+
+Let 
+Σ
+\Sigma
+, 
+Π
+\Pi
+ and 
+S
+S
+ be as above with
+
+|
+S
+|
+=
+q
+k
+−
+1
+|S|=q^{k-1}
+ and let 
+A
+A
+ be a subset of the points of 
+Π
+\Pi
+. Then
+
+A
+A
+ is said to be 
+primitive
+ if whenever
+
+R
+Π
+​
+(
+S
+)
+⊂
+A
+R_{\Pi}(S)\subset A
+, the set 
+S
+S
+ must be contained in a
+hyperplane of 
+Σ
+\Sigma
+.
+
+The proof of the following is entirely similar to that
+of Theorem 
+4.11
+.
+
+Lemma 4.13
+.
+
+Let 
+Π
+\Pi
+ be a hyperplane of 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+ containing the primitive
+set 
+A
+A
+. Embed 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+ in 
+Σ
+=
+P
+​
+G
+​
+(
+k
++
+1
+,
+q
+)
+\Sigma=PG(k+1,q)
+. Then 
+A
+A
+ is
+primitive in every hyperplane of 
+Σ
+\Sigma
+ containing 
+Π
+\Pi
+.
+
+5 
+Linear Three-Dimensional MDS Codes
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+3
+,
+q
+)
+(n,3,q)
+-MDS code. The associated generator
+matrix 
+G
+G
+ is of rank 
+3
+3
+ over 
+ℱ
+=
+G
+​
+F
+​
+(
+q
+)
+\mathcal{F}=GF(q)
+. Again, let
+
+Σ
+=
+P
+​
+G
+​
+(
+3
+,
+q
+)
+\Sigma=PG(3,q)
+ be the underlying projective space of projective
+dimension 3 as described in section 
+3
+. The 
+n
+n
+ columns
+of 
+G
+G
+ give rise to a dual arc 
+𝒦
+\mathcal{K}
+ in the plane at infinity,
+denoted here by 
+Π
+\Pi
+. Thus 
+𝒦
+=
+{
+ℓ
+1
+,
+ℓ
+2
+,
+…
+,
+ℓ
+n
+}
+\mathcal{K}=\{\ell_{1},\ell_{2},\ldots,\ell_{n}\}
+
+is a set of 
+n
+n
+ lines of 
+Π
+\Pi
+ with no three collinear. We want
+to examine the extensions of 
+C
+C
+ to an MDS code.
+
+A point of 
+Π
+\Pi
+ lying on exactly two lines of 
+𝒦
+\mathcal{K}
+ is called a
+
+secant point
+. If the point lies on exactly one line of
+
+𝒦
+\mathcal{K}
+ then it is called a 
+tangent point
+. We note that
+each line of 
+𝒦
+\mathcal{K}
+ contains exactly 
+n
+−
+1
+n-1
+ secant points and
+
+q
++
+1
+−
+(
+n
+−
+1
+)
+=
+q
+−
+n
++
+2
+q+1-(n-1)=q-n+2
+ tangent points.
+
+Definition 5.1
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual arc
+in the projective plane 
+π
+\pi
+. Let 
+ℓ
+\ell
+ be a line of 
+𝒦
+\mathcal{K}
+ and
+let 
+A
+A
+ denote the set of tangent points of 
+𝒦
+\mathcal{K}
+ on 
+ℓ
+\ell
+. Then
+
+ℓ
+\ell
+ is said to be 
+primitive with respect to 
+𝒦
+\mathcal{K}
+ (or,
+simply 
+primitive
+) if 
+A
+A
+ is a primitive set (in 
+π
+\pi
+).
+
+If 
+𝒦
+\mathcal{K}
+ is a dual arc and 
+x
+x
+ is a line not in 
+𝒦
+\mathcal{K}
+ such that
+
+𝒦
+∪
+{
+x
+}
+\mathcal{K}\cup\{x\}
+ is a dual arc then 
+x
+x
+ is said to 
+extend
+
+𝒦
+\mathcal{K}
+, and 
+x
+x
+ is an 
+extending line
+ of 
+𝒦
+\mathcal{K}
+.
+
+Lemma 5.2
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual 
+n
+n
+-arc in a projective plane of order 
+q
+q
+. If
+
+n
+>
+q
+−
+𝒫
+⁡
+(
+q
+)
++
+2
+n>q-\mathcal{P}(q)+2
+ then every line of 
+𝒦
+\mathcal{K}
+ is primitive.
+
+Proof.
+
+Simply observe that each line of 
+𝒦
+\mathcal{K}
+ is incident with precisely
+
+q
+−
+n
++
+2
+<
+𝒫
+⁡
+(
+q
+)
+q-n+2<\mathcal{P}(q)
+ tangent points.
+∎
+
+Recall, (Definition 
+3.2
+) that a set 
+S
+S
+ in 
+Σ
+−
+Π
+\Sigma-\Pi
+ is
+called a transversal set with respect to 
+𝒦
+\mathcal{K}
+ if every line of
+
+Σ
+\Sigma
+ on a secant point of 
+𝒦
+\mathcal{K}
+ intersects 
+S
+S
+ in at most one
+point.
+
+Theorem 5.3
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual 
+n
+n
+-arc in 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+ with 
+π
+⊂
+Σ
+=
+P
+​
+G
+​
+(
+3
+,
+q
+)
+\pi\subset\Sigma=PG(3,q)
+. Let 
+E
+=
+Σ
+−
+π
+E=\Sigma-\pi
+ be the associated affine
+space. Suppose 
+S
+S
+ is a transversal set of 
+𝒦
+\mathcal{K}
+ with
+
+|
+S
+|
+=
+q
+2
+\left|S\right|=q^{2}
+. Assume there exist two primitive lines in 
+𝒦
+\mathcal{K}
+.
+Then 
+S
+S
+ is a hyperplane of 
+E
+E
+. Moreover, if 
+H
+H
+ is the
+hyperplane of 
+Σ
+\Sigma
+ containing 
+S
+S
+, then 
+H
+∩
+π
+H\cap\pi
+ is an
+extending line of 
+𝒦
+\mathcal{K}
+.
+
+Proof.
+
+Let 
+ℓ
+\ell
+ and 
+ℓ
+′
+\ell^{\prime}
+ be primitive with respect to 
+𝒦
+\mathcal{K}
+. Let 
+{
+π
+1
+,
+π
+2
+,
+…
+⁣
+π
+q
+}
+\{\pi_{1},\pi_{2},...\pi_{q}\}
+ be the pencil of planes other than 
+π
+\pi
+
+containing 
+ℓ
+\ell
+. Now 
+|
+S
+|
+=
+q
+2
+\left|S\right|=q^{2}
+. Let 
+T
+=
+S
+∩
+π
+1
+T=S\cap\pi_{1}
+. We
+claim 
+|
+T
+|
+=
+q
+|T|=q
+. This follows since any of the 
+q
+q
+ lines of 
+π
+1
+\pi_{1}
+
+other than 
+ℓ
+\ell
+ on a secant point of 
+𝒦
+\mathcal{K}
+ can meet 
+T
+T
+ in at most
+one point. Thus, 
+π
+1
+\pi_{1}
+ and indeed any of the planes 
+π
+i
+\pi_{i}
+ meet
+
+S
+S
+ in at most, and hence in exactly, 
+q
+q
+ points. By the
+primitivity of 
+ℓ
+\ell
+, 
+π
+i
+∩
+S
+\pi_{i}\cap S
+ must be an affine line 
+ℓ
+i
+\ell_{i}
+
+in 
+π
+i
+\pi_{i}
+, 
+1
+≤
+i
+≤
+q
+1\leq i\leq q
+. Let 
+m
+1
+,
+m
+2
+,
+…
+,
+m
+q
+m_{1},m_{2},\ldots,m_{q}
+ be the
+corresponding projective lines, so that 
+m
+i
+=
+ℓ
+i
+∪
+P
+i
+m_{i}=\ell_{i}\cup P_{i}
+ and
+
+m
+i
+∩
+ℓ
+=
+P
+i
+m_{i}\cap\ell=P_{i}
+, 
+1
+≤
+i
+≤
+q
+1\leq i\leq q
+, with 
+P
+i
+P_{i}
+ on 
+ℓ
+\ell
+.
+
+(a)
+
+No two of the lines in
+
+{
+m
+1
+,
+m
+2
+,
+…
+,
+m
+q
+}
+\{m_{1},m_{2},\ldots,m_{q}\}
+ are skew. For suppose 
+m
+1
+m_{1}
+ and 
+m
+2
+m_{2}
+
+are skew. Then through every point 
+Q
+Q
+ of 
+π
+\pi
+ off 
+ℓ
+\ell
+, such
+as a secant point, there is a line meeting 
+ℓ
+1
+\ell_{1}
+ and 
+ℓ
+2
+\ell_{2}
+.
+This contradicts the fact that 
+S
+S
+ is a transversal set. We
+conclude that the lines 
+m
+1
+,
+m
+2
+,
+…
+,
+m
+q
+m_{1},m_{2},\ldots,m_{q}
+ pass through a fixed
+point 
+P
+P
+.
+
+(b)
+
+We claim that all of the lines 
+m
+1
+,
+m
+2
+,
+…
+,
+m
+q
+m_{1},m_{2},\ldots,m_{q}
+ lie in
+a plane. To see this, fix a plane 
+ψ
+≠
+π
+\psi\neq\pi
+ through 
+ℓ
+′
+\ell^{\prime}
+.
+As above 
+ψ
+\psi
+ meets 
+S
+S
+ in a line (through say 
+P
+′
+∈
+ℓ
+′
+P^{\prime}\in\ell^{\prime}
+).
+Thus 
+ψ
+\psi
+ meets each of 
+ℓ
+1
+,
+ℓ
+2
+,
+…
+,
+ℓ
+q
+\ell_{1},\ell_{2},\ldots,\ell_{q}
+ in collinear
+points 
+Q
+1
+,
+Q
+2
+,
+…
+,
+Q
+q
+Q_{1},Q_{2},\ldots,Q_{q}
+. Therefore, the lines
+
+ℓ
+1
+,
+ℓ
+2
+,
+…
+,
+ℓ
+q
+\ell_{1},\ell_{2},\ldots,\ell_{q}
+ all lie in the plane 
+γ
+\gamma
+
+containing 
+P
+P
+ above and 
+Q
+1
+,
+Q
+2
+,
+…
+,
+Q
+q
+Q_{1},Q_{2},\ldots,Q_{q}
+. Thus, the points of
+
+S
+S
+ are the points of 
+γ
+\gamma
+ in 
+E
+E
+. Moreover, since 
+S
+S
+ is a
+transversal set, 
+γ
+\gamma
+ meets 
+π
+\pi
+ in an extending line of 
+𝒦
+\mathcal{K}
+.
+
+∎
+
+Remark 5.4
+.
+
+Associated with 
+ℓ
+\ell
+, 
+ℓ
+′
+\ell^{\prime}
+ are points 
+P
+P
+, 
+P
+′
+P^{\prime}
+ as above. We
+note that 
+P
+≠
+P
+′
+P\neq P^{\prime}
+ since 
+ℓ
+∩
+ℓ
+′
+\ell\cap\ell^{\prime}
+ is a 2-fold point of 
+𝒦
+\mathcal{K}
+
+and 
+S
+S
+ is a transversal set of 
+𝒦
+\mathcal{K}
+. Also, 
+ℓ
+′
+\ell^{\prime}
+ is not on 
+P
+P
+.
+
+Corollary 5.5
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual 
+n
+n
+-arc in 
+π
+=
+P
+​
+G
+​
+(
+2
+,
+q
+)
+\pi=PG(2,q)
+, let 
+Σ
+=
+P
+​
+G
+​
+(
+3
+,
+q
+)
+\Sigma=PG(3,q)
+
+and 
+E
+=
+Σ
+−
+π
+E=\Sigma-\pi
+ be the associated affine space. Let 
+S
+S
+ be a
+transversal set of 
+𝒦
+\mathcal{K}
+ with 
+|
+S
+|
+=
+q
+2
+\left|S\right|=q^{2}
+. Assume that
+
+n
+>
+q
++
+2
+−
+𝒫
+⁡
+(
+q
+)
+n>q+2-\mathcal{P}(q)
+. Then 
+S
+S
+ is a hyperplane of 
+E
+E
+. Moreover, if 
+H
+H
+
+is the hyperplane of 
+Σ
+\Sigma
+ containing 
+S
+S
+, then 
+H
+∩
+π
+H\cap\pi
+ is
+an extending line of 
+𝒦
+\mathcal{K}
+.
+
+Proof.
+
+This follows immediately from Lemma 
+5.2
+ and Theorem
+
+5.3
+.
+∎
+
+Theorem 5.6
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+3
+,
+q
+)
+(n,3,q)
+-MDS code. Let 
+𝒦
+\mathcal{K}
+ be a dual
+
+n
+n
+-arc giving rise to 
+C
+C
+ (as a BRS code). If 
+𝒦
+\mathcal{K}
+ contains two
+primitive lines then any arbitrary 
+(
+n
++
+1
+,
+3
+,
+q
+)
+(n+1,3,q)
+-MDS code extending
+
+C
+C
+ must be LE.
+
+Proof.
+
+As a BRS code, let 
+C
+C
+ be constructed within 
+Σ
+=
+P
+​
+G
+​
+(
+3
+,
+q
+)
+\Sigma=PG(3,q)
+.
+Here 
+π
+\,\pi
+ is the hyperplane (= plane) at infinity containing
+the dual 
+n
+n
+-arc 
+𝒦
+\mathcal{K}
+, and 
+E
+=
+Σ
+−
+π
+E=\Sigma-\pi
+.
+
+Let 
+C
+′
+C^{\prime}
+ be an 
+(
+n
++
+1
+,
+3
+,
+q
+)
+(n+1,3,q)
+-MDS code extending 
+C
+C
+. Then 
+C
+′
+\,C^{\prime}
+
+arises via a partition 
+𝒫
+\mathcal{P}
+=
+C
+1
+,
+C
+2
+,
+…
+⁣
+C
+q
+C_{1},C_{2},\ldots C_{q}
+ of 
+C
+\,C
+ where
+each 
+C
+i
+C_{i}
+ is an 
+(
+n
+,
+2
+,
+q
+)
+(n,2,q)
+-MDS code (Lemma 
+1.4
+). The
+partition 
+𝒫
+\mathcal{P}
+ corresponds to a partition
+
+𝒫
+′
+=
+{
+S
+1
+,
+S
+2
+,
+…
+,
+S
+q
+}
+\mathcal{P}^{\prime}=\{S_{1},S_{2},\ldots,S_{q}\}
+ of 
+E
+E
+. Each 
+S
+i
+S_{i}
+ is a set of
+
+q
+2
+q^{2}
+ code words satisfying all conditions of 
+S
+S
+ in Theorem
+
+5.3
+. As such each 
+S
+i
+S_{i}
+ is a set of 
+q
+2
+q^{2}
+ points lying in a
+plane 
+π
+i
+\pi_{i}
+ of 
+Σ
+\Sigma
+, 
+1
+≤
+i
+≤
+q
+1\leq i\leq q
+. Let 
+π
+i
+∩
+π
+=
+ℓ
+i
+\pi_{i}\cap\pi=\ell_{i}
+. As in the proof of Theorem 
+5.3
+, each 
+ℓ
+i
+\ell_{i}
+
+is an extending line of 
+𝒦
+\mathcal{K}
+.
+
+Now any two planes 
+π
+i
+\pi_{i}
+, 
+π
+j
+\pi_{j}
+ of 
+Σ
+\Sigma
+ meet in a
+line. Also, 
+π
+i
+∩
+E
+=
+S
+i
+\pi_{i}\cap E=S_{i}
+ and 
+π
+j
+∩
+E
+=
+S
+j
+\pi_{j}\cap E=S_{j}
+ are disjoint if
+
+i
+≠
+j
+i\neq j
+, 
+1
+≤
+i
+,
+j
+≤
+q
+1\leq i,j\leq q
+. It follows that
+
+ℓ
+1
+=
+ℓ
+2
+=
+⋯
+=
+ℓ
+q
+=
+x
+\ell_{1}=\ell_{2}=\cdots=\ell_{q}=x
+ and 
+x
+x
+ is an extending line of
+
+𝒦
+\mathcal{K}
+. Moreover, (by re-labelling the 
+(
+n
++
+1
+)
+t
+​
+h
+(n+1)^{th}
+ coordinate of
+
+C
+′
+C^{\prime}
+ if necessary) 
+C
+′
+C^{\prime}
+ is equivalent to the linear 
+(
+n
++
+1
+,
+3
+,
+q
+)
+(n+1,3,q)
+-BRS
+code associated with the dual arc 
+𝒦
+∪
+{
+x
+}
+\mathcal{K}\cup\{x\}
+.
+∎
+
+With Lemma 
+5.2
+ and Theorem 
+5.6
+ we get the
+following.
+
+Theorem 5.7
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+3
+,
+q
+)
+(n,3,q)
+-MDS code. If 
+n
+>
+q
++
+2
+−
+𝒫
+⁡
+(
+q
+)
+n>q+2-\mathcal{P}(q)
+ then any
+arbitrary 
+(
+n
++
+1
+,
+3
+,
+q
+)
+(n+1,3,q)
+-MDS code 
+C
+′
+C^{\prime}
+ extending 
+C
+C
+ must be LE.
+
+Corollary 5.8
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+3
+,
+q
+)
+(n,3,q)
+-MDS code. Suppose 
+q
+=
+p
+h
+q=p^{h}
+, 
+p
+p
+ prime,
+and let 
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides 
+h
+h
+. If
+
+n
+>
+β
+n>\beta
+, where
+
+β
+=
+{
+1
+2
+​
+(
+q
++
+1
+)
+ if 
+​
+q
+​
+ is prime,
+q
+−
+p
+h
+−
+t
++
+1
+ otherwise.
+\beta=\left\{\begin{array}[]{ll}\frac{1}{2}(q+1)&\text{ if }q\text{ is prime,}\\
+q-p^{h-t}+1&\text{ otherwise.}\end{array}\right.
+
+then
+any arbitrary 
+(
+n
++
+1
+,
+3
+,
+q
+)
+(n+1,3,q)
+-MDS code 
+C
+′
+C^{\prime}
+ extending 
+C
+C
+ must be LE.
+
+Let us discuss an easy application of this result. The following
+appears in 
+[
+13
+]
+ as Theorem 9.30.
+
+Theorem 5.9
+.
+
+In 
+P
+​
+G
+​
+(
+2
+,
+q
+)
+PG(2,q)
+, 
+q
+≡
+3
+q\equiv 3
+ (mod 4), there exist maximal 
+n
+n
+-arcs with
+
+n
+=
+1
+2
+​
+(
+q
++
+5
+)
+n=\frac{1}{2}(q+5)
+. Equivalently, for such 
+q
+q
+ there exist linear
+
+(
+1
+2
+​
+(
+q
++
+5
+)
+,
+3
+,
+q
+)
+(\frac{1}{2}(q+5),3,q)
+-MDS codes admitting no linear extensions.
+
+We can now state a stronger result for certain 
+q
+q
+ by
+appealing to Corollary 
+5.8
+.
+
+Lemma 5.10
+.
+
+If 
+p
+≡
+3
+p\equiv 3
+ (mod 4) is prime then maximal
+
+(
+p
++
+5
+2
+,
+3
+,
+p
+)
+(\frac{p+5}{2},3,p)
+-MDS codes exist.
+
+6 
+Higher Dimensions
+
+A dual 
+n
+n
+-arc 
+𝒦
+\mathcal{K}
+ in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+ is a collection
+
+{
+Π
+=
+Π
+1
+,
+Π
+2
+,
+…
+,
+Π
+n
+}
+\{\Pi=\Pi_{1},\Pi_{2},\ldots,\Pi_{n}\}
+, 
+n
+≥
+k
++
+1
+n\geq k+1
+, of hyperplanes
+such that no 
+k
++
+1
+k+1
+ lie on a point, no 
+k
+k
+ lie on a line,…, no 3
+lie on a 
+(
+k
+−
+2
+)
+(k-2)
+-flat, and no 2 lie on a 
+(
+k
+−
+1
+)
+(k-1)
+-flat.
+Consequently, If we let 
+Λ
+i
+=
+Π
+∩
+Π
+i
+\Lambda_{i}=\Pi\cap\Pi_{i}
+, 
+1
+<
+i
+≤
+n
+1<i\leq n
+
+then 
+𝒦
+′
+=
+{
+Λ
+1
+,
+Λ
+2
+,
+…
+,
+Λ
+n
+−
+1
+}
+\mathcal{K}^{\prime}=\{\Lambda_{1},\Lambda_{2},\ldots,\Lambda_{n-1}\}
+ is a dual
+
+(
+n
+−
+1
+)
+(n-1)
+-arc in 
+Π
+\Pi
+. In this sense we say the remaining members
+of 
+𝒦
+\mathcal{K}
+
+cut out
+ a dual 
+(
+n
+−
+1
+)
+(n-1)
+-arc in 
+Π
+\Pi
+.
+
+Definition 6.1
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual arc
+in 
+Π
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+\Pi=PG(k,q)
+,
+k
+≥
+2
+k\geq 2
+. Let 
+Λ
+\Lambda
+ be a member of 
+𝒦
+\mathcal{K}
+ and
+let 
+B
+B
+ denote the set of 
+k
+k
+-fold points of 
+𝒦
+\mathcal{K}
+. Then 
+Λ
+\Lambda
+
+is said to be 
+primitive
+ with respect to 
+𝒦
+\mathcal{K}
+ (or, simply
+primitive) if the point set 
+A
+=
+Λ
+∖
+B
+A=\Lambda\setminus B
+ is a primitive
+set.
+
+Theorem 6.2
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual 
+n
+n
+-arc in 
+Π
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+\Pi=PG(k,q)
+, 
+k
+≥
+2
+k\geq 2
+. Let
+
+Σ
+=
+P
+​
+G
+​
+(
+k
++
+1
+,
+q
+)
+\Sigma=PG(k+1,q)
+ and let 
+S
+S
+ be a transversal set of 
+𝒦
+\mathcal{K}
+ with
+
+|
+S
+|
+=
+q
+k
+\left|S\right|=q^{k}
+. If 
+𝒦
+\mathcal{K}
+ contains two primitive members then 
+S
+S
+ is
+a subset of a hyperplane 
+ℋ
+\mathcal{H}
+ of 
+Σ
+\Sigma
+. Moreover, 
+ℋ
+∩
+Π
+\mathcal{H}\cap\Pi
+ extends 
+𝒦
+\mathcal{K}
+.
+
+Proof.
+
+Let 
+Λ
+\Lambda
+ be a primitive member of 
+𝒦
+\mathcal{K}
+. Let
+
+{
+Π
+1
+,
+Π
+2
+,
+…
+,
+Π
+q
+}
+\{\Pi_{1},\Pi_{2},\ldots,\Pi_{q}\}
+ be the pencil of hyperplanes of
+
+Σ
+\Sigma
+ other than 
+Π
+\Pi
+ containing 
+Λ
+\Lambda
+. As in the proof
+of Theorem 
+5.3
+
+Π
+1
+\Pi_{1}
+, and indeed any of the hyperplanes
+
+Π
+i
+\Pi_{i}
+ meet 
+S
+S
+ in exactly 
+q
+k
+−
+1
+q^{k-1}
+ points and (by the
+primitivity of 
+Λ
+\Lambda
+) 
+Π
+i
+∩
+S
+\Pi_{i}\cap S
+ is an affine 
+(
+k
+−
+1
+)
+(k-1)
+-flat
+
+ℒ
+i
+\mathcal{L}_{i}
+ in 
+Π
+i
+\Pi_{i}
+, 
+1
+≤
+i
+≤
+q
+1\leq i\leq q
+. Let 
+ℳ
+1
+,
+ℳ
+2
+,
+…
+,
+ℳ
+q
+\mathcal{M}_{1},\mathcal{M}_{2},\ldots,\mathcal{M}_{q}
+
+be the corresponding projective 
+(
+k
+−
+1
+)
+(k-1)
+-spaces so that 
+ℳ
+i
+∩
+Λ
+=
+λ
+i
+\mathcal{M}_{i}\cap\Lambda=\lambda_{i}
+ and 
+ℳ
+i
+=
+ℒ
+i
+∪
+λ
+i
+\mathcal{M}_{i}=\mathcal{L}_{i}\cup\lambda_{i}
+, 
+1
+≤
+i
+≤
+q
+1\leq i\leq q
+.
+
+We claim the 
+λ
+i
+\lambda_{i}
+’s coincide. Indeed, suppose the point
+
+P
+P
+ is in 
+{
+λ
+1
+}
+∖
+{
+λ
+2
+}
+\{\lambda_{1}\}\setminus\{\lambda_{2}\}
+ and consider a
+line 
+ℓ
+\ell
+ in 
+ℳ
+1
+\mathcal{M}_{1}
+ where 
+ℓ
+∩
+Π
+=
+P
+\ell\cap\Pi=P
+. In particular,
+
+ℓ
+\ell
+ and 
+ℳ
+2
+\mathcal{M}_{2}
+ are disjoint. Through each point 
+Q
+Q
+ in 
+Π
+\Pi
+
+off 
+Λ
+\Lambda
+ there is a unique line meeting both 
+ℓ
+\ell
+ and
+
+ℳ
+2
+\mathcal{M}_{2}
+ (necessarily in points of 
+S
+S
+). But then, since 
+S
+S
+ is a
+transversal set, 
+Q
+Q
+ can not be a 
+k
+k
+-fold point of 
+𝒦
+\mathcal{K}
+. Thus,
+the 
+(
+k
+−
+1
+)
+(k-1)
+-spaces 
+ℳ
+1
+,
+ℳ
+2
+,
+…
+,
+ℳ
+q
+\mathcal{M}_{1},\mathcal{M}_{2},\ldots,\mathcal{M}_{q}
+ form a pencil on, say,
+
+λ
+\lambda
+, where 
+λ
+=
+λ
+1
+=
+⋯
+=
+λ
+q
+\lambda=\lambda_{1}=\cdots=\lambda_{q}
+.
+
+We claim the 
+(
+k
+−
+1
+)
+(k-1)
+-spaces 
+ℳ
+1
+,
+ℳ
+2
+,
+…
+,
+ℳ
+q
+\mathcal{M}_{1},\mathcal{M}_{2},\ldots,\mathcal{M}_{q}
+ lie in a
+hyperplane of 
+Σ
+\Sigma
+. Briefly, suppose 
+ℳ
+1
+\mathcal{M}_{1}
+, 
+ℳ
+2
+\mathcal{M}_{2}
+, and
+
+ℳ
+3
+\mathcal{M}_{3}
+ are not contained in a common hyperplane. Let 
+Π
+12
+\Pi_{12}
+
+be the unique hyperplane of 
+Σ
+\Sigma
+ containing 
+ℳ
+1
+\mathcal{M}_{1}
+ and 
+ℳ
+2
+\mathcal{M}_{2}
+.
+Let 
+Λ
+′
+≠
+Λ
+\Lambda^{\prime}\neq\Lambda
+ be a primitive member of 
+𝒦
+\mathcal{K}
+. Choose
+a hyperplane 
+Π
+′
+\Pi^{\prime}
+ other than 
+Π
+\Pi
+ on 
+Λ
+′
+\Lambda^{\prime}
+. Denote by
+
+τ
+i
+\tau_{i}
+ the 
+(
+k
+−
+2
+)
+(k-2)
+-flat 
+ℳ
+i
+∩
+Π
+′
+\mathcal{M}_{i}\cap\Pi^{\prime}
+, 
+1
+≤
+i
+≤
+3
+1\leq i\leq 3
+. By
+assumption 
+τ
+3
+\tau_{3}
+ is not contained in 
+Π
+12
+\Pi_{12}
+. By primitivity
+there is a 
+(
+k
+−
+1
+)
+(k-1)
+-flat 
+H
+1
+H_{1}
+ in 
+Π
+′
+\Pi^{\prime}
+ containing 
+τ
+1
+,
+τ
+2
+,
+\tau_{1},\tau_{2},
+ and 
+τ
+3
+\tau_{3}
+. Let 
+H
+2
+=
+Π
+′
+∩
+Π
+12
+H_{2}=\Pi^{\prime}\cap\Pi_{12}
+. As 
+τ
+1
+\tau_{1}
+
+and 
+τ
+2
+\tau_{2}
+ are (disjoint) 
+(
+k
+−
+2
+)
+(k-2)
+-flats, at most one
+
+(
+k
+−
+1
+)
+(k-1)
+-flat contains both. But then it follows that 
+H
+1
+=
+H
+2
+H_{1}=H_{2}
+ so
+
+τ
+3
+\tau_{3}
+ is contained in 
+Π
+12
+\Pi_{12}
+. The second conclusion of the
+theorem is clear.
+∎
+
+Theorem 6.3
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual 
+n
+n
+-arc in 
+Π
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+\Pi=PG(k,q)
+, 
+k
+≥
+2
+k\geq 2
+. If
+
+n
+>
+q
+−
+𝒫
+⁡
+(
+q
+)
++
+k
+n>q-\mathcal{P}(q)+k
+ then every member of 
+𝒦
+\mathcal{K}
+ is primitive.
+
+Proof.
+
+Our proof is inductive on 
+k
+k
+. The case 
+k
+=
+2
+k=2
+ is given by Lemma
+
+5.2
+. Assume the result to hold in 
+P
+​
+G
+​
+(
+k
+−
+1
+,
+q
+)
+PG(k-1,q)
+. Let 
+𝒦
+\mathcal{K}
+ be a
+dual 
+n
+n
+-arc in 
+Π
+=
+P
+​
+G
+​
+(
+k
+,
+q
+)
+,
+k
+>
+2
+\Pi=PG(k,q),k>2
+ with 
+n
+>
+q
+−
+𝒫
+⁡
+(
+q
+)
++
+k
+n>q-\mathcal{P}(q)+k
+. Let 
+B
+B
+
+denote the set of all 
+k
+k
+-fold points of 
+𝒦
+\mathcal{K}
+. Choose 
+λ
+∈
+𝒦
+\lambda\in\mathcal{K}
+, let 
+A
+=
+λ
+∖
+B
+A=\lambda\setminus B
+ and suppose 
+S
+S
+ is a collection of
+
+q
+k
+−
+1
+q^{k-1}
+ points of 
+Π
+−
+λ
+\Pi-\lambda
+ such that any line on a point of
+
+B
+B
+ intersects 
+S
+S
+ in at most one point (i.e. 
+R
+λ
+​
+(
+S
+)
+⊂
+A
+R_{\lambda}(S)\subset A
+). The remaining members of 
+𝒦
+\mathcal{K}
+ cut out a dual
+
+(
+n
+−
+1
+)
+(n-1)
+-arc 
+𝒦
+′
+\mathcal{K}^{\prime}
+ in 
+λ
+=
+P
+​
+G
+​
+(
+k
+−
+1
+,
+q
+)
+\lambda=PG(k-1,q)
+ so that in particular 
+S
+S
+
+is a transversal set of 
+𝒦
+′
+\mathcal{K}^{\prime}
+. By the induction hypothesis, every
+member of 
+𝒦
+′
+\mathcal{K}^{\prime}
+ is primitive. It follows (Theorem 
+6.2
+) that
+
+S
+S
+ is contained in a hyperplane of 
+Π
+\Pi
+ whence 
+Λ
+\Lambda
+ is
+primitive.
+∎
+
+The proof of the following is entirely similar to that of Theorem
+
+5.6
+.
+
+Theorem 6.4
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code, 
+k
+≥
+3
+k\geq 3
+. Let 
+𝒦
+\mathcal{K}
+ be a
+dual 
+n
+n
+-arc giving rise to 
+C
+C
+ (as a BRS code). If 
+𝒦
+\mathcal{K}
+ contains
+two primitive members then any arbitrary 
+(
+n
++
+1
+,
+k
+,
+q
+)
+(n+1,k,q)
+-MDS code
+extending 
+C
+C
+ must be LE.
+
+The last two theorems give the following.
+
+Theorem 6.5
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code. If 
+n
+>
+q
+−
+𝒫
+⁡
+(
+q
+)
++
+k
+n>q-\mathcal{P}(q)+k
+ then any
+arbitrary 
+(
+n
++
+1
+,
+k
+,
+q
+)
+(n+1,k,q)
+-MDS code 
+C
+′
+C^{\prime}
+ extending 
+C
+C
+ must be LE.
+
+Corollary 6.6
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
+,
+q
+)
+(n,k,q)
+-MDS code. Suppose 
+q
+=
+p
+h
+q=p^{h}
+, 
+p
+p
+ prime,
+and let 
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides 
+h
+h
+. If 
+n
+>
+β
+n>\beta
+,
+where
+
+β
+=
+{
+1
+2
+​
+(
+q
+−
+3
+)
++
+k
+ if 
+q
+ is prime, and
+q
+−
+p
+h
+−
+t
++
+k
+−
+1
+ otherwise.
+\beta=\left\{\begin{array}[]{ll}\frac{1}{2}(q-3)+k&\text{ if $q$ is prime, and}\\
+q-p^{h-t}+k-1&\text{ otherwise.}\end{array}\right.
+
+then
+any arbitrary 
+(
+n
++
+1
+,
+k
+,
+q
+)
+(n+1,k,q)
+-MDS code 
+C
+′
+C^{\prime}
+ extending 
+C
+C
+ must be LE.
+
+7 
+Some Applications and Further Results
+
+We summarize some existing results and our corresponding
+improvements.
+
+7.1 
+Applications for 
+q
+q
+ even
+
+Theorem 7.1
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+2
+,
+q
+)
+PG(2,q)
+, 
+n
+>
+q
++
+2
+2
+n>\frac{q+2}{2}
+ with 
+q
+q
+
+even. Then 
+𝒦
+\mathcal{K}
+ is contained in a unique maximal arc.
+
+Proof.
+
+See: 
+[
+21
+]
+.
+∎
+
+The following Theorem is found in 
+[
+3
+]
+ with a proof using
+results of algebraic geometry. For an inductive proof see
+
+[
+26
+]
+.
+
+Theorem 7.2
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+, 
+k
+≥
+2
+k\geq 2
+ with 
+q
+q
+ even. If
+
+n
+>
+q
+2
++
+k
+−
+1
+n>\frac{q}{2}+k-1
+. Then 
+𝒦
+\mathcal{K}
+ is contained in a unique maximal
+arc.
+
+The above theorem together with Corollary 
+6.6
+ gives
+the following result.
+
+Theorem 7.3
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+, 
+q
+=
+2
+h
+q=2^{h}
+. Let
+
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides 
+h
+h
+ and suppose 
+n
+>
+q
+−
+2
+h
+−
+t
++
+k
+−
+1
+n>q-2^{h-t}+k-1
+. Let 
+S
+S
+ be the collection of codes
+consisting of 
+C
+C
+ and all extensions of 
+C
+C
+. Then 
+
+(i) all members of 
+S
+S
+ are LE; 
+
+(ii) there is (up to equivalence) a
+unique maximal code in 
+S
+S
+.
+
+We now proceed to another application strengthening Theorem
+
+7.4
+ below.
+
+Theorem 7.4
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+2
+,
+q
+)
+PG(2,q)
+ with 
+n
+>
+q
+−
+q
++
+1
+n>q-\sqrt{q}+1
+. Then
+
+𝒦
+\mathcal{K}
+ can be extended to a 
+(
+q
++
+2
+)
+(q+2)
+-arc (a hyperoval) 
+𝒦
+′
+\mathcal{K}^{\prime}
+ uniquely determined by 
+𝒦
+\mathcal{K}
+.
+
+Equivalently let 
+C
+C
+ be a linear 
+(
+n
+,
+3
+,
+q
+)
+(n,3,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+
+with 
+n
+>
+q
+−
+q
++
+1
+n>q-\sqrt{q}+1
+. Let 
+S
+S
+ be the collection of codes consisting
+of 
+C
+C
+ and all linear extensions of 
+C
+C
+. Then 
+S
+S
+ contains a
+
+(
+q
++
+2
+,
+3
+,
+q
+)
+(q+2,3,q)
+-MDS code 
+C
+′
+C^{\prime}
+ and (up to equivalence) 
+C
+′
+C^{\prime}
+ is the only
+maximal code in 
+S
+S
+.
+
+Proof.
+
+See 
+[
+19
+]
+.
+∎
+
+Corollary 
+6.6
+ can be used to strengthen Theorem
+
+7.4
+ as follows.
+
+Theorem 7.5
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+3
+,
+q
+)
+(n,3,q)
+-MDS code, 
+n
+>
+q
+−
+q
++
+1
+n>q-\sqrt{q}+1
+ with 
+q
+q
+ even. Then (up
+to equivalence) there is exactly one maximal extension 
+C
+′
+C^{\prime}
+ of
+
+C
+C
+. Moreover 
+C
+′
+C^{\prime}
+ is an LE 
+(
+q
++
+2
+,
+3
+,
+q
+)
+(q+2,3,q)
+-MDS code.
+
+Next we improve Theorem 
+7.6
+ below.
+
+Theorem 7.6
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a 
+(
+q
++
+1
+)
+(q+1)
+-arc in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+, 
+q
+q
+ even, with either (a)
+
+k
+=
+3
+,
+4
+k=3,4
+ ; or
+(b) 
+k
+≥
+5
+k\geq 5
+ and 
+q
+≥
+(
+k
+−
+2
+)
+3
+q\geq(k-2)^{3}
+. Then 
+𝒦
+\mathcal{K}
+ is complete.
+
+Equivalently let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code satisfying (a)
+or (b). Then 
+C
+C
+ can not be extended to a linear 
+(
+q
++
+2
+,
+k
++
+1
+,
+q
+)
+(q+2,k+1,q)
+-MDS
+code.
+
+Proof.
+
+For (a) see 
+[
+12
+]
+ and for (b) see 
+[
+10
+]
+
+∎
+
+Corollary 
+6.6
+ strengthens the above to the
+following:
+
+Theorem 7.7
+.
+
+Let
+
+C
+C
+ be a linear 
+(
+q
++
+1
+,
+k
++
+1
+,
+q
+)
+(q+1,k+1,q)
+-MDS code with either (a) 
+k
+=
+3
+,
+4
+k=3,4
+ ;
+or (b) 
+k
+≥
+5
+k\geq 5
+ and 
+q
+≥
+(
+k
+−
+2
+)
+3
+q\geq(k-2)^{3}
+. Then 
+C
+C
+ is maximal.
+
+Theorem 7.8
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+
+k
+≥
+4
+k\geq 4
+ and 
+n
+≥
+q
+−
+q
+3
++
+k
+n\geq q-\sqrt[3]{q}+k
+. Then 
+𝒦
+\mathcal{K}
+ lies in a normal rational curve
+uniquely determined by 
+𝒦
+\mathcal{K}
+.
+
+Equivalently:
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ with 
+k
+≥
+4
+k\geq 4
+ and 
+n
+≥
+q
+−
+q
+3
++
+k
+n\geq q-\sqrt[3]{q}+k
+. Let 
+S
+S
+ be the collection of codes
+consisting of 
+C
+C
+ and all linear extensions of 
+C
+C
+. Then up to
+equivalence there is an unique maximal code 
+C
+′
+C^{\prime}
+ in 
+S
+S
+. Moreover
+
+C
+′
+C^{\prime}
+ is (equivalent to) a GRS-code.
+
+Proof.
+
+See 
+[
+10
+]
+.
+∎
+
+Using Corollary 
+6.6
+ we have the following
+improvement to Theorem 
+7.8
+.
+
+Theorem 7.9
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ with 
+k
+≥
+4
+k\geq 4
+ and 
+n
+≥
+q
+−
+q
+3
++
+k
+n\geq q-\sqrt[3]{q}+k
+. Then up to equivalence there is
+an unique maximal extension 
+C
+′
+C^{\prime}
+ of 
+C
+C
+. Moreover 
+C
+′
+C^{\prime}
+ is
+(equivalent to) a GRS-code.
+
+7.2 
+Applications for 
+q
+q
+ odd
+
+Theorem 7.10
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+2
+,
+q
+)
+PG(2,q)
+ with 
+n
+>
+2
+3
+​
+(
+q
++
+2
+)
+n>\frac{2}{3}(q+2)
+ and
+
+q
+q
+ odd. Then 
+𝒦
+\mathcal{K}
+ is contained in a unique maximal arc.
+
+Proof.
+
+See: 
+[
+21
+]
+.
+∎
+
+The following can be found in 
+[
+3
+]
+.
+
+Theorem 7.11
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be an 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+, 
+k
+≥
+2
+k\geq 2
+ with 
+q
+q
+ odd. If
+
+n
+>
+2
+3
+​
+(
+q
+−
+1
+)
++
+k
+n>\frac{2}{3}(q-1)+k
+. Then 
+𝒦
+\mathcal{K}
+ is contained in a unique
+maximal arc.
+
+Equivalently:
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ with 
+n
+>
+2
+3
+​
+(
+q
+−
+1
+)
++
+k
+n>\frac{2}{3}(q-1)+k
+ and let 
+S
+S
+ be the collection of codes
+consisting of 
+C
+C
+ and all linear extensions of 
+C
+C
+. Then (up to
+equivalence) there is a unique maximal code in 
+S
+S
+.
+
+Corollary 
+6.6
+ strengthens the above to the following
+in the case that 
+q
+q
+ is prime.
+
+Theorem 7.12
+.
+
+For 
+q
+q
+ an odd prime, let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over
+
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ with 
+n
+>
+2
+3
+​
+(
+q
+−
+1
+)
++
+k
+n>\frac{2}{3}(q-1)+k
+. Let 
+S
+S
+ be the collection
+of codes consisting of 
+C
+C
+ and all extensions of 
+C
+C
+. Then:
+
+(i) All members of 
+S
+S
+ are LE; and
+
+(ii) There is (up to equivalence) a
+unique maximal code in 
+S
+S
+.
+
+If 
+q
+q
+ odd is not prime then 
+q
+≥
+9
+q\geq 9
+, so 
+n
+n
+ integral
+gives
+
+n
+>
+q
+−
+q
++
+k
+−
+1
+⇒
+n
+>
+2
+3
+​
+(
+q
+−
+1
+)
++
+k
+.
+n>q-\sqrt{q}+k-1\Rightarrow n>\frac{2}{3}(q-1)+k.
+
+Hence, Theorem 
+7.11
+ and Corollary 
+6.6
+ give the following.
+
+Theorem 7.13
+.
+
+For 
+q
+q
+ odd not a prime, let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code
+over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+. Let 
+S
+S
+ be the set of codes consisting of 
+C
+C
+ and
+all extensions of 
+C
+C
+. If 
+n
+>
+q
+−
+q
++
+k
+−
+1
+n>q-\sqrt{q}+k-1
+ then:
+
+(i) All members of 
+S
+S
+ are LE; and
+
+(ii) There is (up to equivalence) a
+unique maximal code in 
+S
+S
+.
+
+The previous result can be considerably improved in most
+cases by observing that if 
+q
+=
+p
+h
+q=p^{h}
+ and 
+t
+<
+h
+t<h
+ with 
+p
+t
+>
+3
+p^{t}>3
+ then
+
+n
+>
+q
+−
+p
+h
+−
+t
++
+k
+−
+1
+⇒
+n
+>
+2
+3
+​
+(
+q
+−
+1
+)
++
+k
+.
+n>q-p^{h-t}+k-1\Rightarrow n>\frac{2}{3}(q-1)+k.
+
+Hence, Theorem 
+7.11
+ and Corollary 
+6.6
+ give the
+following.
+
+Theorem 7.14
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+, where 
+q
+=
+p
+h
+q=p^{h}
+
+is odd. Let 
+t
+<
+h
+t<h
+ be maximal such that 
+t
+t
+ divides 
+h
+h
+. Let 
+S
+S
+ be
+the set of codes consisting of 
+C
+C
+ and all extensions of 
+C
+C
+. If
+
+p
+t
+>
+3
+p^{t}>3
+ and 
+n
+>
+q
+−
+p
+h
+−
+t
++
+k
+−
+1
+n>q-p^{h-t}+k-1
+ then:
+
+(i) All members of 
+S
+S
+ are LE; and
+
+(ii) There is (up to equivalence) a
+unique maximal code in 
+S
+S
+.
+
+We now want to improve Theorem 
+7.15
+ below.
+
+Theorem 7.15
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a dual 
+(
+q
++
+1
+)
+(q+1)
+-arc in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+, 
+q
+q
+ odd, with either
+
+(a) 
+k
+=
+2
+,
+3
+,
+k=2,3,
+ or 4; or (b) 
+q
+>
+(
+4
+​
+k
+−
+23
+/
+4
+)
+2
+q>(4k-23/4)^{2}
+. Then 
+𝒦
+\mathcal{K}
+ is complete.
+
+Equivalently:
+
+Let 
+C
+C
+ be a linear 
+(
+q
++
+1
+,
+k
++
+1
+,
+q
+)
+(q+1,k+1,q)
+-MDS code satisfying (a) or (b)
+above, then 
+C
+C
+ can not be extended to a linear 
+(
+q
++
+2
+,
+k
+,
+q
+)
+(q+2,k,q)
+-MDS
+code.
+
+Proof.
+
+For (a) see 
+[
+18
+]
+ and for (b) see 
+[
+23
+, 
+24
+]
+
+∎
+
+Corollary 
+6.6
+, combined with Theorem 
+7.15
+ now
+gives the following improvement of Theorem 
+7.15
+.
+
+Theorem 7.16
+.
+
+Let 
+C
+C
+ be a linear 
+(
+q
++
+1
+,
+k
++
+1
+,
+q
+)
+(q+1,k+1,q)
+-MDS code, 
+q
+q
+ odd, with
+(a) 
+k
+=
+2
+,
+3
+,
+k=2,3,
+ or 4; or (b) 
+q
+>
+(
+4
+​
+k
+−
+23
+/
+4
+)
+2
+q>(4k-23/4)^{2}
+.
+Then 
+C
+C
+ is maximal.
+
+Theorem 7.17
+.
+
+Let 
+𝒦
+\mathcal{K}
+ be a 
+n
+n
+-arc in 
+P
+​
+G
+​
+(
+k
+,
+q
+)
+PG(k,q)
+, 
+q
+q
+ odd, with
+
+n
+>
+q
+−
+1
+4
+​
+q
++
+k
+−
+7
+4
+n>q-\frac{1}{4}\sqrt{q}+k-\frac{7}{4}
+ and either (a) 
+k
+=
+2
+,
+3
+k=2,3
+; or (b)
+
+q
+>
+(
+4
+​
+k
+−
+23
+4
+)
+2
+q>(4k-\frac{23}{4})^{2}
+. Then 
+𝒦
+\mathcal{K}
+ is contained in an unique
+(necessarily maximal) 
+(
+q
++
+1
+)
+(q+1)
+-arc 
+𝒦
+′
+\mathcal{K}^{\prime}
+. Moreover 
+𝒦
+′
+\mathcal{K}^{\prime}
+ is the
+point set of a normal rational curve.
+
+Equivalently:
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ with
+
+n
+>
+q
+−
+1
+4
+​
+q
++
+k
+−
+7
+4
+n>q-\frac{1}{4}\sqrt{q}+k-\frac{7}{4}
+ and either (a) k=2,3; or (b)
+
+q
+>
+(
+4
+​
+k
+−
+23
+4
+)
+2
+q>(4k-\frac{23}{4})^{2}
+. Let 
+S
+S
+ be the collection of codes
+consisting of 
+C
+C
+ and all linear extensions of 
+C
+C
+. Then 
+S
+S
+
+contains an unique maximal code 
+C
+′
+C^{\prime}
+, moreover 
+C
+′
+C^{\prime}
+ is (equivalent
+to) a GRS-code.
+
+Proof.
+
+If 
+k
+=
+2
+k=2
+ or 3 then every 
+q
++
+1
+q+1
+ arc is the point set of a normal
+rational curve (
+[
+18
+, 
+19
+]
+). For any 
+k
+k
+, if
+
+q
+>
+(
+4
+​
+k
+−
+23
+4
+)
+2
+q>(4k-\frac{23}{4})^{2}
+ then every 
+q
++
+1
+q+1
+ arc is the point set of a
+normal rational curve (
+[
+23
+, 
+24
+]
+). For any 
+k
+k
+, if
+
+n
+>
+q
+−
+1
+4
+​
+q
++
+k
+−
+7
+4
+n>q-\frac{1}{4}\sqrt{q}+k-\frac{7}{4}
+ than 
+𝒦
+\mathcal{K}
+ is contained in an
+unique normal rational curve (
+[
+23
+, 
+24
+]
+).
+∎
+
+Corollary 
+6.6
+ strengthens Theorem 
+7.17
+ as
+follows.
+
+Theorem 7.18
+.
+
+Let 
+C
+C
+ be a linear 
+(
+n
+,
+k
++
+1
+,
+q
+)
+(n,k+1,q)
+-MDS code over 
+G
+​
+F
+​
+(
+q
+)
+GF(q)
+ with 
+q
+q
+
+odd, 
+n
+>
+q
+−
+1
+4
+​
+q
++
+k
+−
+7
+4
+n>q-\frac{1}{4}\sqrt{q}+k-\frac{7}{4}
+, and either (a) k=2,3; or (b)
+
+q
+>
+(
+4
+​
+k
+−
+23
+4
+)
+2
+q>(4k-\frac{23}{4})^{2}
+. Then (up to equivalence) there is an
+unique maximal code 
+C
+′
+C^{\prime}
+ extending 
+C
+C
+. Moreover, 
+C
+′
+C^{\prime}
+ is
+(equivalent to) a GRS-code.
+
+References
+
+[1]
+
+ Alderson, T.L., 
+Extending MDS Codes
+, Ann. Comb. 
+9
+ (2005), no. 2,
+125–135.
+
+[2]
+
+ Ball, Simeon, 
+The number of directions determined by a function over a finite field.
+
+J. Combin. Theory Ser. A 
+104
+ (2003), no. 2, 341–350.
+
+[3]
+
+ Blokhuis, A.; Bruen, A.; Thas, J. A. 
+Arcs in 
+PG
+⁡
+(
+n
+,
+q
+)
+{\rm PG}(n,q)
+,
+MDS-codes and three fundamental problems of B. Segre—some extensions.
+ Geom. Dedicata 
+35
+ (1990), no. 1-3, 1–11.
+
+[4]
+
+ Blokhuis, A.; Ball, S.; Brouwer, A. E.; Storme, L.; Sz½onyi, T., 
+On
+the number of slopes of the graph of a function defined on a finite
+field.
+ J. Combin. Theory Ser. A 
+86
+ (1999), no. 1, 187196.
+
+[5]
+
+ Bruen, A.A. 
+Collineations and extensions of translation nets.
+ Math. Z. 
+145
+ (1975), no. 3, 243–249.
+
+[6]
+
+ Bruen, A. A. 
+Nuclei of sets of 
+q
++
+1
+q+1
+ points in 
+PG
+⁡
+(
+2
+,
+q
+)
+{\rm PG}(2,q)
+ and blocking sets of Redei type.
+
+J. Combin. Theory Ser. A 
+55
+ (1990), no. 1, 130–132.
+
+[7]
+
+ Bruen, Aiden A.; Forcinito, Mario A. 
+Cryptography, information theory,
+and error-correction. A handbook for the 21st century.
+ Wiley-Interscience Series
+in Discrete Mathematics and Optimization. Wiley-Interscience [John Wiley & Sons],
+Hoboken, NJ, 2005. xxiv+468 pp. ISBN: 0-471-65317-9
+
+[8]
+
+ Bruen, A.A.; Levinger, B., 
+A theorem on permutations of a finite field.
+
+Canad. J. Math. 
+25
+ (1973), 1060–1065.
+
+[9]
+
+ Bruen, A.A.; Silverman, Robert 
+On extendable planes, M.D.S.
+codes and hyperovals in 
+PG
+⁡
+(
+2
+,
+q
+)
+,
+q
+=
+2
+t
+{\rm PG}(2,q),q=2^{t}
+.
+ Geom. Dedicata 
+28
+ (1988), no. 1, 31–43.
+
+[10]
+
+ Bruen, A. A.; Thas, J. A.; Blokhuis, A. 
+On M.D.S. codes, arcs in 
+PG
+⁡
+(
+n
+,
+q
+)
+{\rm PG}(n,q)
+
+with 
+q
+q
+ even, and a solution of three fundamental problems of B.
+Segre.
+ Invent. Math. 
+92
+ (1988), no. 3, 441–459.
+
+[11]
+
+ Calderbank, A.R.; Shor, P.,
+
+Good Quantum Error Correecting Codes Exist
+,Phys. Rev. A.,
+
+54
+ (1996), 1098-1105
+
+[12]
+
+ Casse, L.R.A.,
+
+A solution to B. Segre’s problem 
+I
+r
+,
+q
+I_{r,q}
+, VII
+Österreichischer Mathematikerkongress, Linz, 1968.
+
+[13]
+
+ Hirschfeld, J. W. P. 
+Projective geometries over finite fields.
+
+Second edition. Oxford Mathematical Monographs. The Clarendon Press,
+Oxford University Press, New York, 1998. xiv+555 pp. ISBN: 0-19-850295-8
+
+[14]
+
+ Lovász, L.; Schrijver, A. 
+Remarks on a theorem of Rédei.
+
+Studia Sci. Math. Hungar. 
+16
+ (1983), no. 3-4, 449–454.
+
+[15]
+
+ MacWilliams, F. J.; Sloane, N. J. A. 
+The theory of error-correcting codes. II.
+
+North-Holland Mathematical Library, Vol. 16. North-Holland Publishing Co., Amsterdam-New York-Oxford,
+1977. pp. i–ix and 370–762. ISBN: 0-444-85010-4
+
+[16]
+
+ Ostrom, T.G.,
+
+ Oral and written communications with A.A. Bruen
+, 1968-.
+
+[17]
+
+ Rédei, L., 
+Lacunary polynomials over finite fields
+,
+North-Holland, Amsterdam-London; American Elsevier Publishing Co.,
+Inc., New York, 1973.
+
+[18]
+
+ Segre, B.,
+
+Curve razionali normali e 
+k
+k
+-archi negli spazi finiti.
+ Ann.
+Mat. Pura Appl. (4) 39 (1955), 357–379.
+
+[19]
+
+ Segre, B.
+
+Introduction to Galois Geometries
+. Atti Accad. Naz. Lincei Mem.
+Cl. Sci. Fis. Mat. Natur. Sez. I (8) 
+8
+ (1967), 133–236.
+
+[20]
+
+ Silverman, R.
+
+A metrization for power-sets with applications to
+combinatorial analysis
+. Canad. J. Math. 
+12
+ (1960),
+158–176.
+
+[21]
+
+ Szönyi, T.
+
+k-sets in PG(2,q) Having a Large Set of Internal Nuclei
+,
+Combinatorics ’88, Vol. 
+2
+ (Ravello, 1988), 449–458, Res.
+Lecture Notes Math., Mediterranean, Rende, 1991.
+
+[22]
+
+ Szönyi, T.
+
+Around Rédei’s Theorem
+, Combinatorics (Assisi, 1996).
+Discrete Math. 
+208/209
+ (1999), 557–575.
+
+[23]
+
+ Thas, J.A., 
+Normal rational curves and 
+(
+q
++
+2
+)
+(q+2)
+-arcs in
+a Galois space 
+S
+q
+−
+2
+,
+q
+​
+(
+q
+=
+2
+h
+)
+S_{q-2,q}\,(q=2^{h})
+. Atti Accad. Naz. Lincei
+Rend. Cl. Sci. Fis. Mat. Natur. (8) 
+47
+ 1969 249–252
+(1970).
+
+[24]
+
+ Thas, J.A., 
+Complete arcs and algebraic curves in 
+PG
+⁡
+(
+2
+,
+q
+)
+{\rm PG}(2,q)
+. J. Algebra 106 (1987), no. 
+2
+, 451–464.
+
+[25]
+
+ Thas, J.A., 
+Finite geometries, varieties and codes
+. Proceedings
+of the International Congress of Mathematicians, Vol. III (Berlin, 1998).
+Doc. Math. 1998, Extra Vol. III, 397–408 (electronic).
+
+[26]
+
+ Wettl, F., 
+Internal nuclei of k-sets in finite projective spaces of three dimensions.
+
+Advances in finite geometries and designs (Chelwood Gate, 1990),
+407–419, Oxford Sci. Publ., Oxford Univ. Press, New York, 1991.
+
+[27]
+
+ Wicker, S. B., 
+Error Control Systems for Digital
+Communication and Storage.
+ Englewood Cliffs, NJ: Prentice-Hall,
+1995.
+
+[28]
+
+ Wigderson, A., 
+On the work of Madhu Sudan
+. Notices Amer. Math. Soc. 
+50
+ (2003), no. 1, 45–50.
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+
