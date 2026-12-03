@@ -15,14 +15,16 @@
 # Construction: the merged desk proof of "a manifold homotopy equivalent to S^3 is compact"
 # (step R3.H1, @senamakel, PR #5937) is inlined verbatim as OMA.compactnessBridge; the final
 # theorem applies one theorem of the pinned external library.
-# NOT COMPILED LOCALLY (the sandbox has 2 GB of RAM; see resources/notes/adapter-verification.md).
-# The final step is elaborated in lean/adapter/tests/VariantSmooth.lean against a mock endpoint.
+# VERIFIED by compiling the whole file with every external declaration replaced by a `sorry`-ed
+# stand-in of the exact signature (lean/adapter/tests/compile_stubs.sh; see
+# resources/notes/adapter-verification.md).
+# 
 -/
 
 /- STUB COPY for local verification: every external declaration is a `sorry`-ed stand-in. -/
 import Mathlib
 
-open scoped ContinuousMap Manifold
+open scoped ContinuousMap Manifold ContDiff
 
 namespace PoincareConjecture
 open scoped ContDiff

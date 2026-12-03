@@ -25,7 +25,7 @@ import FormalConjectures.Millennium.Poincare
 import Mathlib
 import DifferentialGeometry.Topology.PiecewiseLinear.Moise352Producer
 
-open scoped ContinuousMap Manifold
+open scoped ContinuousMap Manifold ContDiff
 
 
 namespace OMA
