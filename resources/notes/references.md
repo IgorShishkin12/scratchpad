@@ -71,3 +71,11 @@
   Conjecture*, arXiv:1512.00699. `resources/papers/1512.00699.{pdf,txt}` — corrects
   the total-curvature evolution bound for curve-shortening flow in an ambient
   Ricci flow; the finite-time extinction application is unaffected.
+
+## Hamilton's original Ricci-flow paper
+
+* R. S. Hamilton, *Three-manifolds with positive Ricci curvature*, J. Differential
+  Geom. 17 (1982), 255–306. DOI 10.4310/jdg/1214436922. The publisher PDF is
+  paywalled; a concise modern summary of the paper and Hamilton's program is in
+  `resources/notes/fermatically_hamilton_program.txt` (from
+  https://fermatically.com/poincare/beweis/01-hamiltons-programm/).
