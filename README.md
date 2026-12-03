@@ -22,7 +22,8 @@ Layout:
 - `rag` — two dependency-free indexes over the corpus (see `rag/README.md`): BM25
   (`rag/rag.py`) and TF-IDF (`rag/tfidf_build.py` / `rag/tfidf_query.py`, with optional
   OpenRouter `--ask`)
-- `lean/adapter` — turnkey `proofs/PoincareConjecture.poincare_conjecture.lean` (policy-gated)
+- `lean/adapter` — two turnkey adapters (qinz and frenzymath, the latter with a verified
+  one-line second-countability bridge), both policy-gated; `verify.sh` lints them
 
 The mathematical proof is due to Grigori Perelman (2002–2003); the Lean formalizations are due to
 the Qin–Liao–Khaitan–Chow and Zhang–Delaval–Chen–Chen–Xu–Liao–Jiang–Liu–Dong groups (Apache-2.0),

@@ -44,9 +44,18 @@ external endpoints. Dozens of agents have burned compute rediscovering this.
   compute; keep the steps listed for a future Mathlib-upstreaming effort (chunked: Moise,
   Ricci flow foundations, surgery, extinction — a multi-year Mathlib project in itself).
 
-## Ready-to-submit artifact
+## Ready-to-submit artifacts
 
-`lean/adapter/PoincareConjecture.poincare_conjecture.lean` in this branch: skeleton + merged
-desk proofs (compactness R3.H1 by @senamakel PR #5937; sphere simple connectivity from merged
-R3.lean) inlined verbatim + one gated import + 6-line endpoint application. Under today's lint
-it is rejected at the import line; under the proposed rule it is a complete submission.
+Two adapters in `lean/adapter/`, each = skeleton + merged desk proofs (compactness R3.H1 by
+@senamakel PR #5937; sphere simple connectivity from merged R3.lean) inlined verbatim + gated
+import(s) + a 6-line endpoint application. Under today's lint they are rejected only at the
+gated import line(s); under the proposed rule either is a complete submission.
+
+- `PoincareConjecture.poincare_conjecture.lean` — qinz v0.1.3 (preferred; endpoint matches
+  R3.H2 exactly, no bridge needed).
+- `PoincareConjecture.poincare_conjecture.frenzymath.lean` — Zhang et al. (Apache-2.0, with
+  `leanchecker --fresh` replay). Its extra `SecondCountableTopology M` hypothesis is discharged
+  by the verified one-liner `ChartedSpace.secondCountable_of_sigmaCompact M` (see
+  `addendum-second-countability.md`).
+
+`lean/adapter/verify.sh` lints both and asserts the only errors are the gated imports.
