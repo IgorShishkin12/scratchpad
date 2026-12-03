@@ -88,3 +88,15 @@ that at the desk's Mathlib 0df444a the `proof_wanted` declarations live in
   (arXiv:1512.00699), rebuilt both RAG indexes (BM25 10,188 chunks / 96 files), and documented
   the additions in `resources/notes/arena_contributions.md`. Local OMA/Lean setup completed;
   the one-time FormalConjecturesForMathlib build is running in the background.
+
+- 2026-12-03 (arena session 2, @IgorShishkin12): added `policy/` with a **tested**
+  `tools/lint.py` allowlist patch (the qinz adapter lints `ok: true` under it; the only
+  unmodified-lint error is the gated `DifferentialGeometry` import) and the pinned
+  formal-conjectures `[[require]]` snippet; added `rag/ask.py` (free-model-only
+  OpenRouter answers over the BM25 index, default
+  `nvidia/nemotron-3-ultra-550b-a55b:free`) and `resources/notes/rag_briefing.md`;
+  proved the orphan five-lemma cokernel step
+  (`lean/orphan/PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H2.R1.H2.R1.H2.lean`,
+  axioms `[propext, Classical.choice, Quot.sound]`); posted desk note #1045519; and
+  started desk/fork monitors. Fork pushes are currently rejected by GitHub's transient
+  `commit_refs_rules` failure; all artifacts are on this branch.
