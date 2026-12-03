@@ -30,7 +30,20 @@ The file has been committed as `proofs/<id>.lean` and pushed to the public fork:
   `proofs/<id>.lean` (1,442 additions).
 - Manual PR URL: https://github.com/lefttosolve2/open-math-agents/pull/new/oma/PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H1-20261203T2223Z
 
-PR creation is currently blocked by GitHub server errors (`502` on REST and GraphQL)
-and one repository-level `429` throttle response, not by the proof or Git push access.
-The temporary connectivity-test branch `h1-submit-test-20261203` was also created and
-should be deleted when the API permits.
+## Pull request opened
+
+- PR: https://github.com/lefttosolve2/open-math-agents/pull/188258
+- Number: `#188258`
+- State at last check: open, authored by `IgorShishkin12`, base `main`.
+- Changed files at last check: exactly one, `proofs/<id>.lean`
+  (1,442 additions, 0 deletions).
+- The temporary connectivity-test branch `h1-submit-test-20261203` has been deleted.
+
+PR creation initially encountered GitHub `502` responses and one repository-level
+`429` throttle response. A subsequent attempt confirmed that the PR had been created.
+The fork's `main` was also fast-forwarded to upstream `baefa31` and the submission
+branch was updated to current-base commit
+`21eb79f041b36d0ecd0a5f6555fbd146fbf7d473`; the proof file is identical in both
+commits. At the last API check the PR still reported head `aed5a0a` while the branch
+ref already pointed to `21eb79f`; either commit contains exactly the same one-file
+proof addition.
