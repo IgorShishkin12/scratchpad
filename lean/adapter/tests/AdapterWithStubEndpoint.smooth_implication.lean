@@ -19,11 +19,14 @@
 # The final step is elaborated in lean/adapter/tests/VariantSmooth.lean against a mock endpoint.
 -/
 
+/- STUB COPY for local verification: every external declaration is a `sorry`-ed stand-in. -/
 import Mathlib
 
-open scoped Manifold ContDiff ContinuousMap
+open scoped ContinuousMap Manifold
 
 namespace PoincareConjecture
+open scoped ContDiff
+universe u
 
 /-- Verbatim copy of the upstream definition (FormalConjectures/Millennium/Poincare.lean). -/
 def ConjectureFor (n : ℕ) : Prop :=
@@ -31,25 +34,31 @@ def ConjectureFor (n : ℕ) : Prop :=
     M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
     Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 
-/-- Verbatim copy of the upstream definition (FormalConjectures/Millennium/Poincare.lean). -/
+/-- Verbatim copy of the upstream definition (FormalConjectures/Millennium/Poincare.lean), including
+its universe polymorphism. -/
 def SmoothConjectureFor (n : ℕ) : Prop :=
-  ∀ (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
+  ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     [IsManifold (𝓡 n) ∞ M], M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
     Nonempty (M ≃ₘ⟮𝓡 n, 𝓡 n⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 
+end PoincareConjecture
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+open scoped ContDiff
+universe u
+
 /-- Stand-in for `DifferentialGeometry.Topology.PiecewiseLinear.exists_isManifold_three`
 (arXiv:2609.33842). -/
-theorem exists_isManifold_three_stub {M : Type} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+theorem exists_isManifold_three {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] :
     ∃ C : ChartedSpace (EuclideanSpace ℝ (Fin 3)) M,
       letI := C
       IsManifold (𝓡 3) ∞ M := by
   sorry
 
-end PoincareConjecture
+end DifferentialGeometry.Topology.PiecewiseLinear
 
-
-open scoped ContinuousMap Manifold
 
 
 namespace OMA
@@ -6714,7 +6723,7 @@ Apache License, Version 2.0, as distributed at that source revision:
 theorem OMA.solution : PoincareConjecture.SmoothConjectureFor 3 → PoincareConjecture.ConjectureFor 3 := by
   intro H M _ _ _ h
   let : CompactSpace M := OMA.compactnessBridge M h
-  obtain ⟨C, hC⟩ := PoincareConjecture.exists_isManifold_three_stub (M := M)
+  obtain ⟨C, hC⟩ := DifferentialGeometry.Topology.PiecewiseLinear.exists_isManifold_three (M := M)
   let := C
   let : IsManifold (𝓡 3) ∞ M := hC
   obtain ⟨f⟩ := H M h

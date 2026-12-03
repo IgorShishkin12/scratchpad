@@ -1,4 +1,16 @@
 /-
+# SUPERSEDED — DO NOT SUBMIT (universe bug)
+#
+# `SmoothConjectureFor` is universe-polymorphic (`M : Type u`), but this file proves compactness
+# with `OMA.compactnessBridge`, which is stated for `M : Type`.  The final theorem therefore does
+# not compile against the real upstream definition.  An earlier stub whose copied definition was
+# restricted to `M : Type` did not catch it (2026-12-03).
+#
+# Use ../minimal/PoincareConjecture.poincare_conjecture.variants.smooth_for_three.lean, which takes
+# compactness from the polymorphic library lemma
+# `DifferentialGeometry.Topology.compactSpace_of_homotopyEquiv_sphere`.
+-/
+/-
 # TURNKEY SUBMISSION — POLICY GATED (does NOT pass the current lint: see notes)
 #
 # Target: PoincareConjecture.poincare_conjecture.variants.smooth_for_three  (SmoothConjectureFor 3)

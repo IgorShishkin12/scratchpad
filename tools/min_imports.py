@@ -61,7 +61,10 @@ for t in toks:
         direct |= c
     else:
         ambiguous[t] = c
-direct.add("Mathlib.Tactic")
+if "--no-tactic-umbrella" not in sys.argv:
+    direct.add("Mathlib.Tactic")
+if "--extra" in sys.argv:  # modules that define notations the identifier scan cannot see
+    direct |= set(sys.argv[sys.argv.index("--extra") + 1].split(","))
 cl = closure(direct)
 for _ in range(6):
     add = set()
