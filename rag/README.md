@@ -12,3 +12,17 @@ Two dependency-free indexes over `resources/` (papers, notes, transcripts):
   (`OPENROUTER_API_KEY`, model id must end `:free`).
 
 Both index the same corpus; use whichever ranks better for your query.
+
+## LLM answers over the corpus (optional)
+
+`rag/ask.py` retrieves with the BM25 index and asks an OpenRouter model, refusing any
+model id that does not end in `:free`:
+
+```
+OPENROUTER_API_KEY=... python3 rag/ask.py "your question" -k 8 --save resources/notes/answer.md
+```
+
+Default model: `nvidia/nemotron-3-ultra-550b-a55b:free` (verified working 2026-12-03;
+`google/gemma-4-31b-it:free` returned HTTP 429 on this key). The retrieved chunks are
+printed with the answer so citations can be audited. `resources/notes/rag_briefing.md`
+is a sample briefing on the two external formalizations and the desk's import policy.
