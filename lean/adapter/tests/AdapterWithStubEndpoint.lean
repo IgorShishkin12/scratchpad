@@ -38,12 +38,14 @@
 
 import Mathlib
 
+open scoped ContinuousMap Manifold
+
 namespace PoincareConjecture
 open scoped Manifold ContDiff EuclideanGeometry ContinuousMap
 
 /-- Verbatim copy of the upstream definition (FormalConjectures/Millennium/Poincare.lean). -/
 def ConjectureFor (n : ℕ) : Prop :=
-  ∀ (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (ℝ^n) M],
+  ∀ (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M],
     M ≃ₕ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
     Nonempty (M ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 

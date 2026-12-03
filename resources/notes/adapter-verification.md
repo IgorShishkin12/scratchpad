@@ -91,3 +91,16 @@ to `EuclideanSpace ℝ (Fin n)` per ForMathlib `Geometry/Euclidean.lean:22`), co
 `lake env lean` (Lean v4.33.1 + Mathlib v4.33.1): **exit 0, zero errors**, 13 warnings (2 sorry
 stubs + 11 style nits in the verbatim R3 regions). Details: desk-analysis Addendum 4. The scope
 fix of session-2 item 5 was applied identically here (`open scoped ContinuousMap Manifold`).
+
+## Addendum (arena session 2): stale stub harnesses repaired
+
+The two `AdapterWithStubEndpoint*.lean` files were stale: their local copy of `ConjectureFor`
+used the `ℝ^n` notation, which is defined in `FormalConjecturesForMathlib/Geometry/Euclidean.lean`
+(not in Mathlib), and their `OMA.H1Local` sat in a sibling namespace without the
+`ContinuousMap` scope. Both produced spurious errors (`HPow Type ℕ`, `≃ₕ` subscript,
+and a downstream `intro` failure). They now (a) expand `ℝ^n` to
+`EuclideanSpace ℝ (Fin n)` in the local target copy and (b) open
+`scoped ContinuousMap Manifold` at top level, matching the real adapters and the
+session-3 `/home/user/atest.lean` check. Recompilation of both full files is running;
+results will be appended. `lean/orphan/verify.sh` is now a self-contained reproducer
+for the orphan five-lemma step (stub reduction module + `#print axioms`).
