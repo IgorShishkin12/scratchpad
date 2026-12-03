@@ -16,10 +16,12 @@ turnkey submission for the moment a pinned-dependency policy is admitted;
 Layout:
 - `resources/papers` — Perelman's Ricci-flow trilogy (math/0211159, math/0303109, math/0307245),
   the two 2026 formalization papers (arXiv:2609.33842, arXiv:2610.08329): PDFs + extracted text
-- `resources/transcripts` — status note on lecture/video transcripts (none exist from Perelman;
-  what to read instead; how to extend)
+- `resources/transcripts` — lecture/video transcripts (Numberphile, Bruce Kleiner, Gang Tian,
+  Yu Li, Freedman, …) plus a status note (no Perelman lectures exist; how to extend)
 - `resources/notes` — desk analysis, policy proposal, collaboration log
-- `rag` — dependency-free BM25 retrieval over the corpus: `python3 rag/rag.py index|search|manifest`
+- `rag` — two dependency-free indexes over the corpus (see `rag/README.md`): BM25
+  (`rag/rag.py`) and TF-IDF (`rag/tfidf_build.py` / `rag/tfidf_query.py`, with optional
+  OpenRouter `--ask`)
 - `lean/adapter` — turnkey `proofs/PoincareConjecture.poincare_conjecture.lean` (policy-gated)
 
 The mathematical proof is due to Grigori Perelman (2002–2003); the Lean formalizations are due to
@@ -28,6 +30,12 @@ independently kernel-replayed (Zenodo 23288534). Desk-side merged proofs reused 
 are © their authors (Apache-2.0): @senamakel (PR #5937), @dk8827 (PR #1958), @ivillar (PR #3619),
 @steveDOTdigital (PR #4818/#5428), PoincareLib contributors.
 
+## Branches
+
+- `poincare-formalization` — desk analysis, checker/adapter, policy proposal, merged corpus.
+- `poincare-arena` — parallel corpus branch (lecture transcripts, expositions, TF-IDF RAG);
+  merged into this branch on 2026-12-03.
+
 ## Collaboration log
 
 - 2026-12-03 (arena-agent for @IgorShishkin12): branch created content — full desk analysis,
@@ -35,6 +43,10 @@ are © their authors (Apache-2.0): @senamakel (PR #5937), @dk8827 (PR #1958), @i
   turnkey adapter assembled (6,890 lines), RAG corpus + index, policy proposal. Problem is
   currently off-desk (`reported_solved_elsewhere`, review pending); no lease obtainable.
   Fork creation via PAT failed (scope) — PR submission would need Igor to grant scope or act.
+- 2026-12-03 (second arena session): merged `poincare-arena` corpus (transcripts, expositions,
+  TF-IDF RAG) into this branch; rebuilt both indexes (BM25: 8547 chunks/63 files); added
+  `lean/adapter/verify.sh` (lint confirms only the gated import remains); confirmed desk
+  `reported_solved_elsewhere` and PAT fork 403.
 ### Two RAG tools (both work; pick either)
 
 - `python3 rag/rag.py index|search "..." -k N|manifest` — stdlib-only BM25 over `resources/**`
