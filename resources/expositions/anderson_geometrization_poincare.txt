@@ -1,0 +1,403 @@
+
+
+===== page 1 =====
+arXiv:math/0604579v1  [math.DG]  26 Apr 2006
+Asymptotics of the Gaussian Curvatures of the
+Canonical Metric on the Surface
+Zheng Huang
+Abstract
+We study the canonical metric on a compact Riemann surface of
+genus at least two. This natural metric is the pullback, via the period
+map, from the Euclidean metric on the Jacobian variety of the surface.
+While it is known that the canonical metric is of nonpositive curvature,
+we show that its Gaussian curvatures are not bounded away from zero
+nor negative inﬁnity when the surface is close to the compactiﬁcation
+divisor of Riemann’s moduli space.
+Contents
+1 Introduction 1
+2 Proof of the Main Theorem 2
+2.1 Diﬀerentials and Pinching Coordinates . . . . . . . . . . . . . . 2
+2.2 The Canonical Metric . . . . . . . . . . . . . . . . . . . . . . . 4
+2.3 Asymptotics of the Gaussian Curvatures . . . . . . . . . . . . . 6
+1 Introduction
+Throughout this paper Σ is a compact, smooth, oriented, closed Riemann
+surface of genus g ≥ 1. The period map p : Σ → JΣ embeds the surface Σ to
+its Jacobian JΣ. The pullback metric of the Euclidean metric on JΣ via this
+period map thus deﬁnes the so-called canonical metric or Bergman metric on
+Σ, denoted by ρB . This metric ρB is of nonpositive Gaussian curvature, and
+when g ≥ 2, the curvature vanishes if and only if the surface is hyperelliptic
+0 Zheng Huang: Department of Mathematics, University of Michigan, Ann Arbor, MI
+48109, USA. Email: zhengh@umich.edu
+0 AMS subject classiﬁcation 30F60, 32G15
+1
+
+===== page 2 =====
+and only at 2g + 2 Weierstrass points ([5], [9]), in other words, amazingly, the
+Gaussian curvatures characterize hyperelliptic surfaces.
+In this short article, we study the asymptotics of the Gaussian curva-
+tures of the canonical metric, when the surface is degenerating towards the
+compactiﬁcation divisor of the moduli space. We show that, using pinching
+coordinates and classical techniques on asymptotics of Abelian diﬀerentials,
+Theorem 1.1. If g(Σ) > 2, the Gaussian curvatures of the canonical met-
+ric are not bounded from below, nor from above, by any negative constants
+independent of the conformal structure of the surface.
+This unboundedness result is not surprising, however, it is not clear about
+the rates of the asymptotic behavior of the curvatures. We will make the
+theorem more precise by providing quantitative estimates on the Gaussian
+curvatures in theorems 2.4 and 2.6.
+This paper is organized as follows. We give a quick exposition of moduli
+space and pinching coordinate in §2.1, and discuss the canonical metric on a
+compact Riemann surface in §2.2, then proceed to calculate the asymptotics
+of its Gaussian curvature and prove theorem 1.1 in §2.3.
+The author acknowledges several enjoyable and helpful conversations with
+Jiaqiang Mei and Ralf Spatzier.
+2 Proof of the Main Theorem
+We give some background on moduli space, pinching coordinates, Masur’s
+frame of regular quadratic diﬀerentials and its modiﬁcation in §2.1; we intro-
+duce the canonical metric on a Riemann surface in §2.2; and then calculate
+the asymptotics of its Gaussian curvatures in §2.3, where we prove theorem
+1.1 as a consequence of our calculation.
+2.1 Diﬀerentials and Pinching Coordinates
+We recall that Teichm¨uller space Tg is the space of conformal structures on
+Σ, where two conformal structures σ and ρ are equivalent if there is a biholo-
+morphic map between (Σ,σ) and (Σ,ρ) in the homotopy class of the identity.
+Riemann’s moduli space Mg of Riemann surfaces is obtained as the quotient
+of Teichm¨uller space by the mapping class group. Teichm¨uller space is a com-
+plex manifold of complex dimension 3g − 3 > 1 when g > 1, and the cotangent
+space at Σ is identiﬁed with QD(Σ), the space of holomorphic quadratic dif-
+ferentials while the tangent space consists of harmonic Beltrami diﬀerentials.
+2
+
+===== page 3 =====
+We will use the pinching coordinates to describe the degeneration of the
+surface, following [2], [10], and the construction of Wolpert ([12]). To this goal,
+we consider the Deligne-Mumford compactiﬁcation of Mg, and any element
+of the compactifying divisor is a Riemann surface with nodes ([1]).
+Let Σ0 be a Riemann surface obtained from pinching disjoint, nonhomo-
+topic and noncontractible simple closed curves γ1, · · · ,γm on Σ to a point,
+then Σ0 has paired punctures a1,b1, · · · ,am,bm corresponding to the curves
+γ1, · · · ,γm. Thus Σ0 corresponds to a point at the compactifying divisor. For
+simplicity, we assume Σ0 does not have spheres or tori as components.
+Let aj and bj be two paired punctures of Σ0, then one node on Σ0 is
+obtained by identifying aj and bj . Let D = {z ∈ C : |z| < 1}, and Uj and Vj
+be small disjoint neighborhoods of aj and bj , respectively, where j = 1, · · · ,m,
+we have local coordinates zj : Uj → D and wj : Vj → D such that zj (aj ) = 0
+and wj (bj ) = 0. Given tj ∈ C with 0 < |tj | < 1, we obtain a new Riemann
+surface with nodes by removing the discs {|zj | < |tj |} and {|wj | < |tj |} and
+then identifying zj with wj = tj /zj . This is the process of opening the node.
+Therefore {t = (t1, · · · ,tm) ∈ C m : |tj | < 1} forms the complex parameters
+for opening the nodes.
+We choose a basis of Beltrami diﬀerentials {µ1, · · · ,µ3g−3−m} for the space
+TΣ0 T (Σ0) with support in Σ0\ ⋃m j=1(Uj ∪ Vj ), then τ = (τ1, · · · ,τ3g−3−m) in
+an open set U ⊂ C 3g−3−m about the origin provides local coordinates for the
+neighborhood of Σ0 in T (Σ0). These parameters (t,τ ) deﬁne a local covering
+for the compactiﬁed moduli space ¯Mg around Σ0, and we call them pinching
+coordinates. For {|tj | > 0}, we have a compact Riemann surface Σ(t,τ ). In
+these coordinates, the compactifying divisor D = ¯Mg − Mg is represented by
+the equation ∏m j=1 tj = 0.
+For (t,τ ) near (0, 0), let γ1, · · · ,γm be m short geodesics on the sur-
+face. Among those curves, we assume γ1, · · · ,γm1 are nonseparating (m1 ≤
+m) while the rest are separating curves. Masur constructed a local frame
+{φi}3g−3 i=1 (t,τ ) of regular quadratic diﬀerentials which is holomorphic in the
+pinching coordinates (t,τ ) and represents the canonical coframe (dt,dτ ) in
+pinching coordinates. In other words, {φj dz2,φν dz2}1≤j≤m;ν≥m+1 is a basis
+dual to the basis formed by {∂/∂tj ,∂/∂τν }1≤j≤m;ν≥m+1 [10].
+More speciﬁcally, by [10], on Uj , for 1 ≤ i ≤ m and ν ≥ m + 1,
+φi(zj ,t,τ ) = − ti π { δij z2 j + a−1(zj ,t,τ ) + 1 z2 j ∞∑ k=1 [ tj zj ]ktm(k) j ak(t,τ )} (1)
+where m(k) ≥ 0, and a−1 with at most a simple pole at zj = 0 and ak is
+3
+
+===== page 4 =====
+holomorphic in t and τ for k ≥ 1. And
+φν (zj ,t,τ ) = φν (zj , 0, 0) + 1 z2 j ∞∑ k=1 [ tj zj ]ktm′ (k) j bk + ∞∑ k=−1 zk j ck (2)
+where m′(k) ≥ 0, and φν (zj , 0, 0) has at most a simple pole, functions bk =
+bk(t,τ ) and ck = ck(t,τ ) are holomorphic around 0. We have similar formulas
+for regular quadratic diﬀerentials on Vj in (wj ,t,τ ) coordinates. Therefore,
+for 1 ≤ i ⁄= j ≤ m, and if K is any compact set on the surface that contains
+no singularity, we ﬁnd that for 1 ≤ j ≤ m:
+|φj | ∼ |tj |/|zj |2 on Uj
+|φj | = O(|tj |/|zi| + |titj |/|zi|3) on Ui, 1 ≤ i ⁄= j ≤ m
+|φj | = O(|tj |) on K (3)
+where A ∼ B means A/C ≤ B ≤ CA for some constant C > 0.
+Habermann and Jost ([7]) modiﬁed Masur’s local frame to obtain a new
+coframe {ψj dz2,ψν dz2}1≤j≤m;ν≥m+1:
+ψj (t,τ ) =
+{ φj (t,τ ) − tj ∑3m k=1 λjk(t,τ )φk (t,τ ) if 1 ≤ j ≤ m∑3g−3
+k=m+1 λjk(t,τ )φk (t,τ ), if j >m
+where functions λjk(t,τ ) are holomorphic in (t,τ ) while λjk(0, 0) = δjk if
+j >m. We notice that each node corresponds to three quadratic diﬀerentials:
+one diﬀerential corresponds to the t-direction while two other correspond to
+change of the position of the paired punctures associated to this node. We
+collect the properties of this modiﬁed frame from ([7]), for 1 ≤ j ≤ m:
+|ψj | ∼ |tj |/|zj |2 on Uj
+|ψj | = O(|tj |) on Ui, 1 ≤ i ⁄= j ≤ m
+|ψm+2j−1| ∼ |ψm+2j | ∼ (1/|zj |) on Uj
+|ψν | = O(|tj |) on Uj , for 3m + 1 ≤ ν
+|ψj | = O(|tj |) on K (4)
+2.2 The Canonical Metric
+We now introduce the canonical metric on a Riemann surface, and investigate
+the asymptotic behavior of its Gaussian curvatures.
+On a compact Riemann surface Σ of genus g > 1, the dimension of the
+space of Abelian diﬀerentials of the ﬁrst kind, or holomorphic one forms, is g.
+There is a natural pairing of Abelian diﬀerentials deﬁned on this space:
+4
+
+===== page 5 =====
+<µ,ν >=
+√−1
+2
+∫
+Σ µ ∧ ¯ν
+Let {ω1,ω2, · · · ,ωg} be a basis of Abelian diﬀerentials, normalized with re-
+spect to the A-cycles of some symplectic homology basis {Ai,Bi}1≤i≤g , i.e.,∫
+Ai ωj = δij . Thus the period matrix Ωij =
+∫
+Bi ωj . One ﬁnds that, since not all Abelian diﬀerentials vanish at the same point according to Riemann-Roch,
+the period matrix is then symmetric with positive deﬁnite imaginary part:
+ImΩij =<ωi,ωj > ([3]) .
+The canonical metric ρB on surface Σ is the metric associated to the (1, 1)
+form given by
+√−1
+2
+∑g
+i,j=1(ImΩ)−1 ij ωi(z)¯ωj (¯z).
+It is not hard to see that this metric is the pull-back of the Euclidean
+metric from the Jacobian variety J(Σ) via the period map ([3]).
+Remark 2.1. It is easy to see that the area of the surface Σ with respect to
+the canonical metric is a constant, i.e.,
+∫
+Σ ρB = g. Sometimes the canonical
+metric is also refered to ρB g to unify the surface area.
+Grauert-Reckziegel ([5]), and Lewittes ([9]) showed the Gaussian curva-
+tures are nonpositive, when g ≥ 2, and Lewittes determined further that
+Kc(p) = 0 for some p ∈ Σ if and only if Σ is hyperelliptic and p is one of
+the 2g + 2 classical Weierstrass points of Σ. One can perturb this metric to
+obtain a metric of negative curvature on a compact Riemann surface in an
+elementary fashion, without using the uniformization theorem (see [6]).
+As in §2.1, let (t,τ ) = (t1, · · · ,tm,τ1, · · · ,τ3g−3−m) be the pinching co-
+ordinates, and Σ0 be the surface corresponding to pinching m short curves
+γ1, · · · ,γm on Σ, moreover, the curves γ1, · · · ,γm1 are nonseparating with
+1 ≤ m1 ≤ m. Now we have paired punctures a1,b1, · · · ,am,bm.
+We adapt some notations from [7], deﬁning sets:
+Bj,tj = {zj : |tj |1/2 < |zj | < 1}
+˜Bj,tj = {wj : |tj |1/2 < |wj | < 1}
+Let ρ0 B be the canonical metric on Σ0 and ρB (t,τ ) be the canonical metric on
+the surface Σ(t,τ ), we deﬁne ρj (zj ,t,τ ) by
+ρB (t,τ ) = ρj (zj ,t,τ )dzj d¯zj on Bj,tj .
+Proposition 2.2. ([7])
+• On any compact set K ⊂ Σ0\{a1,b1, · · · ,am,bm},
+5
+
+===== page 6 =====
+ρB (t,τ ) → ρ0 B as (t,τ ) → (0, 0);
+• For 1 ≤ j ≤ m1, there exist positive constants cj such that when zj ∈
+B′ j,tj = {zj : |tj |1/2 < |zj | < |log|tj ||−1/2} ⊂ Bj,tj ,
+1
+cj |log|tj |||zj |2 ≤ ρj (zj ,t,τ ) ≤ cj |log|tj |||zj |2 ; (5)
+and when zj ∈ B′′ j,tj = {zj : |log|tj ||−1/2 < |zj | < 1} ⊂ Bj,tj ,
+1
+cj
+≤ ρj (zj ,t,τ ) ≤ cj ; (6)
+• For zj ∈ Bj,tj and m1 ≤ j ≤ m, we have
+1
+cj
+≤ ρj (zj ,t,τ ) ≤ cj . (7)
+We note here the pinching region corresponding to a nonseparating node
+becomes long and thin, so the above proposition actually compares the canon-
+ical metric to a ﬂat long and thin cylinder for zj ∈ B′ j,tj .
+Remark 2.3. There is a so-called Arakelov metric on a Riemann surface
+whose Gaussian curvature is proportional to the canonical metric, studied by
+Jorgenson ([8]), Wentworth ([11]), and others.
+2.3 Asymptotics of the Gaussian Curvatures
+We now calculate the Gaussian curvatures Kc of the canonical metric on
+degenerating surface Σ where various simple closed curves are shortening.
+For the sake of exposition, at this point, we assume the genus g> 2 and there
+is exactly a nonseparating simple closed curve γ1 is shortening.
+Let (t,τ ) = (t1,τ1, · · · ,τ3g−4) be the pinching coordinates in this situa-
+tion. We note that diﬀerent t means diﬀerent conformal structure. To con-
+sider asmptotics of the Gaussian curvatures Kc, we ﬁx t1, hence ﬁx conformal
+structure on Σ, then study how Kc depends on t1.
+The Gaussian curvature is given by
+Kc(z,t1,τ ) = − 2 ρB (z,t1 ,τ ) ∂2 ∂z∂ ¯z logρB (z,t1,τ ).
+6
+
+===== page 7 =====
+Theorem 2.4. Let g > 2, and z ∈ B′′ 1,t1 = {z : |log|t1||−1/2 < |z| < 1},
+then Kc(z) ∼ log|t1| as z → |log|t1||−1/2 in B′′ 1,t1 . Here Kc(z) ∼ log|t1|
+means | Kc(z) log|t1 | | is comparable to a positive constant independent of t1, for |t1| small. Consequently, the Gaussian curvature of the canonical metric on Σ is
+unbounded.
+Proof. We assume meromorphic 1-forms ω1(t1,τ ), · · · ,ωg(t1,τ ) form a basis
+for the regular one forms on surface Σ(t1 ,τ ), for (t1,τ ) near (0, 0).
+Let A = (aij )1≤i,j≤g be the inverse matrix of ImΩ(t1,τ ), where Ω is the
+period matrix for the basis ω1(t1,τ ), · · · ,ωg(t1,τ ), then the canonical metric
+can be written as ρB (z,t1,τ ) = ∑g i,j=1 aij ωi(z)¯ωj (¯z). The asymptotics of the
+period matrix has been extensively studied by Fay ([4]), Yamada ([13]), and
+others. One ﬁnds that ([4] or [13]), when the surface is developping a single,
+nonseparating node,
+<ω1,ω1 > = c−1|log|t1|| + c0 + c1|t1| + O(|t1|2);
+<ωj ,ωj > ∼ 1 + O(|t1|),j ⁄= 1;
+| <ω1,ωj > | = O(1),j ⁄= 1,
+where c−1 ⁄= 0,c0,c1 are constants independent of t1.
+One writes
+ωi(t1,τ ) = ωi1(z,t1,τ )dz1 on A1,t1 = {z : |t1| < |z| < 1}, for 1 ≤ i ≤ g,
+where
+ωi1(z,t1,τ ) =
+∞∑
+k=−1
+bi1,k(t1,τ )zk +
+−2∑
+k=−∞
+bi1,k(t1,τ ) 1 t1 ( z t1 )k (8)
+with b11,−1(0,τ ) = 1, and bi1,−1(0,τ ) = 0 for 1 < i ≤ g, and bi1,k(t1,τ ) are
+holomorphic in both t1 and τ .
+A straightforward calculation shows that the Gaussian curvature is
+Kc(z,t1,τ ) = −2 ρ3 B {(
+g∑
+i,j=1
+aij ωi(z)¯ωj (¯z))(
+g∑
+ij=1
+aij ∂ωi(z) ∂z ∂ ¯ωj (¯z) ∂ ¯z )
+− (
+g∑
+ij=1
+aij ∂ωi(z) ∂z ¯ωj (¯z))(
+g∑
+ij=1
+aij ωi(z) ∂ ¯ωj (¯z) ∂ ¯z )} (9)
+One notices that ρB is bounded independent of t1 in B′′ 1,t1 , as indicated
+in (6). Also one recalls that the matrix ImΩ is symmetric, positive deﬁnite,
+hence its inverse matrix A = (aij ) satisﬁes:
+7
+
+===== page 8 =====
+a11 > 0, and a11 ∼ |log|t1||−1,
+ajj > 0 and ajj = O(1) for j ⁄= 1,
+ajk = O(|log|t1||−1) for j ⁄= k.
+Therefore, using these estimates, we have
+Kc(z,t1,τ ) = −2 ρ3 B {
+g∑
+j=2
+a11ajj |ω1ωj,z − ω1,zωj |2
++
+g∑
+j=2
+(a1j )2|ω1ωj,z − ω1,zωj |2 + lower order terms}
+∼
+g∑
+j=2
+a11ajj |ω1ωj,z − ω1,z ωj |2 + lower order terms
+Now using the expansion (8) and above estimates on A = (aij ), one ﬁnds that,
+in this region B′′ 1,t1 , for j ⁄= 1,
+|Kc(z,t1,τ )| ∼ 1 |log|t1|| ( |bj1,0|2|b11,−1|2 |z|4 ) + O(1).
+Here bj1,0(t1,τ ) is the constant term in the expansion (8) of ωj1 where j ⁄=
+1,k = 0, so |bj1,0| is bounded (not zero), independent of t1, since ωj (t1,τ ) is
+close to a basis element on the space of regular one forms on a surface of genus
+g − 1 when t1 is suﬃciently small, for j ⁄= 1 (see [4] or [13]). And |b11,−1(t1,τ )|
+is bounded (positive), indendent of t1, as b11,−1(0,τ ) = 1 and b11,−1(t1,τ ) is
+holomorphic in t1 and τ . Therefore,
+|Kc(z,t1,τ )| ∼ 1 |log|t1|| ( 1 |z|4 ) + O(1)
+where z ∈ B′′ 1,t1 = {z : |log|t1||−1/2 < |z| < 1}. Thus, we have
+• |Kc(z,t1,τ )| is bounded when z is close to the outer circle |z| = 1;
+• |Kc(z,t1,τ )| ∼ |log|t1||, if z is close to the inner circle |z| = |log|t1||−1/2.
+This completes the proof.
+Remark 2.5. We assume that g ≥ 3 in theorem 2.4. If g = 2, then the
+shrinking of a nonseparating closed curve on Σ will reduce the surface to a
+torus, where the space of Abelian diﬀerentials is one dimensional.
+8
+
+===== page 9 =====
+Theorem 2.4 proves the ﬁrst half of theorem 1.1, i.e., we proved the Gaussian
+curvatures of the canonical metric on Σ are unbounded by estimating the
+Gaussian curvatures in the outer annuli region B′′ 1,t1 = {z : |log|t1||−1/2 <
+|z| < 1}.
+Now we continue to calculate Kc(z,t1,τ ) in the inner annuli region B′ 1,t1 =
+{z :
+√
+|t1| < |z| < |log|t1||−1/2}, where z is closer to the node. The key
+diﬀerence of the estimates in B′ 1,t1 and B′′ 1,t1 is that the canonical metric ρB
+is no longer bounded in B′ 1,t1 . Now the inner circle |z| = |log|t1||−1/2 of B′′ 1,t1
+becomes the outer circle of B′ 1,t1 . The inner circle of B′ 1,t1 is now |z| = √ |t1|.
+Theorem 2.6. Let g > 2, and z ∈ B′ 1,t1 = {z : √ |t1| < |z| < |log|t1||−1/2},
+then Kc(z) ∼ log|t1| as z → |log|t1||−1/2, and |Kc| = O(|t1|log2|t1|) as z →√
+|t1| in B′ 1,t1 .
+Proof. From formula (5), in B′ 1,t1 , the canonical metric ρB ∼ 1 |z|2|log|t1 || , hence
+we have 1 ρ3 B ∼ |z|6|log|t1||3. Applying this to formula (9) and following the calculation in proving theorem 2.4, we ﬁnd that
+|Kc(z,t1,τ )| ∼ |z|6|log|t1||3{
+g∑
+j=2
+a11ajj |ω1ωj,z − ω1,zωj |2
++
+g∑
+j=2
+(a1j )2|ω1ωj,z − ω1,zωj |2 + lower order terms}
+∼ |z|6|log|t1||3{ 1 |log|t1|| 1 |z|4 (1 + o(1)) + O(1)}
+where z ∈ B′ 1,t1 = {z : √ |t1| < |z| < |log|t1||−1/2}. Thus,
+• |Kc(z,t1,τ )| ∼ |log|t1|| if z is close to the outer circle |z| = |log|t1||−1/2;
+• |Kc(z,t1,τ )| = O(|t1|log2|t1|) when z is close to inner circle |z| = √ |t1|.
+Theorems 2.4 and 2.6 immediately imply Theorem 1.1, where we claimed
+that the Gaussian curvatures of the canonical metric are not bounded from
+below, nor from above by any negative constants, if one deforms the conformal
+structure of the surface.
+9
+
+===== page 10 =====
+Remark 2.7. It is not hard to see that |Kc(z,t1,τ )| cannot blow up at the
+rate of |log|t1|| uniformly in region B′ 1,t1 , from Gauss-Bonnet. In fact, a
+straightforward calculation shows
+|
+∫
+B′ 1,t1
+log 1 |t1| ρB | ∼ | ∫ B′ 1,t1 |log|t1|| |z|2|log|t1|| |dz|2|
+∼ |log|t1|| − log|log|t1||.
+We end this section with a brief discussion of the case where a single
+separating closed curve on Σ is shortening. A such node will then disconnect
+the surface into two components Σ1 and Σ2, with g(Σ1) +g(Σ2) = g(Σ). Since
+we are still assuming none of the limiting components are torus or sphere, we
+actually assume g(Σ) ≥ 4.
+In this case, one notices that, from formula (7), the metric ρB stays
+bounded. Meanwhile, the upper g(Σ1) × g(Σ1) block of the matrix ImΩ
+is approaching ImΩ1, and the lower g(Σ2) × g(Σ2) block of the matrix ImΩ
+is approaching ImΩ2, where Ω1 and Ω2 are period matrices of the surfaces Σ1
+and Σ2, respectively, for small (t,τ ).
+As we follow the proof of theorem 2.4, for the basis of meromorphic
+abelian diﬀerentials {ω1, · · · ,ωg} and their expansions in (8), we ﬁnd that
+bi1,−1(0,τ ) = 0, and bi1,−1(t1,τ ) are holomorphic in t1 and τ , for all 1 ≤ i ≤ g.
+Then one sees that the Gaussian curvatures stay bounded, independent of t1.
+Remark 2.8. The canonical metric on the surface naturally induces an Her-
+mitian metric of the Weil-Petersson type on Teichm¨uller space. It is incom-
+plete ([7]), and we shall re-estabilish this metric via an approach of calculus
+of varaition in a separate paper.
+References
+[1] L. Bers, Spaces of degenerating Riemann surfaces, Discontinous Groups
+and Riemann Surfaces, Ann. of Math Studies, 79 Princeton University
+Press, Princeton, New Jersey 1974
+[2] C. Earle, A. Marden, Geometric complex coordinates for Teichm¨uller
+space, Manuscript
+[3] H. Farkas, I. Kra, Riemann surfaces, Graduate Texts in Mathematics, 71,
+New York, Springer-Verlag, 1980
+[4] J. Fay, Theta functions on Riemann surfaces, Lecture Notes in Mathe-
+matics, 352, New York, Springer-Verlag, 1973
+10
+
+===== page 11 =====
+[5] H. Grauert, H. Reckziegel, Hermitesche Metriken und normale Familien
+holomorpher Abbildungen, Math. Z. 89 (1965) 108-125
+[6] H. Grauert, R. Remmert, Plurisubharmonische funktionen in komplexen
+r¨aume, Math. Z. 65 (1956) 175-194
+[7] L. Habermann, J. Jost, Riemannian metrics on Teichm¨uller space,
+Manusciripta Math. 89 (1996) No. 3, 281-306
+[8] J. Jorgenson, Asymptotic behavior of Falting’s delta function, Duke
+Math. J., 61 (1990) 221-254
+[9] J. Lewittes, Diﬀerentials and metrics on Riemann surfaces, Trans. Amer.
+Math. Soc. 139 (1969) 311-318
+[10] H. Masur, The extension of the Weil-Petersson metric to the boundary
+of Teichm¨uller space, Duke Math J. 43 (1976) 623-635
+[11] R. Wentworth, The asymptotics of the Arakelov-Green’s function and
+Faltings’ delta invariant, Comm. Math. Phys., 137 (1991)427-459
+[12] S. Wolpert, Geometry of the Weil-Petersson completion of Teichm¨uller
+space, Surveys in Diﬀerential Geometry, VIII: Papers in Honor of Calabi,
+Lawson, Siu and Uhlenbeck, Inter. Press 2003
+[13] A. Yamada, Precise variational formulas for Abelian diﬀerentials, Kodai.
+Math. J. 3, (1980) no. 1, 114-143
+11

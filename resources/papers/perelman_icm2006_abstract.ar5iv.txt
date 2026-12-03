@@ -1,0 +1,6770 @@
+
+
+[math/0703171] Derivations on the Algebra of Measurable Operators Affiliated with a Type I von Neumann Algebra
+
+Derivations on the Algebra of Measurable Operators Affiliated with a Type I von Neumann Algebra
+
+S. Albeverio
+1
+
+Sh. A. Ayupov
+2
+
+K. K.
+Kudaybergenov
+3
+
+Abstract
+
+Let 
+M
+M
+ be a type I von Neumann algebra with the center 
+Z
+,
+Z,
+ and
+let 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ be the algebra of all locally measurable operators
+affiliated with 
+M
+.
+M.
+ We prove that every 
+Z
+Z
+-linear derivation on
+
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is inner. In particular all 
+Z
+Z
+-linear derivations on the
+algebras of measurable and respectively totally measurable
+operators are spatial and implemented by elements from 
+L
+​
+S
+​
+(
+M
+)
+.
+LS(M).
+
+1
+ Institut für Angewandte Mathematik, Universität Bonn,
+Wegelerstr. 6, D-53115 Bonn (Germany); SFB 611, BiBoS; CERFIM
+(Locarno); Acc. Arch. (USI), e-mail: 
+albeverio@uni-bonn.de
+
+2
+ Institute of Mathematics and information technologies,
+Uzbekistan Academy of Science, F. Hodjaev str. 29, 100125,
+Tashkent (Uzbekistan), e-mail: 
+sh_ayupov@mail.ru
+
+3
+ Institute of
+Mathematics and information technologies, Uzbekistan Academy of
+Science, F. Hodjaev str. 29, 100125, Tashkent (Uzbekistan), e-mail:
+
+karim2006@mail.ru
+
+AMS Subject Classifications (2000)
+: 46L57, 46L50, 46L55,
+46L60
+
+Key words:
+ von Neumann algebras, measurable operator, locally measurable operator,
+Kaplansky — Hilbert module, type I algebra, derivation, inner
+derivation.
+
+1. Introduction
+
+The present paper is devoted to study of derivations on the
+algebra of locally measurable operators 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ affiliated with a
+type I von Neumann algebra 
+M
+.
+M.
+
+Given a (complex) algebra 
+𝒜
+,
+\mathcal{A},
+ a linear operator 
+D
+:
+𝒜
+→
+𝒜
+D:\mathcal{A}\rightarrow\mathcal{A}
+
+is called a 
+derivation
+ if 
+D
+⁡
+(
+x
+​
+y
+)
+=
+D
+⁡
+(
+x
+)
+​
+y
++
+x
+​
+D
+​
+(
+y
+)
+D(xy)=D(x)y+xD(y)
+ for all 
+x
+,
+y
+∈
+𝒜
+.
+x,y\in\mathcal{A}.
+
+Each element 
+a
+∈
+𝒜
+a\in\mathcal{A}
+ generates a derivation 
+D
+a
+:
+𝒜
+→
+𝒜
+D_{a}:\mathcal{A}\rightarrow\mathcal{A}
+
+defined as 
+D
+a
+​
+(
+x
+)
+=
+a
+​
+x
+−
+x
+​
+a
+,
+x
+∈
+𝒜
+.
+D_{a}(x)=ax-xa,\,x\in\mathcal{A}.
+ Such derivations are called 
+inner
+ derivations.
+
+It is well known that any derivation on a von Neumann algebra is
+inner and therefore is norm continuous. But the properties of
+derivations on the unbounded operator algebra 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ seem to
+be very far from being similar. Indeed, the results of
+
+[
+2
+]
+ and 
+[
+4
+]
+ show that in the commutative case when
+
+M
+=
+L
+∞
+​
+(
+Ω
+,
+Σ
+,
+μ
+)
+,
+M=L^{\infty}(\Omega,\Sigma,\mu),
+ where 
+(
+Ω
+,
+Σ
+,
+μ
+)
+(\Omega,\Sigma,\mu)
+
+is a non atomic measure space with a finite measure 
+μ
+,
+\mu,
+ the
+algebra 
+L
+​
+S
+​
+(
+M
+)
+≅
+L
+0
+​
+(
+Ω
+,
+Σ
+,
+μ
+)
+LS(M)\cong L^{0}(\Omega,\Sigma,\mu)
+ of all classes of
+complex measurable functions on
+
+(
+Ω
+,
+Σ
+,
+μ
+)
+(\Omega,\Sigma,\mu)
+ admits non zero derivations. It is clear
+that these derivations are discontinuous in the measure topology
+(i. e. the topology of convergence in measure), and thus are non
+inner. In order to avoid such pathological examples we consider
+derivations on 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ which are 
+Z
+Z
+-linear, where 
+Z
+Z
+ is the
+center of the von Neumann algebra 
+M
+.
+M.
+ The main result of the present
+paper states that if 
+M
+M
+ is a type I von Neumann algebra, then any
+
+Z
+Z
+-linear derivation 
+D
+D
+ on the algebra 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is inner, i. e.
+
+D
+a
+​
+(
+x
+)
+=
+a
+​
+x
+−
+x
+​
+a
+D_{a}(x)=ax-xa
+ for an appropriate element 
+a
+∈
+L
+​
+S
+​
+(
+M
+)
+.
+a\in LS(M).
+
+In Section 2 we give some preliminaries from the theory of
+lattice-normed modules and Kaplansky — Hilbert modules over the
+algebra of measurable functions and recall a result from
+
+[
+1
+]
+ which gives a description of 
+L
+0
+L^{0}
+-linear
+derivations on the algebra of all 
+L
+0
+L^{0}
+-bounded 
+L
+0
+L^{0}
+-linear
+operators on a Banach — Kantorovich space over 
+L
+0
+=
+L
+0
+​
+(
+Ω
+,
+Σ
+,
+μ
+)
+.
+L^{0}=L^{0}(\Omega,\Sigma,\mu).
+
+In Section 3 we prove that for any type I von Neumann algebra 
+M
+M
+
+with the center 
+Z
+,
+Z,
+ every 
+Z
+Z
+-linear derivation on the algebra
+
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ of locally measurable operators affiliated with 
+M
+M
+ is
+inner. As a corollary we obtain that all 
+Z
+Z
+-linear derivations on
+the algebras of measurable and respectively totally measurable
+operators affiliated with 
+M
+M
+ are spatial and implemented by
+elements from 
+L
+​
+S
+​
+(
+M
+)
+.
+LS(M).
+
+2. Preliminaries
+
+Let 
+(
+Ω
+,
+Σ
+,
+μ
+)
+(\Omega,\Sigma,\mu)
+ be a measurable space and suppose
+that the measure 
+μ
+\mu
+ has the direct sum property, i. e. there is a family 
+{
+Ω
+i
+}
+i
+∈
+J
+⊂
+Σ
+,
+ 0
+<
+μ
+⁡
+(
+Ω
+i
+)
+<
+∞
+,
+i
+∈
+J
+,
+\{\Omega_{i}\}_{i\in J}\subset\Sigma,\,0<\mu(\Omega_{i})<\infty,\,i\in J,
+ such that for
+any 
+A
+∈
+Σ
+,
+μ
+⁡
+(
+A
+)
+<
+∞
+,
+A\in\Sigma,\,\mu(A)<\infty,
+ there exist a countable subset
+
+J
+0
+⊂
+J
+J_{0}\subset J
+ and a set 
+B
+B
+ with zero measure such that
+
+A
+=
+⋃
+i
+∈
+J
+0
+(
+A
+∩
+Ω
+i
+)
+∪
+B
+.
+A=\bigcup\limits_{i\in J_{0}}(A\cap\Omega_{i})\cup B.
+
+We
+denote by 
+L
+0
+=
+L
+0
+​
+(
+Ω
+,
+Σ
+,
+μ
+)
+L^{0}=L^{0}(\Omega,\Sigma,\mu)
+ the algebra of all
+(classes of) complex measurable functions on 
+(
+Ω
+,
+Σ
+,
+μ
+)
+(\Omega,\Sigma,\mu)
+
+equipped with the topology of convergence in measure. Then 
+L
+0
+L^{0}
+ is a
+complete metrizable commutative regular algebra with the unit
+
+1
+Ω
+\textbf{1}_{\Omega}
+ given by 
+1
+Ω
+​
+(
+ω
+)
+=
+1
+,
+ω
+∈
+Ω
+.
+\textbf{1}_{\Omega}(\omega)=1,\,\omega\in\Omega.
+
+Recall that a net 
+{
+λ
+α
+}
+\{\lambda_{\alpha}\}
+ in 
+L
+0
+L^{0}
+
+(
+o
+)
+(o)
+-converges
+to 
+λ
+∈
+L
+0
+\lambda\in L^{0}
+ if there exists a net 
+{
+ξ
+α
+}
+\{\xi_{\alpha}\}
+
+monotone decreasing to zero such that
+
+|
+λ
+α
+−
+λ
+|
+≤
+ξ
+α
+|\lambda_{\alpha}-\lambda|\leq\xi_{\alpha}
+ for all 
+α
+.
+\alpha.
+
+Denote
+by 
+∇
+\nabla
+ the complete Boolean algebra of all idempotents from
+
+L
+0
+,
+L^{0},
+ i. e. 
+∇
+=
+{
+χ
+~
+A
+:
+A
+∈
+Σ
+}
+,
+\nabla=\{\tilde{\chi}_{A}:A\in\Sigma\},
+ where
+
+χ
+~
+A
+\tilde{\chi}_{A}
+ is the element from 
+L
+0
+L^{0}
+ which contains the
+characteristic function of the set 
+A
+.
+A.
+
+A complex linear space 
+E
+E
+ is said to be normed by 
+L
+0
+L^{0}
+ if there
+is
+a map 
+∥
+⋅
+∥
+:
+E
+⟶
+L
+0
+\|\cdot\|:E\longrightarrow L^{0}
+ such that for any 
+x
+,
+y
+∈
+E
+,
+λ
+∈
+ℂ
+,
+x,y\in E,\lambda\in\mathbb{C},
+ the following conditions are fulfilled:
+
+1) 
+‖
+x
+‖
+≥
+0
+;
+‖
+x
+‖
+=
+0
+⟺
+x
+=
+0
+\|x\|\geq 0;\|x\|=0\Longleftrightarrow x=0
+;
+
+2) 
+‖
+λ
+​
+x
+‖
+=
+|
+λ
+|
+​
+‖
+x
+‖
+\|\lambda x\|=|\lambda|\|x\|
+;
+
+3) 
+‖
+x
++
+y
+‖
+≤
+‖
+x
+‖
++
+‖
+y
+‖
+\|x+y\|\leq\|x\|+\|y\|
+.
+
+The pair 
+(
+E
+,
+∥
+⋅
+∥
+)
+(E,\|\cdot\|)
+ is called a lattice-normed space over 
+L
+0
+.
+L^{0}.
+
+A lattice-normed space 
+E
+E
+ is called 
+d
+d
+-decomposable, if for
+any 
+x
+∈
+E
+x\in E
+ with 
+‖
+x
+‖
+=
+λ
+1
++
+λ
+2
+,
+\|x\|=\lambda_{1}+\lambda_{2},
+
+λ
+i
+∈
+L
+0
+,
+λ
+i
+≥
+0
+,
+i
+=
+1
+,
+2
+,
+λ
+1
+​
+λ
+2
+=
+0
+,
+\lambda_{i}\in L^{0},\,\lambda_{i}\geq 0,\,i=1,2,\,\lambda_{1}\lambda_{2}=0,
+ there exist 
+x
+1
+,
+x
+2
+∈
+E
+x_{1},x_{2}\in E
+ such
+that 
+x
+=
+x
+1
++
+x
+2
+x=x_{1}+x_{2}
+ and 
+‖
+x
+i
+‖
+=
+λ
+i
+,
+i
+=
+1
+,
+2
+\|x_{i}\|=\lambda_{i},\,i=1,2
+. A net
+
+(
+x
+α
+)
+(x_{\alpha})
+ in 
+E
+E
+ is said to be 
+(
+b
+​
+o
+)
+(bo)
+-convergent to 
+x
+∈
+E
+x\in E
+,
+if the net 
+{
+‖
+x
+α
+−
+x
+‖
+}
+\{\|x_{\alpha}-x\|\}
+
+(
+o
+)
+(o)
+-converges to zero in
+
+L
+0
+.
+L^{0}.
+
+A lattice-normed space 
+E
+E
+ which is 
+d
+d
+-decomposable and complete with respect to the 
+(
+b
+​
+o
+)
+(bo)
+-convergence
+is called a
+
+Banach — Kantorovich space
+.
+
+It is known that every Banach — Kantorovich space 
+E
+E
+ over
+
+L
+0
+L^{0}
+ is a module over 
+L
+0
+L^{0}
+ and 
+‖
+λ
+​
+x
+‖
+=
+|
+λ
+|
+​
+‖
+x
+‖
+\|\lambda x\|=|\lambda|\|x\|
+
+for all 
+λ
+∈
+L
+0
+,
+x
+∈
+E
+\lambda\in L^{0},\,x\in E
+ (see 
+[
+5
+]
+).
+
+Any Banach — Kantorovich space 
+E
+E
+ over 
+L
+0
+L^{0}
+ is orthocomplete, i. e.
+given any net 
+(
+x
+α
+)
+⊂
+E
+(x_{\alpha})\subset E
+ and a partition of the unit
+
+(
+π
+α
+)
+(\pi_{\alpha})
+ in 
+∇
+\nabla
+ the series
+
+∑
+α
+π
+α
+​
+x
+α
+\sum\limits_{\alpha}\pi_{\alpha}x_{\alpha}
+
+(
+b
+​
+o
+)
+(bo)
+-converges in
+
+E
+.
+E.
+
+A module 
+F
+F
+ over 
+L
+0
+L^{0}
+ is said to be finite-generated, if there
+exist elements
+
+x
+1
+,
+x
+2
+,
+…
+,
+x
+n
+x_{1},x_{2},...,x_{n}
+ in 
+F
+F
+ such that any 
+x
+∈
+F
+x\in F
+ can be decomposed as
+
+x
+=
+λ
+1
+​
+x
+1
++
+…
++
+λ
+n
+​
+x
+n
+x=\lambda_{1}x_{1}+...+\lambda_{n}x_{n}
+ for appropriate 
+λ
+i
+∈
+L
+0
+​
+(
+i
+=
+1
+,
+n
+¯
+)
+.
+\lambda_{i}\in L^{0}\,(i=\overline{1,n}).
+
+The elements 
+x
+1
+,
+x
+2
+,
+…
+,
+x
+n
+x_{1},x_{2},...,x_{n}
+ are called generators of 
+F
+.
+F.
+
+We denote by 
+d
+⁡
+(
+F
+)
+d(F)
+ the minimal number of generators of 
+F
+.
+F.
+
+A module 
+F
+F
+ over 
+L
+0
+L^{0}
+ is called 
+σ
+\sigma
+-finite-generated,
+if there exists
+a partition 
+(
+π
+α
+)
+α
+∈
+A
+(\pi_{\alpha})_{\alpha\in A}
+ of the unit in 
+∇
+\nabla
+ such that
+
+π
+α
+​
+F
+\pi_{\alpha}F
+ is finite-generated for any 
+α
+.
+\alpha.
+
+A finite-generated module 
+F
+F
+ over 
+L
+0
+L^{0}
+ is called homogeneous of type 
+n
+n
+, if 
+d
+⁡
+(
+e
+​
+F
+)
+=
+n
+d(eF)=n
+ for every
+nonzero 
+e
+∈
+∇
+.
+e\in\nabla.
+
+Let 
+𝒦
+\mathcal{K}
+ be a module over 
+L
+0
+L^{0}
+. A map 
+⟨
+⋅
+,
+⋅
+⟩
+:
+𝒦
+×
+𝒦
+→
+L
+0
+\langle\cdot,\cdot\rangle:\mathcal{K}\times\mathcal{K}\rightarrow L^{0}
+ is
+called an 
+L
+0
+L^{0}
+-valued inner product, if for all 
+x
+,
+y
+,
+z
+∈
+𝒦
+,
+λ
+∈
+L
+0
+,
+x,y,z\in\mathcal{K},\,\lambda\in L^{0},
+ it satisfies the following
+conditions:
+
+1) 
+⟨
+x
+,
+x
+⟩
+≥
+0
+\langle x,x\rangle\geq 0
+; 
+⟨
+x
+,
+x
+⟩
+=
+0
+⇔
+x
+=
+0
+\langle x,x\rangle=0\Leftrightarrow x=0
+;
+
+2) 
+⟨
+x
+,
+y
+⟩
+=
+⟨
+y
+,
+x
+⟩
+¯
+\langle x,y\rangle=\overline{\langle y,x\rangle}
+;
+
+3) 
+⟨
+λ
+​
+x
+,
+y
+⟩
+=
+λ
+​
+⟨
+x
+,
+y
+⟩
+\langle\lambda x,y\rangle=\lambda\langle x,y\rangle
+;
+
+4) 
+⟨
+x
++
+y
+,
+z
+⟩
+=
+⟨
+x
+,
+z
+⟩
++
+⟨
+y
+,
+z
+⟩
+\langle x+y,z\rangle=\langle x,z\rangle+\langle y,z\rangle
+.
+
+If 
+⟨
+⋅
+,
+⋅
+⟩
+:
+𝒦
+×
+𝒦
+→
+L
+0
+\langle\cdot,\cdot\rangle:\mathcal{K}\times\mathcal{K}\rightarrow L^{0}
+ is an 
+L
+0
+L^{0}
+-valued inner product, then 
+‖
+x
+‖
+=
+⟨
+x
+,
+x
+⟩
+\|x\|=\sqrt{\langle x,x\rangle}
+ defines an 
+L
+0
+L^{0}
+-valued norm on
+
+𝒦
+.
+\mathcal{K}.
+ The pair 
+(
+𝒦
+,
+⟨
+⋅
+,
+⋅
+⟩
+)
+(\mathcal{K},\langle\cdot,\cdot\rangle)
+
+is called a 
+Kaplansky — Hilbert module
+ over 
+L
+0
+,
+L^{0},
+ if
+
+(
+𝒦
+,
+∥
+⋅
+∥
+)
+(\mathcal{K},\|\cdot\|)
+ is a Banach — Kantorovich space over 
+L
+0
+L^{0}
+
+(see 
+[
+5
+]
+).
+
+Let 
+X
+X
+ be a Banach space. A map 
+s
+:
+Ω
+→
+X
+s:\Omega\rightarrow X
+ is said
+to be simple, if
+
+s
+⁡
+(
+ω
+)
+=
+∑
+k
+=
+1
+n
+χ
+A
+k
+​
+(
+ω
+)
+​
+c
+k
+,
+s(\omega)=\sum\limits_{k=1}^{n}\chi_{A_{k}}(\omega)c_{k},
+ where
+
+A
+k
+∈
+Σ
+,
+A
+i
+∩
+A
+j
+=
+∅
+,
+i
+≠
+j
+,
+c
+k
+∈
+X
+,
+k
+=
+1
+,
+n
+¯
+,
+n
+∈
+ℕ
+.
+A_{k}\in\Sigma,A_{i}\cap A_{j}=\emptyset,\,i\neq j,\,\,c_{k}\in X,\,k=\overline{1,n},\,n\in\mathbb{N}.
+ A map 
+u
+:
+Ω
+→
+X
+u:\Omega\rightarrow X
+ is said to be measurable, if there is a sequence 
+(
+s
+n
+)
+(s_{n})
+ of
+simple maps such that 
+‖
+s
+n
+​
+(
+ω
+)
+−
+u
+⁡
+(
+ω
+)
+‖
+→
+0
+\|s_{n}(\omega)-u(\omega)\|\rightarrow 0
+
+almost everywhere on any 
+A
+∈
+∑
+A\in\sum
+ with 
+μ
+⁡
+(
+A
+)
+<
+∞
+.
+\mu(A)<\infty.
+
+Let 
+ℒ
+⁡
+(
+Ω
+,
+X
+)
+\mathcal{L}(\Omega,X)
+ be the set of all measurable maps
+from 
+Ω
+\Omega
+ into 
+X
+,
+X,
+ and let 
+L
+0
+​
+(
+Ω
+,
+X
+)
+L^{0}(\Omega,X)
+ denote the
+space of all equivalence classes in 
+ℒ
+⁡
+(
+Ω
+,
+X
+)
+\mathcal{L}(\Omega,X)
+ with
+respect to the equality almost everywhere. Denote by 
+u
+^
+\hat{u}
+ the
+equivalence class from 
+L
+0
+​
+(
+Ω
+,
+X
+)
+L^{0}(\Omega,X)
+ which contains the
+measurable map 
+u
+∈
+ℒ
+⁡
+(
+Ω
+,
+X
+)
+.
+u\in\mathcal{L}(\Omega,X).
+ Further we shall
+identify the element 
+u
+∈
+ℒ
+⁡
+(
+Ω
+,
+X
+)
+u\in\mathcal{L}(\Omega,X)
+ and the class
+
+u
+^
+.
+\hat{u}.
+ Note that the function 
+ω
+→
+‖
+u
+⁡
+(
+ω
+)
+‖
+\omega\rightarrow\|u(\omega)\|
+
+is measurable for any 
+u
+∈
+ℒ
+⁡
+(
+Ω
+,
+X
+)
+.
+u\in\mathcal{L}(\Omega,X).
+ The equivalence class containing the function
+
+‖
+u
+⁡
+(
+ω
+)
+‖
+\|u(\omega)\|
+ is denoted by
+
+‖
+u
+^
+‖
+\|\hat{u}\|
+. For 
+u
+^
+,
+v
+^
+∈
+L
+0
+​
+(
+Ω
+,
+X
+)
+,
+λ
+∈
+L
+0
+\hat{u},\hat{v}\in L^{0}(\Omega,X),\lambda\in L^{0}
+ put
+
+u
+^
++
+v
+^
+=
+u
+⁡
+(
+ω
+)
++
+v
+⁡
+(
+ω
+)
+^
+,
+λ
+​
+u
+^
+=
+λ
+⁡
+(
+ω
+)
+​
+u
+⁡
+(
+ω
+)
+^
+.
+\hat{u}+\hat{v}=\widehat{u(\omega)+v(\omega)},\lambda\hat{u}=\widehat{\lambda(\omega)u(\omega)}.
+
+It is known 
+[
+5
+]
+ that 
+(
+L
+0
+(
+Ω
+,
+X
+)
+,
+∥
+⋅
+∥
+)
+(L^{0}(\Omega,X),\|\cdot\|)
+ is a
+Banach — Kantorovich space over 
+L
+0
+.
+L^{0}.
+
+Put
+
+L
+∞
+(
+Ω
+)
+=
+{
+f
+∈
+L
+0
+:
+∃
+c
+∈
+ℝ
+,
+c
+>
+0
+,
+|
+f
+|
+≤
+c
+1
+}
+L^{\infty}(\Omega)=\{f\in L^{0}:\exists c\in\mathbb{R},c>0,|f|\leq c\textbf{1}\}
+
+and
+
+L
+∞
+​
+(
+Ω
+,
+X
+)
+=
+{
+x
+∈
+L
+0
+​
+(
+Ω
+,
+X
+)
+:
+‖
+x
+‖
+∈
+L
+∞
+​
+(
+Ω
+)
+}
+.
+L^{\infty}(\Omega,X)=\{x\in L^{0}(\Omega,X):\|x\|\in L^{\infty}(\Omega)\}.
+
+Then
+
+L
+∞
+​
+(
+Ω
+,
+X
+)
+L^{\infty}(\Omega,X)
+ is a Banach space with respect to the norm
+
+‖
+x
+‖
+∞
+=
+‖
+‖
+x
+‖
+‖
+L
+∞
+​
+(
+Ω
+)
+,
+x
+∈
+L
+∞
+​
+(
+Ω
+,
+X
+)
+.
+\|x\|_{\infty}=\|\|x\|\|_{L^{\infty}(\Omega)},\,x\in L^{\infty}(\Omega,X).
+
+If 
+H
+H
+ is a Hilbert space, then 
+L
+0
+​
+(
+Ω
+,
+H
+)
+L^{0}(\Omega,H)
+ can be equipped
+with an 
+L
+0
+L^{0}
+-valued inner product 
+⟨
+x
+,
+y
+⟩
+=
+(
+x
+⁡
+(
+ω
+)
+,
+y
+⁡
+(
+ω
+)
+)
+^
+,
+\langle x,y\rangle=\widehat{(x(\omega),y(\omega))},
+ where 
+(
+⋅
+,
+⋅
+)
+(\cdot,\cdot)
+
+is the inner product on 
+H
+.
+H.
+ Then 
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+,
+⟨
+⋅
+,
+⋅
+⟩
+)
+(L^{0}(\Omega,H),\langle\cdot,\cdot\rangle)
+ is a Kaplansky — Hilbert module over 
+L
+0
+L^{0}
+
+and 
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+,
+⟨
+⋅
+,
+⋅
+⟩
+)
+(L^{\infty}(\Omega,H),\langle\cdot,\cdot\rangle)
+ is a
+Kaplansky — Hilbert module over 
+L
+∞
+​
+(
+Ω
+)
+.
+L^{\infty}(\Omega).
+
+Let 
+E
+E
+ be a Banach — Kantorovich space over 
+L
+0
+.
+L^{0}.
+
+An operator 
+T
+:
+E
+→
+E
+T:E\rightarrow E
+
+is 
+L
+0
+L^{0}
+-linear if 
+T
+⁡
+(
+λ
+1
+​
+x
+1
++
+λ
+2
+​
+x
+2
+)
+=
+λ
+1
+​
+T
+​
+(
+x
+1
+)
++
+λ
+2
+​
+T
+​
+(
+x
+2
+)
+T(\lambda_{1}x_{1}+\lambda_{2}x_{2})=\lambda_{1}T(x_{1})+\lambda_{2}T(x_{2})
+
+for all 
+λ
+1
+,
+λ
+2
+∈
+L
+0
+,
+x
+1
+,
+x
+2
+∈
+E
+.
+\lambda_{1},\lambda_{2}\in L^{0},x_{1},x_{2}\in E.
+ An 
+L
+0
+L^{0}
+-linear
+operator
+
+T
+:
+E
+→
+E
+T:E\rightarrow E
+ is said to be 
+L
+0
+L^{0}
+-bounded if there exists an element 
+c
+∈
+L
+0
+c\in L^{0}
+
+such that 
+‖
+T
+⁡
+(
+x
+)
+‖
+≤
+c
+​
+‖
+x
+‖
+\|T(x)\|\leq c\|x\|
+ for any 
+x
+∈
+E
+.
+x\in E.
+ For an 
+L
+0
+L^{0}
+-bounded 
+L
+0
+L^{0}
+-linear
+operator 
+T
+T
+ we put 
+‖
+T
+‖
+=
+sup
+{
+‖
+T
+⁡
+(
+x
+)
+‖
+:
+‖
+x
+‖
+≤
+1
+}
+.
+\|T\|=\sup\{\|T(x)\|:\|x\|\leq\textbf{1}\}.
+
+An 
+L
+0
+L^{0}
+-bounded 
+L
+0
+L^{0}
+-linear operator 
+T
+:
+E
+→
+E
+T:E\rightarrow E
+ is called
+finite-generated (respectively 
+σ
+\sigma
+-finite-generated) if
+
+T
+⁡
+(
+E
+)
+=
+{
+T
+⁡
+(
+x
+)
+:
+x
+∈
+E
+}
+T(E)=\{T(x):x\in E\}
+ is a finite-generated (respectively
+
+σ
+\sigma
+-finite-generated) submodule in 
+E
+.
+E.
+
+Denote by 
+B
+⁡
+(
+E
+)
+B(E)
+ the algebra of all
+
+L
+0
+L^{0}
+-bounded 
+L
+0
+L^{0}
+-linear operators
+on 
+E
+E
+
+and let 
+F
+σ
+​
+(
+E
+)
+F_{\sigma}(E)
+ be the set of all
+
+σ
+\sigma
+-finite-generated operators on 
+E
+.
+E.
+
+Let
+
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{\infty}(\Omega,H))
+ be
+the set of all 
+L
+∞
+​
+(
+Ω
+)
+L^{\infty}(\Omega)
+-bounded 
+L
+∞
+​
+(
+Ω
+)
+L^{\infty}(\Omega)
+-linear operators
+on 
+L
+∞
+​
+(
+Ω
+,
+H
+)
+.
+L^{\infty}(\Omega,H).
+
+Put
+
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+b
+=
+{
+x
+∈
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+:
+‖
+x
+‖
+∈
+L
+∞
+​
+(
+Ω
+)
+}
+.
+B(L^{0}(\Omega,H))_{b}=\{x\in B(L^{0}(\Omega,H)):\|x\|\in L^{\infty}(\Omega)\}.
+
+Note that the correspondence
+
+x
+↦
+x
+|
+L
+∞
+​
+(
+Ω
+,
+H
+)
+x\mapsto x|_{L^{\infty}(\Omega,H)}
+
+gives a 
+∗
+\ast
+-isomorphism between the 
+∗
+\ast
+-algebras
+
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+b
+B(L^{0}(\Omega,H))_{b}
+ and 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{\infty}(\Omega,H)).
+
+Further we shall identify 
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+b
+B(L^{0}(\Omega,H))_{b}
+ with
+
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{\infty}(\Omega,H))
+ (i. e. the operator 
+x
+x
+ from 
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+b
+B(L^{0}(\Omega,H))_{b}
+ is identified
+with its restriction 
+x
+|
+L
+∞
+​
+(
+Ω
+,
+H
+)
+x|_{L^{\infty}(\Omega,H)}
+).
+
+We shall conclude this section with the following theorem
+from 
+[
+1
+]
+, which is necessary for the proof of the
+main
+result of the present paper.
+
+Theorem 2.1.
+
+[
+1
+]
+. 
+Let 
+E
+E
+ be a Banach — Kantorovich space over 
+L
+0
+L^{0}
+
+and let 
+D
+:
+B
+⁡
+(
+E
+)
+→
+B
+⁡
+(
+E
+)
+D:B(E)\rightarrow B(E)
+ be an
+
+L
+0
+L^{0}
+-linear derivation.
+Then there is 
+T
+∈
+B
+⁡
+(
+E
+)
+T\in B(E)
+ such that
+
+D
+⁡
+(
+A
+)
+=
+T
+​
+A
+−
+A
+​
+T
+D(A)=TA-AT
+
+for all
+
+A
+∈
+B
+⁡
+(
+E
+)
+.
+A\in B(E).
+
+3. Derivations on the algebra of locally measurable operators for type I von Neumann algebras
+
+Let 
+B
+⁡
+(
+H
+)
+B(H)
+ be the algebra of all bounded linear operators on a
+Hilbert space 
+H
+H
+ and let 
+M
+M
+ be a von Neumann algebra in 
+B
+⁡
+(
+H
+)
+.
+B(H).
+
+Denote by
+
+𝒫
+⁡
+(
+M
+)
+\mathcal{P}(M)
+ the lattice of projections in 
+M
+.
+M.
+
+A linear subspace 
+𝒟
+\mathcal{D}
+ in 
+H
+H
+ is said to be affiliated
+with 
+M
+M
+ (denoted as 
+𝒟
+​
+η
+​
+M
+\mathcal{D}\eta M
+), if
+
+u
+⁡
+(
+𝒟
+)
+⊂
+𝒟
+u(\mathcal{D})\subset\mathcal{D}
+ for any unitary operator 
+u
+u
+
+from the commutant
+
+M
+′
+=
+{
+y
+∈
+B
+(
+H
+)
+:
+x
+y
+=
+y
+x
+,
+∀
+x
+∈
+M
+}
+M^{\prime}=\{y\in B(H):xy=yx,\,\forall x\in M\}
+
+of the algebra 
+M
+.
+M.
+
+A linear operator 
+x
+x
+ on 
+H
+H
+ with the domain 
+𝒟
+⁡
+(
+x
+)
+\mathcal{D}(x)
+
+is said to be affiliated with 
+M
+M
+ (denoted as 
+x
+​
+η
+​
+M
+x\eta M
+) if
+
+u
+⁡
+(
+𝒟
+⁡
+(
+x
+)
+)
+⊂
+𝒟
+⁡
+(
+x
+)
+u(\mathcal{D}(x))\subset\mathcal{D}(x)
+ and 
+u
+​
+x
+​
+(
+ξ
+)
+=
+x
+​
+u
+​
+(
+ξ
+)
+ux(\xi)=xu(\xi)
+
+for every unitary operator 
+u
+∈
+M
+′
+u\in M^{\prime}
+ and all 
+ξ
+∈
+𝒟
+⁡
+(
+x
+)
+.
+\xi\in\mathcal{D}(x).
+
+A linear subspace 
+𝒟
+\mathcal{D}
+ in 
+H
+H
+ is said to be strongly
+dense in 
+H
+H
+ with respect to the von Neumann algebra 
+M
+,
+M,
+ if
+
+1) 
+𝒟
+​
+η
+​
+M
+;
+\mathcal{D}\eta M;
+
+2) there exists a sequence of projections
+
+{
+p
+n
+}
+n
+=
+1
+∞
+⊂
+P
+⁡
+(
+M
+)
+,
+\{p_{n}\}_{n=1}^{\infty}\subset P(M),
+ such that
+
+p
+n
+↑
+1
+,
+p_{n}\uparrow\textbf{1},
+
+p
+n
+​
+(
+H
+)
+⊂
+𝒟
+p_{n}(H)\subset\mathcal{D}
+ and
+
+p
+n
+⟂
+=
+1
+−
+p
+n
+p^{\perp}_{n}=\textbf{1}-p_{n}
+ is finite in 
+M
+M
+ for all
+
+n
+∈
+ℕ
+,
+n\in\mathbb{N},
+ where 
+1
+ is the identity in 
+M
+.
+M.
+
+A closed linear operator 
+x
+x
+ on a Hilbert space 
+H
+H
+ is said to be
+
+measurable
+ with respect to the von Neumann algebra 
+M
+,
+M,
+ if
+
+x
+​
+η
+​
+M
+x\eta M
+ and 
+𝒟
+⁡
+(
+x
+)
+\mathcal{D}(x)
+ is strongly dense in 
+H
+.
+H.
+ Denote by
+
+S
+⁡
+(
+M
+)
+S(M)
+ the set of all measurable operators affiliated with
+
+M
+M
+ (see 
+[
+8
+]
+).
+
+A closed linear operator 
+x
+x
+ on a Hilbert space 
+H
+H
+ is said to
+be 
+locally measurable
+ with respect to the von Neumann
+algebra 
+M
+,
+M,
+ if 
+x
+​
+η
+​
+M
+x\eta M
+ and there exists a sequence
+
+{
+z
+n
+}
+n
+=
+1
+∞
+\{z_{n}\}_{n=1}^{\infty}
+ of central projections in 
+M
+M
+ such that
+
+z
+n
+↑
+1
+z_{n}\uparrow\textbf{1}
+ and 
+z
+n
+​
+x
+∈
+S
+⁡
+(
+M
+)
+z_{n}x\in S(M)
+ for all
+
+n
+∈
+ℕ
+n\in\mathbb{N}
+ (see 
+[
+10
+]
+).
+
+It is known 
+[
+10
+]
+ that the set 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ of all locally
+measurable operators affiliated with 
+M
+M
+ forms a unital
+
+∗
+\ast
+-algebra with respect to the strong algebraic operations and
+the natural involution. Moreover 
+S
+⁡
+(
+M
+)
+S(M)
+ is a solid
+
+∗
+\ast
+-subalgebra in 
+L
+​
+S
+​
+(
+M
+)
+.
+LS(M).
+
+The following result describes one of the most important
+properties of the algebra 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ (see 
+[
+6
+]
+,
+
+[
+7
+]
+).
+
+Proposition 3.1.
+
+Suppose that the von Neumann
+algebra 
+M
+M
+ is the 
+C
+∗
+C^{\ast}
+-product of the von Neumann
+algebras 
+M
+i
+,
+M_{i},
+
+i
+∈
+I
+,
+i\in I,
+ where 
+I
+I
+ is an arbitrary set of
+indices, i .e.
+
+M
+=
+∑
+i
+∈
+I
+⊕
+M
+i
+=
+{
+{
+x
+i
+}
+i
+∈
+I
+:
+x
+i
+∈
+M
+i
+,
+i
+∈
+I
+,
+sup
+i
+∈
+I
+∥
+x
+i
+∥
+M
+i
+<
+∞
+}
+M=\sum\limits_{i\in I}^{\oplus}M_{i}=\{\{x_{i}\}_{i\in I}:x_{i}\in M_{i},i\in I,\sup\limits_{i\in I}\|x_{i}\|_{M_{i}}<\infty\}
+
+with coordinate-wise algebraic
+operations and involution and with the 
+C
+∗
+C^{\ast}
+-norm
+
+‖
+{
+x
+i
+}
+i
+∈
+I
+‖
+M
+=
+sup
+i
+∈
+I
+‖
+x
+i
+‖
+M
+i
+.
+\|\{x_{i}\}_{i\in I}\|_{M}=\sup\limits_{i\in I}\|x_{i}\|_{M_{i}}.
+
+Then the algebra 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is 
+∗
+\ast
+-isomorphic to the algebra
+
+∏
+i
+∈
+I
+L
+​
+S
+​
+(
+M
+i
+)
+\prod\limits_{i\in I}LS(M_{i})
+ (with the coordinate-wise
+operations and involution).
+
+This proposition implies that given any family 
+{
+z
+i
+}
+i
+∈
+I
+\{z_{i}\}_{i\in I}
+
+of mutually orthogonal central projections in 
+M
+M
+ with
+
+⋁
+i
+∈
+I
+z
+i
+=
+1
+\bigvee\limits_{i\in I}z_{i}=\textbf{1}
+ and any family
+
+{
+x
+i
+}
+⊂
+L
+​
+S
+​
+(
+M
+)
+\{x_{i}\}\subset LS(M)
+ there exists a unique element 
+x
+∈
+L
+​
+S
+​
+(
+M
+)
+x\in LS(M)
+
+such that 
+z
+i
+​
+x
+=
+z
+i
+​
+x
+i
+z_{i}x=z_{i}x_{i}
+ for all 
+i
+∈
+I
+.
+i\in I.
+ This element is
+denoted by 
+x
+=
+∑
+i
+∈
+I
+z
+i
+​
+x
+i
+.
+x=\sum\limits_{i\in I}z_{i}x_{i}.
+
+Recall that a von Neumann algebra 
+M
+M
+ is an algebra of 
+type I
+
+if it is isomorphic to a von Neumann algebra with an abelian
+commutant.
+
+The main result of the present paper is the following
+
+Theorem 3.2.
+
+Let 
+M
+M
+ be a type I von Neumann
+algebra with the center 
+Z
+.
+Z.
+ Then every 
+Z
+Z
+-linear derivation on
+the algebra 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is inner.
+
+The main tool in the proof of this theorem is the decomposition of
+the given von Neumann algebra in to the direct sum of homogeneous
+components and the representation of homogeneous type I von
+Neumann algebras as algebras of bounded 
+Z
+Z
+-linear operators on a
+Kaplansky — Hilbert module over the center 
+Z
+Z
+ of the given von
+Neumann algebra.
+
+For details we refer the reader to the monograph of A.G. Kusraev
+
+[
+5
+]
+.
+
+First, let us consider the case of a homogeneous type I von
+Neumann algebra.
+
+Let 
+M
+M
+ be a homogeneous von Neumann algebra of type I
+α
+,
+{}_{\alpha},
+
+where 
+α
+\alpha
+ is a cardinal number, and let 
+L
+∞
+​
+(
+Ω
+)
+L^{\infty}(\Omega)
+
+be the center of 
+M
+.
+M.
+ Then it is known that 
+M
+M
+ is
+
+∗
+\ast
+-isomorphic to the algebra 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+,
+B(L^{\infty}(\Omega,H)),
+
+where 
+dim
+H
+=
+α
+\dim H=\alpha
+ (see 
+[
+3
+]
+, 
+[
+5
+]
+).
+
+Let 
+(
+Ω
+,
+Σ
+,
+μ
+)
+(\Omega,\Sigma,\mu)
+ be a measure space such that the
+measure 
+μ
+\mu
+ has the direct sum property, and let
+
+{
+Ω
+i
+}
+i
+∈
+ℕ
+\{\Omega_{i}\}_{i\in\mathbb{N}}
+ be a countable partition of the
+set 
+Ω
+\Omega
+ into measurable subsets. Let 
+H
+n
+i
+H_{n_{i}}
+ denote a
+finite dimensional Hilbert space with the dimension 
+n
+i
+,
+i
+∈
+ℕ
+.
+n_{i},i\in\mathbb{N}.
+
+Put
+
+∑
+i
+∈
+ℕ
+⊕
+L
+∞
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+=
+{
+{
+φ
+i
+}
+i
+∈
+ℕ
+:
+φ
+i
+∈
+L
+∞
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+,
+{
+‖
+φ
+i
+‖
+i
+}
+i
+∈
+ℕ
+∈
+∑
+i
+∈
+ℕ
+⊕
+L
+∞
+​
+(
+Ω
+i
+)
+}
+,
+\sum\limits_{i\in\mathbb{N}}^{\oplus}L^{\infty}(\Omega_{i},H_{n_{i}})=\{\{\varphi_{i}\}_{i\in\mathbb{N}}:\varphi_{i}\in L^{\infty}(\Omega_{i},H_{n_{i}}),\{\|\varphi_{i}\|_{i}\}_{i\in\mathbb{N}}\in\sum\limits_{i\in\mathbb{N}}^{\oplus}L^{\infty}(\Omega_{i})\},
+
+where
+
+∥
+⋅
+∥
+i
+\|\cdot\|_{i}
+ is
+
+L
+∞
+​
+(
+Ω
+i
+)
+L^{\infty}(\Omega_{i})
+-valued norm on 
+L
+∞
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+.
+L^{\infty}(\Omega_{i},H_{n_{i}}).
+ Equipped with coordinate-wise algebraic
+operations and inner product the set
+
+∑
+i
+∈
+ℕ
+⊕
+L
+∞
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+\sum\limits_{i\in\mathbb{N}}^{\oplus}L^{\infty}(\Omega_{i},H_{n_{i}})
+ becomes a Kaplansky — Hilbert module over
+
+∑
+i
+∈
+ℕ
+⊕
+L
+∞
+​
+(
+Ω
+i
+)
+≅
+L
+∞
+​
+(
+Ω
+)
+\sum\limits_{i\in\mathbb{N}}^{\oplus}L^{\infty}(\Omega_{i})\cong L^{\infty}(\Omega)
+ (
+≅
+\cong
+ standing for 
+∗
+\ast
+-isomorphism).
+
+Similarly, the set
+
+∏
+i
+∈
+ℕ
+L
+0
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+\prod\limits_{i\in\mathbb{N}}L^{0}(\Omega_{i},H_{n_{i}})
+
+is a Kaplansky — Hilbert module over
+
+∏
+i
+∈
+ℕ
+L
+0
+​
+(
+Ω
+i
+)
+≅
+L
+0
+.
+\prod\limits_{i\in\mathbb{N}}L^{0}(\Omega_{i})\cong L^{0}.
+
+Note that 
+∏
+i
+∈
+ℕ
+L
+0
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+\prod\limits_{i\in\mathbb{N}}L^{0}(\Omega_{i},H_{n_{i}})
+ and
+
+∑
+i
+∈
+ℕ
+⊕
+L
+∞
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+\sum\limits_{i\in\mathbb{N}}^{\oplus}L^{\infty}(\Omega_{i},H_{n_{i}})
+ are the general forms of 
+σ
+\sigma
+-finite-generated
+Kaplansky — Hilbert modules over 
+L
+0
+L^{0}
+ and over
+
+L
+∞
+​
+(
+Ω
+)
+,
+L^{\infty}(\Omega),
+ respectively.
+
+It should be noted that each finite von Neumann algebra of type
+I with the center 
+L
+∞
+​
+(
+Ω
+)
+L^{\infty}(\Omega)
+ is 
+∗
+\ast
+-isomorphic to an appropriate
+algebra of the form
+
+B
+⁡
+(
+∑
+i
+∈
+ℕ
+⊕
+L
+∞
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+)
+,
+B(\sum\limits_{i\in\mathbb{N}}^{\oplus}L^{\infty}(\Omega_{i},H_{n_{i}})),
+ where 
+dim
+H
+n
+i
+=
+n
+i
+,
+n
+i
+∈
+ℕ
+,
+\dim H_{n_{i}}=n_{i},n_{i}\in\mathbb{N},
+ and
+moreover
+
+L
+​
+S
+​
+(
+M
+)
+=
+S
+⁡
+(
+M
+)
+≅
+B
+⁡
+(
+∏
+i
+∈
+ℕ
+(
+L
+0
+​
+(
+Ω
+i
+,
+H
+n
+i
+)
+)
+)
+.
+LS(M)=S(M)\cong B(\prod\limits_{i\in\mathbb{N}}(L^{0}(\Omega_{i},H_{n_{i}}))).
+
+Proposition 3.3.
+
+A projection 
+p
+∈
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+p\in B(L^{\infty}(\Omega,H))
+ is finite if and only if 
+p
+p
+ is
+
+σ
+\sigma
+-finite-generated.
+
+Proof. Let 
+p
+∈
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+p\in B(L^{\infty}(\Omega,H))
+ be a projection. Since
+
+p
+​
+B
+​
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+​
+p
+≅
+B
+⁡
+(
+p
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+,
+pB(L^{\infty}(\Omega,H))p\cong B(p(L^{\infty}(\Omega,H))),
+
+p
+p
+ is finite if and only if the algebra
+
+B
+⁡
+(
+p
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+B(p(L^{\infty}(\Omega,H)))
+ is finite. But this exactly means
+that 
+p
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+p(L^{\infty}(\Omega,H))
+ is 
+σ
+\sigma
+-finite-generated
+module, i. e. 
+p
+p
+ is 
+σ
+\sigma
+-finite-generated projection. The
+proof is complete.
+
+Denote by 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
++
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{\infty}(\Omega,H))+F_{\sigma}(L^{0}(\Omega,H))
+
+the 
+∗
+\ast
+-subalgebra in 
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{0}(\Omega,H))
+ which consists of
+elements of the form 
+x
+=
+x
+1
++
+x
+2
+,
+x=x_{1}+x_{2},
+ with 
+x
+1
+∈
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+,
+x_{1}\in B(L^{\infty}(\Omega,H)),
+
+x
+2
+∈
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+x_{2}\in F_{\sigma}(L^{0}(\Omega,H)).
+
+Proposition 3.4.
+
+The algebra
+
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+S(B(L^{\infty}(\Omega,H)))
+ is
+
+∗
+\ast
+-isomorphic to the algebra 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
++
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{\infty}(\Omega,H))+F_{\sigma}(L^{0}(\Omega,H)).
+
+Proof. Take 
+x
+∈
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+x\in S(B(L^{\infty}(\Omega,H)))
+ and let
+
+{
+e
+λ
+}
+λ
+∈
+ℝ
+\{e_{\lambda}\}_{\lambda\in\mathbb{R}}
+ be the spectral family
+of the element 
+|
+x
+|
+.
+|x|.
+ By 
+[
+6
+, Propsition
+1]
+ there exists 
+λ
+0
+\lambda_{0}
+ such that
+
+e
+λ
+0
+⟂
+e_{\lambda_{0}}^{\perp}
+ is a finite projection. We have
+
+x
+​
+e
+λ
+0
+⟂
+=
+e
+λ
+0
+⟂
+​
+x
+​
+e
+λ
+0
+⟂
+∈
+e
+λ
+0
+⟂
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+​
+e
+λ
+0
+⟂
+xe_{\lambda_{0}}^{\perp}=e_{\lambda_{0}}^{\perp}xe_{\lambda_{0}}^{\perp}\in e_{\lambda_{0}}^{\perp}S(B(L^{\infty}(\Omega,H)))e_{\lambda_{0}}^{\perp}
+
+and
+
+e
+λ
+0
+⟂
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+​
+e
+λ
+0
+⟂
+≅
+S
+⁡
+(
+e
+λ
+0
+⟂
+​
+B
+​
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+​
+e
+λ
+0
+⟂
+)
+≅
+S
+⁡
+(
+B
+⁡
+(
+e
+λ
+0
+⟂
+​
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+CLOSE
+.
+e_{\lambda_{0}}^{\perp}S(B(L^{\infty}(\Omega,H)))e_{\lambda_{0}}^{\perp}\cong S(e_{\lambda_{0}}^{\perp}B(L^{\infty}(\Omega,H))e_{\lambda_{0}}^{\perp})\cong S(B(e_{\lambda_{0}}^{\perp}(L^{\infty}(\Omega,H))).
+
+By
+Proposition 3.3 
+e
+λ
+0
+⟂
+e_{\lambda_{0}}^{\perp}
+ is a
+
+σ
+\sigma
+-finite-generated projection and therefore
+
+S
+⁡
+(
+B
+⁡
+(
+e
+λ
+0
+⟂
+​
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+≅
+B
+⁡
+(
+e
+λ
+0
+⟂
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+)
+CLOSE
+.
+S(B(e_{\lambda_{0}}^{\perp}(L^{\infty}(\Omega,H)))\cong B(e_{\lambda_{0}}^{\perp}(L^{0}(\Omega,H))).
+
+Thus, under the
+obtained 
+∗
+\ast
+-isomorphism
+
+e
+λ
+0
+⟂
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+​
+e
+λ
+0
+⟂
+≅
+B
+⁡
+(
+e
+λ
+0
+⟂
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+)
+e_{\lambda_{0}}^{\perp}S(B(L^{\infty}(\Omega,H)))e_{\lambda_{0}}^{\perp}\cong B(e_{\lambda_{0}}^{\perp}(L^{0}(\Omega,H)))
+
+the element 
+x
+​
+e
+λ
+0
+⟂
+xe_{\lambda_{0}}^{\perp}
+ corresponds to some
+
+σ
+\sigma
+-finite-generated operator from 
+B
+⁡
+(
+e
+λ
+0
+⟂
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+)
+,
+B(e_{\lambda_{0}}^{\perp}(L^{0}(\Omega,H))),
+
+which is
+denoted by 
+x
+​
+e
+λ
+0
+⟂
+~
+.
+\widetilde{xe_{\lambda_{0}}^{\perp}}.
+ Since
+
+x
+​
+e
+λ
+0
+∈
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+,
+xe_{\lambda_{0}}\in B(L^{\infty}(\Omega,H)),
+ we have that the mapping
+
+Φ
+:
+x
+↦
+x
+​
+e
+λ
+0
++
+x
+​
+e
+λ
+0
+⟂
+~
+\Phi:x\mapsto xe_{\lambda_{0}}+\widetilde{xe_{\lambda_{0}}^{\perp}}
+
+gives a 
+∗
+\ast
+-embedding of the algebra 
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+S(B(L^{\infty}(\Omega,H)))
+
+into 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
++
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{\infty}(\Omega,H))+F_{\sigma}(L^{0}(\Omega,H)).
+
+Now let 
+x
+∈
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+x\in F_{\sigma}(L^{0}(\Omega,H)).
+ Take a
+
+σ
+\sigma
+-finite-generated projection
+
+p
+∈
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+p\in B(L^{\infty}(\Omega,H))
+ such that 
+x
+=
+p
+​
+x
+​
+p
+.
+x=pxp.
+
+Then 
+x
+=
+p
+​
+x
+​
+p
+∈
+p
+​
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+​
+p
+.
+x=pxp\in pB(L^{0}(\Omega,H))p.
+
+Since 
+p
+p
+ is a
+
+σ
+\sigma
+-finite-generated projection, 
+B
+⁡
+(
+p
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+B(p(L^{\infty}(\Omega,H)))
+ is a finite von Neumann algebra. Hence
+
+p
+​
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+​
+p
+≅
+B
+⁡
+(
+p
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+)
+≅
+S
+⁡
+(
+B
+⁡
+(
+p
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+≅
+CLOSE
+pB(L^{0}(\Omega,H))p\cong B(p(L^{0}(\Omega,H)))\cong S(B(p(L^{\infty}(\Omega,H)))\cong
+
+≅
+S
+⁡
+(
+p
+​
+B
+​
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+​
+p
+)
+≅
+p
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+​
+p
+.
+\cong S(pB(L^{\infty}(\Omega,H))p)\cong pS(B(L^{\infty}(\Omega,H)))p.
+
+Thus 
+p
+​
+B
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+​
+p
+≅
+p
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+​
+p
+.
+pB(L^{0}(\Omega,H))p\cong pS(B(L^{\infty}(\Omega,H)))p.
+ Hence, under this
+
+∗
+\ast
+-isomorphism the operator 
+x
+x
+ corresponds to some element
+from 
+p
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+​
+p
+⊂
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+,
+pS(B(L^{\infty}(\Omega,H)))p\subset S(B(L^{\infty}(\Omega,H))),
+ and therefore the mapping 
+Φ
+\Phi
+ is surjective.
+
+This means that 
+Φ
+\Phi
+ is a 
+∗
+\ast
+-isomorphism between 
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+S(B(L^{\infty}(\Omega,H)))
+
+and 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
++
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{\infty}(\Omega,H))+F_{\sigma}(L^{0}(\Omega,H)).
+ The
+proof is complete.
+
+Proposition 3.5.
+
+The algebras
+
+L
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+LS(B(L^{\infty}(\Omega,H)))
+ and 
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{0}(\Omega,H))
+ are
+
+∗
+\ast
+-isomorphic.
+
+Proof. Let us show that the 
+∗
+\ast
+-isomorphism 
+Φ
+\Phi
+ between
+
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+S(B(L^{\infty}(\Omega,H)))
+ and 
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
++
+F
+σ
+​
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{\infty}(\Omega,H))+F_{\sigma}(L^{0}(\Omega,H))
+ can be extended to a
+
+∗
+\ast
+-isomorphism between 
+L
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+LS(B(L^{\infty}(\Omega,H)))
+
+and 
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{0}(\Omega,H)).
+
+Let 
+x
+∈
+L
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+.
+x\in LS(B(L^{\infty}(\Omega,H))).
+ Consider a sequence 
+{
+z
+n
+}
+\{z_{n}\}
+ of central projections such
+that 
+z
+n
+↑
+1
+z_{n}\uparrow\textbf{1}
+ and 
+x
+​
+z
+n
+∈
+S
+⁡
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+xz_{n}\in S(B(L^{\infty}(\Omega,H)))
+ for all 
+n
+∈
+ℕ
+.
+n\in\mathbb{N}.
+ Put 
+π
+1
+=
+z
+1
+,
+\pi_{1}=z_{1},
+
+π
+n
+=
+z
+n
+∧
+z
+n
+−
+1
+⟂
+\pi_{n}=z_{n}\wedge z_{n-1}^{\perp}
+
+n
+≥
+2
+,
+n\geq 2,
+ and
+
+Ψ
+⁡
+(
+x
+)
+=
+(
+b
+​
+o
+)
+−
+∑
+n
+∈
+ℕ
+π
+n
+​
+Φ
+​
+(
+π
+n
+​
+x
+n
+)
+.
+\Psi(x)=(bo)-\sum\limits\limits_{n\in\mathbb{N}}\pi_{n}\Phi(\pi_{n}x_{n}).
+
+Since 
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+B(L^{0}(\Omega,H))
+ is orthocomplete, 
+Ψ
+\Psi
+ is an
+imbedding of the algebra 
+L
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+LS(B(L^{\infty}(\Omega,H)))
+ into the
+algebra 
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{0}(\Omega,H)).
+
+Let now 
+y
+∈
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+y\in B(L^{0}(\Omega,H)).
+ Take a sequence 
+{
+z
+n
+}
+\{z_{n}\}
+ of
+mutually orthogonal central projections such that
+
+⋁
+n
+∈
+ℕ
+z
+n
+=
+1
+\bigvee\limits_{n\in\mathbb{N}}z_{n}=\textbf{1}
+ and 
+‖
+y
+‖
+​
+z
+n
+∈
+L
+∞
+​
+(
+Ω
+)
+.
+\|y\|z_{n}\in L^{\infty}(\Omega).
+ Then 
+y
+​
+z
+n
+∈
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+.
+yz_{n}\in B(L^{\infty}(\Omega,H)).
+
+Put 
+x
+=
+∑
+n
+∈
+ℕ
+z
+n
+​
+y
+.
+x=\sum\limits_{n\in\mathbb{N}}z_{n}y.
+ Then 
+Ψ
+⁡
+(
+x
+)
+=
+y
+\Psi(x)=y
+ and
+therefore 
+Ψ
+\Psi
+ is a surjective map. This means that 
+Ψ
+\Psi
+ is
+a 
+∗
+\ast
+-isomorphism between 
+L
+​
+S
+​
+(
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+,
+H
+)
+)
+)
+LS(B(L^{\infty}(\Omega,H)))
+
+and 
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+,
+H
+)
+)
+.
+B(L^{0}(\Omega,H)).
+ The proof is complete.
+
+The assertions of Propositions 3.4 and 3.5 become more clear in the following
+case of homogeneous type I
+∞
+ von Neumann algebra with the discrete center.
+
+Let 
+M
+M
+ be the 
+C
+∗
+C^{\ast}
+-product of a countable family of copies
+of the von Neumann algebra 
+B
+⁡
+(
+H
+)
+B(H)
+ with 
+dim
+H
+=
+∞
+,
+\dim H=\infty,
+
+i. e.
+
+M
+=
+∑
+n
+∈
+ℕ
+⊕
+B
+⁡
+(
+H
+)
+.
+M=\sum\limits_{n\in\mathbb{N}}^{\oplus}B(H).
+
+Proposition 3.5 and 3.4 imply that
+
+L
+​
+S
+​
+(
+M
+)
+≅
+∏
+n
+∈
+ℕ
+B
+⁡
+(
+H
+)
+LS(M)\cong\prod\limits_{n\in\mathbb{N}}B(H)
+
+and
+
+S
+⁡
+(
+M
+)
+≅
+M
++
+∏
+n
+∈
+ℕ
+F
+⁡
+(
+H
+)
+,
+S(M)\cong M+\prod\limits_{n\in\mathbb{N}}F(H),
+
+where 
+F
+⁡
+(
+H
+)
+F(H)
+ is the ideal of finite-dimensional operators from
+
+B
+⁡
+(
+H
+)
+.
+B(H).
+
+Now let us consider general von Neumann algebras of type I.
+
+It is well-known 
+[
+9
+]
+ that if 
+M
+M
+ is a type I von Neumann
+algebra
+then there is a unique (cardinal-indexed) orthogonal
+family of projections 
+(
+q
+α
+)
+α
+∈
+I
+⊂
+𝒫
+⁡
+(
+M
+)
+(q_{\alpha})_{\alpha\in I}\subset\mathcal{P}(M)
+ with 
+∑
+α
+∈
+I
+q
+α
+=
+1
+\sum\limits_{\alpha\in I}q_{\alpha}=\textbf{1}
+ such that 
+q
+α
+​
+M
+q_{\alpha}M
+ is a homogeneous
+type I
+α
+ von Neumann algebra,
+i. e. 
+q
+α
+​
+M
+≅
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+,
+dim
+H
+α
+=
+α
+,
+q_{\alpha}M\cong B(L^{\infty}(\Omega_{\alpha},H_{\alpha})),\,\dim H_{\alpha}=\alpha,
+ and
+
+M
+≅
+∑
+α
+∈
+I
+⊕
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+.
+M\cong\sum\limits_{\alpha\in I}^{\oplus}B(L^{\infty}(\Omega_{\alpha},H_{\alpha})).
+
+Note that if 
+L
+∞
+​
+(
+Ω
+)
+L^{\infty}(\Omega)
+ is the center of the von
+Neumann algebra 
+M
+M
+ then
+
+q
+α
+​
+L
+∞
+​
+(
+Ω
+)
+≅
+L
+∞
+​
+(
+Ω
+α
+)
+q_{\alpha}L^{\infty}(\Omega)\cong L^{\infty}(\Omega_{\alpha})
+
+for all 
+α
+∈
+I
+.
+\alpha\in I.
+
+The product
+
+∏
+α
+∈
+I
+L
+0
+​
+(
+Ω
+α
+,
+H
+α
+)
+\prod\limits_{\alpha\in I}L^{0}(\Omega_{\alpha},H_{\alpha})
+
+is a Kaplansky — Hilbert module over 
+L
+0
+L^{0}
+ with respect to the
+coordinate-wise algebraic operations and inner product.
+
+The product
+
+∏
+α
+∈
+I
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+\prod\limits_{\alpha\in I}B(L^{0}(\Omega_{\alpha},H_{\alpha}))
+
+with the coordinate-wise algebraic operations and
+involution forms a 
+∗
+\ast
+-algebra and moreover
+
+∏
+α
+∈
+I
+B
+⁡
+(
+L
+0
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+≅
+B
+⁡
+(
+∏
+α
+∈
+I
+L
+0
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+.
+\prod\limits_{\alpha\in I}B(L^{0}(\Omega_{\alpha},H_{\alpha}))\cong B(\prod\limits_{\alpha\in I}L^{0}(\Omega_{\alpha},H_{\alpha})).
+
+(
+1
+)
+
+Now Propositions 3.1, 3.5 and the isomorphism (1) imply
+
+Proposition 3.6.
+
+For 
+M
+≅
+∑
+α
+∈
+I
+⊕
+B
+⁡
+(
+L
+∞
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+M\cong\sum\limits_{\alpha\in I}^{\oplus}B(L^{\infty}(\Omega_{\alpha},H_{\alpha}))
+ the algebra
+
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is
+
+∗
+\ast
+-isomorphic to the algebra 
+B
+⁡
+(
+∏
+α
+∈
+I
+L
+0
+​
+(
+Ω
+α
+,
+H
+α
+)
+)
+.
+B(\prod\limits_{\alpha\in I}L^{0}(\Omega_{\alpha},H_{\alpha})).
+
+From Proposition 3.6 it follows that if 
+M
+M
+ is a type I von
+Neumann algebra then given any 
+x
+∈
+L
+​
+S
+​
+(
+M
+)
+x\in LS(M)
+ there exists a
+sequence 
+{
+z
+n
+}
+\{z_{n}\}
+ of mutually orthogonal central projections with
+
+⋁
+n
+∈
+ℕ
+z
+n
+=
+1
+\bigvee\limits_{n\in\mathbb{N}}z_{n}=\textbf{1}
+ and 
+z
+n
+​
+x
+∈
+M
+z_{n}x\in M
+
+for all 
+n
+∈
+ℕ
+;
+n\in\mathbb{N};
+
+Proof of the Theorem 3.2. Let 
+D
+:
+L
+​
+S
+​
+(
+M
+)
+→
+L
+​
+S
+​
+(
+M
+)
+D:LS(M)\rightarrow LS(M)
+ be a
+
+Z
+Z
+-linear derivation and 
+λ
+∈
+L
+0
+.
+\lambda\in L^{0}.
+ Take a sequence 
+(
+e
+n
+)
+(e_{n})
+
+of projections in 
+Z
+Z
+ such that 
+e
+n
+​
+λ
+∈
+L
+∞
+​
+(
+Ω
+)
+=
+Z
+e_{n}\lambda\in L^{\infty}(\Omega)=Z
+ and
+
+e
+n
+↑
+1
+.
+e_{n}\uparrow\textbf{1}.
+ Then for any 
+n
+n
+ and 
+x
+∈
+L
+​
+S
+​
+(
+M
+)
+x\in LS(M)
+ we have
+
+e
+n
+​
+D
+​
+(
+λ
+​
+x
+)
+=
+D
+⁡
+(
+e
+n
+​
+λ
+​
+x
+)
+=
+e
+n
+​
+λ
+​
+D
+​
+(
+x
+)
+e_{n}D(\lambda x)=D(e_{n}\lambda x)=e_{n}\lambda D(x)
+ and therefore
+
+D
+⁡
+(
+λ
+​
+x
+)
+=
+λ
+​
+D
+​
+(
+x
+)
+,
+D(\lambda x)=\lambda D(x),
+ i. e. any 
+Z
+Z
+-linear derivation on 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is also 
+L
+0
+L^{0}
+-linear.
+By Proposition 3.6 and Theorem 2.1 we have 
+D
+D
+ is inner. The proof is complete.
+
+Remark 3.7.
+ The condition on the derivation to be
+
+Z
+Z
+-linear is crucial in general. This follows from the examples
+of non zero derivations on the commutative algebra 
+L
+0
+​
+(
+0
+;
+1
+)
+≅
+L
+​
+S
+​
+(
+L
+∞
+​
+(
+0
+;
+1
+)
+)
+L^{0}(0;1)\cong LS(L^{\infty}(0;1))
+ given in 
+[
+2
+]
+ (see also 
+[
+4
+]
+).
+These derivations are not inner, and moreover they are not
+continuous in the measure topology. Another example of
+discontinuous (and hence non inner) derivation is the following
+non commutative generalization of the above one.
+
+Example 3.8.
+ Let 
+δ
+\delta
+ be any of non zero
+derivations on 
+L
+0
+​
+(
+0
+;
+1
+)
+L^{0}(0;1)
+ constructed in 
+[
+2
+]
+. Consider
+the von Neumann algebra 
+M
+=
+L
+∞
+​
+(
+0
+;
+1
+)
+​
+⊗
+¯
+​
+M
+n
+​
+(
+ℂ
+)
+,
+M=L^{\infty}(0;1)\overline{\otimes}M_{n}(\mathbb{C}),
+ which can be identified with the algebra of all
+
+n
+×
+n
+n\times n
+ matrices 
+(
+f
+i
+,
+j
+)
+i
+,
+j
+=
+1
+n
+(f_{i,j})_{i,j=1}^{n}
+ with entries from
+
+L
+∞
+​
+(
+0
+;
+1
+)
+.
+L^{\infty}(0;1).
+ Then the algebra 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ is 
+∗
+\ast
+-isomorphic
+to the algebra 
+M
+n
+​
+(
+L
+0
+​
+(
+0
+;
+1
+)
+)
+M_{n}(L^{0}(0;1))
+ of all 
+n
+×
+n
+n\times n
+ matrices
+with entries 
+f
+i
+,
+j
+f_{i,j}
+ from the algebra 
+L
+0
+​
+(
+0
+;
+1
+)
+.
+L^{0}(0;1).
+
+Define the mapping 
+D
+δ
+:
+M
+n
+​
+(
+L
+0
+​
+(
+0
+;
+1
+)
+)
+→
+M
+n
+​
+(
+L
+0
+​
+(
+0
+;
+1
+)
+)
+D_{\delta}:M_{n}(L^{0}(0;1))\rightarrow M_{n}(L^{0}(0;1))
+ by
+
+D
+δ
+​
+(
+(
+f
+i
+,
+j
+)
+i
+,
+j
+=
+1
+n
+)
+=
+(
+δ
+⁡
+(
+f
+i
+,
+j
+)
+)
+i
+,
+j
+=
+1
+n
+.
+D_{\delta}((f_{i,j})_{i,j=1}^{n})=(\delta(f_{i,j}))_{i,j=1}^{n}.
+
+Then it is easy to check that 
+D
+δ
+D_{\delta}
+ is a derivation on
+
+M
+n
+​
+(
+L
+0
+​
+(
+0
+;
+1
+)
+)
+M_{n}(L^{0}(0;1))
+
+which is not 
+Z
+Z
+-linear (where
+
+OPEN
+Z
+=
+L
+∞
+​
+(
+0
+;
+1
+)
+)
+,
+Z=L^{\infty}(0;1)),
+ and that 
+D
+δ
+D_{\delta}
+ is discontinuous and hence can
+not be inner.
+
+Now let 
+M
+M
+ be a type I von Neumann algebra and let
+
+𝒜
+\mathcal{A}
+ be an arbitrary subalgebra of 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ containing
+
+M
+.
+M.
+ Consider a derivation 
+D
+:
+𝒜
+→
+𝒜
+D:\mathcal{A}\rightarrow\mathcal{A}
+
+and let us show that 
+D
+D
+ can be extended to a derivation
+
+D
+~
+\tilde{D}
+ on the whole 
+L
+​
+S
+​
+(
+M
+)
+.
+LS(M).
+
+For an arbitrary element 
+x
+∈
+L
+​
+S
+​
+(
+M
+)
+x\in LS(M)
+ take a sequence 
+{
+z
+n
+}
+\{z_{n}\}
+
+of mutually orthogonal central projections with
+
+⋁
+n
+∈
+ℕ
+z
+n
+=
+1
+\bigvee\limits_{n\in\mathbb{N}}z_{n}=\textbf{1}
+ and 
+z
+n
+​
+x
+∈
+M
+z_{n}x\in M
+
+for all 
+n
+∈
+ℕ
+.
+n\in\mathbb{N}.
+
+Put
+
+D
+~
+​
+(
+x
+)
+=
+∑
+z
+n
+​
+D
+​
+(
+z
+n
+​
+x
+)
+.
+\tilde{D}(x)=\sum z_{n}D(z_{n}x).
+
+(
+2
+)
+
+Since every derivation 
+D
+:
+𝒜
+→
+𝒜
+D:\mathcal{A}\rightarrow\mathcal{A}
+ is
+identically zero on central projections of 
+M
+,
+M,
+ the equality (2)
+gives a well-defined 
+Z
+Z
+-linear derivation
+
+D
+~
+:
+L
+​
+S
+​
+(
+M
+)
+→
+L
+​
+S
+​
+(
+M
+)
+\tilde{D}:LS(M)\rightarrow LS(M)
+ which coincides with 
+D
+D
+ on
+
+𝒜
+.
+\mathcal{A}.
+ By Theorem 3.2 the derivation 
+D
+~
+\tilde{D}
+ is
+inner and therefore 
+D
+D
+ is a spatial derivation on 
+𝒜
+,
+\mathcal{A},
+
+i. e. there exists an element 
+a
+∈
+L
+​
+S
+​
+(
+M
+)
+a\in LS(M)
+ such that
+
+D
+⁡
+(
+x
+)
+=
+a
+​
+x
+−
+x
+​
+a
+D(x)=ax-xa
+
+for all 
+x
+∈
+𝒜
+.
+x\in\mathcal{A}.
+
+Therefore we obtain the following
+
+Theorem 3.9.
+
+Let 
+M
+M
+ be a type I von Neumann
+algebra with the center 
+Z
+,
+Z,
+ and let 
+𝒜
+\mathcal{A}
+ be an
+arbitrary subalgebra in 
+L
+​
+S
+​
+(
+M
+)
+LS(M)
+ containing 
+M
+.
+M.
+ Then any
+
+Z
+Z
+-linear derivation on 
+𝒜
+\mathcal{A}
+ is spatial and
+implemented by an element of 
+L
+​
+S
+​
+(
+M
+)
+.
+LS(M).
+
+Now let 
+τ
+\tau
+ be a faithful normal semi-finite trace on the von
+Neumann algebra 
+M
+.
+M.
+ Recall that a closed linear operator 
+x
+x
+ is
+said to be 
+τ
+\tau
+-measurable (or totally measurable) with respect
+to the von Neumann algebra 
+M
+,
+M,
+ if 
+x
+​
+η
+​
+M
+x\eta M
+ and its domain
+
+𝒟
+⁡
+(
+x
+)
+\mathcal{D}(x)
+ is 
+τ
+\tau
+-dense in 
+H
+H
+ (i. e.
+
+𝒟
+⁡
+(
+x
+)
+​
+η
+​
+M
+\mathcal{D}(x)\eta M
+ and given any 
+ε
+>
+0
+\varepsilon>0
+ there exists
+a projection 
+p
+∈
+𝒫
+⁡
+(
+M
+)
+p\in\mathcal{P}(M)
+ such that 
+p
+⁡
+(
+H
+)
+⊂
+𝒟
+⁡
+(
+x
+)
+p(H)\subset\mathcal{D}(x)
+ and 
+τ
+⁡
+(
+p
+⟂
+)
+≤
+ε
+\tau(p^{\perp})\leq\varepsilon
+).
+
+The set 
+S
+⁡
+(
+M
+,
+τ
+)
+S(M,\tau)
+ of all 
+τ
+\tau
+-measurable operators with
+respect to 
+M
+M
+ is a solid 
+∗
+\ast
+-subalgebra in 
+S
+⁡
+(
+M
+)
+S(M)
+ (see
+
+[
+6
+]
+). Therefore Theorem 3.9 implies
+
+Corollary 3.10.
+
+Let 
+M
+M
+ be a type I von
+Neumann algebra with the center 
+Z
+Z
+ and let 
+D
+D
+ be a 
+Z
+Z
+-linear
+derivation on 
+S
+⁡
+(
+M
+)
+S(M)
+ or on 
+S
+⁡
+(
+M
+,
+τ
+)
+.
+S(M,\tau).
+ Then 
+D
+D
+ is spatial
+and implemented by an element from 
+L
+​
+S
+​
+(
+M
+)
+.
+LS(M).
+
+Now let 
+M
+M
+ be a type I von Neumann algebra with the atomic
+center 
+Z
+,
+Z,
+ and let 
+{
+q
+i
+}
+i
+∈
+I
+\{q_{i}\}_{i\in I}
+ be the set of all atoms
+from 
+Z
+.
+Z.
+ Consider a derivation 
+D
+D
+ on 
+S
+⁡
+(
+M
+,
+τ
+)
+.
+S(M,\tau).
+ Since 
+q
+i
+​
+Z
+≅
+q
+i
+​
+ℂ
+q_{i}Z\cong q_{i}\mathbb{C}
+ for all 
+i
+∈
+I
+,
+i\in I,
+ we have 
+q
+i
+​
+D
+​
+(
+λ
+​
+x
+)
+=
+D
+⁡
+(
+q
+i
+​
+λ
+​
+x
+)
+=
+q
+i
+​
+λ
+​
+D
+​
+(
+x
+)
+q_{i}D(\lambda x)=D(q_{i}\lambda x)=q_{i}\lambda D(x)
+ for all 
+i
+∈
+I
+,
+λ
+∈
+Z
+,
+x
+∈
+S
+⁡
+(
+M
+,
+τ
+)
+.
+i\in I,\,\lambda\in Z,\,x\in S(M,\tau).
+ Thus 
+D
+⁡
+(
+λ
+​
+x
+)
+=
+λ
+​
+D
+​
+(
+x
+)
+D(\lambda x)=\lambda D(x)
+
+for any 
+λ
+∈
+Z
+.
+\lambda\in Z.
+ This means that in the case of atomic 
+Z
+Z
+
+any derivation on 
+S
+⁡
+(
+M
+,
+τ
+)
+S(M,\tau)
+ is automatically 
+Z
+Z
+-linear. From
+this and from Corollary 3.10 we have the following result, which
+is a strengthening of a result of Weigt 
+[
+11
+]
+.
+
+Corollary 3.11.
+
+If 
+M
+M
+ is a von Neumann algebra
+with the atomic lattice of projections, then every derivation on
+the algebra 
+S
+⁡
+(
+M
+,
+τ
+)
+S(M,\tau)
+ is spatial, and in particular is
+continuous in the measure topology.
+
+Acknowledgments.
+
+The second and third named authors
+would like to acknowledge the hospitality of the   ”Institut
+für Angewandte Mathematik”,  Universität Bonn (Germany).
+This work is supported in part by the DFG 436 USB 113/10/0-1 project
+(Germany) and the Fundamental Research Foundation of the Uzbekistan
+Academy of Sciences.
+
+The authors are indebted to the reviewer for useful
+comments.
+
+References
+
+[1]
+
+ Sh. A. Ayupov, K. K. Kudaybergenov, Derivations and automorphisms of algebras of bounded
+operators on Banach-Kantorovich spaces,
+Central Asian Journal Math., – 2007, – V. 1, – No 1, – P. 1-6.
+
+[2]
+
+ A. F. Ber, V. I. Chilin, F. A. Sukochev,
+Non-trivial derivation on commutative regular algebras. Extracta
+mathematicae, – 2006, – V. 21, – No 2, – P. 107-147.
+
+[3]
+
+ I. Kaplansky, Modules over operator algebras // Amer. J. Math., – 1953, – V. 75, – No 4, – P. 839-859.
+
+[4]
+
+ A. G. Kusraev, Automorphisms
+and Derivations on a Universally Complete Complex f-Algebra,
+Sib.
+Math. Jour. – 2006, – V. 47, – No 2, – P. 77-85.
+
+[5]
+
+ A. G. Kusraev, Dominated Operators, Kluwer Academic Publishers, Dordrecht, 2000.
+
+[6]
+
+ M. A. Muratov, V. I. Chilin, *-algebras of unbounded operators
+affiliated with a von Neumann algebra, Zapiski Nauchnyh Seminarov
+POMI, – 2005, – V. 326, – P. 183-197.
+
+[7]
+
+ K. Saito, On the algebra of measurable operators for a general 
+A
+​
+W
+∗
+AW^{\ast}
+-algebra,
+– Tohoku. Math. J. – 1971. – V. 23. – P. 525-534.
+
+[8]
+
+ I. Segal, A non commutative extension of abstract integration,
+Ann. Math. – 1953, – V. 57, – P. 401-457.
+
+[9]
+
+ M. Takesaki, Theory of Operator Algebras.
+I, Springer-Verlag, New York; Heildelberg; Berlin, 1991.
+
+[10]
+
+ F. J. Yeadon, Convergence of measurable operators,
+– Proc. Camb. Phil. Soc., – 1973. – V. 74. – P. 257-268.
+
+[11]
+
+ M. Weigt, On automatic continuity of derivations on algebras of measurable operators,
+Abstracts of the conference 
+"
+"
+Great Plains Operator Theory
+Symposium
+"
+"
+. Iowa, USA. 2006.
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+

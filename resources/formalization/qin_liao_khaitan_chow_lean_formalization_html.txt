@@ -1,0 +1,1382 @@
+
+
+A Lean Formalization of the Hamilton–Perelman Proof of the Three-Dimensional Poincaré Conjecture
+
+Skip to main content
+
+Report GitHub Issue
+
+×
+
+Title:
+
+Content selection saved. Describe the issue below:
+
+Description:
+
+Why HTML?
+
+Report Issue
+
+Back to Abstract
+
+Download PDF
+
+Contents
+
+Reading mode
+
+Colour theme
+
+ License: CC BY 4.0
+
+arXiv:2609.33842v1 [math.DG] 27 Sep 2026
+
+A Lean Formalization of the Hamilton–Perelman Proof of the Three-Dimensional Poincaré Conjecture
+
+Ziyang Qin and Yuan Liao contributed equally.
+
+Ziyang Qin
+
+Affiliation: 
+Department of Mathematics, Cornell University
+
+Yuan Liao
+
+Affiliation: 
+Department of Mathematics, University of California San Diego
+
+Ayush Khaitan
+
+Affiliation: 
+Princeton Language and Intelligence, DaIS, Princeton University
+
+Bennett Chow
+
+Affiliation: 
+Department of Mathematics, University of California San Diego
+
+We formalize the smooth three-dimensional Poincaré
+conjecture, together with the Moise smoothing theorem,
+yielding the topological three-dimensional Poincaré
+conjecture.
+The smooth proof follows the
+Hamilton–Perelman route through Ricci flow with surgery and finite-time
+extinction. Verification refers to the release in
+Section 
+3
+.
+
+1 
+Main theorems
+
+Theorem 1
+
+(Moise: existence of a smooth structure 
+[
+21
+]
+)
+.
+
+Every closed topological three-manifold admits a 
+C
+∞
+C^{\infty}
+ smooth
+structure compatible with its given topology.
+
+The Lean endpoint is
+
+exists_isManifold_three
+.
+Throughout, 
+S
+3
+⊂
+ℝ
+4
+S^{3}\subset\mathbb{R}^{4}
+ carries its standard smooth structure.
+
+Theorem 2
+
+(Smooth Poincaré conjecture; Hamilton–Perelman)
+.
+
+Every simply-connected closed smooth three-manifold is diffeomorphic to
+
+S
+3
+S^{3}
+.
+
+The Lean endpoint is 
+smoothPoincareConjecture_holds
+.
+
+Theorem 3
+
+(Topological Poincaré conjecture)
+.
+
+Every simply-connected closed topological three-manifold is homeomorphic
+to 
+S
+3
+S^{3}
+.
+
+The declaration 
+poincare_conjecture
+ applies Moise smoothing,
+invokes the smooth theorem, and takes the underlying homeomorphism.
+Its conclusion concerns the original topology. Its fully qualified type is:
+
+theorem DifferentialGeometry.Topology.poincare_conjecture
+
+ (M : Type u) [TopologicalSpace M]
+
+ [ChartedSpace (EuclideanSpace 
+ℝ
+\mathbb{R}
+ (Fin 3)) M]
+
+ [T2Space M] [CompactSpace M] [SimplyConnectedSpace M] :
+
+ Nonempty (M 
+≃
+t
+\simeq_{\mathrm{t}}
+ Metric.sphere
+
+ (0 : EuclideanSpace 
+ℝ
+\mathbb{R}
+ (Fin 4)) 1)
+
+This proves the
+
+three-dimensional topological Poincaré statement
+
+marked 
+proof_wanted
+ in Mathlib v4.33.1. Our smooth endpoint
+likewise proves the
+
+corresponding smooth statement
+.
+Both matches were checked in Lean by applying our endpoints directly,
+with no additional hypotheses.
+
+2 
+Mathematical route
+
+For background on Ricci flow, see 
+[
+4
+, 
+5
+]
+.
+For accounts of Perelman’s work, see Kleiner–Lott 
+[
+18
+]
+
+and Morgan–Tian 
+[
+22
+]
+, with the correction
+
+[
+23
+]
+.
+
+Hamilton’s earlier work includes convergence for three-manifolds with
+positive Ricci curvature 
+[
+9
+]
+ and for four-manifolds with
+positive curvature operator 
+[
+10
+]
+, Ricci flow on surfaces
+
+[
+11
+]
+, the differential Harnack estimate
+
+[
+12
+]
+, the analysis of singularity formation
+
+[
+14
+]
+, and surgery for four-manifolds with
+positive isotropic curvature 
+[
+15
+]
+.
+
+Starting with a smooth metric, the
+
+short-time existence theorem
+
+uses the DeTurck method 
+[
+8
+, 
+9
+]
+ to construct a solution of
+
+∂
+t
+g
+=
+−
+2
+​
+Ric
+.
+\partial_{t}g=-2\operatorname{Ric}.
+
+Hamilton–Ivey pinching 
+[
+14
+, 
+17
+]
+,
+Perelman noncollapsing 
+[
+24
+]
+, and pointed compactness
+
+[
+13
+]
+
+control the singularity models. The main interfaces are
+
+compactness of normalized ancient
+
+κ
+\kappa
+-solutions
+ with fixed 
+κ
+>
+0
+\kappa>0
+ and
+
+Perelman’s canonical neighborhood
+theorem
+. Their surgery counterparts 
+[
+25
+]
+ control
+neck cuts, cap attachments, and restarts, with a positive volume cost per
+cut on a fixed time horizon.
+
+For extinction, take a closed oriented simply-connected smooth
+three-manifold 
+(
+M
+,
+g
+0
+)
+(M,g_{0})
+. We use the following least-area width. For
+such a manifold 
+N
+N
+, let 
+Λ
+0
+​
+N
+\Lambda_{0}N
+ be the space of contractible
+continuous loops with the compact-open topology. Poincaré duality gives
+
+H
+2
+​
+(
+N
+,
+ℤ
+)
+≅
+H
+1
+​
+(
+N
+,
+ℤ
+)
+=
+0
+H_{2}(N;\mathbb{Z})\cong H^{1}(N;\mathbb{Z})=0
+, so Hurewicz gives
+
+π
+2
+​
+(
+N
+)
+=
+0
+\pi_{2}(N)=0
+. The Hurewicz theorem then identifies 
+π
+3
+​
+(
+N
+)
+\pi_{3}(N)
+ with
+
+H
+3
+​
+(
+N
+,
+ℤ
+)
+H_{3}(N;\mathbb{Z})
+. The oriented fundamental class, via this
+identification and loop adjunction, determines a nontrivial free homotopy
+class 
+α
+N
+\alpha_{N}
+ of maps 
+S
+2
+→
+Λ
+0
+​
+N
+S^{2}\to\Lambda_{0}N
+, formalized as
+
+positiveFreeContractibleClass
+. Since 
+π
+2
+​
+(
+N
+)
+=
+0
+\pi_{2}(N)=0
+, this class
+is essential: no family of constant loops represents 
+α
+N
+\alpha_{N}
+. Define
+
+A
+g
+​
+(
+γ
+)
+=
+inf
+u
+|
+∂
+D
+2
+=
+γ
+Area
+g
+⁡
+(
+u
+)
+,
+W
+⁡
+(
+N
+,
+g
+)
+=
+inf
+[
+Γ
+]
+=
+α
+N
+sup
+z
+∈
+S
+2
+A
+g
+​
+(
+Γ
+⁡
+(
+z
+)
+)
+.
+A_{g}(\gamma)=\inf_{u|_{\partial D^{2}}=\gamma}\operatorname{Area}_{g}(u),\qquad W(N,g)=\inf_{[\Gamma]=\alpha_{N}}\sup_{z\in S^{2}}A_{g}(\Gamma(z)).
+
+Here 
+u
+:
+D
+2
+→
+N
+u:D^{2}\to N
+ ranges over Lipschitz filling disks, and 
+Γ
+\Gamma
+
+ranges over continuous 
+S
+2
+S^{2}
+-families of contractible 
+C
+1
+C^{1}
+ loops,
+with the 
+C
+1
+C^{1}
+ topology induced by their values and first jets; the
+homotopy class is taken in 
+Λ
+0
+​
+N
+\Lambda_{0}N
+.
+This finite, nonnegative quantity is 
+canonicalWidth
+.
+
+Choose 
+c
+>
+0
+c>0
+ from the initial metric so that
+
+R
+g
+0
+≥
+−
+3
+/
+(
+2
+c
+)
+R_{g_{0}}\geq-3/(2c)
+. The scalar-curvature lower barrier is preserved
+through surgery, so 
+R
+g
+⁡
+(
+t
+)
+≥
+−
+3
+/
+(
+2
+(
+t
++
+c
+)
+)
+R_{g(t)}\geq-3/(2(t+c))
+ on every surviving
+component. We identify the initial stage with 
+(
+M
+,
+g
+0
+)
+(M,g_{0})
+ by an
+orientation-preserving isometry. For any component surviving to a finite
+observation time 
+T
+T
+, trace its ancestors through the surgery history
+and let 
+W
+⁡
+(
+t
+)
+W(t)
+ be their width at time 
+t
+t
+, as in
+
+historyWidth
+. The surviving components remain simply connected,
+and every such ancestor chain starts at 
+M
+M
+; hence
+
+W
+⁡
+(
+0
+)
+=
+W
+0
+:=
+W
+⁡
+(
+M
+,
+g
+0
+)
+W(0)=W_{0}:=W(M,g_{0})
+ is independent of the chosen terminal component.
+Let 
+R
+min
+​
+(
+t
+)
+R_{\min}(t)
+ denote the minimum scalar curvature on the ancestor
+component defining 
+W
+⁡
+(
+t
+)
+W(t)
+.
+
+The least-area argument 
+[
+16
+, 
+26
+]
+ gives,
+at regular times 
+0
+≤
+t
+<
+T
+0\leq t<T
+,
+
+D
++
+​
+W
+​
+(
+t
+)
+≤
+−
+2
+​
+π
+−
+1
+2
+​
+R
+min
+​
+(
+t
+)
+​
+W
+​
+(
+t
+)
+≤
+−
+2
+​
+π
++
+3
+4
+​
+(
+t
++
+c
+)
+​
+W
+​
+(
+t
+)
+,
+D^{+}W(t)\leq-2\pi-\tfrac{1}{2}R_{\min}(t)W(t)\leq-2\pi+\frac{3}{4(t+c)}W(t),
+
+where 
+D
++
+​
+W
+​
+(
+t
+)
+:=
+lim sup
+h
+↓
+0
+(
+W
+⁡
+(
+t
++
+h
+)
+−
+W
+⁡
+(
+t
+)
+)
+/
+h
+D^{+}W(t):=\limsup_{h\downarrow 0}(W(t+h)-W(t))/h
+ is the upper
+right Dini derivative. The width is continuous between surgeries and
+right-continuous on 
+[
+0
+,
+T
+)
+[0,T)
+. At each surgery time 
+s
+s
+, degree-one comparison maps preserve
+the chosen loop-space class; their Lipschitz constants tend to one as
+the incoming time approaches 
+s
+s
+. Thus
+
+W
+⁡
+(
+s
+)
+≤
+lim inf
+t
+↑
+s
+W
+⁡
+(
+t
+)
+W(s)\leq\liminf_{t\uparrow s}W(t)
+.
+The integrating factor 
+(
+t
++
+c
+)
+−
+3
+/
+4
+(t+c)^{-3/4}
+, together with this jump
+inequality, yields
+
+0
+≤
+W
+⁡
+(
+t
+)
+(
+t
++
+c
+)
+3
+/
+4
+≤
+W
+0
+c
+3
+/
+4
+−
+8
+​
+π
+​
+(
+(
+t
++
+c
+)
+1
+/
+4
+−
+c
+1
+/
+4
+)
+.
+0\leq\frac{W(t)}{(t+c)^{3/4}}\leq\frac{W_{0}}{c^{3/4}}-8\pi\bigl((t+c)^{1/4}-c^{1/4}\bigr).
+
+Consequently no component can survive beyond the common bound
+
+T
+∗
+:=
+(
+c
+1
+/
+4
++
+W
+0
+8
+​
+π
+​
+c
+3
+/
+4
+)
+4
+−
+c
+,
+T_{*}:=\left(c^{1/4}+\frac{W_{0}}{8\pi c^{3/4}}\right)^{4}-c,
+
+which is 
+extinctionThreshold
+. Together with canonical-neighborhood
+continuation and finiteness of surgery events on fixed time horizons,
+obtained using the uniform positive volume cost per cut, this proves the
+
+controlled finite-time
+extinction theorem
+: every simply-connected closed oriented smooth
+three-manifold, with any initial smooth metric, admits a finite surgery
+history ending in the empty manifold at a positive finite time.
+
+The history also records that every discarded closed connected component
+is diffeomorphic to a connected sum of spherical space forms and
+
+S
+2
+×
+S
+1
+S^{2}\times S^{1}
+ factors. Using this control,
+
+cut-and-cap
+reconstruction
+ expresses the initial manifold as a connected sum of the
+same types of factors. The
+
+van Kampen
+theorem
+ identifies its fundamental group as the free product of the
+factor groups. Simple connectivity excludes 
+S
+2
+×
+S
+1
+S^{2}\times S^{1}
+ and
+nontrivial spherical quotients; the remaining sphere factors yield
+
+S
+3
+S^{3}
+. Finally,
+
+three-dimensional PL approximation
+ and
+
+compact PL smoothing
+ supply the
+compatible smooth atlas for the topological theorem. A fuller account of
+these constructions will appear elsewhere.
+
+3 
+Formal artifact and verification
+
+The formalization uses Lean 4 
+[
+7
+]
+ and Mathlib
+
+[
+20
+]
+.
+As in 
+[
+6
+]
+, we fix the source revision, here the
+
+release v0.1.3
+:
+
+Repository
+
+https://github.com/qinz1yang/differential-geometry
+
+Tag
+
+v0.1.3
+
+Commit
+
+7a48598d35109aa99d1cc678e2724c213cdf4ff3
+
+Lean / Mathlib
+
+v4.33.1
+ / 
+v4.33.1
+
+All links to our source tree use the full release commit SHA.
+The toolchain and package dependencies are pinned by
+
+lean-toolchain
+ and 
+lake-manifest.json
+.
+Vendored sources and local adaptations are fixed by the release commit,
+with upstream revisions and modification records preserved alongside the
+sources.
+
+The library incorporates and adapts selected developments from other Lean
+projects: the DeGiorgi elliptic-regularity library of Scott Armstrong and
+Julia Kempe 
+[
+1
+, 
+2
+]
+;
+Álvaro Begué’s Jordan–Schönflies development
+
+[
+3
+]
+; planar topology and triangulation constructions
+from the SF LEAN meetup’s Classification of Compact Surfaces project
+
+[
+28
+]
+; and selected Sard, Morse-genericity,
+and immersion-chart arguments from Tau Ceti 
+[
+29
+]
+.
+These uses concern selected source developments, not the full theorem
+collections of ClassificationOfSurfaces or Tau Ceti.
+The Riemann-mapping adaptations come from Yury Kudryashov’s specific
+
+urkud/mathlib4
+ development revision associated with Mathlib
+PR #33505 
+[
+19
+]
+, separately from the pinned
+Mathlib package.
+
+Our derivative-homotopy code adapts the local homotopy construction in
+
+Solution.lean
+, lines 62156–62228, from 
+plby/HopfProblem
+
+[
+27
+]
+; this attribution concerns that construction,
+not the entire Hopf formalization.
+The preserved source maps and modification records distinguish these
+origins and local extensions, including code moved into this project’s
+namespaces. We further acknowledge Jack McCarthy’s contribution to
+
+bundle equivalences
+, and Heather
+Macbeth’s and Jack McCarthy’s contributions to
+
+alternating-map bundles
+,
+as credited in the preserved source headers. Both modules lie in the
+import closure of the topological Poincaré endpoint.
+
+From the repository root at this release, build the endpoint and the
+complete library with:
+
+lake build DifferentialGeometry.Topology.ThreeManifold.Poincare
+
+lake build DifferentialGeometry
+
+To print the transitive axiom closures, append the following commands to
+
+DifferentialGeometry/Topology/ThreeManifold/Poincare.lean
+
+and rerun the first build command above:
+
+open DifferentialGeometry.Topology.PiecewiseLinear
+
+open DifferentialGeometry.PDE.RicciFlow.Surgery.Topology
+
+#print axioms DifferentialGeometry.Topology.poincare_conjecture
+
+#print axioms exists_isManifold_three
+
+#print axioms smoothPoincareConjecture_holds
+
+#print axioms exists_poincare_controlled_extinction
+
+These four queries return the same axiom set:
+
+[
+propext
+,
+Classical.choice
+,
+Quot.sound
+]
+.
+[\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}].
+
+The queried proof closures contain neither 
+sorryAx
+ nor a
+project-specific axiom.
+
+These checks concern the named theorem closures. Their mathematical
+interpretation requires review of the definitions and hypotheses.
+Automated assistance was used for proofs and prose; the authors retain
+responsibility for the mathematics and exposition.
+
+4 
+Acknowledgements
+
+A.K. acknowledges funding from the DARPA expMath Program, as well as the AMS-Simons Travel Grant.
+
+References
+
+[1]
+
+S. Armstrong and J. Kempe,
+
+Formalization of De Giorgi–Nash–Moser Theory in Lean
+,
+
+arXiv:2604.05984
+ (2026).
+Preferred citation specified by the upstream 
+CITATION.cff
+.
+
+[2]
+
+S. Armstrong and J. Kempe,
+
+DeGiorgi
+,
+Lean source code, recorded upstream revision
+
+4c1b307
+.
+The release’s 
+modification record
+
+preserves this abbreviated revision; the adapted source is fixed by
+our release commit.
+
+[3]
+
+Á. Begué,
+
+The Jordan–Schönflies theorem in Lean
+,
+Lean source code, revision
+
+05a43d29cde026618777db3d4e4316204ccca237
+.
+
+[4]
+
+B. Chow, S.-C. Chu, D. Glickenstein, C. Guenther, J. Isenberg,
+T. Ivey, D. Knopf, P. Lu, F. Luo, and L. Ni,
+
+The Ricci Flow: Techniques
+and Applications. Part III. Geometric-Analytic Aspects
+,
+Mathematical Surveys and Monographs, vol. 163,
+American Mathematical Society, Providence, RI, 2010.
+
+[5]
+
+B. Chow, S.-C. Chu, D. Glickenstein, C. Guenther, J. Isenberg,
+T. Ivey, D. Knopf, P. Lu, F. Luo, and L. Ni,
+
+The Ricci Flow: Techniques
+and Applications. Part IV. Long-Time Solutions and Related Topics
+,
+Mathematical Surveys and Monographs, vol. 206,
+American Mathematical Society, Providence, RI, 2015.
+
+[6]
+
+B. Chow, Y. Liao, and Z. Qin,
+
+A Lean Formalization of Hamilton’s Three-Manifold Theorem
+,
+
+arXiv:2608.21502v1
+ (2026).
+
+[7]
+
+L. de Moura and S. Ullrich,
+
+The Lean 4
+Theorem Prover and Programming Language
+,
+in Automated Deduction—CADE 28,
+Lecture Notes in Computer Science, vol. 12699,
+Springer, Cham, 2021, pp. 625–635.
+
+[8]
+
+D. M. DeTurck,
+
+Deforming metrics
+in the direction of their Ricci tensors
+,
+J. Differential Geom. 
+18
+ (1983), no. 1, 157–162.
+
+[9]
+
+R. S. Hamilton,
+
+Three-manifolds
+with positive Ricci curvature
+,
+J. Differential Geom. 
+17
+ (1982), no. 2, 255–306.
+
+[10]
+
+R. S. Hamilton,
+
+Four-manifolds
+with positive curvature operator
+,
+J. Differential Geom. 
+24
+ (1986), no. 2, 153–179.
+
+[11]
+
+R. S. Hamilton,
+
+The Ricci flow
+on surfaces
+,
+in Mathematics and General Relativity (Santa Cruz, CA, 1986),
+Contemporary Mathematics, vol. 71,
+American Mathematical Society, Providence, RI, 1988, pp. 237–262.
+
+[12]
+
+R. S. Hamilton,
+
+The Harnack estimate
+for the Ricci flow
+,
+J. Differential Geom. 
+37
+ (1993), no. 1, 225–243.
+
+[13]
+
+R. S. Hamilton,
+
+A compactness property
+for solutions of the Ricci flow
+,
+Amer. J. Math. 
+117
+ (1995), no. 3, 545–572.
+
+[14]
+
+R. S. Hamilton,
+
+The formation
+of singularities in the Ricci flow
+,
+in Surveys in Differential Geometry, Vol. II (Cambridge, MA, 1993),
+International Press, Cambridge, MA, 1995, pp. 
+7–136
+.
+
+[15]
+
+R. S. Hamilton,
+
+Four-manifolds
+with positive isotropic curvature
+,
+Comm. Anal. Geom. 
+5
+ (1997), no. 1, 1–92.
+
+[16]
+
+R. S. Hamilton,
+
+Non-singular
+solutions of the Ricci flow on three-manifolds
+,
+Comm. Anal. Geom. 
+7
+ (1999), no. 4, 695–729.
+
+[17]
+
+T. Ivey,
+
+Ricci
+solitons on compact three-manifolds
+,
+Differential Geom. Appl. 
+3
+ (1993), no. 4, 301–307.
+
+[18]
+
+B. Kleiner and J. Lott,
+
+Notes on
+Perelman’s papers
+,
+Geom. Topol. 
+12
+ (2008), no. 5, 2587–2855.
+
+[19]
+
+Y. Kudryashov,
+
+Riemann mapping theorem
+,
+Mathlib PR #33505. Adapted from the development source in 
+urkud/mathlib4
+, revision
+
+d43061d911b1aeae0788591da437a3b115098962
+.
+Selected constructions adapted from this version.
+
+[20]
+
+The mathlib Community,
+
+The Lean
+Mathematical Library
+,
+in Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP 2020),
+Association for Computing Machinery, New York, 2020, pp. 367–381.
+
+[21]
+
+E. E. Moise,
+
+Geometric
+Topology in Dimensions 2 and 3
+,
+Graduate Texts in Mathematics, vol. 47,
+Springer-Verlag, New York, 1977.
+
+[22]
+
+J. W. Morgan and G. Tian,
+
+Ricci
+Flow and the Poincaré Conjecture
+,
+Clay Mathematics Monographs, vol. 3,
+American Mathematical Society, Providence, RI, and Clay Mathematics
+Institute, Cambridge, MA, 2007.
+
+[23]
+
+J. Morgan and G. Tian,
+
+Correction to Section 19.2 of Ricci Flow and the Poincaré
+Conjecture
+,
+
+arXiv:1512.00699
+ (2015).
+
+[24]
+
+G. Perelman,
+
+The entropy formula for the Ricci flow and its geometric applications
+,
+
+arXiv:math/0211159
+ (2002).
+
+[25]
+
+G. Perelman,
+
+Ricci flow with surgery on three-manifolds
+,
+
+arXiv:math/0303109
+ (2003).
+
+[26]
+
+G. Perelman,
+
+Finite extinction time for the solutions to the Ricci flow on certain
+three-manifolds
+,
+
+arXiv:math/0307245
+ (2003).
+
+[27]
+
+plby/HopfProblem
+,
+
+Local homotopy construction in Solution.lean
+,
+lines 62156–62228, revision
+
+9ac8a456b526527837d7082ff775213ca8bc9809
+.
+Adaptation details are recorded in the preserved
+
+source provenance
+.
+
+[28]
+
+SF LEAN meetup,
+
+Classification of Compact Surfaces
+,
+collaborative Lean development, revision
+
+e3c7230fe78d7b056a415d9ecae6f77887046b32
+.
+Collective authorship follows the preserved upstream README;
+selected developments are adapted here.
+
+[29]
+
+J. Tooby-Smith, Codex, and The Tau Ceti contributors,
+
+Tau Ceti
+,
+selected Lean developments, revision
+
+3358033ba2fd35f321356dceaf2372a0fd6c0bfd
+.
+Attribution follows the preserved headers of the selected source files.
+

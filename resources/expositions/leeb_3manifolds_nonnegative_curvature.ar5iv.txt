@@ -1,0 +1,10182 @@
+
+
+[math/0505545] Pillowcases and quasimodular forms
+
+Pillowcases and quasimodular forms
+
+Alex Eskin
+*
+*
+thanks: 
+Department of Mathematics,
+University of Chicago, 5734 South University Avenue
+Chicago, Illinois 60637
+
+Andrei Okounkov
+**
+**
+thanks: 
+Department of Mathematics, Princeton University,
+Fine Hall, Washington Road, Princeton New Jersey 08544
+
+The authors were partially supported by NSF and Packard foundation
+
+To Vladimir Drinfeld on his 50th birthday
+
+Abstract
+
+We prove that natural generating functions for
+enumeration of branched coverings of the pillowcase orbifold
+are level 
+2
+2
+ quasimodular forms. This gives a way to
+compute the volumes of the strata of the moduli
+space of quadratic differentials.
+
+1 
+Introduction
+
+1.1 
+Pillowcase covers and quadratic differentials
+
+Consider a complex torus 
+𝕋
+2
+=
+ℂ
+/
+L
+\mathbb{T}^{2}=\mathbb{C}/L
+, where 
+L
+⊂
+ℂ
+L\subset\mathbb{C}
+
+is a lattice. Its quotient
+
+𝔓
+=
+𝕋
+2
+/
+±
+\mathfrak{P}=\mathbb{T}^{2}/\pm
+
+by the automorphism 
+z
+↦
+−
+z
+z\mapsto-z
+ is a sphere with four
+
+(
+ℤ
+/
+2
+)
+(\mathbb{Z}/2)
+-orbifold points which is sometimes
+called the 
+pillowcase
+
+orbifold. The map 
+𝕋
+2
+→
+𝔓
+\mathbb{T}^{2}\to\mathfrak{P}
+ is essentially the
+Weierstraß 
+℘
+\wp
+-function.
+The quadratic differential 
+(
+d
+​
+z
+)
+2
+(dz)^{2}
+ on 
+𝕋
+2
+\mathbb{T}^{2}
+
+descends to a quadratic differential on 
+𝔓
+\mathfrak{P}
+.
+Viewed as a quadratic differential on the Riemann sphere,
+
+(
+d
+​
+z
+)
+2
+(dz)^{2}
+ has simple poles at corner points.
+
+Let 
+μ
+\mu
+ be a partition and 
+ν
+\nu
+ a partition of an even
+number into 
+odd
+ parts. We are interested in
+enumeration of degree 
+2
+​
+d
+2d
+ maps
+
+π
+:
+𝒞
+→
+𝔓
+\pi:\mathcal{C}\to\mathfrak{P}
+
+(1)
+
+with the following ramification data. Viewed as a map
+to the sphere, 
+π
+\pi
+ has profile 
+(
+ν
+,
+2
+d
+−
+|
+ν
+|
+/
+2
+)
+(\nu,2^{d-|\nu|/2})
+ over
+
+0
+∈
+𝔓
+0\in\mathfrak{P}
+ and profile 
+(
+2
+d
+)
+(2^{d})
+ over the other three
+corners of 
+𝔓
+\mathfrak{P}
+. Additionally, 
+π
+\pi
+ has profile
+
+(
+μ
+i
+,
+1
+2
+​
+d
+−
+μ
+i
+)
+(\mu_{i},1^{2d-\mu_{i}})
+ over some 
+ℓ
+⁡
+(
+μ
+)
+\ell(\mu)
+ given points of
+
+𝔓
+\mathfrak{P}
+ and unramified elsewhere. Here 
+ℓ
+⁡
+(
+μ
+)
+\ell(\mu)
+ is the
+number of parts in 
+μ
+\mu
+. This ramification data
+determines the genus of 
+𝒞
+\mathcal{C}
+ by
+
+χ
+⁡
+(
+𝒞
+)
+=
+ℓ
+⁡
+(
+μ
+)
++
+ℓ
+⁡
+(
+ν
+)
+−
+|
+μ
+|
+−
+|
+ν
+|
+/
+2
+.
+\chi(\mathcal{C})=\ell(\mu)+\ell(\nu)-|\mu|-|\nu|/2\,.
+
+In principle, one could allow more general ramifications
+over 
+0
+0
+ and the nonorbifold points, but this more general
+problem is readily reduced to the one above
+1
+1
+
+1
+
+ From first principles, the count of the branched coverings
+does not change if one replaces two ramification conditions
+by the product of the corresponding conjugacy classes in
+the class algebra of the symmetric group. In this way, one can
+generate complicated ramifications from simpler ones.
+.
+
+Pulling back 
+(
+d
+​
+z
+)
+2
+(dz)^{2}
+ via 
+π
+\pi
+ gives a quadratic
+differential on 
+𝒞
+\mathcal{C}
+ with zeros of multiplicities
+
+{
+ν
+i
+−
+2
+}
+\{\nu_{i}-2\}
+ and 
+{
+2
+​
+μ
+i
+−
+2
+}
+\{2\mu_{i}-2\}
+. The periods of this
+differential, by construction, lie in a translate of
+a certain lattice. The enumeration of covers
+
+π
+\pi
+ is thus related to lattice point enumeration
+in the natural strata of the
+
+moduli space of quadratic differentials
+.
+In particular, the 
+d
+→
+∞
+d\to\infty
+
+asymptotics gives the volumes of these strata.
+These volumes are of considerable interest in ergodic
+theory, in particular in connection with billiards in
+rational polygons, see 
+[
+6
+, 
+18
+]
+. Their computation was
+the main motivation for the present work.
+
+A different way to compute the volume of
+the principal stratum was found by M. Mirzakhani 
+[
+19
+]
+.
+
+We thank H. Masur, M. Mirzakhani, N. Nekrasov, R. Pandharipande, and
+A. Zorich for discussions and the anonymous referee for helpful
+suggestions.
+
+1.2 
+Generating functions
+
+1.2.1 
+
+Two covers 
+π
+i
+:
+𝒞
+i
+→
+𝔓
+\pi_{i}:\mathcal{C}_{i}\to\mathfrak{P}
+, 
+i
+=
+1
+,
+2
+i=1,2
+, are identified if there
+is an isomorphism 
+f
+:
+C
+1
+→
+C
+2
+f:C_{1}\to C_{2}
+ such that 
+π
+1
+=
+f
+∘
+π
+2
+\pi_{1}=f\circ\pi_{2}
+.
+In particular, associated to every cover 
+π
+\pi
+ is a finite
+group 
+Aut
+⁡
+(
+π
+)
+\operatorname{Aut}(\pi)
+. This group is trivial for most connected
+covers, see e.g. Section 3.1 in 
+[
+7
+]
+. We form the following generating function
+
+Z
+⁡
+(
+μ
+,
+ν
+;
+q
+)
+=
+∑
+π
+q
+deg
+⁡
+π
+|
+Aut
+⁡
+(
+π
+)
+|
+,
+Z(\mu,\nu;q)=\sum_{\pi}\frac{q^{\deg\pi}}{|\operatorname{Aut}(\pi)|}\,,
+
+(2)
+
+where 
+π
+\pi
+ ranges over all inequivalent covers (
+1
+)
+with ramification data 
+μ
+\mu
+ and 
+ν
+\nu
+ as above. Note that
+the degree of any such 
+π
+\pi
+ is even.
+
+In particular, for 
+μ
+=
+ν
+=
+∅
+\mu=\nu=\emptyset
+ any connected cover
+has the form
+
+π
+:
+𝕋
+2
+→
+π
+′
+𝕋
+2
+→
+𝕋
+2
+/
+±
+\pi:\mathbb{T}^{2}\xrightarrow{\pi^{\prime}}\mathbb{T}^{2}\to\mathbb{T}^{2}/\pm
+
+with 
+π
+′
+\pi^{\prime}
+ unramified. We have 
+|
+Aut
+⁡
+(
+π
+)
+|
+=
+2
+​
+|
+Aut
+⁡
+(
+π
+′
+)
+|
+|\operatorname{Aut}(\pi)|=2|\operatorname{Aut}(\pi^{\prime})|
+
+corresponding to the lift of 
+±
+\pm
+. From the enumeration of
+possible 
+π
+′
+\pi^{\prime}
+ we obtain,
+
+Z
+⁡
+(
+∅
+,
+∅
+;
+q
+)
+=
+∏
+n
+(
+1
+−
+q
+2
+​
+n
+)
+−
+1
+/
+2
+.
+Z(\emptyset,\emptyset;q)=\prod_{n}(1-q^{2n})^{-1/2}\,.
+
+By definition, we set
+
+Z
+′
+​
+(
+μ
+,
+ν
+;
+q
+)
+=
+Z
+⁡
+(
+μ
+,
+ν
+;
+q
+)
+Z
+⁡
+(
+∅
+,
+∅
+;
+q
+)
+.
+Z^{\prime}(\mu,\nu;q)=\frac{Z(\mu,\nu;q)}{Z(\emptyset,\emptyset;q)}\,.
+
+(3)
+
+This enumerates covers without unramified connected components.
+By the usual inclusion-exclusion, one can extract from (
+3
+)
+a generating function for connected covers. This generating
+function for connected covers will be denoted by 
+Z
+∘
+​
+(
+μ
+,
+ν
+;
+q
+)
+Z^{\circ}(\mu,\nu;q)
+.
+
+1.2.2 
+
+Recall the classical level 1 Eisenstein series
+
+E
+2
+​
+k
+​
+(
+q
+)
+=
+ζ
+⁡
+(
+1
+−
+2
+​
+k
+)
+2
++
+∑
+n
+=
+1
+∞
+(
+∑
+d
+|
+n
+d
+2
+​
+k
+−
+1
+)
+​
+q
+n
+,
+k
+=
+1
+,
+2
+,
+…
+.
+E_{2k}(q)=\frac{\zeta(1-2k)}{2}+\sum_{n=1}^{\infty}\left(\sum_{d|n}d^{2k-1}\right)q^{n}\,,\quad k=1,2,\dots\,.
+
+The algebra they generate is called the algebra 
+𝒬
+​
+ℳ
+​
+(
+Γ
+⁡
+(
+1
+)
+)
+\mathcal{QM}(\Gamma(1))
+
+of 
+quasimodular forms
+ for 
+Γ
+⁡
+(
+1
+)
+=
+S
+​
+L
+2
+​
+(
+ℤ
+)
+\Gamma(1)=SL_{2}(\mathbb{Z})
+, see 
+[
+16
+]
+
+and also below in Section 
+3.3.7
+. It is known
+that 
+E
+2
+E_{2}
+, 
+E
+4
+E_{4}
+, and 
+E
+6
+E_{6}
+ are free
+commutative generators of 
+𝒬
+​
+ℳ
+​
+(
+Γ
+⁡
+(
+1
+)
+)
+\mathcal{QM}(\Gamma(1))
+. The algebra 
+𝒬
+​
+ℳ
+​
+(
+Γ
+⁡
+(
+1
+)
+)
+\mathcal{QM}(\Gamma(1))
+
+is naturally graded by weight, where 
+wt
+⁡
+E
+2
+​
+k
+=
+2
+​
+k
+\operatorname{wt}E_{2k}=2k
+.
+Clearly, for any integer 
+N
+N
+, 
+E
+2
+​
+k
+​
+(
+q
+N
+)
+E_{2k}(q^{N})
+ is a quasimodular form
+of weight 
+2
+​
+k
+2k
+
+for the group
+
+Γ
+0
+​
+(
+N
+)
+=
+{
+(
+a
+b
+c
+d
+)
+|
+c
+≡
+0
+mod
+N
+}
+⊂
+S
+​
+L
+2
+​
+(
+ℤ
+)
+.
+\Gamma_{0}(N)=\left\{\begin{pmatrix}a&b\\
+c&d\end{pmatrix}\,\Big|\,\,c\equiv 0\bmod N\right\}\subset SL_{2}(\mathbb{Z})\,.
+
+The quasimodular forms that will appear in this paper
+will typically be inhomogeneous, so instead of weight grading
+we will only keep track of the corresponding
+filtration. We define the weight of a partition by
+
+wt
+⁡
+μ
+=
+|
+μ
+|
++
+ℓ
+⁡
+(
+μ
+)
+\operatorname{wt}\mu=|\mu|+\ell(\mu)
+
+The main result of this paper is the following
+
+Theorem 1
+
+The series 
+Z
+′
+​
+(
+μ
+,
+ν
+;
+q
+)
+Z^{\prime}(\mu,\nu;q)
+
+is a polynomial in 
+E
+2
+​
+(
+q
+2
+)
+E_{2}(q^{2})
+, 
+E
+2
+​
+(
+q
+4
+)
+E_{2}(q^{4})
+, and 
+E
+4
+​
+(
+q
+4
+)
+E_{4}(q^{4})
+
+of weight 
+wt
+⁡
+μ
++
+|
+ν
+|
+/
+2
+\operatorname{wt}\mu+|\nu|/2
+.
+
+Several explicit examples of the forms 
+Z
+′
+​
+(
+μ
+,
+ν
+;
+q
+)
+Z^{\prime}(\mu,\nu;q)
+
+are given in the Appendix.
+
+1.2.3 
+
+Quasimodular forms occur in nature, for example, as
+coefficients of the expansion of the odd
+genus 
+1
+1
+ theta-function
+
+ϑ
+⁡
+(
+x
+)
+=
+(
+x
+1
+/
+2
+−
+x
+−
+1
+/
+2
+)
+​
+∏
+i
+=
+1
+∞
+(
+1
+−
+q
+i
+​
+x
+)
+​
+(
+1
+−
+q
+i
+/
+x
+)
+(
+1
+−
+q
+i
+)
+2
+\vartheta(x)=(x^{1/2}-x^{-1/2})\prod_{i=1}^{\infty}\frac{(1-q^{i}x)(1-q^{i}/x)}{(1-q^{i})^{2}}
+
+at the origin 
+x
+=
+1
+x=1
+.
+The techniques developed below give
+a certain
+formula for (
+3
+) in terms of derivatives of
+
+ϑ
+⁡
+(
+x
+)
+\vartheta(x)
+ at 
+x
+=
+±
+1
+x=\pm 1
+, from which the quasimodularity
+follows.
+
+1.2.4 
+
+The following discussion closely parallels the corresponding
+discussion for the case of holomorphic differentials in 
+[
+7
+, §1.2]
+.
+
+Let 
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+\mathsf{Q}(\mu,\nu)
+ denote the moduli space of pairs 
+(
+Σ
+,
+ϕ
+)
+(\Sigma,\phi)
+,
+where 
+ϕ
+\phi
+ is a quadratic differential on a curve 
+Σ
+\Sigma
+ with
+zeroes of multiplicities 
+{
+ν
+i
+−
+2
+,
+2
+​
+μ
+i
+−
+2
+}
+\{\nu_{i}-2,2\mu_{i}-2\}
+. Note that
+we allow 
+ν
+i
+=
+1
+\nu_{i}=1
+ hence our quadratic differentials can have simple
+poles. For 
+(
+Σ
+,
+ϕ
+)
+∈
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+(\Sigma,\phi)\in\mathsf{Q}(\mu,\nu)
+, let 
+Σ
+~
+\widetilde{\Sigma}
+
+denote the double cover of 
+Σ
+\Sigma
+ on which the differential
+
+ω
+=
+ϕ
+\omega=\sqrt{\phi}
+
+is well defined. The pair 
+(
+Σ
+~
+,
+ω
+)
+(\widetilde{\Sigma},\omega)
+ belongs to
+the corresponding space of holomorphic differentials
+with zeroes of multiplicity
+
+{
+ν
+i
+−
+1
+,
+μ
+i
+−
+1
+,
+μ
+i
+−
+1
+}
+.
+\{\nu_{i}-1,\mu_{i}-1,\mu_{i}-1\}\,.
+
+By construction, 
+Σ
+\Sigma
+ is the quotient of 
+Σ
+~
+\widetilde{\Sigma}
+ by an
+involution 
+σ
+\sigma
+. Let 
+P
+P
+ denote the set of zeroes of 
+ω
+\omega
+; it
+is clearly stable under 
+σ
+\sigma
+. Then 
+σ
+\sigma
+ acts as an involution
+on the relative homology group 
+H
+1
+​
+(
+Σ
+~
+,
+P
+,
+ℤ
+)
+H_{1}(\widetilde{\Sigma},P,\mathbb{Z})
+. Let
+
+H
+−
+H^{-}
+ denote the subspace of 
+H
+1
+​
+(
+Σ
+~
+,
+P
+,
+ℤ
+)
+H_{1}(\widetilde{\Sigma},P,\mathbb{Z})
+ on which
+
+σ
+\sigma
+ acts as multiplication by 
+−
+1
+-1
+. Choose a basis
+
+{
+γ
+1
+,
+…
+,
+γ
+n
+}
+\{\gamma_{1},\dots,\gamma_{n}\}
+ for 
+H
+−
+H^{-}
+, and consider the period map
+
+Φ
+:
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+→
+ℂ
+n
+\Phi:\mathsf{Q}(\mu,\nu)\to\mathbb{C}^{n}
+ defined by
+
+Φ
+⁡
+(
+Σ
+,
+ϕ
+)
+=
+(
+∫
+γ
+1
+ω
+,
+…
+,
+∫
+γ
+n
+ω
+)
+.
+\Phi(\Sigma,\phi)=\left(\int_{\gamma_{1}}\omega,\dots,\int_{\gamma_{n}}\omega\right).
+
+It is known 
+[
+18
+]
+ that 
+Φ
+⁡
+(
+Σ
+,
+ϕ
+)
+\Phi(\Sigma,\phi)
+ is a local
+coordinate system on 
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+\mathsf{Q}(\mu,\nu)
+ and, in particular,
+
+n
+=
+dim
+ℂ
+H
+−
+=
+dim
+ℂ
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+n=\dim_{\mathbb{C}}H^{-}=\dim_{\mathbb{C}}\mathsf{Q}(\mu,\nu)
+.
+
+Pulling back the Lebesgue measure from 
+ℂ
+n
+\mathbb{C}^{n}
+ yields a well-defined
+measure on 
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+\mathsf{Q}(\mu,\nu)
+. However, this measure is infinite
+since 
+ϕ
+\phi
+ can be multiplied by any complex number. Thus we define
+
+𝖰
+1
+​
+(
+μ
+,
+ν
+)
+\mathsf{Q}_{1}(\mu,\nu)
+ to be the subset satisfying
+
+Area
+⁡
+(
+Σ
+~
+)
+≡
+−
+1
+2
+​
+∫
+Σ
+~
+ω
+∧
+ω
+¯
+=
+2
+\operatorname{Area}(\widetilde{\Sigma})\equiv\frac{\sqrt{-1}}{2}\int_{\widetilde{\Sigma}}\omega\wedge\overline{\omega}=2
+
+As in the case of holomorphic differentials, the area function is a
+quadratic form in the local coordinates on 
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+\mathsf{Q}(\mu,\nu)
+, and
+thus the image under 
+Φ
+\Phi
+
+of 
+𝖰
+1
+​
+(
+μ
+,
+ν
+)
+\mathsf{Q}_{1}(\mu,\nu)
+ can be identified with an open
+subset of a hyperboloid in 
+ℂ
+n
+\mathbb{C}^{n}
+.
+
+Now let 
+E
+⊂
+𝖰
+1
+​
+(
+μ
+,
+ν
+)
+E\subset\mathsf{Q}_{1}(\mu,\nu)
+ be a set lying in the domain
+of a coordinate chart, and let 
+C
+​
+Φ
+​
+(
+E
+)
+⊂
+ℂ
+n
+C\Phi(E)\subset\mathbb{C}^{n}
+
+denote the cone over 
+Φ
+⁡
+(
+E
+)
+\Phi(E)
+ with vertex 
+0
+0
+. Then,
+we can define a measure 
+ρ
+\rho
+ on 
+𝖰
+1
+​
+(
+μ
+,
+ν
+)
+\mathsf{Q}_{1}(\mu,\nu)
+ via
+
+ρ
+⁡
+(
+E
+)
+=
+vol
+⁡
+(
+C
+​
+Φ
+​
+(
+E
+)
+)
+,
+\rho(E)=\operatorname{vol}(C\Phi(E)),
+
+where 
+vol
+\operatorname{vol}
+ is the Lebesgue measure.
+The proof of 
+[
+7
+, Proposition 1.6]
+ shows the following analogue:
+
+ρ
+⁡
+(
+𝖰
+1
+​
+(
+μ
+,
+ν
+)
+)
+=
+lim
+D
+→
+∞
+D
+−
+dim
+ℂ
+𝒬
+⁡
+(
+μ
+,
+ν
+)
+​
+∑
+d
+=
+1
+2
+​
+D
+Cov
+d
+0
+⁡
+(
+μ
+,
+ν
+)
+,
+\rho(\mathsf{Q}_{1}(\mu,\nu))=\lim_{D\to\infty}D^{-\dim_{\mathbb{C}}{\cal Q}(\mu,\nu)}\sum_{d=1}^{2D}\operatorname{Cov}^{0}_{d}(\mu,\nu),
+
+where 
+Cov
+d
+0
+⁡
+(
+μ
+,
+ν
+)
+\operatorname{Cov}^{0}_{d}(\mu,\nu)
+ is the number of inequivalent
+degree 
+d
+d
+ connected covers 
+𝒞
+→
+𝔓
+\mathcal{C}\to\mathfrak{P}
+. Thus, the volume
+
+ρ
+⁡
+(
+𝖰
+1
+​
+(
+μ
+,
+ν
+)
+)
+\rho(\mathsf{Q}_{1}(\mu,\nu))
+ can be read off from the 
+q
+→
+1
+q\to 1
+
+asymptotics of the connected generating function 
+Z
+∘
+​
+(
+μ
+,
+ν
+;
+q
+)
+Z^{\circ}(\mu,\nu;q)
+.
+
+Note that the moduli spaces 
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+\mathsf{Q}(\mu,\nu)
+ may be disconnected.
+Ergodic theory applications require the knowledge of volumes of
+each connected component. Fortunately, connected components of
+
+𝖰
+⁡
+(
+μ
+,
+ν
+)
+\mathsf{Q}(\mu,\nu)
+ have been classified by E. Lanneau 
+[
+17
+]
+ and these
+spaces turn out to be connected except for hyperelliptic
+components (whose volume can be computed separately) and
+finitely many sporadic cases.
+
+1.2.5 
+
+The modular transformation
+
+q
+=
+e
+2
+​
+π
+​
+i
+​
+τ
+↦
+e
+−
+2
+​
+π
+​
+i
+/
+τ
+q=e^{2\pi i\tau}\mapsto e^{-2\pi i/\tau}
+
+relates 
+q
+=
+0
+q=0
+ and 
+q
+=
+1
+q=1
+ and thus gives an easy handle on
+the 
+q
+→
+1
+q\to 1
+ asymptotics of (
+3
+). This gives
+an asymptotic enumeration of pillowcase covers and, hence,
+computes the volume of the moduli spaces of quadratic
+differentials.
+
+1.2.6 
+
+In spirit, Theorem 
+1
+ is parallel to the results of
+
+[
+1
+, 
+8
+, 
+13
+]
+, see also 
+[
+2
+, 
+3
+, 
+5
+]
+ for earlier
+results in the physics literature.
+The main novelty is the occurrence of
+quasimodular forms of higher level. One might speculate
+whether similar lattice point enumeration in the space of
+
+N
+N
+th order differentials leads to level 
+N
+N
+ quasimodular
+forms. Those spaces, however, do not admit an 
+S
+​
+L
+2
+​
+(
+ℝ
+)
+SL_{2}(\mathbb{R})
+-action
+and a natural interpretation of their volumes is not known.
+
+1.2.7 
+
+The following enumerative problem is naturally a building
+block of the enumerative problem that we consider.
+Consider branched covers of the sphere ramified over
+3 points 
+0
+,
+1
+,
+∞
+0,1,\infty
+ with profile
+
+(
+ν
+,
+2
+d
+−
+|
+ν
+|
+/
+2
+)
+(\nu,2^{d-|\nu|/2})
+, 
+(
+2
+d
+)
+(2^{d})
+, and 
+μ
+\mu
+, respectively,
+where 
+μ
+\mu
+ is an arbitrary partition of 
+2
+​
+d
+2d
+.
+
+The preimage of the segment 
+[
+0
+,
+1
+]
+[0,1]
+ on the sphere
+is a graph 
+𝒢
+\mathcal{G}
+ on a
+Riemann surface (also known as a 
+ribbon graph
+)
+with a plenty of 
+2
+2
+-valent vertices (that can be ignored)
+and a few odd valent vertices (namely, with valencies 
+ν
+i
+\nu_{i}
+).
+The complement of 
+𝒢
+\mathcal{G}
+ is a union of 
+ℓ
+⁡
+(
+μ
+)
+\ell(\mu)
+
+disks (known as 
+cells
+) with perimeters 
+2
+​
+μ
+i
+2\mu_{i}
+
+in the natural metric on 
+𝒢
+\mathcal{G}
+. The asymptotic
+enumeration of such combinatorial
+objects is, almost by definition, given by
+integrals of 
+ψ
+\psi
+-classes
+against Kontsevitch’s combinatorial cycles
+in 
+ℳ
+¯
+g
+,
+ℓ
+⁡
+(
+μ
+)
+\overline{\mathcal{M}}_{g,\ell(\mu)}
+, see 
+[
+15
+]
+.
+There is a useful expression for these integrals
+in terms of Schur 
+Q
+Q
+-functions obtained in
+
+[
+4
+, 
+11
+]
+. In fact, our original approach
+to the results presented in this paper
+was based on these ideas.
+
+While the proof that we
+give here is more direct, it is still interesting to
+investigate the connection with combinatorial classes
+further, especially since a natural geometric interpretation
+of combinatorial classes is still missing. Perhaps the
+Gromov-Witten theory of the orbifold 
+𝔓
+\mathfrak{P}
+ is the natural
+place to look for it. This will be
+further discussed in 
+[
+22
+]
+.
+
+2 
+Character sums
+
+2.1 
+Characters of near-involutions
+
+2.1.1 
+
+There is a classical way to enumerate branched
+coverings in terms of irreducible characters which
+is reviewed, for example, in 
+[
+10
+]
+ or in 
+[
+21
+]
+. Specialized
+to our case, it gives
+
+Z
+⁡
+(
+μ
+,
+ν
+;
+q
+)
+=
+∑
+λ
+q
+|
+λ
+|
+/
+2
+​
+(
+dim
+λ
+|
+λ
+|
+!
+)
+2
+​
+𝐟
+ν
+,
+2
+,
+2
+,
+…
+​
+(
+λ
+)
+​
+𝐟
+2
+,
+2
+,
+…
+​
+(
+λ
+)
+3
+​
+∏
+i
+𝐟
+μ
+i
+​
+(
+λ
+)
+Z(\mu,\nu;q)=\sum_{\lambda}q^{|\lambda|/2}\,\left(\frac{\dim\lambda}{|\lambda|!}\right)^{2}\,\mathbf{f}_{\nu,2,2,\dots}(\lambda)\,\mathbf{f}_{2,2,\dots}(\lambda)^{3}\,\prod_{i}\mathbf{f}_{\mu_{i}}(\lambda)
+
+(4)
+
+where summation is over all partitions, 
+dim
+λ
+\dim\lambda
+ is the dimension
+of the corresponding representation of the symmetric group, and
+
+𝐟
+η
+​
+(
+λ
+)
+\mathbf{f}_{\eta}(\lambda)
+ is the 
+central character
+ of an element
+with cycle type 
+η
+\eta
+ in representation 
+λ
+\lambda
+. Recall that the
+sum of all permutations with cycle type 
+η
+\eta
+ acts as a scalar
+operator in any representation 
+λ
+\lambda
+ and, by definition, this
+number is 
+𝐟
+η
+​
+(
+λ
+)
+\mathbf{f}_{\eta}(\lambda)
+. In (
+4
+),
+as usual,
+we abbreviate 
+𝐟
+k
+,
+1
+,
+1
+,
+…
+\mathbf{f}_{k,1,1,\dots}
+ to 
+𝐟
+k
+\mathbf{f}_{k}
+.
+
+2.1.2 
+
+A lot is known about the characters of the symmetric
+group 
+S
+⁡
+(
+2
+​
+d
+)
+S(2d)
+ in the
+situation when the representation is arbitrary but the
+support of the permutation is bounded by some number
+independent of 
+d
+d
+. In particular, explicit formulas
+exist for the functions 
+𝐟
+k
+\mathbf{f}_{k}
+.
+
+Understanding the function 
+𝐟
+ν
+,
+2
+,
+2
+,
+…
+\mathbf{f}_{\nu,2,2,\dots}
+ is
+the key to evaluation of (
+4
+).
+That is, we must study characters of
+permutations that are a product of a permutation with
+finite support and a fixed-point-free involution.
+We call such permutations 
+near-involutions
+.
+
+2.1.3 
+
+By a result of Kerov and Olshanski 
+[
+14
+]
+,
+the functions 
+𝐟
+k
+\mathbf{f}_{k}
+ belong to the
+algebra 
+Λ
+∗
+\Lambda^{*}
+ generated by
+
+𝐩
+k
+​
+(
+λ
+)
+=
+(
+1
+−
+2
+−
+k
+)
+​
+ζ
+​
+(
+−
+k
+)
++
+∑
+i
+[
+(
+λ
+i
+−
+i
++
+1
+2
+)
+k
+−
+(
+−
+i
++
+1
+2
+)
+k
+]
+,
+\mathbf{p}_{k}(\lambda)=(1-2^{-k})\zeta(-k)+\sum_{i}\left[(\lambda_{i}-i+\tfrac{1}{2})^{k}-(-i+\tfrac{1}{2})^{k}\right]\,,
+
+(5)
+
+moreover 
+𝐟
+k
+\mathbf{f}_{k}
+ has weight 
+k
++
+1
+k+1
+ in the weight filtration
+on 
+Λ
+∗
+\Lambda^{*}
+ defined by setting
+
+wt
+⁡
+𝐩
+k
+=
+k
++
+1
+.
+\operatorname{wt}\mathbf{p}_{k}=k+1\,.
+
+The functions 
+𝐩
+k
+\mathbf{p}_{k}
+ are central characters of
+certain distinguished elements in the group
+algebra of symmetric group known as
+
+completed cycles
+.
+See 
+[
+21
+]
+ for the discussion of the relation between 
+𝐩
+k
+\mathbf{p}_{k}
+ and
+
+𝐟
+k
+\mathbf{f}_{k}
+ from the viewpoint of Gromov-Witten theory.
+
+2.1.4 
+
+Our next goal is to generalize the results of 
+[
+14
+]
+
+to characters of near-involutions. This will require
+enlarging the algebra of functions. In addition to
+the polynomials 
+𝐩
+k
+\mathbf{p}_{k}
+, we will need quasi-polynomial
+functions 
+𝐩
+¯
+k
+\mathbf{\bar{p}}_{k}
+
+defined in (
+6
+) below.
+
+It is convenient to work with
+the following generating function
+
+𝐞
+⁡
+(
+λ
+,
+z
+)
+​
+=
+def
+​
+∑
+i
+e
+z
+⁡
+(
+λ
+i
+−
+i
++
+1
+2
+)
+=
+1
+z
++
+∑
+k
+𝐩
+k
+​
+(
+λ
+)
+​
+z
+k
+k
+!
+.
+\mathbf{e}(\lambda,z)\overset{\textup{def}}{=}\sum_{i}e^{z(\lambda_{i}-i+\frac{1}{2})}=\frac{1}{z}+\sum_{k}\mathbf{p}_{k}(\lambda)\,\frac{z^{k}}{k!}\,.
+
+By definition, set
+
+𝐩
+¯
+k
+​
+(
+λ
+)
+\displaystyle\mathbf{\bar{p}}_{k}(\lambda)
+
+=
+i
+​
+k
+!
+​
+[
+z
+k
+]
+​
+𝐞
+​
+(
+λ
+,
+z
++
+π
+​
+i
+)
+\displaystyle=i\,k![z^{k}]\,\mathbf{e}(\lambda,z+\pi i)
+
+(6)
+
+=
+∑
+i
+[
+(
+−
+1
+)
+λ
+i
+−
+i
++
+1
+​
+(
+λ
+i
+−
+i
++
+1
+2
+)
+k
+−
+(
+−
+1
+)
+−
+i
++
+1
+​
+(
+−
+i
++
+1
+2
+)
+k
+]
++
+const
+,
+\displaystyle=\sum_{i}\left[(-1)^{\lambda_{i}-i+1}(\lambda_{i}-i+\tfrac{1}{2})^{k}-(-1)^{-i+1}(-i+\tfrac{1}{2})^{k}\right]+\textup{const}\,,
+
+where the constant terms are determined by the expansion
+
+∑
+k
+z
+k
+k
+!
+​
+𝐩
+¯
+k
+​
+(
+∅
+)
+=
+1
+e
+z
+/
+2
++
+e
+−
+z
+/
+2
+.
+\sum_{k}\frac{z^{k}}{k!}\,\mathbf{\bar{p}}_{k}(\emptyset)=\frac{1}{e^{z/2}+e^{-z/2}}\,.
+
+Up to powers of 
+2
+2
+, they are Euler numbers.
+
+2.1.5 
+
+Define
+
+Λ
+¯
+=
+ℚ
+​
+[
+𝐩
+k
+,
+𝐩
+¯
+k
+]
+k
+≥
+1
+.
+\bar{\Lambda}=\mathbb{Q}\left[\mathbf{p}_{k},\mathbf{\bar{p}}_{k}\right]_{k\geq 1}\,.
+
+Setting
+
+wt
+⁡
+𝐩
+¯
+k
+=
+k
+\operatorname{wt}\mathbf{\bar{p}}_{k}=k
+
+gives the algebra 
+Λ
+¯
+\bar{\Lambda}
+ the weight grading.
+Note that
+if 
+f
+f
+ is homogeneous then
+
+f
+⁡
+(
+λ
+′
+)
+=
+(
+−
+1
+)
+wt
+⁡
+f
+​
+f
+​
+(
+λ
+)
+,
+f(\lambda^{\prime})=(-1)^{\operatorname{wt}f}\,f(\lambda)\,,
+
+(7)
+
+where 
+λ
+′
+\lambda^{\prime}
+ denotes the conjugate partition.
+
+2.1.6 
+
+In the definition of 
+Λ
+¯
+\bar{\Lambda}
+, we excluded
+the function
+
+𝐩
+¯
+0
+​
+(
+λ
+)
+=
+1
+2
++
+∑
+i
+[
+(
+−
+1
+)
+λ
+i
+−
+i
++
+1
+−
+(
+−
+1
+)
+−
+i
++
+1
+]
+,
+\mathbf{\bar{p}}_{0}(\lambda)=\frac{1}{2}+\sum_{i}\left[(-1)^{\lambda_{i}-i+1}-(-1)^{-i+1}\right]\,,
+
+which
+measures the difference between number of even and odd
+numbers among 
+{
+λ
+i
+−
+i
++
+1
+}
+\{\lambda_{i}-i+1\}
+, also known as the
+
+2-charge
+ of a partition 
+λ
+\lambda
+.
+
+Every partition
+
+λ
+\lambda
+ uniquely defines two partitions 
+α
+\alpha
+ and
+
+β
+\beta
+, known as its 
+2-quotients
+, such that
+
+{
+λ
+i
+−
+i
++
+1
+2
+}
+=
+{
+2
+​
+(
+α
+i
+−
+i
++
+1
+2
+)
++
+𝐩
+¯
+0
+​
+(
+λ
+)
+}
+⊔
+{
+2
+​
+(
+β
+i
+−
+i
++
+1
+2
+)
+−
+𝐩
+¯
+0
+​
+(
+λ
+)
+}
+.
+\left\{\lambda_{i}-i+\tfrac{1}{2}\right\}=\left\{2(\alpha_{i}-i+\tfrac{1}{2})+\mathbf{\bar{p}}_{0}(\lambda)\right\}\,\sqcup\,\left\{2(\beta_{i}-i+\tfrac{1}{2})-\mathbf{\bar{p}}_{0}(\lambda)\right\}\,.
+
+A partition 
+λ
+\lambda
+ will be called 
+balanced
+ if
+
+𝐩
+¯
+0
+​
+(
+λ
+)
+=
+1
+2
+\mathbf{\bar{p}}_{0}(\lambda)=\frac{1}{2}
+.
+
+Several constructions related to 
+2
+2
+-quotients will play an
+important role in this paper. A modern review of these ideas
+can be found, for example, in 
+[
+9
+]
+. In
+particular, it is known that the character 
+χ
+2
+,
+2
+,
+…
+λ
+\chi^{\lambda}_{2,2,\dots}
+
+of a fixed-point free involution in the representation
+
+λ
+\lambda
+ vanishes unless 
+λ
+\lambda
+ is balanced, in
+which case
+
+|
+χ
+2
+,
+2
+,
+…
+λ
+|
+=
+(
+|
+λ
+|
+/
+2
+|
+α
+|
+,
+|
+β
+|
+)
+​
+dim
+α
+​
+dim
+β
+.
+\left|\chi^{\lambda}_{2,2,\dots}\right|=\binom{|\lambda|/2}{|\alpha|,|\beta|}\,\dim\alpha\,\dim\beta\,.
+
+(8)
+
+It follows that only balanced partitions contribute to
+the sum (
+4
+).
+
+2.1.7 
+
+For a balanced partition 
+λ
+\lambda
+, define
+
+𝐠
+ν
+​
+(
+λ
+)
+=
+𝐟
+(
+ν
+,
+2
+,
+2
+,
+…
+)
+​
+(
+λ
+)
+𝐟
+(
+2
+,
+2
+,
+…
+)
+​
+(
+λ
+)
+.
+\mathbf{g}_{\nu}(\lambda)=\frac{\mathbf{f}_{(\nu,2,2,\dots)}(\lambda)}{\mathbf{f}_{(2,2,\dots)}(\lambda)}\,.
+
+(9)
+
+We will prove that this function lies in 
+Λ
+¯
+\bar{\Lambda}
+ in the following sense:
+
+Theorem 2
+
+The ratio (
+9
+) is the restriction of a
+unique function 
+𝐠
+ν
+∈
+Λ
+¯
+\mathbf{g}_{\nu}\in\bar{\Lambda}
+ of weight 
+|
+ν
+|
+/
+2
+|\nu|/2
+
+to the set of balanced
+partitions.
+
+Several examples of the polynomials 
+𝐠
+ν
+\mathbf{g}_{\nu}
+ can be
+found in the Appendix.
+
+2.1.8 
+
+In view of Theorem 
+2
+, it is natural
+to introduce the following 
+pillowcase
+weight
+
+𝗐
+⁡
+(
+λ
+)
+=
+(
+dim
+λ
+|
+λ
+|
+!
+)
+2
+​
+𝐟
+2
+,
+2
+,
+…
+​
+(
+λ
+)
+4
+.
+\mathsf{w}(\lambda)=\left(\frac{\dim\lambda}{|\lambda|!}\right)^{2}\,\mathbf{f}_{2,2,\dots}(\lambda)^{4}\,.
+
+Theorem 
+1
+ follows from (
+4
+),
+Theorem 
+2
+, and
+the following result:
+
+Theorem 3
+
+For any 
+F
+∈
+Λ
+¯
+F\in\bar{\Lambda}
+, the following average
+
+⟨
+F
+⟩
+𝗐
+=
+1
+Z
+⁡
+(
+∅
+,
+∅
+;
+q
+)
+​
+∑
+λ
+q
+|
+λ
+|
+​
+𝗐
+​
+(
+λ
+)
+​
+F
+​
+(
+λ
+)
+\left\langle F\right\rangle_{\mathsf{w}}=\frac{1}{Z(\emptyset,\emptyset;q)}\sum_{\lambda}q^{|\lambda|}\,\mathsf{w}(\lambda)\,F(\lambda)
+
+(10)
+
+is a polynomial in 
+E
+2
+​
+(
+q
+2
+)
+E_{2}(q^{2})
+, 
+E
+2
+​
+(
+q
+4
+)
+E_{2}(q^{4})
+, and 
+E
+4
+​
+(
+q
+4
+)
+E_{4}(q^{4})
+
+of weight 
+wt
+⁡
+F
+\operatorname{wt}F
+.
+
+Note that if 
+F
+F
+ is homogeneous of odd weight then
+
+⟨
+F
+⟩
+𝗐
+=
+0
+\left\langle F\right\rangle_{\mathsf{w}}=0
+. This can be seen directly
+from (
+7
+). Also note that (
+10
+)
+will 
+not
+ in general be of pure weight even
+if 
+F
+F
+ is a monomial in the
+generators 
+𝐩
+k
+\mathbf{p}_{k}
+ and 
+𝐩
+¯
+k
+\mathbf{\bar{p}}_{k}
+. This contrast
+with 
+[
+1
+, 
+8
+]
+ hints to the existence of a
+better set of generators of the algebra 
+Λ
+¯
+\bar{\Lambda}
+.
+Probably such generators are related to
+descendents of orbifold points in the Gromov-Witten
+theory of 
+𝔓
+\mathfrak{P}
+.
+
+2.1.9 
+
+It will be convenient to work with the following
+generating functions for the sums (
+10
+)
+
+F
+⁡
+(
+x
+1
+,
+…
+,
+x
+n
+)
+=
+⟨
+∏
+𝐞
+⁡
+(
+λ
+,
+ln
+⁡
+x
+i
+)
+⟩
+𝗐
+.
+F(x_{1},\dots,x_{n})=\left\langle\prod\mathbf{e}(\lambda,\ln x_{i})\right\rangle_{\mathsf{w}}\,.
+
+(11)
+
+The function (
+11
+) will be called the
+
+n
+n
+-point function
+.
+
+2.2 
+Proof of Theorem 
+2
+
+2.2.1 
+
+In the proof of theorems 
+2
+ and 
+3
+ it will be
+very convenient to use fermionic Fock space formalism.
+This formalism is standard and 
+[
+12
+, 
+20
+]
+ can be recommended
+as a reference. A quick review of these techniques can
+be found, for example, in Section 2 of 
+[
+21
+]
+. We follow the
+notation of 
+[
+21
+]
+.
+
+2.2.2 
+
+By definition, the space 
+Λ
+∞
+2
+0
+​
+V
+{\Lambda^{\frac{\infty}{2}}}_{0}V
+ is spanned by the following
+infinite wedge products
+
+v
+λ
+=
+λ
+1
+−
+1
+2
+¯
+∧
+λ
+2
+−
+3
+2
+¯
+∧
+λ
+3
+−
+5
+2
+¯
+∧
+…
+,
+v_{\lambda}=\underline{\lambda_{1}-\tfrac{1}{2}}\wedge\underline{\lambda_{2}-\tfrac{3}{2}}\wedge\underline{\lambda_{3}-\tfrac{5}{2}}\wedge\dots\,,
+
+(12)
+
+where 
+k
+¯
+\underline{k}
+, 
+k
+∈
+ℤ
++
+1
+2
+k\in\mathbb{Z}+\frac{1}{2}
+ is a basis of
+the underlying space 
+V
+V
+ and 
+λ
+\lambda
+ is a partition.
+The subscript 
+0
+0
+ in 
+Λ
+∞
+2
+0
+​
+V
+{\Lambda^{\frac{\infty}{2}}}_{0}V
+ refers to the charge zero
+condition: the 
+i
+i
+th factor in (
+12
+) is
+
+−
+i
++
+1
+2
+¯
+\underline{-i+\tfrac{1}{2}}
+ for all sufficiently large
+
+i
+i
+.
+
+There is a natural projective representation of the
+Lie algebra 
+𝔤
+​
+𝔩
+​
+(
+V
+)
+\mathfrak{gl}(V)
+ on 
+Λ
+∞
+2
+0
+​
+V
+{\Lambda^{\frac{\infty}{2}}}_{0}V
+. For us, the following
+elements of 
+𝔤
+​
+𝔩
+​
+(
+V
+)
+\mathfrak{gl}(V)
+ will be especially important:
+
+ℰ
+k
+​
+[
+f
+⁡
+(
+x
+)
+]
+​
+i
+¯
+=
+f
+⁡
+(
+i
+−
+k
+2
+)
+​
+i
+−
+k
+¯
+,
+\mathcal{E}_{k}\left[f(x)\right]\,\underline{i}=f(i-\tfrac{k}{2})\,\underline{i-k}\,,
+
+(13)
+
+where 
+f
+f
+ is a function on the real line. To define
+the action of 
+ℰ
+0
+​
+[
+f
+⁡
+(
+x
+)
+]
+\mathcal{E}_{0}\left[f(x)\right]
+ on 
+Λ
+∞
+2
+0
+​
+V
+{\Lambda^{\frac{\infty}{2}}}_{0}V
+ one
+needs to regularize the infinite sum 
+∑
+i
+<
+0
+f
+⁡
+(
+1
+2
+−
+i
+)
+\sum_{i<0}f(\tfrac{1}{2}-i)
+.
+This regularization is the source of the central extension in
+the 
+𝔤
+​
+𝔩
+​
+(
+V
+)
+\mathfrak{gl}(V)
+ action. When 
+f
+f
+ is an exponential as in
+
+ℰ
+k
+​
+(
+z
+)
+=
+ℰ
+k
+​
+[
+e
+z
+​
+x
+]
+,
+\mathcal{E}_{k}(z)=\mathcal{E}_{k}\left[e^{zx}\right]\,,
+
+this infinite sum is a geometric series and thus
+has a natural
+regularization. By differentiation, this leads to the
+
+ζ
+\zeta
+-regularization for operators 
+ℰ
+k
+​
+[
+f
+]
+\mathcal{E}_{k}[f]
+ with
+a polynomial function 
+f
+f
+.
+
+2.2.3 
+
+Other very useful operators are
+
+α
+k
+=
+ℰ
+k
+​
+[
+1
+]
+,
+k
+≠
+0
+.
+\alpha_{k}=\mathcal{E}_{k}[1]\,,\quad k\neq 0\,.
+
+The operator 
+H
+H
+ defined by
+
+H
+​
+v
+λ
+=
+|
+λ
+|
+​
+v
+λ
+H\,v_{\lambda}=|\lambda|\,v_{\lambda}
+
+is known as the energy operator. It differs only by a
+constant from the operator 
+ℰ
+0
+​
+[
+x
+]
+\mathcal{E}_{0}[x]
+.
+The operator 
+H
+H
+ defines a natural grading on
+
+Λ
+∞
+2
+0
+​
+V
+{\Lambda^{\frac{\infty}{2}}}_{0}V
+ and 
+𝔤
+​
+𝔩
+​
+(
+V
+)
+\mathfrak{gl}(V)
+.
+
+2.2.4 
+
+A function 
+F
+⁡
+(
+λ
+)
+F(\lambda)
+ on partitions of 
+n
+n
+ can be viewed
+as a vector
+
+∑
+|
+λ
+|
+=
+n
+F
+⁡
+(
+λ
+)
+​
+v
+λ
+∈
+Λ
+∞
+2
+0
+​
+V
+\sum_{|\lambda|=n}F(\lambda)\,v_{\lambda}\in{\Lambda^{\frac{\infty}{2}}}_{0}V
+
+of energy 
+n
+n
+. For example, the vectors
+
+|
+μ
+⟩
+​
+=
+def
+​
+1
+𝔷
+⁡
+(
+μ
+)
+​
+∏
+α
+−
+μ
+i
+​
+v
+∅
+=
+1
+𝔷
+⁡
+(
+μ
+)
+​
+∑
+λ
+χ
+μ
+λ
+​
+v
+λ
+,
+\left|\mu\right\rangle\overset{\textup{def}}{=}\frac{1}{\mathfrak{z}(\mu)}\prod\alpha_{-\mu_{i}}v_{\emptyset}=\frac{1}{\mathfrak{z}(\mu)}\sum_{\lambda}\chi^{\lambda}_{\mu}\,v_{\lambda}\,,
+
+(14)
+
+where
+
+𝔷
+⁡
+(
+μ
+)
+=
+|
+Aut
+⁡
+μ
+|
+​
+∏
+μ
+i
+,
+\mathfrak{z}(\mu)=|\operatorname{Aut}\mu|\prod\mu_{i}\,,
+
+correspond to irreducible characters normalized
+by the order of the centralizer.
+
+2.2.5 
+
+The operator 
+ℰ
+0
+​
+(
+z
+)
+\mathcal{E}_{0}(z)
+ is the generating function
+
+ℰ
+0
+​
+(
+z
+)
+=
+ℰ
+0
+​
+[
+e
+z
+​
+x
+]
+=
+1
+z
++
+∑
+k
+z
+k
+k
+!
+​
+𝒫
+k
+,
+\mathcal{E}_{0}(z)=\mathcal{E}_{0}[e^{zx}]=\frac{1}{z}+\sum_{k}\frac{z^{k}}{k!}\,\mathcal{P}_{k}\,,
+
+for the operators 
+𝒫
+k
+\mathcal{P}_{k}
+ acting by
+
+𝒫
+k
+​
+v
+λ
+=
+𝐩
+k
+​
+(
+λ
+)
+​
+v
+λ
+.
+\mathcal{P}_{k}\,v_{\lambda}=\mathbf{p}_{k}(\lambda)\,v_{\lambda}\,.
+
+In parallel to (
+6
+), we define operators 
+𝒫
+¯
+k
+\mathcal{\bar{P}}_{k}
+ by
+
+i
+​
+ℰ
+0
+​
+(
+z
++
+π
+​
+i
+)
+=
+∑
+k
+z
+k
+k
+!
+​
+𝒫
+¯
+k
+.
+i\,\mathcal{E}_{0}(z+\pi i)=\sum_{k}\frac{z^{k}}{k!}\,\mathcal{\bar{P}}_{k}\,.
+
+Translated into the operator language, the
+the statement of Theorem 
+2
+ is the following:
+the orthogonal projection of 
+|
+ν
+,
+2
+d
+−
+|
+ν
+|
+/
+2
+⟩
+\left|\nu,2^{d-|\nu|/2}\right\rangle
+
+onto the subspace spanned by the 
+v
+λ
+v_{\lambda}
+ with 
+λ
+\lambda
+ balanced
+is a linear combination of vectors
+
+∏
+𝒫
+μ
+i
+​
+∏
+𝒫
+¯
+μ
+¯
+i
+​
+|
+2
+d
+⟩
+\prod\mathcal{P}_{\mu_{i}}\prod\mathcal{\bar{P}}_{\bar{\mu}_{i}}\,\left|2^{d}\right\rangle
+
+(15)
+
+with
+
+wt
+⁡
+μ
++
+|
+μ
+¯
+|
+≤
+|
+ν
+|
+/
+2
+\operatorname{wt}\mu+|\bar{\mu}|\leq|\nu|/2
+
+and coefficients independent of 
+d
+d
+.
+
+2.2.6 
+
+Let us call the span of 
+v
+λ
+v_{\lambda}
+ with 
+λ
+\lambda
+
+balanced the balanced subspace of 
+Λ
+∞
+2
+0
+​
+V
+{\Lambda^{\frac{\infty}{2}}}_{0}V
+.
+A convenient orthogonal basis of it
+is provided by the following vectors
+
+|
+ρ
+;
+ρ
+¯
+⟩
+​
+=
+def
+​
+1
+𝔷
+⁡
+(
+ρ
+)
+​
+𝔷
+⁡
+(
+ρ
+¯
+)
+​
+∏
+α
+−
+ρ
+i
+​
+∏
+α
+¯
+−
+ρ
+¯
+i
+​
+v
+∅
+,
+ρ
+i
+,
+ρ
+¯
+i
+∈
+2
+​
+ℤ
+,
+\left|\rho;\bar{\rho}\right\rangle\overset{\textup{def}}{=}\frac{1}{\mathfrak{z}(\rho)\mathfrak{z}(\bar{\rho})}\prod\alpha_{-\rho_{i}}\prod\bar{\alpha}_{-\bar{\rho}_{i}}\,v_{\emptyset}\,,\quad\rho_{i},\bar{\rho}_{i}\in 2\mathbb{Z}\,,
+
+(16)
+
+where the operators 
+α
+¯
+k
+\bar{\alpha}_{k}
+ are defined by
+
+α
+¯
+k
+=
+i
+k
++
+1
+​
+ℰ
+k
+​
+(
+π
+​
+i
+)
+=
+∑
+n
+(
+−
+1
+)
+n
++
+1
+2
+​
+E
+n
+−
+k
+,
+n
++
+δ
+k
+2
+,
+\bar{\alpha}_{k}=i^{k+1}\mathcal{E}_{k}(\pi i)=\sum_{n}(-1)^{n+\frac{1}{2}}E_{n-k,n}+\frac{\delta_{k}}{2}\,,
+
+(17)
+
+the operators 
+E
+i
+,
+j
+E_{i,j}
+ being the matrix units of 
+𝔤
+​
+𝔩
+​
+(
+V
+)
+\mathfrak{gl}(V)
+.
+From the commutation relations for the operators 
+ℰ
+k
+​
+(
+z
+)
+\mathcal{E}_{k}(z)
+ we
+compute
+
+[
+α
+¯
+k
+,
+α
+¯
+m
+]
+\displaystyle[\bar{\alpha}_{k},\bar{\alpha}_{m}]
+
+=
+[
+(
+−
+1
+)
+k
+−
+(
+−
+1
+)
+m
+]
+​
+α
+k
++
+m
++
+k
+​
+(
+−
+1
+)
+k
+​
+δ
+k
++
+m
+,
+\displaystyle=\left[(-1)^{k}-(-1)^{m}\right]\alpha_{k+m}+k(-1)^{k}\delta_{k+m}\,,
+
+(18)
+
+[
+α
+k
+,
+α
+¯
+m
+]
+\displaystyle[\alpha_{k},\bar{\alpha}_{m}]
+
+=
+[
+1
+−
+(
+−
+1
+)
+k
+]
+​
+(
+α
+¯
+k
++
+m
++
+δ
+k
++
+m
+2
+)
+.
+\displaystyle=\left[1-(-1)^{k}\right]\left(\bar{\alpha}_{k+m}+\frac{\delta_{k+m}}{2}\right)\,.
+
+(19)
+
+In particular, when both 
+k
+k
+ and 
+m
+m
+ are even, all these operators
+commute apart from the central term in 
+[
+α
+¯
+k
+,
+α
+¯
+−
+k
+]
+[\bar{\alpha}_{k},\bar{\alpha}_{-k}]
+.
+
+The adjoint of 
+α
+¯
+k
+\bar{\alpha}_{k}
+ is
+
+α
+¯
+k
+∗
+=
+(
+−
+1
+)
+k
+​
+α
+¯
+−
+k
+,
+\bar{\alpha}_{k}^{*}=(-1)^{k}\bar{\alpha}_{-k}\,,
+
+which gives the following inner products
+
+⟨
+ρ
+;
+ρ
+¯
+|
+ρ
+′
+;
+ρ
+¯
+′
+⟩
+=
+δ
+ρ
+,
+ρ
+′
+​
+δ
+ρ
+¯
+,
+ρ
+¯
+′
+𝔷
+⁡
+(
+ρ
+)
+​
+𝔷
+⁡
+(
+ρ
+¯
+)
+,
+\left\langle\rho;\bar{\rho}\big|\rho^{\prime};\bar{\rho}^{\prime}\right\rangle=\frac{\delta_{\rho,\rho^{\prime}}\,\delta_{\bar{\rho},\bar{\rho}^{\prime}}}{\mathfrak{z}(\rho)\,\mathfrak{z}(\bar{\rho})}\,,
+
+(20)
+
+provided all parts of all partitions in (
+20
+) are even.
+In particular, the vectors (
+16
+) are orthogonal.
+It is clear that they lie in the balanced subspace and their
+number equals the dimension of the space. Therefore, they form
+a basis.
+
+2.2.7 
+
+The projection of 
+|
+ν
+,
+2
+d
+−
+|
+ν
+|
+/
+2
+⟩
+\left|\nu,2^{d-|\nu|/2}\right\rangle
+ onto the balanced
+subspace is given in term of inner products of the form
+
+⟨
+ν
+,
+2
+d
+−
+|
+ν
+|
+/
+2
+|
+(
+ρ
+,
+2
+d
+−
+|
+ρ
+|
+/
+2
+−
+|
+ρ
+¯
+|
+/
+2
+)
+;
+ρ
+¯
+⟩
+\left\langle\nu,2^{d-|\nu|/2}\big|(\rho,2^{d-|\rho|/2-|\bar{\rho}|/2});\bar{\rho}\right\rangle
+
+where all parts of 
+ν
+\nu
+ are odd,
+all parts of 
+ρ
+\rho
+ and 
+ρ
+¯
+\bar{\rho}
+ are even, and
+
+ρ
+\rho
+ has no parts equal to 
+2
+2
+. From the commutation
+relations (
+18
+) and (
+19
+) we conclude
+that this inner product vanishes unless
+
+ρ
+=
+∅
+.
+\rho=\emptyset\,.
+
+The nonvanishing inner products are the following
+
+⟨
+ν
+,
+2
+k
+|
+2
+k
+;
+ρ
+¯
+⟩
+=
+2
+ℓ
+⁡
+(
+ν
+)
+−
+ℓ
+⁡
+(
+ρ
+¯
+)
+2
+k
+​
+k
+!
+​
+𝔷
+​
+(
+ν
+)
+​
+𝔷
+​
+(
+ρ
+¯
+)
+​
+𝙲
+​
+(
+ν
+,
+ρ
+¯
+)
+,
+\left\langle\nu,2^{k}\big|2^{k};\bar{\rho}\right\rangle=\frac{2^{\ell(\nu)-\ell(\bar{\rho})}}{2^{k}k!\mathfrak{z}(\nu)\mathfrak{z}(\bar{\rho})}\,\mathtt{C}(\nu,\bar{\rho})\,,
+
+(21)
+
+where the combinatorial coefficient 
+𝙲
+⁡
+(
+ν
+,
+ρ
+¯
+)
+\mathtt{C}(\nu,\bar{\rho})
+ equals the
+number of ways to represent the parts of 
+ρ
+¯
+\bar{\rho}
+ as sums of parts
+of 
+ν
+\nu
+. For example
+
+𝙲
+⁡
+(
+(
+3
+,
+1
+,
+1
+,
+1
+)
+,
+(
+4
+,
+2
+)
+)
+=
+3
+,
+𝙲
+⁡
+(
+(
+3
+,
+1
+,
+1
+,
+1
+)
+,
+(
+6
+)
+)
+=
+1
+.
+\mathtt{C}((3,1,1,1),(4,2))=3\,,\quad\mathtt{C}((3,1,1,1),(6))=1\,.
+
+2.2.8 
+
+The matrix elements
+
+⟨
+2
+d
+​
+|
+∏
+𝒫
+μ
+i
+​
+∏
+𝒫
+¯
+μ
+¯
+i
+|
+​
+(
+ρ
+,
+2
+d
+−
+|
+ρ
+|
+/
+2
+−
+|
+ρ
+¯
+|
+/
+2
+)
+;
+ρ
+¯
+⟩
+,
+ρ
+i
+≠
+2
+,
+\left\langle 2^{d}\left|\,\prod\mathcal{P}_{\mu_{i}}\prod\mathcal{\bar{P}}_{\bar{\mu}_{i}}\right|(\rho,2^{d-|\rho|/2-|\bar{\rho}|/2});\bar{\rho}\right\rangle\,,\quad\rho_{i}\neq 2\,,
+
+(22)
+
+describe the decomposition of the vectors (
+15
+) in
+the basis (
+16
+). Since
+
+𝒫
+1
+​
+|
+2
+d
+⟩
+=
+(
+d
+−
+1
+24
+)
+​
+|
+2
+d
+⟩
+,
+\mathcal{P}_{1}\,\left|2^{d}\right\rangle=(d-\tfrac{1}{24})\,\left|2^{d}\right\rangle\,,
+
+(23)
+
+we can also assume that 
+μ
+i
+≠
+1
+\mu_{i}\neq 1
+.
+
+We claim that (
+22
+)
+vanishes unless
+
+wt
+⁡
+μ
++
+|
+μ
+¯
+|
+≥
+wt
+⁡
+ρ
+/
+2
++
+|
+ρ
+¯
+|
+/
+2
+,
+\operatorname{wt}\mu+|\bar{\mu}|\geq\operatorname{wt}{\rho}/2+|\bar{\rho}|/{2}\,,
+
+(24)
+
+where 
+ρ
+/
+2
+\rho/2
+ is the partition with parts 
+ρ
+i
+/
+2
+\rho_{i}/2
+
+(recall that all parts of 
+ρ
+\rho
+ are even).
+
+2.2.9 
+
+The usual way to evaluate a matrix element like (
+22
+)
+is to use commutation relations
+to commute all lowering operators to the right until
+they reach the vacuum (which they annihilate) and,
+similarly, commute the raising operators to the left.
+
+We will exploit the following property of the
+operators 
+𝒫
+k
+\mathcal{P}_{k}
+ and 
+𝒫
+¯
+k
+\mathcal{\bar{P}}_{k}
+: their commutator
+with enough operators of the form 
+α
+−
+2
+​
+ρ
+i
+\alpha_{-2\rho_{i}}
+
+and 
+α
+¯
+−
+2
+​
+ρ
+¯
+i
+\bar{\alpha}_{-2\bar{\rho}_{i}}
+ vanishes. All
+such commutators have the form 
+ℰ
+k
+​
+[
+f
+]
+\mathcal{E}_{k}[f]
+ with
+
+f
+⁡
+(
+x
+)
+=
+(
+±
+1
+)
+x
+​
+p
+​
+(
+x
+)
+f(x)=(\pm 1)^{x}p(x)
+, where 
+p
+⁡
+(
+x
+)
+p(x)
+ is a polynomial.
+Commutation with 
+α
+−
+2
+​
+ρ
+i
+\alpha_{-2\rho_{i}}
+ takes a
+finite difference of 
+p
+⁡
+(
+x
+)
+p(x)
+; commutation with
+
+α
+¯
+−
+2
+​
+ρ
+¯
+i
+\bar{\alpha}_{-2\bar{\rho}_{i}}
+ additionally flips
+the sign of 
+±
+1
+\pm 1
+.
+
+Since a 
+(
+k
++
+1
+)
+(k+1)
+-fold finite difference of a degree
+
+k
+k
+ polynomial vanishes, the commutator of
+of 
+𝒫
+k
+\mathcal{P}_{k}
+ with more than 
+k
++
+1
+k+1
+ operators of the
+form 
+α
+−
+2
+​
+ρ
+i
+\alpha_{-2\rho_{i}}
+ or 
+α
+¯
+−
+2
+​
+ρ
+¯
+i
+\bar{\alpha}_{-2\bar{\rho}_{i}}
+
+vanishes. In fact, a 
+(
+k
++
+1
+)
+(k+1)
+-fold commutator may
+be nonvanishing only because of the central extension
+term. To pick up this central term, the total
+energy of all operators involved should be zero and
+the number of 
+α
+¯
+\bar{\alpha}
+’s should be even.
+Same reasoning applies to 
+𝒫
+¯
+k
+\mathcal{\bar{P}}_{k}
+, but now the
+the number of 
+α
+¯
+\bar{\alpha}
+’s should be odd
+to produce a nontrivial 
+(
+k
++
+1
+)
+(k+1)
+-fold commutator.
+
+2.2.10 
+
+Now look at one of the raising operators involved in (
+22
+),
+say 
+α
+¯
+−
+ρ
+¯
+i
+\bar{\alpha}_{-\bar{\rho}_{i}}
+.
+This operator commutes with 
+α
+2
+\alpha_{2}
+ and
+its adjoint annihilates the vacuum, so only the terms involving
+the commutator of 
+α
+¯
+−
+ρ
+¯
+i
+\bar{\alpha}_{-\bar{\rho}_{i}}
+ with one of the 
+𝒫
+μ
+i
+\mathcal{P}_{\mu_{i}}
+
+or 
+𝒫
+¯
+μ
+¯
+i
+\mathcal{\bar{P}}_{\bar{\mu}_{i}}
+ give a nonzero contribution to (
+22
+).
+The commutator 
+[
+𝒫
+μ
+i
+,
+α
+¯
+−
+ρ
+¯
+i
+]
+[\mathcal{P}_{\mu_{i}},\bar{\alpha}_{-\bar{\rho}_{i}}]
+ has energy 
+(
+−
+ρ
+i
+)
+(-\rho_{i})
+
+and so its adjoint again annihilates the vacuum. The same is true for
+the commutation with 
+𝒫
+¯
+μ
+¯
+i
+\mathcal{\bar{P}}_{\bar{\mu}_{i}}
+.
+To bring these commutators back to zero energy,
+one needs to commute it 
+ρ
+¯
+i
+/
+2
+\bar{\rho}_{i}/2
+ times with 
+α
+2
+\alpha_{2}
+.
+Given the above bounds on how many commutators we can
+afford, this implies (
+24
+).
+
+2.2.11 
+
+When the bound (
+24
+) is saturated, then a further condition
+
+ℓ
+⁡
+(
+ρ
+)
++
+ℓ
+⁡
+(
+ρ
+¯
+)
+≥
+ℓ
+⁡
+(
+μ
+)
++
+ℓ
+⁡
+(
+μ
+¯
+)
+\ell(\rho)+\ell(\bar{\rho})\geq\ell(\mu)+\ell(\bar{\mu})
+
+is clearly necessary for nonvanishing of (
+22
+). The unique
+nonzero coefficient saturating both bounds corresponds to
+
+ρ
+=
+2
+​
+μ
+,
+ρ
+¯
+=
+2
+​
+μ
+¯
+.
+\rho=2\mu\,,\quad\bar{\rho}=2\bar{\mu}\,.
+
+Moreover, when divided by the
+norm squared
+of the vector 
+|
+(
+ρ
+,
+2
+d
+−
+|
+ρ
+|
+/
+2
+−
+|
+ρ
+¯
+|
+/
+2
+)
+;
+ρ
+¯
+⟩
+\left|(\rho,2^{d-|\rho|/2-|\bar{\rho}|/2});\bar{\rho}\right\rangle
+,
+this coefficient is independent of 
+d
+d
+.
+
+2.2.12 
+
+For general 
+ρ
+\rho
+ and 
+ρ
+¯
+\bar{\rho}
+, the similarly normalized
+coefficient will be a polynomial in 
+d
+d
+ of degree
+
+1
+2
+​
+(
+wt
+⁡
+μ
++
+|
+μ
+¯
+|
+−
+wt
+⁡
+ρ
+/
+2
+−
+|
+ρ
+¯
+|
+/
+2
+)
+\frac{1}{2}\left(\operatorname{wt}\mu+|\bar{\mu}|-\operatorname{wt}\rho/2-|\bar{\rho}|/2\right)
+
+(25)
+
+because so many operators 
+α
+−
+2
+\alpha_{-2}
+ can commute with 
+𝒫
+μ
+i
+\mathcal{P}_{\mu_{i}}
+’s or 
+𝒫
+¯
+μ
+¯
+i
+\mathcal{\bar{P}}_{\bar{\mu}_{i}}
+’s
+instead of commuting directly with 
+α
+2
+\alpha_{2}
+’s.
+
+By induction on weight and length,
+we can express the basis vectors (
+16
+)
+in terms of (
+15
+) with 
+μ
+i
+≠
+1
+\mu_{i}\neq 1
+ and coefficients being
+polynomial in 
+d
+d
+ of degree at most minus the difference (
+25
+).
+By (
+23
+), to have 
+d
+d
+-dependent coefficients and 
+μ
+i
+≠
+1
+\mu_{i}\neq 1
+ is the same as
+to allow 
+μ
+i
+=
+1
+\mu_{i}=1
+ and make coefficients independent of 
+d
+d
+. The bound of degree in
+
+d
+d
+ ensures that this transition preserves weight.
+This concludes the proof of
+Theorem 
+2
+.
+
+3 
+Proof of Theorem 
+3
+
+3.1 
+The pillowcase operator
+
+3.1.1 
+
+Consider the following operator
+
+W
+=
+exp
+⁡
+(
+∑
+n
+>
+0
+α
+−
+2
+​
+n
+−
+1
+2
+​
+n
++
+1
+)
+​
+exp
+⁡
+(
+−
+∑
+n
+>
+0
+α
+2
+​
+n
++
+1
+2
+​
+n
++
+1
+)
+.
+\textfrak{W}=\exp\left(\sum_{n>0}\frac{\alpha_{-2n-1}}{2n+1}\right)\exp\left(-\sum_{n>0}\frac{\alpha_{2n+1}}{2n+1}\right)\,.
+
+(26)
+
+Because this operator is normally ordered, its
+matrix elements 
+(
+W
+​
+v
+,
+w
+)
+(\textfrak{W}v,w)
+ are well defined
+for any vectors 
+v
+v
+ and 
+w
+w
+ of finite energy.
+The relevance of this operator for our
+purposes lies in the following
+
+Theorem 4
+
+The diagonal matrix elements of 
+W
+ are
+the following:
+
+(
+W
+​
+v
+λ
+,
+v
+λ
+)
+=
+{
+𝗐
+⁡
+(
+λ
+)
+,
+λ
+ is balanced
+0
+,
+otherwise
+.
+\left(\textfrak{W}\,v_{\lambda},v_{\lambda}\right)=\begin{cases}\mathsf{w}(\lambda)\,,&\textup{$\lambda$ is balanced}\\
+0\,,&\textup{otherwise}\,.\end{cases}
+
+The proof of this theorem will occupy the rest of
+Section 
+3.1
+.
+
+3.1.2 
+
+Let 
+N
+N
+ be chosen so large that 
+λ
+2
+​
+N
++
+1
+=
+0
+\lambda_{2N+1}=0
+.
+Then because the operator (
+26
+) is a product of
+an upper unitriangular and lower unitriangular operator,
+the vectors 
+λ
+i
+−
+i
++
+1
+2
+¯
+\underline{\lambda_{i}-i+\tfrac{1}{2}}
+ with
+
+i
+>
+2
+​
+N
+i>2N
+ in
+
+v
+λ
+=
+λ
+1
+−
+1
+2
+¯
+∧
+λ
+2
+−
+3
+2
+¯
+∧
+λ
+3
+−
+5
+2
+¯
+∧
+…
+v_{\lambda}=\underline{\lambda_{1}-\tfrac{1}{2}}\wedge\underline{\lambda_{2}-\tfrac{3}{2}}\wedge\underline{\lambda_{3}-\tfrac{5}{2}}\wedge\dots
+
+are inert bystanders for the evaluation of
+
+(
+W
+​
+v
+λ
+,
+v
+λ
+)
+\left(\textfrak{W}\,v_{\lambda},v_{\lambda}\right)
+. The whole
+computation is therefore a computation of a matrix
+element of an operator in a finite exterior power of
+a finite dimensional vector space
+
+V
+[
+N
+]
+V^{[N]}
+ with basis
+
+e
+k
+=
+−
+2
+​
+N
++
+k
++
+1
+2
+¯
+,
+k
+=
+0
+⁣
+…
+,
+λ
+1
++
+2
+​
+N
+−
+1
+.
+e_{k}=\underline{-2N+k+\tfrac{1}{2}}\,,\quad k=0\dots,\lambda_{1}+2N-1\,.
+
+By definition, matrix elements of 
+W
+ in exterior powers
+of 
+V
+[
+N
+]
+V^{[N]}
+ are determinants of the matrix elements of
+
+W
+ acting on the space 
+V
+[
+N
+]
+V^{[N]}
+ itself. The latter
+matrix elements are determined in the following
+
+Proposition 1
+
+We have
+
+(
+W
+​
+e
+k
+,
+e
+l
+)
+𝖻
+⁡
+(
+k
+)
+​
+𝖻
+⁡
+(
+l
+)
+=
+{
+1
+,
+k
+≡
+l
+≡
+0
+mod
+2
+0
+,
+k
+≡
+l
+≡
+1
+mod
+2
+2
+/
+(
+k
+−
+l
+)
+,
+otherwise
+,
+\frac{\left(\textfrak{W}\,e_{k},e_{l}\right)}{\mathsf{b}(k)\mathsf{b}(l)}=\begin{cases}1\,,&k\equiv l\equiv 0\mod 2\\
+0\,,&k\equiv l\equiv 1\mod 2\\
+2/(k-l)\,,&\textup{otherwise}\,,\end{cases}
+
+(27)
+
+where
+
+𝖻
+⁡
+(
+k
+)
+=
+k
+!
+2
+k
+​
+⌊
+k
+/
+2
+⌋
+!
+2
+.
+\mathsf{b}(k)=\frac{k!}{2^{k}\,\lfloor k/2\rfloor!^{2}}\,.
+
+3.1.3 
+
+For the proof of Proposition 
+1
+,
+form the following generating function
+
+f
+⁡
+(
+x
+,
+y
+)
+=
+∑
+k
+,
+l
+x
+k
+​
+y
+l
+​
+(
+W
+​
+e
+k
+,
+e
+l
+)
+.
+f(x,y)=\sum_{k,l}x^{k}y^{l}\,\left(\textfrak{W}\,e_{k},e_{l}\right)\,.
+
+From the equality
+
+exp
+⁡
+(
+∑
+n
+>
+0
+x
+2
+​
+n
++
+1
+2
+​
+n
++
+1
+)
+=
+1
++
+x
+1
+−
+x
+\exp\left(\sum_{n>0}\frac{x^{2n+1}}{2n+1}\right)=\sqrt{\frac{1+x}{1-x}}
+
+and definitions, we compute
+
+f
+⁡
+(
+x
+,
+y
+)
+=
+1
+1
+−
+x
+​
+y
+​
+1
++
+x
+1
+−
+x
+​
+1
+−
+y
+1
++
+y
+.
+f(x,y)=\frac{1}{1-xy}\,\sqrt{\frac{1+x}{1-x}}\,\sqrt{\frac{1-y}{1+y}}\,.
+
+The following factorization
+
+(
+x
+​
+∂
+∂
+x
+−
+y
+​
+∂
+∂
+y
+)
+​
+f
+​
+(
+x
+,
+y
+)
+=
+(
+x
++
+y
+)
+​
+(
+1
++
+x
+)
+​
+(
+1
+−
+y
+)
+(
+1
+−
+x
+2
+)
+3
+/
+2
+​
+(
+1
+−
+y
+2
+)
+3
+/
+2
+,
+\left(x\frac{\partial}{\partial x}-y\frac{\partial}{\partial y}\right)f(x,y)=\frac{(x+y)(1+x)(1-y)}{(1-x^{2})^{3/2}(1-y^{2})^{3/2}}\,,
+
+by elementary binomial coefficient manipulations
+proves (
+27
+) for 
+k
+≠
+l
+k\neq l
+. To compute the
+diagonal matrix elements observe that the
+above differential equation uniquely determines
+
+f
+⁡
+(
+x
+,
+y
+)
+f(x,y)
+ from its values on the diagonal 
+x
+=
+y
+x=y
+.
+On the diagonal, the skew-symmetric terms in
+(
+27
+) cancel out and evaluation is
+immediate.
+
+3.1.4 
+
+We now proceed to the computation of the
+matrix element 
+(
+W
+​
+v
+λ
+,
+v
+λ
+)
+\left(\textfrak{W}\,v_{\lambda},v_{\lambda}\right)
+.
+We have the following
+
+Proposition 2
+
+We have
+
+(
+W
+​
+v
+λ
+,
+v
+λ
+)
+=
+(
+2
+N
+​
+∏
+i
+=
+1
+2
+​
+N
+𝖻
+⁡
+(
+λ
+i
+−
+i
++
+2
+​
+N
+)
+​
+∏
+i
+<
+j
+≤
+2
+​
+N
+(
+λ
+i
+−
+λ
+j
++
+j
+−
+i
+)
+(
+−
+1
+)
+λ
+i
+−
+λ
+j
++
+j
+−
+i
+)
+2
+,
+\left(\textfrak{W}\,v_{\lambda},v_{\lambda}\right)=\left(2^{N}\prod_{i=1}^{2N}\mathsf{b}(\lambda_{i}-i+2N)\prod_{i<j\leq 2N}(\lambda_{i}-\lambda_{j}+j-i)^{(-1)^{\lambda_{i}-\lambda_{j}+j-i}}\right)^{2}\,,
+
+provided 
+λ
+\lambda
+ is balanced and 
+(
+W
+​
+v
+λ
+,
+v
+λ
+)
+=
+0
+\left(\textfrak{W}\,v_{\lambda},v_{\lambda}\right)=0
+
+otherwise.
+
+The proof of this proposition is the following. Observe
+that by Proposition 
+1
+ the matrix element
+
+(
+W
+​
+v
+λ
+,
+v
+λ
+)
+\left(\textfrak{W}\,v_{\lambda},v_{\lambda}\right)
+ is a determinant
+of a 
+2
+​
+N
+×
+2
+​
+N
+2N\times 2N
+ block matrix in which the odd-odd
+block is identically zero, the even-even block is
+a rank 
+1
+1
+ matrix with all elements equal to 
+1
+1
+ and
+the off-diagonal blocks
+have the form 
+(
+2
+x
+i
+−
+y
+j
+)
+\left(\frac{2}{x_{i}-y_{j}}\right)
+, where
+
+{
+x
+i
+}
+\{x_{i}\}
+ and 
+{
+y
+i
+}
+\{y_{i}\}
+ are the odd and even subsets
+of 
+{
+λ
+i
+−
+i
++
+2
+​
+N
+}
+\{\lambda_{i}-i+2N\}
+. Since the odd-odd block
+is identically zero, its size has to be 
+≤
+N
+\leq N
+ for
+the determinant to be nonvanishing. Similarly, if the
+size of the even-even block is larger than 
+N
+N
+ then
+the determinant is easily seen to vanish. It follows
+that both blocks have size 
+N
+N
+, which precisely means
+that the partition 
+λ
+\lambda
+ is balanced. It
+remains to use Cauchy determinant
+
+det
+(
+1
+x
+i
++
+y
+j
+)
+=
+∏
+i
+<
+j
+(
+x
+i
+−
+x
+j
+)
+​
+∏
+i
+<
+j
+(
+y
+i
+−
+y
+j
+)
+∏
+(
+x
+i
++
+y
+j
+)
+\det\left(\frac{1}{x_{i}+y_{j}}\right)=\frac{\prod_{i<j}(x_{i}-x_{j})\,\prod_{i<j}(y_{i}-y_{j})}{\prod(x_{i}+y_{j})}
+
+to finish the proof.
+
+3.1.5 
+
+Note that decomposition of 
+{
+λ
+i
+−
+i
++
+2
+​
+N
+}
+\{\lambda_{i}-i+2N\}
+ into
+the even and odd subsets is
+the same as the 
+2
+2
+-quotient construction from
+Section 
+2.1.6
+.
+Theorem 
+4
+ follows from formula (
+8
+)
+and the following classical formula
+
+dim
+λ
+|
+λ
+|
+!
+=
+∏
+i
+<
+j
+≤
+N
+(
+λ
+i
+−
+λ
+j
++
+j
+−
+i
+)
+∏
+(
+λ
+i
++
+N
+−
+i
+)
+!
+,
+\frac{\dim\lambda}{|\lambda|!}=\frac{\prod_{i<j\leq N}(\lambda_{i}-\lambda_{j}+j-i)}{\prod(\lambda_{i}+N-i)!}\,,
+
+where 
+N
+N
+ is any number such that 
+λ
+N
++
+1
+=
+0
+\lambda_{N+1}=0
+.
+
+3.1.6 
+
+It would be interesting to find an interpretation of
+the operator 
+W
+ in conformal field theory. Note that
+
+exp
+⁡
+(
+∑
+n
+>
+0
+z
+−
+2
+​
+n
+−
+1
+2
+​
+n
++
+1
+)
+​
+exp
+⁡
+(
+−
+∑
+n
+>
+0
+z
+2
+​
+n
++
+1
+2
+​
+n
++
+1
+)
+=
+1
++
+z
+−
+1
+1
+−
+z
+−
+1
+​
+1
+−
+z
+1
++
+z
+\exp\left(\sum_{n>0}\frac{z^{-2n-1}}{2n+1}\right)\exp\left(-\sum_{n>0}\frac{z^{2n+1}}{2n+1}\right)=\sqrt{\frac{1+z^{-1}}{1-z^{-1}}}\,\sqrt{\frac{1-z}{1+z}}
+
+is the Wiener-Hopf factorization of the function taking the
+value 
+∓
+i
+\mp i
+ on the upper/lower half-plane.
+
+3.2 
+Formula for the 
+n
+n
+-point function 
+
+3.2.1 
+
+Theorem 
+4
+ yields the following operator
+formula for the 
+n
+n
+-point function (
+11
+)
+
+F
+⁡
+(
+x
+1
+,
+…
+,
+x
+n
+)
+=
+1
+Z
+⁡
+(
+∅
+,
+∅
+;
+q
+)
+​
+tr
+⁡
+q
+H
+​
+∏
+ℰ
+0
+​
+(
+ln
+⁡
+x
+i
+)
+​
+W
+,
+F(x_{1},\dots,x_{n})=\frac{1}{Z(\emptyset,\emptyset;q)}\operatorname{tr}q^{H}\prod\mathcal{E}_{0}(\ln x_{i})\,\textfrak{W}\,,
+
+(28)
+
+where the trace is taken in the charge zero
+subspace of the infinite wedge and 
+H
+H
+ is the
+energy operator
+
+H
+​
+v
+λ
+=
+|
+λ
+|
+​
+v
+λ
+.
+H\,v_{\lambda}=|\lambda|\,v_{\lambda}\,.
+
+We have the following expression for the operator
+
+ℰ
+0
+\mathcal{E}_{0}
+ in terms of the fermionic currents:
+
+ℰ
+0
+​
+(
+ln
+⁡
+x
+)
+=
+[
+y
+0
+]
+​
+ψ
+​
+(
+x
+​
+y
+)
+​
+ψ
+∗
+​
+(
+y
+)
+,
+\mathcal{E}_{0}(\ln x)=[y^{0}]\,\psi(xy)\,\psi^{*}(y)\,,
+
+where 
+[
+y
+0
+]
+[y^{0}]
+ denotes the constant coefficient
+in the Laurent series expansion in the variable 
+y
+y
+.
+Therefore,
+
+F
+(
+x
+1
+,
+…
+,
+x
+n
+)
+=
+1
+Z
+⁡
+(
+∅
+,
+∅
+;
+q
+)
+×
+[
+y
+1
+0
+​
+…
+​
+y
+n
+0
+]
+​
+tr
+⁡
+q
+H
+​
+ψ
+⁡
+(
+x
+1
+​
+y
+1
+)
+​
+ψ
+∗
+​
+(
+y
+1
+)
+​
+…
+​
+ψ
+​
+(
+x
+n
+​
+y
+n
+)
+​
+ψ
+∗
+​
+(
+y
+n
+)
+​
+W
+.
+F(x_{1},\dots,x_{n})=\frac{1}{Z(\emptyset,\emptyset;q)}\times\\
+[y_{1}^{0}\dots y_{n}^{0}]\operatorname{tr}q^{H}\psi(x_{1}y_{1})\,\psi^{*}(y_{1})\dots\psi(x_{n}y_{n})\,\psi^{*}(y_{n})\,\textfrak{W}\,.
+
+(29)
+
+3.2.2 
+
+By the main result of 
+[
+9
+]
+, we have
+
+𝗐
+⁡
+(
+λ
+)
+≤
+1
+\mathsf{w}(\lambda)\leq 1
+
+(30)
+
+for any partition 
+λ
+\lambda
+. In other words, all diagonal
+matrix elements of 
+W
+ are bounded by 
+1
+1
+. For the
+off-diagonal elements, we prove the following cruder
+bound
+
+Proposition 3
+
+Let 
+M
+=
+max
+⁡
+{
+|
+λ
+|
+,
+|
+μ
+|
+}
+M=\max\{|\lambda|,|\mu|\}
+. Then
+
+(
+W
+​
+v
+λ
+,
+v
+μ
+)
+≤
+exp
+⁡
+(
+1
+2
+​
+∑
+n
+=
+0
+⌊
+M
+−
+1
+2
+⌋
+1
+2
+​
+n
++
+1
+)
+∼
+const
+​
+M
+1
+/
+4
+.
+\left(\textfrak{W}\,v_{\lambda},v_{\mu}\right)\leq\exp\left(\frac{1}{2}\sum_{n=0}^{\lfloor\frac{M-1}{2}\rfloor}\frac{1}{2n+1}\right)\sim\textup{const}\,M^{1/4}\,.
+
+(31)
+
+To see this note that
+
+(
+W
+​
+v
+λ
+,
+v
+μ
+)
+=
+(
+W
+[
+M
+]
+​
+v
+λ
+,
+v
+μ
+)
+\left(\textfrak{W}\,v_{\lambda},v_{\mu}\right)=\left(\textfrak{W}^{[M]}\,v_{\lambda},v_{\mu}\right)
+
+where 
+W
+[
+M
+]
+\textfrak{W}^{[M]}
+ is the following truncated operator
+
+exp
+⁡
+(
+∑
+2
+​
+n
++
+1
+≤
+M
+α
+−
+2
+​
+n
+−
+1
+2
+​
+n
++
+1
+)
+​
+exp
+⁡
+(
+−
+∑
+2
+​
+n
++
+1
+≤
+M
+α
+2
+​
+n
++
+1
+2
+​
+n
++
+1
+)
+.
+\exp\left(\sum_{2n+1\leq M}\frac{\alpha_{-2n-1}}{2n+1}\right)\exp\left(-\sum_{2n+1\leq M}\frac{\alpha_{2n+1}}{2n+1}\right)\,.
+
+We claim that the operator 
+W
+[
+M
+]
+\textfrak{W}^{[M]}
+ is a multiple of
+a unitary operator. Indeed,
+
+(
+W
+[
+M
+]
+∗
+)
+−
+1
+=
+exp
+⁡
+(
+−
+∑
+n
+=
+0
+⌊
+M
+−
+1
+2
+⌋
+1
+2
+​
+n
++
+1
+)
+​
+W
+[
+M
+]
+,
+\left({\textfrak{W}^{[M]}}^{*}\right)^{-1}=\exp\left(-\sum_{n=0}^{\lfloor\frac{M-1}{2}\rfloor}\frac{1}{2n+1}\right)\,\textfrak{W}^{[M]}\,,
+
+whence the result.
+
+In fact, we will only use that (
+31
+)
+is bounded by a polynomial in the sizes of the partitions.
+
+3.2.3 
+
+By normally ordering all
+fermionic operators in (
+29
+) and using the
+estimate (
+31
+) one sees that the
+trace converges if
+
+|
+y
+n
+/
+q
+|
+>
+|
+x
+1
+​
+y
+1
+|
+>
+|
+y
+1
+|
+>
+⋯
+>
+|
+x
+n
+​
+y
+n
+|
+>
+|
+y
+n
+|
+>
+1
+.
+|y_{n}/q|>|x_{1}y_{1}|>|y_{1}|>\dots>|x_{n}y_{n}|>|y_{n}|>1\,.
+
+(32)
+
+3.2.4 
+
+The proof of the following identity is given
+in 
+[
+12
+]
+, theorem 14.10:
+
+ψ
+(
+x
+y
+)
+ψ
+∗
+(
+y
+)
+=
+1
+x
+1
+/
+2
+−
+x
+−
+1
+/
+2
+×
+exp
+⁡
+(
+∑
+n
+(
+x
+​
+y
+)
+n
+−
+y
+n
+n
+​
+α
+−
+n
+)
+​
+exp
+⁡
+(
+∑
+n
+y
+−
+n
+−
+(
+x
+​
+y
+)
+−
+n
+n
+​
+α
+n
+)
+.
+\psi(xy)\,\psi^{*}(y)=\frac{1}{x^{1/2}-x^{-1/2}}\times\\
+\exp\left(\sum_{n}\frac{(xy)^{n}-y^{n}}{n}\,\alpha_{-n}\right)\,\exp\left(\sum_{n}\frac{y^{-n}-(xy)^{-n}}{n}\,\alpha_{n}\right)\,.
+
+(33)
+
+It allows to express the operator in (
+29
+)
+in terms of bosonic operators 
+α
+n
+\alpha_{n}
+.
+
+With respect to the action of the operators 
+α
+n
+\alpha_{n}
+,
+the charge zero subspace of the infinite wedge space
+decomposes as the following infinite tensor product
+
+Λ
+∞
+2
+0
+​
+V
+≅
+⨂
+n
+=
+1
+∞
+⨁
+k
+=
+0
+∞
+α
+−
+n
+k
+​
+v
+∅
+,
+{\Lambda^{\frac{\infty}{2}}}_{0}V\cong\bigotimes_{n=1}^{\infty}\bigoplus_{k=0}^{\infty}\alpha_{-n}^{k}\,v_{\emptyset}\,,
+
+the distinguished vector in each factor being 
+v
+∅
+v_{\emptyset}
+.
+This gives a factorization of the trace in (
+29
+).
+The trace in each tensor factor is computed
+as follows:
+
+tr
+⁡
+e
+A
+​
+α
+−
+n
+​
+e
+B
+​
+α
+n
+|
+⨁
+k
+=
+0
+∞
+α
+−
+n
+k
+​
+v
+∅
+=
+1
+1
+−
+q
+n
+​
+exp
+⁡
+(
+n
+​
+A
+​
+B
+​
+q
+n
+1
+−
+q
+n
+)
+.
+\operatorname{tr}e^{A\alpha_{-n}}\,e^{B\alpha_{n}}\Big|_{\bigoplus_{k=0}^{\infty}\alpha_{-n}^{k}\,v_{\emptyset}}=\frac{1}{1-q^{n}}\exp\left(\frac{nAB\,q^{n}}{1-q^{n}}\right)\,.
+
+For example, this shows that
+
+tr
+⁡
+q
+H
+​
+W
+=
+(
+q
+2
+)
+∞
+−
+1
+/
+2
+=
+Z
+⁡
+(
+∅
+,
+∅
+;
+q
+)
+,
+\operatorname{tr}q^{H}\,\textfrak{W}=(q^{2})_{\infty}^{-1/2}=Z(\emptyset,\emptyset;q)\,,
+
+where
+
+(
+a
+)
+∞
+=
+∏
+n
+≥
+0
+(
+1
+−
+a
+​
+q
+n
+)
+,
+(a)_{\infty}=\prod_{n\geq 0}(1-aq^{n})\,,
+
+and so the 
+0
+0
+-point function is 
+F
+⁡
+(
+)
+=
+1
+F()=1
+, as expected. For
+the 
+n
+n
+-point function this gives the following
+
+Theorem 5
+
+We have
+
+F
+(
+x
+1
+,
+…
+,
+x
+n
+)
+=
+∏
+1
+ϑ
+⁡
+(
+x
+i
+)
+×
+[
+y
+1
+0
+​
+…
+​
+y
+n
+0
+]
+​
+∏
+i
+<
+j
+ϑ
+⁡
+(
+y
+i
+/
+y
+j
+)
+​
+ϑ
+⁡
+(
+x
+i
+​
+y
+i
+/
+x
+j
+​
+y
+j
+)
+ϑ
+⁡
+(
+x
+i
+​
+y
+i
+/
+y
+j
+)
+​
+ϑ
+⁡
+(
+y
+i
+/
+x
+j
+​
+y
+j
+)
+​
+∏
+i
+ϑ
+⁡
+(
+−
+y
+i
+)
+​
+ϑ
+⁡
+(
+x
+i
+​
+y
+i
+)
+ϑ
+⁡
+(
+y
+i
+)
+​
+ϑ
+⁡
+(
+−
+x
+i
+​
+y
+i
+)
+,
+F(x_{1},\dots,x_{n})=\prod\frac{1}{\vartheta(x_{i})}\times\\
+[y_{1}^{0}\dots y_{n}^{0}]\,\,\prod_{i<j}\frac{\vartheta(y_{i}/y_{j})\,\vartheta(x_{i}y_{i}/x_{j}y_{j})}{\vartheta(x_{i}y_{i}/y_{j})\,\vartheta(y_{i}/x_{j}y_{j})}\,\prod_{i}\sqrt{\frac{\vartheta(-y_{i})\,\vartheta(x_{i}y_{i})}{\vartheta(y_{i})\,\vartheta(-x_{i}y_{i})}}\,,
+
+(34)
+
+where the series expansion is performed in the domain
+(
+32
+).
+
+3.3 
+Quasimodular forms
+
+3.3.1 
+
+In the computation of (
+34
+), we can
+assume that 
+1
+<
+|
+x
+i
+|
+≪
+|
+q
+−
+1
+|
+1<|x_{i}|\ll|q^{-1}|
+ for all 
+i
+i
+
+and hence
+
+|
+y
+i
+|
+>
+|
+y
+j
+|
+​
+∏
+|
+x
+k
+|
+±
+1
+>
+|
+q
+​
+y
+i
+|
+,
+i
+<
+j
+.
+|y_{i}|>|y_{j}|\prod|x_{k}|^{\pm 1}>|qy_{i}|\,,\quad i<j\,.
+
+The series expansion in (
+34
+) can then be
+performed using the following elementary
+
+Lemma 4
+
+We have
+
+1
+2
+​
+π
+​
+i
+​
+∮
+|
+y
+|
+=
+c
+𝑑
+y
+y
+​
+∏
+i
+=
+1
+n
+ϑ
+⁡
+(
+y
+/
+a
+i
+)
+ϑ
+⁡
+(
+y
+/
+b
+i
+)
+=
+(
+1
+−
+∏
+a
+i
+b
+i
+)
+−
+1
+​
+∑
+i
+=
+1
+n
+∏
+j
+ϑ
+⁡
+(
+b
+i
+/
+a
+j
+)
+∏
+j
+≠
+i
+ϑ
+⁡
+(
+b
+i
+/
+b
+j
+)
+,
+\frac{1}{2\pi i}\oint_{|y|=c}\frac{dy}{y}\,\prod_{i=1}^{n}\frac{\vartheta(y/a_{i})}{\vartheta(y/b_{i})}=\left(1-\prod\frac{a_{i}}{b_{i}}\right)^{-1}\,\sum_{i=1}^{n}\frac{\prod_{j}\vartheta(b_{i}/a_{j})}{\prod_{j\neq i}\vartheta(b_{i}/b_{j})}\,,
+
+(35)
+
+provided 
+c
+>
+|
+b
+i
+|
+>
+|
+q
+|
+​
+c
+c>|b_{i}|>|q|c
+ for 
+i
+=
+1
+,
+…
+,
+n
+i=1,\dots,n
+.
+
+This is obtained by computing the difference
+of 
+∮
+|
+y
+|
+=
+c
+\oint_{|y|=c}
+ and 
+∮
+|
+y
+|
+=
+|
+q
+|
+​
+c
+\oint_{|y|=|q|c}
+ as a
+sum of residues using
+
+ϑ
+′
+​
+(
+1
+)
+=
+1
+.
+\vartheta^{\prime}(1)=1\,.
+
+3.3.2 
+
+There are two obstacles to literary applying
+this lemma to the evaluation of (
+34
+).
+The first are the square roots in (
+34
+).
+However, we are ultimately interested in the
+expansion of (
+34
+) about 
+x
+i
+=
+±
+1
+x_{i}=\pm 1
+.
+The expansion of the integrand
+about 
+x
+i
+=
+±
+1
+x_{i}=\pm 1
+ contains no square
+roots, only theta function and its derivatives.
+Formulas for integrating derivatives can be
+obtained from (
+35
+) by
+differentiating with respect to parameters.
+
+3.3.3 
+
+The other issues is that at 
+x
+i
+=
+1
+x_{i}=1
+ the
+integrand is an elliptic function of the
+corresponding 
+y
+i
+y_{i}
+, and so the left hand side
+of (
+35
+) gives infinity times zero.
+This can be circumvented, for example, by
+replacing each factor of 
+x
+i
+x_{i}
+ in the argument of
+each theta function an independent variable and
+specializing them all back to 
+x
+i
+x_{i}
+ only after
+integration. By the L’Hospital rule, this
+will produce an additional differentiation
+any time we expand around 
+x
+i
+=
+1
+x_{i}=1
+ for some 
+i
+i
+.
+
+3.3.4 
+
+In the end, we will get some rather complicated polynomial
+in theta functions and their derivatives
+evaluated at 
+±
+1
+\pm 1
+ divided by a power of
+
+ϑ
+⁡
+(
+−
+1
+)
+\vartheta(-1)
+. This means that we will get a combination of
+Eisenstein series arising from
+
+ln
+⁡
+z
+ϑ
+⁡
+(
+e
+z
+)
+=
+2
+​
+∑
+k
+≥
+1
+z
+2
+​
+k
+(
+2
+​
+k
+)
+!
+​
+E
+2
+​
+k
+​
+(
+q
+)
+,
+\ln\frac{z}{\vartheta(e^{z})}=2\sum_{k\geq 1}\frac{z^{2k}}{(2k)!}\,E_{2k}(q)\,,
+
+(36)
+
+and
+
+ln
+⁡
+ϑ
+⁡
+(
+−
+e
+z
+)
+ϑ
+⁡
+(
+−
+1
+)
+=
+2
+​
+∑
+k
+≥
+1
+z
+2
+​
+k
+(
+2
+​
+k
+)
+!
+​
+[
+E
+2
+​
+k
+​
+(
+q
+)
+−
+2
+2
+​
+k
+​
+E
+2
+​
+k
+​
+(
+q
+2
+)
+]
+,
+\ln\frac{\vartheta(-e^{z})}{\vartheta(-1)}=2\sum_{k\geq 1}\frac{z^{2k}}{(2k)!}\,\left[E_{2k}(q)-2^{2k}E_{2k}(q^{2})\right]\,,
+
+(37)
+
+together with the following product
+
+ϑ
+⁡
+(
+−
+1
+)
+=
+2
+​
+i
+​
+(
+∏
+n
+1
++
+q
+n
+1
+−
+q
+n
+)
+2
+=
+η
+​
+(
+q
+2
+)
+2
+η
+​
+(
+q
+)
+4
+.
+\vartheta(-1)=2i\left(\prod_{n}\frac{1+q^{n}}{1-q^{n}}\right)^{2}=\frac{\eta(q^{2})^{2}}{\eta(q)^{4}}\,.
+
+(38)
+
+Note that (
+38
+) has weight 
+−
+1
+-1
+.
+
+3.3.5 
+
+Without knowing the precise form of the answer,
+one can still make some qualitative observations
+about it.
+
+Suppose we are interested in the coefficient
+of 
+z
+1
+k
+1
+​
+…
+​
+z
+n
+k
+n
+z_{1}^{k_{1}}\dots z_{n}^{k_{n}}
+ in the expansion of
+
+F
+⁡
+(
+e
+z
+1
+,
+…
+,
+e
+z
+r
+,
+−
+e
+z
+r
++
+1
+,
+…
+,
+−
+e
+z
+n
+)
+F(e^{z_{1}},\dots,e^{z_{r}},-e^{z_{r+1}},\dots,-e^{z_{n}})
+
+in powers of 
+z
+i
+z_{i}
+. We claim that the weight of
+this coefficient is at most 
+∑
+k
+i
++
+r
+\sum k_{i}+r
+.
+Indeed, we from (
+36
+) and (
+37
+) we have
+
+wt
+⁡
+(
+x
+​
+d
+𝑑
+x
+)
+k
+​
+ϑ
+​
+(
+x
+)
+|
+x
+=
+±
+1
+=
+k
+−
+1
+.
+\operatorname{wt}\,\left(x\frac{d}{dx}\right)^{k}\,\vartheta(x)\Big|_{x=\pm 1}=k-1\,.
+
+This gives the following count for the weight
+
+n
+−
+n
++
+∑
+k
+i
++
+r
+,
+n-n+\sum k_{i}+r\,,
+
+where the first 
+n
+n
+ is added because of
+the prefactor in (
+34
+),
+the second 
+n
+n
+ is subtracted due to integration in 
+y
+i
+y_{i}
+
+(which, by Lemma 
+4
+ changes the balance of
+
+θ
+\theta
+-factors by 
+1
+1
+), 
+∑
+k
+i
+\sum k_{i}
+ is the
+number of times we need to differentiate the integrand,
+and, finally, 
+r
+r
+ additional differentiations are needed
+for reasons explained in Section 
+3.3.3
+.
+
+3.3.6 
+
+We further claim that (
+34
+) is, in fact, a
+polynomial in the coefficients of (
+36
+),
+(
+37
+) and
+
+1
+ϑ
+​
+(
+−
+1
+)
+2
+=
+−
+1
+4
+​
+η
+​
+(
+q
+)
+8
+η
+​
+(
+q
+2
+)
+4
+=
+2
+​
+E
+2
+​
+(
+q
+)
+−
+12
+​
+E
+2
+​
+(
+q
+2
+)
++
+16
+​
+E
+2
+​
+(
+q
+4
+)
+.
+\frac{1}{\vartheta(-1)^{2}}=-\frac{1}{4}\frac{\eta(q)^{8}}{\eta(q^{2})^{4}}=2E_{2}(q)-12E_{2}(q^{2})+16E_{2}(q^{4})\,.
+
+(39)
+
+First observe only even powers of (
+38
+) appear in
+the answer. This is because the formula (
+34
+) has
+a balance of minus signs in the arguments of theta
+functions in the numerator and denominator.
+Every time we specialize 
+y
+i
+y_{i}
+ to one of
+the poles in (
+35
+),
+the balance of minus signs changes by an even number.
+
+Inverse powers of (
+39
+) cannot appear in the
+answer because they grow exponentially as 
+q
+→
+1
+q\to 1
+
+and there are no other exponentially large terms
+to cancel this growth out. The averages (
+10
+) may grow only
+polynomially as 
+q
+→
+1
+q\to 1
+ because of the bound (
+30
+).
+
+3.3.7 
+
+Recall from 
+[
+16
+]
+ that a 
+quasimodular
+form
+ for a congruence subgroup 
+Γ
+⊂
+S
+​
+L
+2
+​
+(
+ℤ
+)
+\Gamma\subset SL_{2}(\mathbb{Z})
+
+is, by definition, the holomorphic part of an
+almost holomorphic modular form for 
+Γ
+\Gamma
+.
+A function of 
+|
+q
+|
+<
+1
+|q|<1
+ is called almost holomorphic
+if it is a polynomial in 
+(
+ln
+⁡
+|
+q
+|
+)
+−
+1
+(\ln|q|)^{-1}
+ with
+coefficients in holomorphic functions of 
+q
+q
+.
+Quasimodular forms for 
+Γ
+\Gamma
+ forms a graded
+algebra denoted by 
+𝒬
+​
+ℳ
+​
+(
+Γ
+)
+\mathcal{QM}(\Gamma)
+. By a theorem of
+Kaneko and Don Zagier 
+[
+16
+]
+,
+
+𝒬
+​
+ℳ
+​
+(
+Γ
+)
+=
+ℚ
+⁡
+[
+E
+2
+]
+⊗
+ℳ
+⁡
+(
+Γ
+)
+.
+\mathcal{QM}(\Gamma)=\mathbb{Q}[E_{2}]\otimes\mathcal{M}(\Gamma)\,.
+
+In particular,
+
+E
+2
+​
+(
+q
+)
+,
+E
+2
+​
+(
+q
+2
+)
+,
+E
+2
+​
+(
+q
+4
+)
+∈
+𝒬
+​
+ℳ
+​
+(
+Γ
+0
+​
+(
+4
+)
+)
+E_{2}(q),E_{2}(q^{2}),E_{2}(q^{4})\in\mathcal{QM}(\Gamma_{0}(4))
+
+(40)
+
+where
+
+Γ
+0
+​
+(
+4
+)
+=
+{
+(
+a
+b
+c
+d
+)
+|
+c
+≡
+0
+mod
+4
+}
+⊂
+S
+​
+L
+2
+​
+(
+ℤ
+)
+.
+\Gamma_{0}(4)=\left\{\begin{pmatrix}a&b\\
+c&d\end{pmatrix}\,\Big|\,\,c\equiv 0\bmod 4\right\}\subset SL_{2}(\mathbb{Z})\,.
+
+Hence all averages (
+10
+) lie in 
+𝒬
+​
+ℳ
+​
+(
+Γ
+0
+​
+(
+4
+)
+)
+\mathcal{QM}(\Gamma_{0}(4))
+.
+
+In fact, the series (
+40
+) generate
+the subalgebra 
+𝒬
+ℳ
+2
+∗
+(
+Γ
+0
+(
+4
+)
+)
+\mathcal{QM}_{2*}(\Gamma_{0}(4))
+ of
+even weight quasimodular forms. This is because
+
+ℳ
+2
+∗
+(
+Γ
+0
+(
+4
+)
+)
+\mathcal{M}_{2*}(\Gamma_{0}(4))
+ is freely generated by
+two generators of weight two, for example, by
+
+E
+2
+odd
+​
+(
+q
+)
+E^{\textup{odd}}_{2}(q)
+
+and 
+E
+2
+odd
+​
+(
+q
+2
+)
+E^{\textup{odd}}_{2}(q^{2})
+, where
+
+E
+2
+odd
+​
+(
+q
+)
+=
+E
+2
+​
+(
+q
+)
+−
+2
+​
+E
+2
+​
+(
+q
+2
+)
+=
+1
+24
++
+∑
+n
+=
+1
+∞
+(
+∑
+d
+|
+n
+,
+d
+ odd
+d
+)
+​
+q
+n
+.
+E^{\textup{odd}}_{2}(q)=E_{2}(q)-2E_{2}(q^{2})=\frac{1}{24}+\sum_{n=1}^{\infty}\left(\sum_{d|n,\,\textup{$d$ odd}}d\right)q^{n}\,.
+
+3.3.8 
+
+Note that because 
+𝗐
+⁡
+(
+λ
+)
+=
+0
+\mathsf{w}(\lambda)=0
+ for any partition
+
+λ
+\lambda
+ of odd size, the series (
+10
+) is in
+fact a series in 
+q
+2
+q^{2}
+. It follows that it is
+quasimodular with respect to a bigger group, namely
+
+(
+1
+0
+0
+2
+)
+​
+Γ
+0
+​
+(
+2
+)
+​
+(
+1
+0
+0
+2
+)
+−
+1
+⊃
+Γ
+0
+​
+(
+4
+)
+.
+\begin{pmatrix}1&0\\
+0&2\end{pmatrix}\,\Gamma_{0}(2)\,\begin{pmatrix}1&0\\
+0&2\end{pmatrix}^{-1}\supset\Gamma_{0}(4)\,.
+
+In other words, (
+10
+) is, in fact, obtained
+by substituting 
+q
+↦
+q
+2
+q\mapsto q^{2}
+ into an element of
+
+𝒬
+​
+ℳ
+​
+(
+Γ
+0
+​
+(
+2
+)
+)
+\mathcal{QM}(\Gamma_{0}(2))
+. We have
+
+ℳ
+⁡
+(
+Γ
+0
+​
+(
+2
+)
+)
+=
+ℚ
+⁡
+[
+E
+2
+odd
+​
+(
+q
+)
+,
+E
+4
+​
+(
+q
+2
+)
+]
+\mathcal{M}(\Gamma_{0}(2))=\mathbb{Q}[E^{\textup{odd}}_{2}(q),E_{4}(q^{2})]
+
+and hence
+
+𝒬
+​
+ℳ
+​
+(
+Γ
+0
+​
+(
+2
+)
+)
+=
+ℚ
+⁡
+[
+E
+2
+​
+(
+q
+)
+,
+E
+2
+​
+(
+q
+2
+)
+,
+E
+4
+​
+(
+q
+2
+)
+]
+.
+\mathcal{QM}(\Gamma_{0}(2))=\mathbb{Q}[E_{2}(q),E_{2}(q^{2}),E_{4}(q^{2})]\,.
+
+This concludes the proof of Theorem 
+3
+.
+
+Appendix A 
+Examples
+
+In this appendix, we list some simple examples of the
+quasimodular forms 
+Z
+′
+​
+(
+μ
+,
+ν
+;
+q
+)
+Z^{\prime}(\mu,\nu;q)
+ appearing in
+Theorem 
+1
+ and polynomials 
+𝐠
+ν
+\mathbf{g}_{\nu}
+
+from Theorem 
+2
+.
+
+A.1 
+Quasimodular forms 
+Z
+′
+​
+(
+μ
+,
+ν
+;
+q
+)
+Z^{\prime}(\mu,\nu;q)
+
+Z
+′
+​
+(
+(
+1
+,
+1
+)
+,
+(
+2
+)
+)
+=
+20
+​
+E
+2
+​
+(
+q
+4
+)
+2
+−
+20
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
++
+4
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+5
+/
+3
+​
+E
+4
+​
+(
+q
+4
+)
+.
+Z^{\prime}((1,1),(2))=20\,{{E_{2}(q^{4})}}^{2}-20\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}+4\,{{E_{2}(q^{2})}}^{2}-5/3\,{E_{4}(q^{4})}\,.
+
+Z
+′
+​
+(
+(
+3
+,
+1
+)
+,
+(
+3
+)
+)
+=
+−
+2112
+5
+​
+E
+2
+​
+(
+q
+4
+)
+3
++
+3888
+5
+​
+E
+2
+​
+(
+q
+4
+)
+2
+​
+E
+2
+​
+(
+q
+2
+)
+−
+2304
+5
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+2
++
+384
+5
+​
+E
+2
+​
+(
+q
+2
+)
+3
++
+48
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+4
+)
+−
+36
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+.
+Z^{\prime}((3,1),(3))=-{\frac{2112}{5}}\,{{E_{2}(q^{4})}}^{3}+{\frac{3888}{5}}\,{{E_{2}(q^{4})}}^{2}{E_{2}(q^{2})}-{\frac{2304}{5}}\,{E_{2}(q^{4})}\,{{E_{2}(q^{2})}}^{2}\\
++{\frac{384}{5}}\,{{E_{2}(q^{2})}}^{3}+48\,{E_{4}(q^{4})}\,{E_{2}(q^{4})}-36\,{E_{4}(q^{4})}\,{E_{2}(q^{2})}\,.
+
+Z
+′
+​
+(
+(
+3
+,
+3
+)
+,
+(
+2
+)
+)
+=
+1056
+5
+​
+E
+2
+​
+(
+q
+4
+)
+3
+−
+1044
+5
+​
+E
+2
+​
+(
+q
+4
+)
+2
+​
+E
+2
+​
+(
+q
+2
+)
++
+252
+5
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+12
+5
+​
+E
+2
+​
+(
+q
+2
+)
+3
+−
+24
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+4
+)
++
+3
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
++
+15
+/
+2
+​
+E
+2
+​
+(
+q
+4
+)
+2
+−
+15
+/
+2
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
++
+3
+/
+2
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+5
+/
+8
+​
+E
+4
+​
+(
+q
+4
+)
+.
+Z^{\prime}((3,3),(2))={\frac{1056}{5}}\,{{E_{2}(q^{4})}}^{3}-{\frac{1044}{5}}\,{{E_{2}(q^{4})}}^{2}{E_{2}(q^{2})}\\
++{\frac{252}{5}}\,{E_{2}(q^{4})}\,{{E_{2}(q^{2})}}^{2}-{\frac{12}{5}}\,{{E_{2}(q^{2})}}^{3}-24\,{E_{4}(q^{4})}\,{E_{2}(q^{4})}+3\,{E_{4}(q^{4})}\,{E_{2}(q^{2})}\\
++15/2\,{{E_{2}(q^{4})}}^{2}-15/2\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}+3/2\,{{E_{2}(q^{2})}}^{2}-5/8\,{E_{4}(q^{4})}\,.
+
+Z
+′
+​
+(
+(
+5
+,
+1
+)
+,
+(
+2
+)
+)
+=
+3520
+3
+​
+E
+2
+​
+(
+q
+4
+)
+3
+−
+1160
+​
+E
+2
+​
+(
+q
+4
+)
+2
+​
+E
+2
+​
+(
+q
+2
+)
++
+280
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+40
+3
+​
+E
+2
+​
+(
+q
+2
+)
+3
+−
+400
+3
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+4
+)
++
+50
+3
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
++
+125
+3
+​
+E
+2
+​
+(
+q
+4
+)
+2
+−
+125
+3
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
++
+25
+3
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+125
+36
+​
+E
+4
+​
+(
+q
+4
+)
+.
+Z^{\prime}((5,1),(2))={\frac{3520}{3}}\,{{E_{2}(q^{4})}}^{3}-1160\,{{E_{2}(q^{4})}}^{2}{E_{2}(q^{2})}+280\,{E_{2}(q^{4})}\,{{E_{2}(q^{2})}}^{2}\\
+-{\frac{40}{3}}\,{{E_{2}(q^{2})}}^{3}-{\frac{400}{3}}\,{E_{4}(q^{4})}\,{E_{2}(q^{4})}+{\frac{50}{3}}\,{E_{4}(q^{4})}\,{E_{2}(q^{2})}+{\frac{125}{3}}\,{{E_{2}(q^{4})}}^{2}\\
+-{\frac{125}{3}}\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}+{\frac{25}{3}}\,{{E_{2}(q^{2})}}^{2}-{\frac{125}{36}}\,{E_{4}(q^{4})}\,.
+
+Z
+′
+​
+(
+(
+1
+,
+1
+,
+1
+,
+1
+)
+,
+∅
+)
+=
+1
+/
+4
+​
+E
+2
+​
+(
+q
+4
+)
++
+1
+96
+.
+Z^{\prime}((1,1,1,1),\emptyset)=1/4\,{E_{2}(q^{4})}+{\frac{1}{96}}\,.
+
+Z
+′
+​
+(
+(
+3
+,
+3
+,
+1
+,
+1
+)
+,
+∅
+)
+=
+9
+256
+−
+12
+​
+E
+2
+​
+(
+q
+4
+)
+2
++
+27
+2
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+−
+9
+/
+4
+​
+E
+2
+​
+(
+q
+2
+)
+2
++
+5
+/
+4
+​
+E
+4
+​
+(
+q
+4
+)
++
+9
+16
+​
+E
+2
+​
+(
+q
+4
+)
++
+3
+/
+8
+​
+E
+2
+​
+(
+q
+2
+)
+.
+Z^{\prime}((3,3,1,1),\emptyset)={\frac{9}{256}}-12\,{{E_{2}(q^{4})}}^{2}+{\frac{27}{2}}\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}\\
+-9/4\,{{E_{2}(q^{2})}}^{2}+5/4\,{E_{4}(q^{4})}+{\frac{9}{16}}\,{E_{2}(q^{4})}+3/8\,{E_{2}(q^{2})}\,.
+
+Z
+′
+​
+(
+(
+5
+,
+1
+,
+1
+,
+1
+)
+,
+∅
+)
+=
+125
+1152
+−
+10
+​
+E
+2
+​
+(
+q
+4
+)
+2
++
+15
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+−
+5
+/
+2
+​
+E
+2
+​
+(
+q
+2
+)
+2
++
+55
+24
+​
+E
+2
+​
+(
+q
+4
+)
++
+5
+12
+​
+E
+2
+​
+(
+q
+2
+)
+.
+Z^{\prime}((5,1,1,1),\emptyset)={\frac{125}{1152}}-10\,{{E_{2}(q^{4})}}^{2}+15\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}\\
+-5/2\,{{E_{2}(q^{2})}}^{2}+{\frac{55}{24}}\,{E_{2}(q^{4})}+{\frac{5}{12}}\,{E_{2}(q^{2})}\,.
+
+Z
+′
+​
+(
+(
+3
+,
+3
+,
+3
+,
+3
+)
+,
+∅
+)
+=
+−
+24
+5
+​
+E
+2
+​
+(
+q
+4
+)
+3
+−
+84
+5
+​
+E
+2
+​
+(
+q
+4
+)
+2
+​
+E
+2
+​
+(
+q
+2
+)
++
+423
+20
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+39
+10
+​
+E
+2
+​
+(
+q
+2
+)
+3
++
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+4
+)
++
+7
+4
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+−
+33
+4
+​
+E
+2
+​
+(
+q
+4
+)
+2
++
+141
+16
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+−
+21
+32
+​
+E
+2
+​
+(
+q
+2
+)
+2
++
+25
+32
+​
+E
+4
+​
+(
+q
+4
+)
++
+27
+256
+​
+E
+2
+​
+(
+q
+4
+)
++
+9
+32
+​
+E
+2
+​
+(
+q
+2
+)
++
+27
+2048
+.
+Z^{\prime}((3,3,3,3),\emptyset)=-{\frac{24}{5}}\,{{E_{2}(q^{4})}}^{3}-{\frac{84}{5}}\,{{E_{2}(q^{4})}}^{2}{E_{2}(q^{2})}+{\frac{423}{20}}\,{E_{2}(q^{4})}\,{{E_{2}(q^{2})}}^{2}\\
+-{\frac{39}{10}}\,{{E_{2}(q^{2})}}^{3}+{E_{4}(q^{4})}\,{E_{2}(q^{4})}+\frac{7}{4}\,{E_{4}(q^{4})}\,{E_{2}(q^{2})}-{\frac{33}{4}}\,{{E_{2}(q^{4})}}^{2}+{\frac{141}{16}}\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}\\
+-{\frac{21}{32}}\,{{E_{2}(q^{2})}}^{2}+{\frac{25}{32}}\,{E_{4}(q^{4})}+{\frac{27}{256}}\,{E_{2}(q^{4})}+{\frac{9}{32}}\,{E_{2}(q^{2})}+{\frac{27}{2048}}\,.
+
+Z
+′
+​
+(
+(
+5
+,
+3
+,
+3
+,
+1
+)
+,
+∅
+)
+=
+132
+​
+E
+2
+​
+(
+q
+4
+)
+3
+−
+708
+​
+E
+2
+​
+(
+q
+4
+)
+2
+​
+E
+2
+​
+(
+q
+2
+)
++
+639
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+2
+−
+114
+​
+E
+2
+​
+(
+q
+2
+)
+3
+−
+15
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+4
+)
++
+55
+​
+E
+4
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+−
+310
+​
+E
+2
+​
+(
+q
+4
+)
+2
++
+1365
+4
+​
+E
+2
+​
+(
+q
+4
+)
+​
+E
+2
+​
+(
+q
+2
+)
+−
+285
+8
+​
+E
+2
+​
+(
+q
+2
+)
+2
++
+175
+6
+​
+E
+4
+​
+(
+q
+4
+)
++
+615
+64
+​
+E
+2
+​
+(
+q
+4
+)
++
+85
+8
+​
+E
+2
+​
+(
+q
+2
+)
++
+375
+512
+.
+Z^{\prime}((5,3,3,1),\emptyset)=132\,{{E_{2}(q^{4})}}^{3}-708\,{{E_{2}(q^{4})}}^{2}{E_{2}(q^{2})}+639\,{E_{2}(q^{4})}\,{{E_{2}(q^{2})}}^{2}\\
+-114\,{{E_{2}(q^{2})}}^{3}-15\,{E_{4}(q^{4})}\,{E_{2}(q^{4})}+55\,{E_{4}(q^{4})}\,{E_{2}(q^{2})}-310\,{{E_{2}(q^{4})}}^{2}\\
++{\frac{1365}{4}}\,{E_{2}(q^{4})}\,{E_{2}(q^{2})}-{\frac{285}{8}}\,{{E_{2}(q^{2})}}^{2}+{\frac{175}{6}}\,{E_{4}(q^{4})}+{\frac{615}{64}}\,{E_{2}(q^{4})}+{\frac{85}{8}}\,{E_{2}(q^{2})}+{\frac{375}{512}}\,.
+
+A.2 
+Polynomials 
+𝐠
+ν
+\mathbf{g}_{\nu}
+
+𝐠
+1
+,
+1
+=
+1
+/
+2
+​
+𝐩
+¯
+1
+.
+\mathbf{g}_{1,1}=1/2\,{\mathbf{\bar{p}}}_{{1}}\,.
+
+𝐠
+3
+,
+1
+=
+1
+/
+6
+​
+𝐩
+¯
+1
+2
++
+1
+/
+6
+​
+𝐩
+¯
+2
+−
+1
+/
+2
+​
+𝐩
+1
+.
+\mathbf{g}_{3,1}=1/6\,{{\mathbf{\bar{p}}}_{{1}}}^{2}+1/6\,{\mathbf{\bar{p}}}_{{2}}-1/2\,\mathbf{p}_{{1}}\,.
+
+𝐠
+3
+,
+3
+=
+−
+1
+54
+​
+𝐩
+¯
+1
+3
++
+1
+/
+18
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
++
+1
+54
+​
+𝐩
+¯
+3
+−
+1
+/
+4
+​
+𝐩
+2
++
+3
+/
+16
+​
+𝐩
+¯
+1
+.
+\mathbf{g}_{3,3}=-{\frac{1}{54}}\,{{\mathbf{\bar{p}}}_{{1}}}^{3}+1/18\,{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}+{\frac{1}{54}}\,{\mathbf{\bar{p}}}_{{3}}-1/4\,\mathbf{p}_{{2}}+3/16\,{\mathbf{\bar{p}}}_{{1}}\,.
+
+𝐠
+5
+,
+1
+=
+1
+/
+30
+​
+𝐩
+¯
+1
+3
++
+1
+/
+10
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+−
+1
+/
+2
+​
+𝐩
+¯
+1
+​
+𝐩
+1
++
+1
+/
+15
+​
+𝐩
+¯
+3
+−
+1
+/
+2
+​
+𝐩
+2
++
+25
+24
+​
+𝐩
+¯
+1
+.
+\mathbf{g}_{5,1}=1/30\,{{\mathbf{\bar{p}}}_{{1}}}^{3}+1/10\,{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}-1/2\,{\mathbf{\bar{p}}}_{{1}}\mathbf{p}_{{1}}+1/15\,{\mathbf{\bar{p}}}_{{3}}-1/2\,\mathbf{p}_{{2}}+{\frac{25}{24}}\,{\mathbf{\bar{p}}}_{{1}}\,.
+
+𝐠
+5
+,
+3
+=
+−
+1
+360
+​
+𝐩
+¯
+1
+4
+−
+1
+60
+​
+𝐩
+¯
+1
+2
+​
+𝐩
+¯
+2
+−
+1
+/
+12
+​
+𝐩
+¯
+1
+2
+​
+𝐩
+1
++
+2
+45
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+1
++
+25
+36
+​
+𝐩
+¯
+1
+2
++
+1
+/
+40
+​
+𝐩
+¯
+2
+2
+−
+1
+/
+12
+​
+𝐩
+¯
+2
+​
+𝐩
+1
++
+5
+/
+8
+​
+𝐩
+1
+2
++
+1
+60
+​
+𝐩
+¯
+4
+−
+1
+/
+2
+​
+𝐩
+3
++
+25
+36
+​
+𝐩
+¯
+2
+−
+25
+12
+​
+𝐩
+1
+.
+\mathbf{g}_{5,3}=-{\frac{1}{360}}\,{{\mathbf{\bar{p}}}_{{1}}}^{4}-{\frac{1}{60}}\,{{\mathbf{\bar{p}}}_{{1}}}^{2}{\mathbf{\bar{p}}}_{{2}}-1/12\,{{\mathbf{\bar{p}}}_{{1}}}^{2}\mathbf{p}_{{1}}+{\frac{2}{45}}\,{\mathbf{\bar{p}}}_{{3}}{\mathbf{\bar{p}}}_{{1}}+{\frac{25}{36}}\,{{\mathbf{\bar{p}}}_{{1}}}^{2}+1/40\,{{\mathbf{\bar{p}}}_{{2}}}^{2}\\
+-1/12\,{\mathbf{\bar{p}}}_{{2}}\mathbf{p}_{{1}}+5/8\,{\mathbf{p}_{{1}}}^{2}+{\frac{1}{60}}\,{\mathbf{\bar{p}}}_{{4}}-1/2\,\mathbf{p}_{{3}}+{\frac{25}{36}}\,{\mathbf{\bar{p}}}_{{2}}-{\frac{25}{12}}\,\mathbf{p}_{{1}}\,.
+
+𝐠
+1
+,
+1
+,
+1
+,
+1
+=
+−
+1
+/
+24
+​
+𝐩
+¯
+1
+2
++
+1
+/
+12
+​
+𝐩
+¯
+2
++
+1
+96
+.
+\mathbf{g}_{1,1,1,1}=-1/24\,{{\mathbf{\bar{p}}}_{{1}}}^{2}+1/12\,{\mathbf{\bar{p}}}_{{2}}+{\frac{1}{96}}\,.
+
+𝐠
+3
+,
+1
+,
+1
+,
+1
+=
+1
+108
+​
+𝐩
+¯
+1
+3
+−
+1
+/
+36
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+−
+1
+/
+4
+​
+𝐩
+¯
+1
+​
+𝐩
+1
++
+2
+27
+​
+𝐩
+¯
+3
++
+3
+/
+8
+​
+𝐩
+¯
+1
+.
+\mathbf{g}_{3,1,1,1}={\frac{1}{108}}\,{{\mathbf{\bar{p}}}_{{1}}}^{3}-1/36\,{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}-1/4\,{\mathbf{\bar{p}}}_{{1}}\mathbf{p}_{{1}}+{\frac{2}{27}}\,{\mathbf{\bar{p}}}_{{3}}+3/8\,{\mathbf{\bar{p}}}_{{1}}\,.
+
+𝐠
+3
+,
+3
+,
+1
+,
+1
+=
+1
+216
+​
+𝐩
+¯
+1
+4
+−
+1
+/
+12
+​
+𝐩
+¯
+1
+2
+​
+𝐩
+1
++
+1
+108
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+1
+−
+1
+/
+8
+​
+𝐩
+2
+​
+𝐩
+¯
+1
++
+9
+32
+​
+𝐩
+¯
+1
+2
+−
+1
+72
+​
+𝐩
+¯
+2
+2
+−
+1
+/
+12
+​
+𝐩
+¯
+2
+​
+𝐩
+1
++
+1
+/
+8
+​
+𝐩
+1
+2
++
+1
+/
+36
+​
+𝐩
+¯
+4
++
+9
+16
+​
+𝐩
+¯
+2
+−
+3
+/
+4
+​
+𝐩
+1
++
+9
+256
+.
+\mathbf{g}_{3,3,1,1}={\frac{1}{216}}\,{{\mathbf{\bar{p}}}_{{1}}}^{4}-1/12\,{{\mathbf{\bar{p}}}_{{1}}}^{2}\mathbf{p}_{{1}}+{\frac{1}{108}}\,{\mathbf{\bar{p}}}_{{3}}{\mathbf{\bar{p}}}_{{1}}-1/8\,\mathbf{p}_{{2}}{\mathbf{\bar{p}}}_{{1}}+{\frac{9}{32}}\,{{\mathbf{\bar{p}}}_{{1}}}^{2}-{\frac{1}{72}}\,{{\mathbf{\bar{p}}}_{{2}}}^{2}\\
+-1/12\,{\mathbf{\bar{p}}}_{{2}}\mathbf{p}_{{1}}+1/8\,{\mathbf{p}_{{1}}}^{2}+1/36\,{\mathbf{\bar{p}}}_{{4}}+{\frac{9}{16}}\,{\mathbf{\bar{p}}}_{{2}}-3/4\,\mathbf{p}_{{1}}+{\frac{9}{256}}\,.
+
+𝐠
+3
+,
+3
+,
+3
+,
+1
+=
+1
+4860
+​
+𝐩
+¯
+1
+5
++
+1
+486
+​
+𝐩
+¯
+1
+3
+​
+𝐩
+¯
+2
++
+1
+108
+​
+𝐩
+¯
+1
+3
+​
+𝐩
+1
+−
+5
+972
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+1
+2
+−
+1
+/
+24
+​
+𝐩
+2
+​
+𝐩
+¯
+1
+2
+−
+1
+96
+​
+𝐩
+¯
+1
+3
++
+1
+324
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+2
+−
+1
+/
+36
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+​
+𝐩
+1
++
+1
+162
+​
+𝐩
+¯
+4
+​
+𝐩
+¯
+1
+−
+5
+972
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+2
+−
+1
+108
+​
+𝐩
+¯
+3
+​
+𝐩
+1
+−
+1
+/
+24
+​
+𝐩
+2
+​
+𝐩
+¯
+2
++
+1
+/
+8
+​
+𝐩
+2
+​
+𝐩
+1
++
+31
+96
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+−
+19
+32
+​
+𝐩
+¯
+1
+​
+𝐩
+1
++
+1
+/
+4
+​
+𝐩
+¯
+3
+−
+𝐩
+2
++
+2
+405
+​
+𝐩
+¯
+5
++
+153
+128
+​
+𝐩
+¯
+1
+.
+\mathbf{g}_{3,3,3,1}={\frac{1}{4860}}\,{{\mathbf{\bar{p}}}_{{1}}}^{5}+{\frac{1}{486}}\,{{\mathbf{\bar{p}}}_{{1}}}^{3}{\mathbf{\bar{p}}}_{{2}}+{\frac{1}{108}}\,{{\mathbf{\bar{p}}}_{{1}}}^{3}\mathbf{p}_{{1}}-{\frac{5}{972}}\,{\mathbf{\bar{p}}}_{{3}}{{\mathbf{\bar{p}}}_{{1}}}^{2}-1/24\,\mathbf{p}_{{2}}{{\mathbf{\bar{p}}}_{{1}}}^{2}-{\frac{1}{96}}\,{{\mathbf{\bar{p}}}_{{1}}}^{3}\\
++{\frac{1}{324}}\,{\mathbf{\bar{p}}}_{{1}}{{\mathbf{\bar{p}}}_{{2}}}^{2}-1/36\,{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}\mathbf{p}_{{1}}+{\frac{1}{162}}\,{\mathbf{\bar{p}}}_{{4}}{\mathbf{\bar{p}}}_{{1}}-{\frac{5}{972}}\,{\mathbf{\bar{p}}}_{{3}}{\mathbf{\bar{p}}}_{{2}}-{\frac{1}{108}}\,{\mathbf{\bar{p}}}_{{3}}\mathbf{p}_{{1}}-1/24\,\mathbf{p}_{{2}}{\mathbf{\bar{p}}}_{{2}}\\
++1/8\,\mathbf{p}_{{2}}\mathbf{p}_{{1}}+{\frac{31}{96}}\,{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}-{\frac{19}{32}}\,{\mathbf{\bar{p}}}_{{1}}\mathbf{p}_{{1}}+1/4\,{\mathbf{\bar{p}}}_{{3}}-\mathbf{p}_{{2}}+{\frac{2}{405}}\,{\mathbf{\bar{p}}}_{{5}}+{\frac{153}{128}}\,{\mathbf{\bar{p}}}_{{1}}\,.
+
+𝐠
+3
+,
+3
+,
+3
+,
+3
+=
+1
+29160
+​
+𝐩
+¯
+1
+6
+−
+1
+2916
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+1
+3
++
+1
+216
+​
+𝐩
+2
+​
+𝐩
+¯
+1
+3
+−
+1
+432
+​
+𝐩
+¯
+1
+4
++
+1
+1944
+​
+𝐩
+¯
+1
+2
+​
+𝐩
+¯
+2
+2
+−
+1
+972
+​
+𝐩
+¯
+4
+​
+𝐩
+¯
+1
+2
++
+1
+972
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+−
+1
+72
+​
+𝐩
+2
+​
+𝐩
+¯
+1
+​
+𝐩
+¯
+2
+−
+7
+288
+​
+𝐩
+¯
+1
+2
+​
+𝐩
+¯
+2
+−
+1
+/
+12
+​
+𝐩
+¯
+1
+2
+​
+𝐩
+1
+−
+1
+2916
+​
+𝐩
+¯
+2
+3
+−
+1
+1944
+​
+𝐩
+¯
+3
+2
+−
+1
+216
+​
+𝐩
+¯
+3
+​
+𝐩
+2
++
+59
+864
+​
+𝐩
+¯
+3
+​
+𝐩
+¯
+1
++
+1
+/
+32
+​
+𝐩
+2
+2
+−
+3
+64
+​
+𝐩
+2
+​
+𝐩
+¯
+1
++
+1
+1215
+​
+𝐩
+¯
+5
+​
+𝐩
+¯
+1
++
+231
+512
+​
+𝐩
+¯
+1
+2
++
+1
+/
+32
+​
+𝐩
+¯
+2
+2
+−
+1
+/
+12
+​
+𝐩
+¯
+2
+​
+𝐩
+1
++
+3
+/
+8
+​
+𝐩
+1
+2
++
+5
+144
+​
+𝐩
+¯
+4
+−
+5
+12
+​
+𝐩
+3
++
+1
+2916
+​
+𝐩
+¯
+6
++
+129
+256
+​
+𝐩
+¯
+2
+−
+9
+8
+​
+𝐩
+1
++
+27
+2048
+.
+\mathbf{g}_{3,3,3,3}={\frac{1}{29160}}\,{{\mathbf{\bar{p}}}_{{1}}}^{6}-{\frac{1}{2916}}\,{\mathbf{\bar{p}}}_{{3}}{{\mathbf{\bar{p}}}_{{1}}}^{3}+{\frac{1}{216}}\,\mathbf{p}_{{2}}{{\mathbf{\bar{p}}}_{{1}}}^{3}-{\frac{1}{432}}\,{{\mathbf{\bar{p}}}_{{1}}}^{4}+{\frac{1}{1944}}\,{{\mathbf{\bar{p}}}_{{1}}}^{2}{{\mathbf{\bar{p}}}_{{2}}}^{2}-{\frac{1}{972}}\,{\mathbf{\bar{p}}}_{{4}}{{\mathbf{\bar{p}}}_{{1}}}^{2}\\
++{\frac{1}{972}}\,{\mathbf{\bar{p}}}_{{3}}{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}-{\frac{1}{72}}\,\mathbf{p}_{{2}}{\mathbf{\bar{p}}}_{{1}}{\mathbf{\bar{p}}}_{{2}}-{\frac{7}{288}}\,{{\mathbf{\bar{p}}}_{{1}}}^{2}{\mathbf{\bar{p}}}_{{2}}-1/12\,{{\mathbf{\bar{p}}}_{{1}}}^{2}\mathbf{p}_{{1}}-{\frac{1}{2916}}\,{{\mathbf{\bar{p}}}_{{2}}}^{3}-{\frac{1}{1944}}\,{{\mathbf{\bar{p}}}_{{3}}}^{2}\\
+-{\frac{1}{216}}\,{\mathbf{\bar{p}}}_{{3}}\mathbf{p}_{{2}}+{\frac{59}{864}}\,{\mathbf{\bar{p}}}_{{3}}{\mathbf{\bar{p}}}_{{1}}+1/32\,{\mathbf{p}_{{2}}}^{2}-{\frac{3}{64}}\,\mathbf{p}_{{2}}{\mathbf{\bar{p}}}_{{1}}+{\frac{1}{1215}}\,{\mathbf{\bar{p}}}_{{5}}{\mathbf{\bar{p}}}_{{1}}+{\frac{231}{512}}\,{{\mathbf{\bar{p}}}_{{1}}}^{2}+1/32\,{{\mathbf{\bar{p}}}_{{2}}}^{2}\\
+-1/12\,{\mathbf{\bar{p}}}_{{2}}\mathbf{p}_{{1}}+3/8\,{\mathbf{p}_{{1}}}^{2}+{\frac{5}{144}}\,{\mathbf{\bar{p}}}_{{4}}-{\frac{5}{12}}\,\mathbf{p}_{{3}}+{\frac{1}{2916}}\,{\mathbf{\bar{p}}}_{{6}}+{\frac{129}{256}}\,{\mathbf{\bar{p}}}_{{2}}-{\frac{9}{8}}\,\mathbf{p}_{{1}}+{\frac{27}{2048}}\,.
+
+References
+
+[1]
+
+S. Bloch and A. Okounkov,
+
+The Character of the Infinite Wedge Representation
+,
+Adv. Math. 
+149
+ (2000), no. 1, 1–60.
+
+[2]
+
+R. Dijkgraaf,
+
+Mirror symmetry and elliptic curves
+,
+The Moduli Space of Curves, R. Dijkgraaf,
+C. Faber, G. van der Geer (editors),
+Progress in Mathematics, 
+129
+,
+Birkhäuser, 1995.
+
+[3]
+
+R. Dijkgraaf,
+
+Chiral deformations of conformal field theories
+,
+Chiral deformations of conformal field theories,
+Nuclear Phys, B 493 (1997), no. 3, 588–612.
+
+[4]
+
+Ph. Di Francesco, C. Itzykson, J.-B. Zuber,
+
+Polynomial averages in the Kontsevich model
+,
+Comm. Math. Phys. 
+151
+ (1993), no. 1, 193–219.
+
+[5]
+
+M. Douglas,
+
+Conformal field theory techniques in large
+
+N
+N
+ Yang-Mills theory
+,
+Quantum field theory and string theory (Cargèse, 1993),
+119–135, NATO Adv. Sci. Inst. Ser. B Phys., 328, Plenum, New York, 1995.
+
+[6]
+
+A. Eskin, H. Masur, and A. Zorich,
+
+Moduli spaces of abelian differentials:
+the principal boundary, counting problems,
+and the Siegel-Veech constants
+,
+Publ. Math. Inst. Hautes Études Sci.
+
+97
+ (2003), 61–179.
+
+[7]
+
+A. Eskin, A. Okounkov,
+
+Asymptotics of numbers of branched coverings
+of a torus and volumes of moduli spaces of holomorphic differentials
+,
+Invent. Math. 
+145
+ (2001), no. 1, 59–103.
+
+[8]
+
+A. Eskin, A. Okounkov, and R. Pandharipande,
+
+The theta characteristic of a branched covering
+,
+math.AG/0312186.
+
+[9]
+
+S. Fomin and N. Lulov,
+
+On the number of rim hook tableaux
+,
+Zap. Nauchn. Sem. S.-Peterburg. Otdel. Mat. Inst. Steklov
+(POMI) 
+223
+ (1995),
+219–226,
+translation in J. Math. Sci. 
+87
+ (1997), no. 6, 4118–4123.
+
+[10]
+
+G. Jones,
+
+Characters and surfaces: a survey
+
+The atlas of finite groups: ten years on (Birmingham, 1995), 90–118,
+London Math. Soc. Lecture Note Ser., 
+249
+,
+Cambridge Univ. Press, Cambridge, 1998.
+
+[11]
+
+T. Józefiak,
+
+Symmetric functions in the Kontsevich-Witten intersection theory of the moduli space of curves
+,
+Lett. Math. Phys. 
+33
+ (1995), no. 4, 347–351.
+
+[12]
+
+V. Kac,
+
+Infinite dimensional Lie algebras
+,
+Cambridge University Press.
+
+[13]
+
+M. Kaneko, D. Zagier,
+
+A generalized Jacobi theta function and quasimodular forms
+,
+The moduli space of curves (Texel Island, 1994), 165–172,
+Progr. Math., 129, Birkhäuser Boston, Boston, MA, 1995.
+
+[14]
+
+S. Kerov and G. Olshanski,
+
+Polynomial functions on the set of Young diagrams
+,
+C. R. Acad. Sci. Paris Sér. I Math., 
+319
+, no. 2, 1994, 121–126.
+
+[15]
+
+M. Kontsevich, 
+Intersection theory on the moduli
+space of curves and the matrix Airy function
+, Comm. Math. Phys.
+
+147
+ (1992), 1-23.
+
+[16]
+
+M. Kontsevich, A. Zorich
+
+Connected components of the moduli spaces
+of abelian differentials with prescribed singularities
+,
+math.GT/0201292.
+
+[17]
+
+E. Lanneau,
+
+Classification des composantes connexes des strates de l’espace
+des modules des differentielles quadratiques
+,
+Ph.D. Université Rennes I 2003.
+
+[18]
+
+H. Masur and A. Zorich,
+
+Multiple Saddle Connections on Flat Surfaces and Principal Boundary of the Moduli Spaces of Quadratic Differentials
+,
+math.GT/0402197.
+
+[19]
+
+M. Mirzakhani,
+see 
+http://math.harvard.edu/
+∼
+\sim
+mirzak/
+.
+
+[20]
+
+T. Miwa, M. Jimbo, E. Date,
+
+Solitons.
+Differential equations, symmetries and infinite-dimensional algebras
+,
+Cambridge Tracts in Mathematics, 135.
+Cambridge University Press, Cambridge, 2000.
+
+[21]
+
+A. Okounkov and R. Pandharipande,
+
+Gromov-Witten theory, Hurwitz theory, and completed cycles
+,
+math.AG/0204305.
+
+[22]
+
+A. Okounkov and R. Pandharipande,
+in preparation.
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+

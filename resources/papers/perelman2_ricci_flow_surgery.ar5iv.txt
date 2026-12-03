@@ -1,0 +1,12233 @@
+
+
+[math/0303109] Ricci flow with surgery on three-manifolds
+
+Ricci flow with surgery on three-manifolds
+
+Grisha
+Perelman
+*
+*
+thanks: 
+St.Petersburg branch of Steklov Mathematical
+Institute, Fontanka 27, St.Petersburg 191011, Russia. Email:
+perelman@pdmi.ras.ru or perelman@math.sunysb.edu 
+
+This is a technical paper, which is a continuation of [I].
+Here we verify most of the assertions, made in [I, §13]; the
+exceptions are (1) the statement that a 3-manifold which
+collapses with local lower bound for sectional curvature is a
+graph manifold - this is deferred to a separate paper, as the
+proof has nothing to do with the Ricci flow, and (2) the claim
+about the lower bound for the volumes of the maximal horns and the
+smoothness of the solution from some time on, which turned out to
+be unjustified, and, on the other hand, irrelevant for the other
+conclusions.
+
+The Ricci flow with surgery was considered by Hamilton [H 5,§4,5]; unfortunately, his argument, as written, contains an
+unjustified statement (
+R
+M
+​
+A
+​
+X
+=
+Γ
+,
+R_{MAX}=\Gamma,
+ on page 62, lines 7-10
+from the bottom), which I was unable to fix. Our approach is
+somewhat different, and is aimed at eventually constructing a
+canonical Ricci flow, defined on a largest possible subset of
+space-time, - a goal, that has not been achieved yet in the
+present work. For this reason, we consider two scale bounds: the
+cutoff radius 
+h
+,
+h,
+ which is the radius of the necks, where the
+surgeries are performed, and the much larger radius 
+r
+,
+r,
+ such that
+the solution on the scales less than 
+r
+r
+ has standard geometry.
+The point is to make 
+h
+h
+ arbitrarily small while keeping 
+r
+r
+
+bounded away from zero.
+
+Notation and terminology
+
+B
+⁡
+(
+x
+,
+t
+,
+r
+)
+\ \ \ \ \ \ B(x,t,r)
+ denotes the open metric ball of radius 
+r
+,
+r,
+ with respect to the
+metric at time 
+t
+,
+t,
+ centered at 
+x
+.
+x.
+
+P
+⁡
+(
+x
+,
+t
+,
+r
+,
+△
+​
+t
+)
+P(x,t,r,\triangle t)
+ denotes a parabolic neighborhood, that
+is the set of all points 
+(
+x
+′
+,
+t
+′
+)
+(x^{\prime},t^{\prime})
+ with 
+x
+′
+∈
+B
+⁡
+(
+x
+,
+t
+,
+r
+)
+x^{\prime}\in B(x,t,r)
+ and
+
+t
+′
+∈
+[
+t
+,
+t
++
+△
+​
+t
+]
+t^{\prime}\in[t,t+\triangle t]
+ or 
+t
+′
+∈
+[
+t
++
+△
+​
+t
+,
+t
+]
+,
+t^{\prime}\in[t+\triangle t,t],
+ depending
+on the sign of 
+△
+​
+t
+.
+\triangle t.
+
+A ball 
+B
+⁡
+(
+x
+,
+t
+,
+ϵ
+−
+1
+​
+r
+)
+B(x,t,\epsilon^{-1}r)
+ is called an 
+ϵ
+\epsilon
+-neck, if, after scaling
+the metric with factor 
+r
+−
+2
+,
+r^{-2},
+ it is 
+ϵ
+\epsilon
+-close to the standard
+neck 
+𝕊
+2
+×
+𝕀
+,
+\mathbb{S}^{2}\times\mathbb{I},
+ with the product metric,
+where 
+𝕊
+2
+\mathbb{S}^{2}
+ has constant scalar curvature one, and
+
+𝕀
+\mathbb{I}
+ has length 
+2
+​
+ϵ
+−
+1
+;
+2\epsilon^{-1};
+ here 
+ϵ
+\epsilon
+-close refers to
+
+C
+N
+C^{N}
+ topology, with 
+N
+>
+ϵ
+−
+1
+.
+N>\epsilon^{-1}.
+
+A parabolic neighborhood 
+P
+⁡
+(
+x
+,
+t
+,
+ϵ
+−
+1
+​
+r
+,
+r
+2
+)
+P(x,t,\epsilon^{-1}r,r^{2})
+ is called a
+strong 
+ϵ
+\epsilon
+-neck, if, after scaling with factor 
+r
+−
+2
+,
+r^{-2},
+ it is
+
+ϵ
+\epsilon
+-close to the evolving standard neck, which at each time
+
+t
+′
+∈
+[
+−
+1
+,
+0
+]
+t^{\prime}\in[-1,0]
+ has length 
+2
+​
+ϵ
+−
+1
+2\epsilon^{-1}
+ and scalar curvature
+
+(
+1
+−
+t
+′
+)
+−
+1
+.
+(1-t^{\prime})^{-1}.
+
+A metric on 
+𝕊
+2
+×
+𝕀
+,
+\mathbb{S}^{2}\times\mathbb{I},
+ such that each point
+is contained in some 
+ϵ
+\epsilon
+-neck, is called an 
+ϵ
+\epsilon
+-tube, or an
+
+ϵ
+\epsilon
+-horn, or a double 
+ϵ
+\epsilon
+-horn, if the scalar curvature stays
+bounded on both ends, stays bounded on one end and tends to
+infinity on the other, and tends to infinity on both ends,
+respectively.
+
+A metric on 
+𝔹
+3
+\mathbb{B}^{3}
+ or
+
+ℝ
+​
+ℙ
+3
+∖
+𝔹
+¯
+3
+,
+\mathbb{RP}^{3}\setminus\bar{\mathbb{B}}^{3},
+ such that each point
+outside some compact subset is contained in an 
+ϵ
+\epsilon
+-neck, is
+called an 
+ϵ
+\epsilon
+-cap or a capped 
+ϵ
+\epsilon
+-horn, if the scalar curvature
+stays bounded or tends to infinity on the end, respectively.
+
+We denote by 
+ϵ
+\epsilon
+ a fixed small positive constant.
+In contrast, 
+δ
+\delta
+ denotes a positive quantity, which is supposed
+to be as small as needed in each particular argument.
+
+1 
+Ancient solutions with bounded entropy
+
+1.1
+ In this section we review some of the results, proved or
+quoted in [I,§11], correcting a few inaccuracies. We consider
+smooth solutions 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow on oriented
+3-manifold 
+M
+M
+, defined for 
+−
+∞
+<
+t
+≤
+0
+-\infty<t\leq 0
+, such that for each
+
+t
+t
+ the metric 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ is a complete non-flat metric of
+bounded nonnegative sectional curvature, 
+κ
+\kappa
+-noncollapsed on
+all scales for some fixed 
+κ
+>
+0
+;
+\kappa>0;
+ such solutions will be
+called ancient 
+κ
+\kappa
+-solutions for short. By Theorem I.11.7,
+the set of all such solutions with fixed 
+κ
+\kappa
+ is compact
+modulo scaling, that is from any sequence of such solutions
+
+(
+M
+α
+,
+g
+i
+​
+j
+α
+​
+(
+t
+)
+)
+(M^{\alpha},g_{ij}^{\alpha}(t))
+ and points 
+(
+x
+α
+,
+0
+)
+(x^{\alpha},0)
+ with
+
+R
+⁡
+(
+x
+α
+,
+0
+)
+=
+1
+R(x^{\alpha},0)=1
+, we can extract a smoothly (pointed) convergent
+subsequence, and the limit 
+(
+M
+,
+g
+i
+​
+j
+​
+(
+t
+)
+)
+(M,g_{ij}(t))
+ belongs to the same
+class of solutions. (The assumption in I.11.7. that 
+M
+α
+M^{\alpha}
+ be
+noncompact was clearly redundant, as it was not used in the proof.
+Note also that 
+M
+M
+ need not have the same topology as 
+M
+α
+.
+)
+M^{\alpha}.)
+
+Moreover, according to Proposition I.11.2, the scalings of any
+ancient 
+κ
+\kappa
+-solution 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ with factors 
+(
+−
+t
+)
+−
+1
+(-t)^{-1}
+
+about appropriate points converge along a subsequence of 
+t
+→
+−
+∞
+t\to-\infty
+ to a non-flat gradient shrinking soliton, which will be
+called an asymptotic soliton of the ancient solution. If the
+sectional curvature of this asymptotic soliton is not strictly
+positive, then by Hamilton’s strong maximum principle it admits
+local metric splitting, and it is easy to see that in this case
+the soliton is either the round infinite cylinder, or its
+
+ℤ
+2
+\mathbb{Z}_{2}
+ quotient, containing one-sided projective plane. If
+the curvature is strictly positive and the soliton is compact,
+then it has to be a metric quotient of the round 3-sphere, by [H
+1]. The noncompact case is ruled out below.
+
+1.2 Lemma.
+
+There is no (complete oriented
+3-dimensional) noncompact 
+κ
+\kappa
+-noncollapsed gradient shrinking
+soliton with bounded positive sectional curvature.
+
+Proof.
+ A gradient shrinking soliton 
+g
+i
+​
+j
+​
+(
+t
+)
+,
+−
+∞
+<
+t
+<
+0
+,
+g_{ij}(t),-\infty<t<0,
+ satisfies the equation
+
+∇
+i
+∇
+j
+⁡
+f
++
+R
+i
+​
+j
++
+1
+2
+​
+t
+​
+g
+i
+​
+j
+=
+0
+\nabla_{i}\nabla_{j}f+R_{ij}+\frac{1}{2t}g_{ij}=0
+
+(1.1)
+
+Differentiating and switching the order of differentiation, we get
+
+∇
+i
+R
+=
+2
+​
+R
+i
+​
+j
+​
+∇
+j
+f
+\nabla_{i}R=2R_{ij}\nabla_{j}f
+
+(1.2)
+
+Fix some 
+t
+<
+0
+,
+t<0,
+ say 
+t
+=
+−
+1
+,
+t=-1,
+ and consider a long shortest geodesic
+
+γ
+⁡
+(
+s
+)
+,
+0
+≤
+s
+≤
+s
+¯
+;
+\gamma(s),0\leq s\leq\bar{s};
+ let 
+x
+=
+γ
+⁡
+(
+0
+)
+,
+x
+¯
+=
+γ
+⁡
+(
+s
+¯
+)
+,
+X
+⁡
+(
+s
+)
+=
+γ
+˙
+​
+(
+s
+)
+.
+x=\gamma(0),\bar{x}=\gamma(\bar{s}),X(s)=\dot{\gamma}(s).
+ Since the
+curvature is bounded and positive, it is clear from the second
+variation formula that 
+∫
+0
+s
+¯
+Ric
+⁡
+(
+X
+,
+X
+)
+​
+𝑑
+s
+≤
+const
+.
+\int_{0}^{\bar{s}}{\mathrm{Ric}(X,X)ds}\leq\mathrm{const}.
+
+Therefore, 
+∫
+0
+s
+¯
+|
+Ric
+⁡
+(
+X
+,
+⋅
+)
+|
+2
+​
+𝑑
+s
+≤
+const
+,
+\int_{0}^{\bar{s}}{|\mathrm{Ric}(X,\cdot)|^{2}ds}\leq\mathrm{const},
+ and
+
+∫
+0
+s
+¯
+|
+Ric
+⁡
+(
+X
+,
+Y
+)
+|
+​
+𝑑
+s
+≤
+const
+⁡
+(
+s
+¯
++
+1
+)
+\int_{0}^{\bar{s}}{|\mathrm{Ric}(X,Y)|ds}\leq\mathrm{const}(\sqrt{\bar{s}}+1)
+ for any
+unit vector field 
+Y
+Y
+ along 
+γ
+,
+\gamma,
+ orthogonal to 
+X
+.
+X.
+ Thus by
+integrating (1.1) we get 
+X
+⋅
+f
+⁡
+(
+γ
+⁡
+(
+s
+¯
+)
+)
+≥
+s
+¯
+2
++
+const
+,
+|
+Y
+⋅
+f
+⁡
+(
+γ
+⁡
+(
+s
+¯
+)
+)
+|
+≤
+const
+⁡
+(
+s
+¯
++
+1
+)
+.
+X\cdot f(\gamma(\bar{s}))\geq\frac{\bar{s}}{2}+\mathrm{const},|Y\cdot f(\gamma(\bar{s}))|\leq\mathrm{const}(\sqrt{\bar{s}}+1).
+ We conclude that at large distances from
+
+x
+0
+x_{0}
+ the function 
+f
+f
+ has no critical points, and its gradient
+makes small angle with the gradient of the distance function from
+
+x
+0
+.
+x_{0}.
+
+Now from (1.2) we see that 
+R
+R
+ is increasing along the
+gradient curves of 
+f
+,
+f,
+ in particular, 
+R
+¯
+=
+lim
+​
+sup
+​
+R
+>
+0
+.
+\bar{R}=\mathrm{lim\ sup\ }R>0.
+ If we take a limit of our soliton about points
+
+(
+x
+α
+,
+−
+1
+)
+(x^{\alpha},-1)
+ where 
+R
+⁡
+(
+x
+α
+)
+→
+R
+¯
+,
+R(x^{\alpha})\to\bar{R},
+ then we get an
+ancient 
+κ
+\kappa
+-solution, which splits off a line, and it follows
+from I.11.3, that this solution is the shrinking round infinite
+cylinder with scalar curvature 
+R
+¯
+\bar{R}
+ at time 
+t
+=
+−
+1
+.
+t=-1.
+ Now
+comparing the evolution equations for the scalar curvature on a
+round cylinder and for the asymptotic scalar curvature on a
+shrinking soliton we conclude that 
+R
+¯
+=
+1
+.
+\bar{R}=1.
+ Hence, 
+R
+⁡
+(
+x
+)
+<
+1
+R(x)<1
+
+when the distance from 
+x
+x
+ to 
+x
+0
+x_{0}
+ is large enough, and 
+R
+⁡
+(
+x
+)
+→
+1
+R(x)\to 1
+ when this distance tends to infinity.
+
+Now let us check that the level surfaces of 
+f
+,
+f,
+
+sufficiently distant from 
+x
+0
+,
+x_{0},
+ are convex. Indeed, if 
+Y
+Y
+ is a
+unit tangent vector to such a surface, then 
+∇
+Y
+∇
+Y
+⁡
+f
+=
+1
+2
+−
+Ric
+⁡
+(
+Y
+,
+Y
+)
+≥
+1
+2
+−
+R
+2
+>
+0
+.
+\nabla_{Y}\nabla_{Y}f=\frac{1}{2}-\mathrm{Ric}(Y,Y)\geq\frac{1}{2}-\frac{R}{2}>0.
+ Therefore, the
+area of the level surfaces grows as 
+f
+f
+ increases, and is
+converging to the area of the round sphere of scalar curvature
+one. On the other hand, the intrinsic scalar curvature of a level
+surface turns out to be less than one. Indeed, denoting by 
+X
+X
+
+the unit normal vector, this intrinsic curvature can be computed
+as
+
+R
+−
+2
+​
+Ric
+​
+(
+X
+,
+X
+)
++
+2
+​
+det
+⁡
+(
+Hess
+​
+f
+)
+|
+∇
+f
+|
+2
+≤
+R
+−
+2
+​
+Ric
+​
+(
+X
+,
+X
+)
++
+(
+1
+−
+R
++
+Ric
+⁡
+(
+X
+,
+X
+)
+)
+2
+2
+​
+|
+∇
+f
+|
+2
+<
+1
+R-2\mathrm{Ric}(X,X)+2\frac{\mathrm{det}(\mathrm{Hess}f)}{|\nabla f|^{2}}\leq R-2\mathrm{Ric}(X,X)+\frac{(1-R+\mathrm{Ric}(X,X))^{2}}{2|\nabla f|^{2}}<1
+
+when 
+R
+R
+ is close to one and 
+|
+∇
+f
+|
+|\nabla f|
+ is large. Thus we get a
+contradiction to the Gauss-Bonnet formula.
+
+1.3
+ Now, having listed all the asymptotic solitons, we
+can classify the ancient 
+κ
+\kappa
+-solutions. If such a solution
+has a compact asymptotic soliton, then it is itself a metric
+quotient of the round 3-sphere, because the positive curvature
+pinching can only improve in time [H 1]. If the asymptotic soliton
+contains the one-sided projective plane, then the solution has a
+
+ℤ
+2
+\mathbb{Z}_{2}
+ cover, whose asymptotic soliton is the round
+infinite cylinder. Finally, if the asymptotic soliton is the
+cylinder,then the solution can be either noncompact (the round
+cylinder itself, or the Bryant soliton, for instance), or compact.
+The latter possibility, which was overlooked in the first
+paragraph of [I.11.7], is illustrated by the example below, which
+also gives the negative answer to the question in the very end of
+[I.5.1].
+
+1.4 Example.
+ Consider a solution to the Ricci flow,
+starting from a metric on 
+𝕊
+3
+\mathbb{S}^{3}
+ that looks like a long
+round cylinder 
+𝕊
+2
+×
+𝕀
+\mathbb{S}^{2}\times\mathbb{I}
+ (say, with radius
+one and length 
+L
+>>
+1
+L>>1
+), with two spherical caps, smoothly attached
+to its boundary components. By [H 1] we know that the flow shrinks
+such a metric to a point in time, comparable to one (because both
+the lower bound for scalar curvature and the upper bound for
+sectional curvature are comparable to one) , and after
+normalization, the flow converges to the round 3-sphere. Scale the
+initial metric and choose the time parameter in such a way that
+the flow starts at time 
+t
+0
+=
+t
+0
+​
+(
+L
+)
+<
+0
+,
+t_{0}=t_{0}(L)<0,
+ goes singular at 
+t
+=
+0
+,
+t=0,
+
+and at 
+t
+=
+−
+1
+t=-1
+ has the ratio of the maximal sectional curvature to
+the minimal one equal to 
+1
++
+ϵ
+.
+1+\epsilon.
+ The argument in [I.7.3] shows
+that our solutions are 
+κ
+\kappa
+-noncollapsed for some 
+κ
+>
+0
+\kappa>0
+
+independent of 
+L
+.
+L.
+ We also claim that 
+t
+0
+​
+(
+L
+)
+→
+−
+∞
+t_{0}(L)\to-\infty
+ as
+
+L
+→
+∞
+.
+L\to\infty.
+ Indeed, the Harnack inequality of Hamilton [H 3]
+implies that 
+R
+t
+≥
+R
+t
+0
+−
+t
+,
+\ \ R_{t}\geq\frac{R}{t_{0}-t},\ \ \ \ 
+ hence 
+R
+≤
+2
+​
+(
+−
+1
+−
+t
+0
+)
+t
+−
+t
+0
+\ \ R\leq\frac{2(-1-t_{0})}{t-t_{0}}
+ for 
+t
+≤
+−
+1
+,
+t\leq-1,\ \ \ \ \ \ \ \ 
+ and
+then the distance change estimate 
+d
+𝑑
+t
+​
+dist
+t
+​
+(
+x
+,
+y
+)
+≥
+−
+const
+​
+R
+max
+​
+(
+t
+)
+\ \ \ \frac{d}{dt}\mathrm{dist}_{t}(x,y)\geq-\mathrm{const}\sqrt{R_{\mathrm{max}}(t)}\ \ \ \ 
+ from [H 2,§17] implies
+that the diameter of 
+g
+i
+​
+j
+​
+(
+t
+0
+)
+g_{ij}(t_{0})
+ does not exceed 
+−
+const
+⋅
+t
+0
+-\mathrm{const}\cdot t_{0}
+, which is less than 
+L
+​
+−
+t
+0
+L\sqrt{-t_{0}}
+ unless 
+t
+0
+t_{0}
+ is large
+enough. Thus, a subsequence of our solutions with 
+L
+→
+∞
+L\to\infty
+
+converges to an ancient 
+κ
+\kappa
+-solution on 
+𝕊
+3
+,
+\mathbb{S}^{3},
+ whose
+asymptotic soliton can not be anything but the cylinder.
+
+1.5
+ The important conclusion from the classification above and the
+proof of Proposition I.11.2 is that there exists 
+κ
+0
+>
+0
+,
+\kappa_{0}>0,
+
+such that every ancient 
+κ
+\kappa
+-solution is either
+
+κ
+0
+\kappa_{0}
+-solution, or a metric quotient of the round sphere.
+Therefore, the compactness theorem I.11.7 implies the existence of
+a universal constant 
+η
+,
+\eta,
+ such that at each point of every
+ancient 
+κ
+\kappa
+-solution we have estimates
+
+|
+∇
+R
+|
+<
+η
+​
+R
+3
+2
+,
+|
+R
+t
+|
+<
+η
+​
+R
+2
+|\nabla R|<\eta R^{\frac{3}{2}},|R_{t}|<\eta R^{2}
+
+(1.3)
+
+Moreover, for every sufficiently small 
+ϵ
+>
+0
+\epsilon>0
+ one can find
+
+C
+1
+,
+2
+=
+C
+1
+,
+2
+​
+(
+ϵ
+)
+,
+C_{1,2}=C_{1,2}(\epsilon),
+ such that for each point 
+(
+x
+,
+t
+)
+(x,t)
+ in every
+ancient 
+κ
+\kappa
+-solution there is a radius 
+r
+,
+0
+<
+r
+<
+C
+1
+​
+R
+​
+(
+x
+,
+t
+)
+−
+1
+2
+,
+r,0<r<C_{1}R(x,t)^{-\frac{1}{2}},
+ and a neighborhood 
+B
+,
+B
+⁡
+(
+x
+,
+t
+,
+r
+)
+⊂
+B
+⊂
+B
+⁡
+(
+x
+,
+t
+,
+2
+​
+r
+)
+,
+B,B(x,t,r)\subset B\subset B(x,t,2r),
+ which falls into one of the
+four categories:
+
+(a) 
+B
+B
+ is a strong 
+ϵ
+\epsilon
+-neck (more precisely, the slice of a strong 
+ϵ
+\epsilon
+-neck at its
+maximal time), or
+
+(b) 
+B
+B
+ is an 
+ϵ
+\epsilon
+-cap, or
+
+(c) 
+B
+B
+ is a closed manifold, diffeomorphic to 
+𝕊
+3
+\mathbb{S}^{3}
+
+or 
+ℝ
+​
+ℙ
+3
+,
+\mathbb{RP}^{3},
+ or
+
+(d) 
+B
+B
+ is a closed manifold of constant positive sectional
+curvature;
+
+furthermore, the scalar curvature in
+
+B
+B
+ at time 
+t
+t
+ is between 
+C
+2
+−
+1
+​
+R
+​
+(
+x
+,
+t
+)
+C_{2}^{-1}R(x,t)
+ and 
+C
+2
+​
+R
+​
+(
+x
+,
+t
+)
+,
+C_{2}R(x,t),
+ its
+volume in cases (a),(b),(c) is greater than
+
+C
+2
+−
+1
+​
+R
+​
+(
+x
+,
+t
+)
+−
+3
+2
+,
+C_{2}^{-1}R(x,t)^{-\frac{3}{2}},
+ and in case (c) the sectional
+curvature in 
+B
+B
+ at time 
+t
+t
+ is greater than 
+C
+2
+−
+1
+​
+R
+​
+(
+x
+,
+t
+)
+.
+C_{2}^{-1}R(x,t).
+
+2 
+The standard solution
+
+Consider a rotationally symmetric metric on 
+ℝ
+3
+\mathbb{R}^{3}
+
+with nonnegative sectional curvature, which splits at infinity as
+the metric product of a ray and the round 2-sphere of scalar
+curvature one. At this point we make some choice for the metric on
+the cap, and will refer to it as the standard cap; unfortunately,
+the most obvious choice, the round hemisphere, does not fit,
+because the metric on 
+ℝ
+3
+\mathbb{R}^{3}
+ would not be smooth enough,
+however we can make our choice as close to it as we like. Take
+such a metric on 
+ℝ
+3
+\mathbb{R}^{3}
+ as the initial data for a solution
+
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow on some time interval 
+[
+0
+,
+T
+)
+,
+[0,T),
+ which
+has bounded curvature for each 
+t
+∈
+[
+0
+,
+T
+)
+.
+t\in[0,T).
+
+Claim 1.
+
+The solution is rotationally symmetric
+for all 
+t
+.
+t.
+
+Indeed, if 
+u
+i
+u^{i}
+ is a vector field evolving by
+
+u
+t
+i
+=
+△
+​
+u
+i
++
+R
+j
+i
+​
+u
+j
+,
+u^{i}_{t}=\triangle u^{i}+R^{i}_{j}u^{j},
+ then 
+v
+i
+​
+j
+=
+∇
+i
+u
+j
+v_{ij}=\nabla_{i}u_{j}
+ evolves
+by 
+(
+v
+i
+​
+j
+)
+t
+=
+△
+​
+v
+i
+​
+j
++
+2
+​
+R
+i
+​
+k
+​
+j
+​
+l
+​
+v
+k
+​
+l
+−
+R
+i
+​
+k
+​
+v
+k
+​
+j
+−
+R
+k
+​
+j
+​
+v
+i
+​
+k
+.
+(v_{ij})_{t}=\triangle v_{ij}+2R_{ikjl}v_{kl}-R_{ik}v_{kj}-R_{kj}v_{ik}.
+ Therefore, if
+
+u
+i
+u^{i}
+ was a Killing field at time zero, it would stay Killing by
+the maximum principle. It is also clear that the center of the
+cap, that is the unique maximum point for the Busemann function,
+and the unique point, where all the Killing fields vanish, retains
+these properties, and the gradient of the distance function from
+this point stays orthogonal to all the Killing fields. Thus, the
+rotational symmetry is preserved.
+
+Claim 2.
+
+The solution converges at infinity to the
+standard solution on the round infinite cylinder of scalar
+curvature one. In particular, 
+T
+≤
+1
+.
+T\leq 1.
+
+Claim 3.
+
+The solution is unique.
+
+Indeed, using Claim 1, we can reduce the linearized Ricci
+flow equation to the system of two equations on
+
+(
+−
+∞
+,
++
+∞
+)
+(-\infty,+\infty)
+ of the following type
+
+f
+t
+=
+f
+′′
++
+a
+1
+​
+f
+′
++
+b
+1
+​
+g
+′
++
+c
+1
+​
+f
++
+d
+1
+​
+g
+,
+g
+t
+=
+a
+2
+​
+f
+′
++
+b
+2
+​
+g
+′
++
+c
+2
+​
+f
++
+d
+2
+​
+g
+,
+f_{t}=f^{\prime\prime}+a_{1}f^{\prime}+b_{1}g^{\prime}+c_{1}f+d_{1}g,\ \ g_{t}=a_{2}f^{\prime}+b_{2}g^{\prime}+c_{2}f+d_{2}g,
+
+where the
+coefficients and their derivatives are bounded, and the unknowns
+
+f
+,
+g
+f,g
+ and their derivatives tend to zero at infinity by Claim 2.
+So we get uniqueness by looking at the integrals
+
+∫
+−
+A
+A
+(
+f
+2
++
+g
+2
+)
+\int_{-A}^{A}{(f^{2}+g^{2})}
+ as 
+A
+→
+∞
+.
+A\to\infty.
+
+Claim 4.
+
+The solution can be extended to the time interval
+
+[
+0
+,
+1
+)
+.
+[0,1).
+
+Indeed, we can obtain our solution as a limit of the
+solutions on 
+𝕊
+3
+,
+\mathbb{S}^{3},
+ starting from the round cylinder
+
+𝕊
+2
+×
+𝕀
+\mathbb{S}^{2}\times\mathbb{I}
+ of length 
+L
+L
+ and scalar curvature
+one, with two caps attached; the limit is taken about the center
+
+p
+p
+ of one of the caps, 
+L
+→
+∞
+.
+L\to\infty.
+ Assume that our solution
+goes singular at some time 
+T
+<
+1
+.
+T<1.
+ Take 
+T
+1
+<
+T
+T_{1}<T
+ very close to 
+T
+,
+T
+−
+T
+1
+<
+<
+1
+−
+T
+.
+T,\ \ T-T_{1}<<1-T.
+ By Claim 2, given 
+δ
+>
+0
+,
+\delta>0,
+ we can find
+
+L
+¯
+,
+D
+¯
+<
+∞
+,
+\bar{L},\bar{D}<\infty,
+ depending on 
+δ
+\delta
+ and 
+T
+1
+,
+T_{1},
+ such that
+for any point 
+x
+x
+ at distance 
+D
+¯
+\bar{D}
+ from 
+p
+p
+ at time zero, in
+the solution with 
+L
+≥
+L
+¯
+,
+L\geq\bar{L},
+ the ball 
+B
+⁡
+(
+x
+,
+T
+1
+,
+1
+)
+B(x,T_{1},1)
+ is
+
+δ
+\delta
+-close to the corresponding ball in the round cylinder of
+scalar curvature 
+(
+1
+−
+T
+1
+)
+−
+1
+.
+(1-T_{1})^{-1}.
+ We can also find 
+r
+=
+r
+⁡
+(
+δ
+,
+T
+)
+,
+r=r(\delta,T),
+
+independent of 
+T
+1
+,
+T_{1},
+ such that the ball 
+B
+⁡
+(
+x
+,
+T
+1
+,
+r
+)
+B(x,T_{1},r)
+ is
+
+δ
+\delta
+-close to the corresponding euclidean ball. Now we can apply
+Theorem I.10.1 and get a uniform estimate on the curvature at 
+x
+x
+
+as 
+t
+→
+T
+t\to T
+, provided that 
+T
+−
+T
+1
+<
+ϵ
+2
+​
+r
+​
+(
+δ
+,
+T
+)
+2
+.
+T-T_{1}<\epsilon^{2}r(\delta,T)^{2}.
+ Therefore, the
+
+t
+→
+T
+t\to T
+ limit of our limit solution on the capped infinite
+cylinder will be smooth near 
+x
+.
+x.
+ Thus, this limit will be a
+positively curved space with a conical point. However, this leads
+to a contradiction via a blow-up argument; see the end of the
+proof of the Claim 2 in I.12.1.
+
+The solution constructed above will be called the standard
+solution.
+
+Claim 5.
+
+The standard solution satisfies the
+conclusions of 1.5 , for an appropriate choice of 
+ϵ
+,
+η
+,
+C
+1
+​
+(
+ϵ
+)
+,
+C
+2
+​
+(
+ϵ
+)
+,
+\epsilon,\ \eta,C_{1}(\epsilon),C_{2}(\epsilon),
+ except that the 
+ϵ
+\epsilon
+-neck neighborhood need not
+be strong; more precisely, we claim that if 
+(
+x
+,
+t
+)
+(x,t)
+ has neither an
+
+ϵ
+\epsilon
+-cap neighborhood as in 1.5(b), nor a strong 
+ϵ
+\epsilon
+-neck
+neighborhood as in 1.5(a), then 
+x
+x
+ is not in 
+B
+⁡
+(
+p
+,
+0
+,
+ϵ
+−
+1
+)
+,
+t
+<
+3
+/
+4
+,
+B(p,0,\epsilon^{-1}),\ \ t<3/4,
+ and there is an 
+ϵ
+\epsilon
+-neck 
+B
+⁡
+(
+x
+,
+t
+,
+ϵ
+−
+1
+​
+r
+)
+,
+B(x,t,\epsilon^{-1}r),
+ such that the
+solution in 
+P
+⁡
+(
+x
+,
+t
+,
+ϵ
+−
+1
+​
+r
+,
+−
+t
+)
+P(x,t,\epsilon^{-1}r,-t)
+ is, after scaling with factor
+
+r
+−
+2
+,
+ϵ
+r^{-2},\ \ \epsilon
+-close to the appropriate piece of the evolving
+round infinite cylinder.
+
+Moreover, we have an estimate 
+R
+min
+​
+(
+t
+)
+≥
+const
+⋅
+(
+1
+−
+t
+)
+−
+1
+.
+R_{\mathrm{min}}(t)\geq\mathrm{const}\cdot(1-t)^{-1}.
+
+Indeed, the
+statements follow from compactness and Claim 2 on compact
+subintervals of 
+[
+0
+,
+1
+)
+,
+[0,1),
+ and from the same arguments as for
+ancient solutions, when 
+t
+t
+ is close to one.
+
+3 
+The structure of solutions at the first singular time
+
+Consider a smooth solution 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow on
+
+M
+×
+[
+0
+,
+T
+)
+,
+M\times[0,T),
+ where 
+M
+M
+ is a closed oriented 3-manifold,
+
+T
+<
+∞
+.
+T<\infty.
+ Assume that curvature of 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ does not stay
+bounded as 
+t
+→
+T
+.
+t\to T.
+ Recall that we have a pinching estimate
+
+R
+​
+m
+≥
+−
+ϕ
+⁡
+(
+R
+)
+​
+R
+Rm\geq-\phi(R)R
+ for some function 
+ϕ
+\phi
+ decreasing to zero at
+infinity [H 4,§4], and that the solution is
+
+κ
+\kappa
+-noncollapsed on the scales 
+≤
+r
+\leq r
+ for some 
+κ
+>
+0
+,
+r
+>
+0
+\kappa>0,r>0
+ [I, §4].Then by Theorem I.12.1 and the conclusions of 1.5
+we can find 
+r
+=
+r
+⁡
+(
+ϵ
+)
+>
+0
+,
+r=r(\epsilon)>0,
+ such that each point 
+(
+x
+,
+t
+)
+(x,t)
+ with
+
+R
+⁡
+(
+x
+,
+t
+)
+≥
+r
+−
+2
+R(x,t)\geq r^{-2}
+ satisfies the estimates (1.3) and has a
+neighborhood, which is either an 
+ϵ
+\epsilon
+-neck, or an 
+ϵ
+\epsilon
+-cap, or a
+closed positively curved manifold. In the latter case the solution
+becomes extinct at time 
+T
+,
+T,
+ so we don’t need to consider it any
+more.
+
+If this case does not occur, then let 
+Ω
+\Omega
+ denote the
+set of all points in 
+M
+,
+M,
+ where curvature stays bounded as 
+t
+→
+T
+.
+t\to T.
+ The estimates (1.3) imply that 
+Ω
+\Omega
+ is open and that
+
+R
+⁡
+(
+x
+,
+t
+)
+→
+∞
+R(x,t)\to\infty
+ as 
+t
+→
+T
+t\to T
+ for each 
+x
+∈
+M
+\
+Ω
+.
+x\in M\backslash\Omega.
+ If
+
+Ω
+\Omega
+ is empty, then the solution becomes extinct at time 
+T
+T
+ and
+it is entirely covered by 
+ϵ
+\epsilon
+-necks and caps shortly before that
+time, so it is easy to see that 
+M
+M
+ is diffeomorphic to either
+
+𝕊
+3
+\mathbb{S}^{3}
+, or 
+ℝ
+​
+ℙ
+3
+\mathbb{RP}^{3}
+, or
+
+𝕊
+2
+×
+𝕊
+1
+\mathbb{S}^{2}\times\mathbb{S}^{1}
+, or 
+ℝ
+​
+ℙ
+3
+​
+♯
+​
+ℝ
+​
+ℙ
+3
+.
+\mathbb{RP}^{3}\ \sharp\ \mathbb{RP}^{3}.
+
+Otherwise, if 
+Ω
+\Omega
+ is not empty, we may
+(using the local derivative estimates due to W.-X.Shi, see [H 2,§13]) consider a smooth metric 
+g
+¯
+i
+​
+j
+\bar{g}_{ij}
+ on 
+Ω
+,
+\Omega,
+ which is
+the limit of 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ as 
+t
+→
+T
+.
+t\to T.
+ Let 
+Ω
+ρ
+\Omega_{\rho}
+ for some
+
+ρ
+<
+r
+\rho<r
+ denotes the set of points 
+x
+∈
+Ω
+,
+x\in\Omega,
+ where the scalar
+curvature 
+R
+¯
+​
+(
+x
+)
+≤
+ρ
+−
+2
+.
+\bar{R}(x)\leq\rho^{-2}.
+ We claim that 
+Ω
+ρ
+\Omega_{\rho}
+ is
+compact. Indeed, if 
+R
+¯
+​
+(
+x
+)
+≤
+ρ
+−
+2
+,
+\bar{R}(x)\leq\rho^{-2},
+ then we can
+estimate the scalar curvature 
+R
+⁡
+(
+x
+,
+t
+)
+R(x,t)
+ on 
+[
+T
+−
+η
+−
+1
+​
+ρ
+2
+,
+T
+)
+[T-\eta^{-1}\rho^{2},T)
+
+using (1.3), and for earlier times by compactness, so 
+x
+x
+ is
+contained in 
+Ω
+\Omega
+ with a ball of definite size, depending on
+
+ρ
+.
+\rho.
+
+Now take any 
+ϵ
+\epsilon
+-neck in 
+(
+Ω
+,
+g
+¯
+i
+​
+j
+)
+(\Omega,\bar{g}_{ij})
+ and consider a
+point 
+x
+x
+ on one of its boundary components. If 
+x
+∈
+Ω
+\
+Ω
+ρ
+,
+x\in\Omega\backslash\Omega_{\rho},
+ then there is either an 
+ϵ
+\epsilon
+-cap or an
+
+ϵ
+\epsilon
+-neck, adjacent to the initial 
+ϵ
+\epsilon
+-neck. In the latter case
+we can take a point on the boundary of the second 
+ϵ
+\epsilon
+-neck and
+continue. This procedure can either terminate when we reach a
+point in 
+Ω
+ρ
+\Omega_{\rho}
+ or an 
+ϵ
+\epsilon
+-cap, or go on indefinitely,
+producing an 
+ϵ
+\epsilon
+-horn. The same procedure can be repeated for the
+other boundary component of the initial 
+ϵ
+\epsilon
+-neck. Therefore,
+taking into account that 
+Ω
+\Omega
+ has no compact components, we
+conclude that each 
+ϵ
+\epsilon
+-neck of 
+(
+Ω
+,
+g
+¯
+i
+​
+j
+)
+(\Omega,\bar{g}_{ij})
+ is contained
+in a subset of 
+Ω
+\Omega
+ of one of the following types:
+
+(a) An 
+ϵ
+\epsilon
+-tube with boundary components in 
+Ω
+ρ
+,
+\Omega_{\rho},
+ or
+
+(b) An 
+ϵ
+\epsilon
+-cap with boundary in 
+Ω
+ρ
+,
+\Omega_{\rho},
+ or
+
+(c) An 
+ϵ
+\epsilon
+-horn with boundary in 
+Ω
+ρ
+,
+\Omega_{\rho},
+ or
+
+(d) A capped 
+ϵ
+\epsilon
+-horn, or
+
+(e) A double 
+ϵ
+\epsilon
+-horn.
+
+Clearly, each 
+ϵ
+\epsilon
+-cap, disjoint from 
+Ω
+ρ
+,
+\Omega_{\rho},
+ is also
+contained in one of the subsets above. It is also clear that there
+is a definite lower bound (depending on 
+ρ
+\rho
+) for the volume of
+subsets of types (a),(b),(c), so there can be only finite number
+of them. Thus we can conclude that there is only a finite number
+of components of 
+Ω
+,
+\Omega,
+ containing points of 
+Ω
+ρ
+,
+\Omega_{\rho},
+ and
+every such component has a finite number of ends, each being an
+
+ϵ
+\epsilon
+-horn. On the other hand, every component of 
+Ω
+,
+\Omega,
+ containing
+no points of 
+Ω
+ρ
+,
+\Omega_{\rho},
+ is either a capped 
+ϵ
+\epsilon
+-horn, or a
+double 
+ϵ
+\epsilon
+-horn.
+
+Now, by looking at our solution for times 
+t
+t
+ just before
+
+T
+,
+T,
+ it is easy to see that the topology of 
+M
+M
+ can be
+reconstructed as follows: take the components 
+Ω
+j
+,
+1
+≤
+j
+≤
+i
+\Omega_{j},1\leq j\leq i
+
+of 
+Ω
+\Omega
+ which contain points of 
+Ω
+ρ
+,
+\Omega_{\rho},
+ truncate their
+
+ϵ
+\epsilon
+-horns, and glue to the boundary components of truncated
+
+Ω
+j
+\Omega_{j}
+ a collection of tubes 
+𝕊
+2
+×
+𝕀
+\mathbb{S}^{2}\times\mathbb{I}
+ and
+caps 
+𝔹
+3
+\mathbb{B}^{3}
+ or 
+ℝ
+​
+ℙ
+3
+\
+𝔹
+3
+.
+\mathbb{RP}^{3}\backslash\mathbb{B}^{3}.
+
+Thus, 
+M
+M
+ is diffeomorphic to a connected sum of 
+Ω
+¯
+j
+,
+1
+≤
+j
+≤
+i
+,
+\bar{\Omega}_{j},1\leq j\leq i,
+ with a finite number of
+
+𝕊
+2
+×
+𝕊
+1
+\mathbb{S}^{2}\times\mathbb{S}^{1}
+ (which correspond to gluing a
+tube to two boundary components of the same 
+Ω
+j
+\Omega_{j}
+), and a finite
+number of 
+ℝ
+​
+ℙ
+3
+;
+\mathbb{RP}^{3};
+ here 
+Ω
+¯
+j
+\bar{\Omega}_{j}
+ denotes 
+Ω
+j
+\Omega_{j}
+ with
+each 
+ϵ
+\epsilon
+-horn one point compactified.
+
+4 
+Ricci flow with cutoff
+
+4.1
+ Suppose we are given a collection of smooth
+solutions 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to the Ricci flow, defined on
+
+M
+k
+×
+[
+t
+k
+−
+,
+t
+k
++
+)
+,
+M_{k}\times[t_{k}^{-},t_{k}^{+}),
+ which go singular as 
+t
+→
+t
+k
++
+.
+t\to t_{k}^{+}.
+ Let
+
+(
+Ω
+k
+,
+g
+¯
+i
+​
+j
+k
+)
+(\Omega_{k},\bar{g}_{ij}^{k})
+ be the limits of the corresponding
+solutions as 
+t
+→
+t
+k
++
+,
+t\to t_{k}^{+},
+ as in the previous section. Suppose
+also that for each 
+k
+k
+ we have 
+t
+k
+−
+=
+t
+k
+−
+1
++
+,
+t_{k}^{-}=t_{k-1}^{+},
+ and
+
+(
+Ω
+k
+−
+1
+,
+g
+¯
+i
+​
+j
+k
+−
+1
+)
+(\Omega_{k-1},\bar{g}_{ij}^{k-1})
+ and 
+(
+M
+k
+,
+g
+i
+​
+j
+k
+​
+(
+t
+k
+−
+)
+)
+(M_{k},g_{ij}^{k}(t_{k}^{-}))
+
+contain compact (possibly disconnected) three-dimensional
+submanifolds with smooth boundary, which are isometric. Then we
+can identify these isometric submanifolds and talk about the
+solution to the Ricci flow with surgery on the union of all
+
+[
+t
+k
+−
+,
+t
+k
++
+)
+.
+[t_{k}^{-},t_{k}^{+}).
+
+Fix a small number 
+ϵ
+>
+0
+\epsilon>0
+ which is admissible in sections
+1,2. In this section we consider only solutions to the Ricci flow
+with surgery, which satisfy the following a priori assumptions:
+
+(pinching) There exists a function 
+ϕ
+,
+\phi,
+ decreasing to zero at
+infinity, such that 
+R
+​
+m
+≥
+−
+ϕ
+⁡
+(
+R
+)
+​
+R
+,
+Rm\geq-\phi(R)R,
+
+(canonical neighborhood) There exists 
+r
+>
+0
+,
+r>0,
+ such that every
+point where scalar curvature is at least 
+r
+−
+2
+r^{-2}
+ has a
+neighborhood, satisfying the conclusions of 1.5. (In particular,
+this means that if in case (a) the neighborhood in question is
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+ϵ
+−
+1
+​
+r
+0
+)
+,
+B(x_{0},t_{0},\epsilon^{-1}r_{0}),
+ then the solution is required to be
+defined in the whole 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+ϵ
+−
+1
+​
+r
+0
+,
+−
+r
+0
+2
+)
+;
+P(x_{0},t_{0},\epsilon^{-1}r_{0},-r_{0}^{2});
+ however, this
+does not rule out a surgery in the time interval
+
+(
+t
+0
+−
+r
+0
+2
+,
+t
+0
+)
+,
+(t_{0}-r_{0}^{2},t_{0}),
+ that occurs sufficiently far from 
+x
+0
+x_{0}
+.)
+
+Recall that from the pinching estimate of Ivey and Hamilton, and Theorem
+I.12.1, we know that the a priori assumptions above hold for a
+smooth solution on any finite time interval. For Ricci flow with
+surgery they will be justified in the next section.
+
+4.2 Claim 1.
+
+Suppose we have a solution to the Ricci
+flow with surgery, satisfying the canonical neighborhood
+assumption, and let 
+Q
+=
+R
+⁡
+(
+x
+0
+,
+t
+0
+)
++
+r
+−
+2
+.
+Q=R(x_{0},t_{0})+r^{-2}.
+ Then we have estimate
+
+R
+⁡
+(
+x
+,
+t
+)
+≤
+8
+​
+Q
+R(x,t)\leq 8Q
+ for those 
+(
+x
+,
+t
+)
+∈
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+1
+2
+​
+η
+−
+1
+​
+Q
+−
+1
+2
+,
+−
+1
+8
+​
+η
+−
+1
+​
+Q
+−
+1
+)
+,
+(x,t)\in P(x_{0},t_{0},\frac{1}{2}\eta^{-1}Q^{-\frac{1}{2}},-\frac{1}{8}\eta^{-1}Q^{-1}),
+
+for which the solution is defined. 
+
+Indeed, this follows from estimates (1.3).
+
+Claim 2.
+
+For any 
+A
+<
+∞
+A<\infty
+ one can find
+
+Q
+=
+Q
+⁡
+(
+A
+)
+<
+∞
+Q=Q(A)<\infty
+ and 
+ξ
+=
+ξ
+⁡
+(
+A
+)
+>
+0
+\xi=\xi(A)>0
+ with the following property.
+Suppose we have a solution to the Ricci flow with surgery,
+satisfying the pinching and the canonical neighborhood
+assumptions. Let 
+γ
+\gamma
+ be a shortest geodesic in 
+g
+i
+​
+j
+​
+(
+t
+0
+)
+g_{ij}(t_{0})
+
+with endpoints 
+x
+0
+x_{0}
+ and 
+x
+,
+x,
+ such that 
+R
+⁡
+(
+y
+,
+t
+0
+)
+>
+r
+−
+2
+R(y,t_{0})>r^{-2}
+ for each
+
+y
+∈
+γ
+,
+y\in\gamma,
+ and 
+Q
+0
+=
+R
+⁡
+(
+x
+0
+,
+t
+0
+)
+Q_{0}=R(x_{0},t_{0})
+ is so large that
+
+ϕ
+⁡
+(
+Q
+0
+)
+<
+ξ
+.
+\phi(Q_{0})<\xi.
+ Finally, let 
+z
+∈
+γ
+z\in\gamma
+ be any point
+satisfying 
+R
+⁡
+(
+z
+,
+t
+0
+)
+>
+10
+​
+C
+2
+​
+R
+​
+(
+x
+0
+,
+t
+0
+)
+.
+R(z,t_{0})>10C_{2}R(x_{0},t_{0}).
+ Then
+
+dist
+t
+0
+​
+(
+x
+0
+,
+z
+)
+≥
+A
+​
+Q
+0
+−
+1
+2
+\mathrm{dist}_{t_{0}}(x_{0},z)\geq AQ_{0}^{-\frac{1}{2}}
+ whenever
+
+R
+⁡
+(
+x
+,
+t
+0
+)
+>
+Q
+​
+Q
+0
+.
+R(x,t_{0})>QQ_{0}.
+
+The proof is exactly the same as for Claim 2 in Theorem
+I.12.1; in the very end of it, when we get a piece of a non-flat
+metric cone as a blow-up limit, we get a contradiction to the
+canonical neighborhood assumption, because the canonical
+neighborhoods of types other than (a) are not close to a piece of
+metric cone, and type (a) is ruled out by the strong maximum
+principle, since the 
+ϵ
+\epsilon
+-neck in question is strong.
+
+4.3
+ Suppose we have a solution to the Ricci flow with
+surgery, satisfying our a priori assumptions, defined on 
+[
+0
+,
+T
+)
+,
+[0,T),
+
+and going singular at time 
+T
+.
+T.
+ Choose a small 
+δ
+>
+0
+\delta>0
+ and let
+
+ρ
+=
+δ
+​
+r
+.
+\rho=\delta r.
+ As in the previous section, consider the limit
+
+(
+Ω
+,
+g
+¯
+i
+​
+j
+)
+(\Omega,\bar{g}_{ij})
+ of our solution as 
+t
+→
+T
+,
+t\to T,
+ and the
+corresponding compact set 
+Ω
+ρ
+.
+\Omega_{\rho}.
+
+Lemma.
+
+There exists a radius 
+h
+,
+0
+<
+h
+<
+δ
+​
+ρ
+,
+h,0<h<\delta\rho,
+
+depending only on 
+δ
+,
+ρ
+\delta,\rho
+ and the pinching function 
+ϕ
+,
+\phi,
+
+such that for each point 
+x
+x
+ with
+
+h
+⁡
+(
+x
+)
+=
+R
+¯
+−
+1
+2
+​
+(
+x
+)
+≤
+h
+h(x)=\bar{R}^{-\frac{1}{2}}(x)\leq h
+ in an 
+ϵ
+\epsilon
+-horn of
+
+(
+Ω
+,
+g
+¯
+i
+​
+j
+)
+(\Omega,\bar{g}_{ij})
+ with boundary in 
+Ω
+ρ
+,
+\Omega_{\rho},
+ the
+neighborhood 
+P
+⁡
+(
+x
+,
+T
+,
+δ
+−
+1
+​
+h
+​
+(
+x
+)
+,
+−
+h
+2
+​
+(
+x
+)
+)
+P(x,T,\delta^{-1}h(x),-h^{2}(x))
+ is a strong
+
+δ
+\delta
+-neck.
+
+Proof.
+ An argument by contradiction. Assuming the
+contrary, take a sequence of solutions with limit metrics
+
+(
+Ω
+α
+,
+g
+¯
+i
+​
+j
+α
+)
+(\Omega^{\alpha},\bar{g}_{ij}^{\alpha})
+ and points 
+x
+α
+x^{\alpha}
+ with
+
+h
+⁡
+(
+x
+α
+)
+→
+0
+.
+h(x^{\alpha})\to 0.
+ Since 
+x
+α
+x^{\alpha}
+ lies deeply inside an
+
+ϵ
+\epsilon
+-horn, its canonical neighborhood is a strong 
+ϵ
+\epsilon
+-neck. Now
+Claim 2 gives the curvature estimate that allows us to take a
+limit of appropriate scalings of the metrics 
+g
+i
+​
+j
+α
+g_{ij}^{\alpha}
+ on
+
+[
+T
+−
+h
+2
+​
+(
+x
+α
+)
+,
+T
+]
+[T-h^{2}(x^{\alpha}),T]
+ about 
+x
+α
+,
+x^{\alpha},
+ for a subsequence of
+
+α
+→
+∞
+.
+\alpha\to\infty.
+ By shifting the time parameter we may assume that
+the limit is defined on 
+[
+−
+1
+,
+0
+]
+.
+[-1,0].
+ Clearly, for each time in this
+interval, the limit is a complete manifold with nonnegative
+sectional curvature; moreover, since 
+x
+α
+x^{\alpha}
+ was contained in an
+
+ϵ
+\epsilon
+-horn with boundary in 
+Ω
+ρ
+α
+,
+\Omega^{\alpha}_{\rho},
+ and
+
+h
+⁡
+(
+x
+α
+)
+/
+ρ
+→
+0
+,
+h(x^{\alpha})/\rho\to 0,
+ this manifold has two ends. Thus, by
+Toponogov, it admits a metric splitting
+
+𝕊
+2
+×
+ℝ
+.
+\mathbb{S}^{2}\times\mathbb{R}.
+ This implies that the canonical
+neighborhood of the point 
+(
+x
+α
+,
+T
+−
+h
+2
+​
+(
+x
+α
+)
+)
+(x^{\alpha},T-h^{2}(x^{\alpha}))
+ is also of
+type (a), that is a strong 
+ϵ
+\epsilon
+-neck, and we can repeat the
+procedure to get the limit, defined on 
+[
+−
+2
+,
+0
+]
+,
+[-2,0],
+ and so on. This
+argument works for the limit in any finite time interval 
+[
+−
+A
+,
+0
+]
+,
+[-A,0],
+
+because 
+h
+⁡
+(
+x
+α
+)
+/
+ρ
+→
+0
+.
+h(x^{\alpha})/\rho\to 0.
+ Therefore, we can construct a
+limit on 
+[
+−
+∞
+,
+0
+]
+;
+[-\infty,0];
+ hence it is the round cylinder, and we get
+a contradiction.
+
+4.4
+ Now we can specialize our surgery and define the
+Ricci flow with 
+δ
+\delta
+-cutoff. Fix 
+δ
+>
+0
+,
+\delta>0,
+ compute 
+ρ
+=
+δ
+​
+r
+\rho=\delta r
+
+and determine 
+h
+h
+ from the lemma above. Given a smooth metric
+
+g
+i
+​
+j
+g_{ij}
+ on a closed manifold, run the Ricci flow until it goes
+singular at some time 
+t
++
+;
+t^{+};
+ form the limit 
+(
+Ω
+,
+g
+¯
+i
+​
+j
+)
+.
+(\Omega,\bar{g}_{ij}).
+
+If 
+Ω
+ρ
+\Omega_{\rho}
+ is empty, the procedure stops here, and we say
+that the solution became extinct. Otherwise we remove the
+components of 
+Ω
+\Omega
+ which contain no points of 
+Ω
+ρ
+,
+\Omega_{\rho},
+ and
+in every 
+ϵ
+\epsilon
+-horn of each of the remaining components we find a
+
+δ
+\delta
+-neck of radius 
+h
+,
+h,
+ cut it along the middle two-sphere,
+remove the horn-shaped end, and glue in an almost standard cap in
+such a way that the curvature pinching is preserved and a metric
+ball of radius 
+(
+δ
+′
+)
+−
+1
+​
+h
+(\delta^{\prime})^{-1}h
+ centered near the center of the cap
+is, after scaling with factor 
+h
+−
+2
+,
+h^{-2},
+
+δ
+′
+\ \ \delta^{\prime}
+-close to the
+corresponding ball in the standard capped infinite cylinder,
+considered in section 2. (Here 
+δ
+′
+\delta^{\prime}
+ is a function of 
+δ
+\delta
+
+alone, which tends to zero with 
+δ
+.
+\delta.
+)
+
+The possibility of capping a 
+δ
+\delta
+-neck preserving a certain
+pinching condition in dimension four was proved by Hamilton [H
+5,§4]; his argument works in our case too (and the estimates are
+much easier to verify). The point is that we can change our
+
+δ
+\delta
+-neck metric near the middle of the neck by a conformal
+factor 
+e
+−
+f
+,
+e^{-f},
+ where 
+f
+=
+f
+⁡
+(
+z
+)
+f=f(z)
+ is positive on the part of the
+neck we want to remove, and zero on the part we want to preserve,
+and 
+z
+z
+ is the coordinate along 
+𝕀
+\mathbb{I}
+ in our
+parametrization 
+𝕊
+2
+×
+𝕀
+\mathbb{S}^{2}\times\mathbb{I}
+ of the neck. Then,
+in the region near the middle of the neck, where 
+f
+f
+ is small, the
+dominating terms in the formulas for the change of curvature are
+just positive constant multiples of 
+f
+′′
+,
+f^{\prime\prime},
+ so the pinching
+improves, and all the curvatures become positive on the set where
+
+f
+>
+δ
+′
+.
+f>\delta^{\prime}.
+
+Now we can continue our solution until it becomes singular
+for the next time. Note that after the surgery the manifold may
+become disconnected; in this case, each component should be dealt
+with separately. Furthermore, let us agree to declare extinct
+every component which is 
+ϵ
+\epsilon
+-close to a metric quotient of the
+round sphere; that allows to exclude such components from the list
+of canonical neighborhoods. Now since every surgery reduces the
+volume by at least 
+h
+3
+,
+h^{3},
+ the sequence of surgery times is
+discrete, and, taking for granted the a priori assumptions, we can
+continue our solution indefinitely, not ruling out the possibility
+that it may become extinct at some finite time.
+
+4.5
+ In order to justify the canonical neighborhood
+assumption in the next section, we need to check several
+assertions.
+
+Lemma.
+
+For any 
+A
+<
+∞
+,
+0
+<
+θ
+<
+1
+,
+A<\infty,0<\theta<1,
+ one
+can find 
+δ
+¯
+=
+δ
+¯
+​
+(
+A
+,
+θ
+)
+\bar{\delta}=\bar{\delta}(A,\theta)
+ with the following
+property. Suppose we have a solution to the Ricci flow with
+
+δ
+\delta
+-cutoff, satisfying the a priori assumptions on 
+[
+0
+,
+T
+]
+,
+[0,T],
+ with
+
+δ
+<
+δ
+¯
+.
+\delta<\bar{\delta}.
+ Suppose we have a surgery at time 
+T
+0
+∈
+(
+0
+,
+T
+)
+,
+T_{0}\in(0,T),
+
+let 
+p
+p
+ correspond to the center of the standard cap, and let
+
+T
+1
+=
+min
+⁡
+(
+T
+,
+T
+0
++
+θ
+​
+h
+2
+)
+.
+T_{1}=\mathrm{min}(T,T_{0}+\theta h^{2}).
+ Then either
+
+(a) The solution is defined on 
+P
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+,
+T
+1
+−
+T
+0
+)
+,
+P(p,T_{0},Ah,T_{1}-T_{0}),
+ and is,
+after scaling with factor 
+h
+−
+2
+h^{-2}
+ and shifting time 
+T
+0
+T_{0}
+ to
+zero, 
+A
+−
+1
+A^{-1}
+-close to the corresponding subset on the standard
+solution from section 2, or
+
+(b) The assertion (a) holds with 
+T
+1
+T_{1}
+ replaced by some time
+
+t
++
+∈
+[
+T
+0
+,
+T
+1
+)
+,
+t^{+}\in[T_{0},T_{1}),
+ where 
+t
++
+t^{+}
+ is a surgery time; moreover, for
+each point in 
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+)
+,
+B(p,T_{0},Ah),
+ the solution is defined for 
+t
+∈
+[
+T
+0
+,
+t
++
+)
+t\in[T_{0},t^{+})
+ and is not defined past 
+t
++
+.
+t^{+}.
+
+Proof.
+ Let 
+Q
+Q
+ be the maximum of the scalar curvature
+on the standard solution in the time interval 
+[
+0
+,
+θ
+]
+,
+[0,\theta],
+ let
+
+△
+​
+t
+=
+N
+−
+1
+​
+(
+T
+1
+−
+T
+0
+)
+<
+ϵ
+​
+η
+−
+1
+​
+Q
+−
+1
+​
+h
+2
+,
+\triangle t=N^{-1}(T_{1}-T_{0})<\epsilon\eta^{-1}Q^{-1}h^{2},
+ and let
+
+t
+k
+=
+T
+0
++
+k
+​
+△
+​
+t
+,
+k
+=
+0
+,
+…
+,
+N
+.
+t_{k}=T_{0}+k\triangle t,k=0,...,N.
+
+Assume first that for each
+point in 
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+0
+​
+h
+)
+,
+B(p,T_{0},A_{0}h),
+ where 
+A
+0
+=
+ϵ
+​
+(
+δ
+′
+)
+−
+1
+,
+A_{0}=\epsilon(\delta^{\prime})^{-1},
+ the solution
+is defined on 
+[
+t
+0
+,
+t
+1
+]
+.
+[t_{0},t_{1}].
+ Then by (1.3) and the choice of
+
+△
+​
+t
+\triangle t
+ we have a uniform curvature bound on this set for
+
+h
+−
+2
+h^{-2}
+-scaled metric. Therefore we can define 
+A
+1
+,
+A_{1},
+ depending
+only on 
+A
+0
+A_{0}
+ and tending to infinity with 
+A
+0
+,
+A_{0},
+ such that the
+solution in 
+P
+⁡
+(
+p
+,
+T
+0
+,
+A
+1
+​
+h
+,
+t
+1
+−
+t
+0
+)
+P(p,T_{0},A_{1}h,t_{1}-t_{0})
+ is, after scaling and time
+shifting, 
+A
+1
+−
+1
+A_{1}^{-1}
+-close to the corresponding subset in the
+standard solution. In particular, the scalar curvature on this
+subset does not exceed 
+2
+​
+Q
+​
+h
+−
+2
+.
+2Qh^{-2}.
+ Now if for each point in
+
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+1
+​
+h
+)
+B(p,T_{0},A_{1}h)
+ the solution is defined on 
+[
+t
+1
+,
+t
+2
+]
+,
+[t_{1},t_{2}],
+ then we
+can repeat the procedure, defining 
+A
+2
+A_{2}
+ etc. Continuing this way,
+we eventually define 
+A
+N
+,
+A_{N},
+ and it would remain to choose 
+δ
+\delta
+ so
+small, and correspondingly 
+A
+0
+A_{0}
+ so large, that 
+A
+N
+>
+A
+.
+A_{N}>A.
+
+Now assume that for some 
+k
+,
+0
+≤
+k
+<
+N
+,
+k,0\leq k<N,
+ and for some 
+x
+∈
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+k
+​
+h
+)
+x\in B(p,T_{0},A_{k}h)
+ the solution is defined on 
+[
+t
+0
+,
+t
+k
+]
+[t_{0},t_{k}]
+ but not on
+
+[
+t
+k
+,
+t
+k
++
+1
+]
+.
+[t_{k},t_{k+1}].
+ Then we can find a surgery time
+
+t
++
+∈
+[
+t
+k
+,
+t
+k
++
+1
+]
+,
+t^{+}\in[t_{k},t_{k+1}],
+ such that the solution on 
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+k
+​
+h
+)
+B(p,T_{0},A_{k}h)
+
+is defined on 
+[
+t
+0
+,
+t
++
+)
+,
+[t_{0},t^{+}),
+ but for some points of this ball it is
+not defined past 
+t
++
+.
+t^{+}.
+ Clearly, the 
+A
+k
++
+1
+−
+1
+A_{k+1}^{-1}
+-closeness
+assertion holds on 
+P
+⁡
+(
+p
+,
+T
+0
+,
+A
+k
++
+1
+​
+h
+,
+t
++
+−
+T
+0
+)
+.
+P(p,T_{0},A_{k+1}h,t^{+}-T_{0}).
+ On the other hand,
+the solution on 
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+k
+​
+h
+)
+B(p,T_{0},A_{k}h)
+ is at least 
+ϵ
+\epsilon
+-close to the
+standard one for all 
+t
+∈
+[
+t
+k
+,
+t
++
+)
+,
+t\in[t_{k},t^{+}),
+ hence no point of this set
+can be the center of a 
+δ
+\delta
+-neck neighborhood at time 
+t
++
+.
+t^{+}.
+
+However, the surgery is always done along the middle two-sphere of
+such a neck. It follows that for each point of 
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+k
+​
+h
+)
+B(p,T_{0},A_{k}h)
+ the
+solution terminates at 
+t
++
+.
+t^{+}.
+
+4.6 Corollary.
+
+For any 
+l
+<
+∞
+l<\infty
+ one can find
+
+A
+=
+A
+⁡
+(
+l
+)
+<
+∞
+A=A(l)<\infty
+ and 
+θ
+=
+θ
+⁡
+(
+l
+)
+,
+0
+<
+θ
+<
+1
+,
+\theta=\theta(l),0<\theta<1,
+ with the
+following property. Suppose we are in the situation of the lemma
+above, with 
+δ
+<
+δ
+¯
+​
+(
+A
+,
+θ
+)
+.
+\delta<\bar{\delta}(A,\theta).
+ Consider smooth curves
+
+γ
+\gamma
+ in the set 
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+)
+,
+B(p,T_{0},Ah),
+ parametrized by 
+t
+∈
+[
+T
+0
+,
+T
+γ
+]
+,
+t\in[T_{0},T_{\gamma}],
+ such that 
+γ
+⁡
+(
+T
+0
+)
+∈
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+/
+2
+)
+\gamma(T_{0})\in B(p,T_{0},Ah/2)
+ and
+either 
+T
+γ
+=
+T
+1
+<
+T
+T_{\gamma}=T_{1}<T
+, or 
+T
+γ
+<
+T
+1
+T_{\gamma}<T_{1}
+ and
+
+γ
+⁡
+(
+T
+γ
+)
+∈
+∂
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+)
+.
+\gamma(T_{\gamma})\in\partial B(p,T_{0},Ah).
+ Then
+
+∫
+T
+0
+T
+γ
+(
+R
+⁡
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
++
+|
+γ
+˙
+​
+(
+t
+)
+|
+2
+)
+​
+𝑑
+t
+>
+l
+\int_{T_{0}}^{T_{\gamma}}{(R(\gamma(t),t)+|\dot{\gamma}(t)|^{2})dt}>l
+.
+
+Proof.
+ Indeed, if 
+T
+γ
+=
+T
+1
+,
+T_{\gamma}=T_{1},
+ then on the
+standard solution we would have
+
+∫
+T
+0
+T
+γ
+R
+⁡
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
+​
+𝑑
+t
+≥
+const
+​
+∫
+0
+θ
+(
+1
+−
+t
+)
+−
+1
+​
+𝑑
+t
+=
+−
+const
+⋅
+(
+log
+⁡
+(
+1
+−
+θ
+)
+)
+−
+1
+,
+\int_{T_{0}}^{T_{\gamma}}R(\gamma(t),t)dt\geq\mathrm{const}\int_{0}^{\theta}(1-t)^{-1}dt=-\mathrm{const}\cdot(\mathrm{log}(1-\theta))^{-1},
+ so by choosing 
+θ
+\theta
+
+sufficiently close to one we can handle this case. Then we can
+choose 
+A
+A
+
+so large that on the standard solution
+
+dist
+t
+​
+(
+p
+,
+∂
+B
+⁡
+(
+p
+,
+0
+,
+A
+)
+)
+≥
+3
+​
+A
+/
+4
+\mathrm{dist}_{t}(p,\partial B(p,0,A))\geq 3A/4
+ for each 
+t
+∈
+[
+0
+,
+θ
+]
+.
+t\in[0,\theta].
+ Now if 
+γ
+⁡
+(
+T
+γ
+)
+∈
+∂
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+)
+\gamma(T_{\gamma})\in\partial B(p,T_{0},Ah)
+
+then 
+∫
+T
+0
+T
+γ
+|
+γ
+˙
+​
+(
+t
+)
+|
+2
+​
+𝑑
+t
+≥
+A
+2
+/
+100
+,
+\int_{T_{0}}^{T_{\gamma}}|\dot{\gamma}(t)|^{2}dt\geq A^{2}/100,
+
+so by taking 
+A
+A
+ large enough, we can handle this case as well.
+
+4.7 Corollary.
+
+For any 
+Q
+<
+∞
+Q<\infty
+ there exists
+
+θ
+=
+θ
+⁡
+(
+Q
+)
+,
+0
+<
+θ
+<
+1
+\theta=\theta(Q),0<\theta<1
+ with the following property.
+Suppose we are in the situation of the lemma above, with
+
+δ
+<
+δ
+¯
+​
+(
+A
+,
+θ
+)
+,
+A
+>
+ϵ
+−
+1
+.
+\delta<\bar{\delta}(A,\theta),A>\epsilon^{-1}.
+ Suppose that for some point 
+x
+∈
+B
+⁡
+(
+p
+,
+T
+0
+,
+A
+​
+h
+)
+x\in B(p,T_{0},Ah)
+ the solution is defined at 
+x
+x
+ (at least) on 
+[
+T
+0
+,
+T
+x
+]
+,
+T
+x
+≤
+T
+,
+[T_{0},T_{x}],T_{x}\leq T,
+
+and satisfies 
+Q
+−
+1
+​
+R
+​
+(
+x
+,
+t
+)
+≤
+R
+⁡
+(
+x
+,
+T
+x
+)
+≤
+Q
+​
+(
+T
+x
+−
+T
+0
+)
+−
+1
+Q^{-1}R(x,t)\leq R(x,T_{x})\leq Q(T_{x}-T_{0})^{-1}
+ for
+all 
+t
+∈
+[
+T
+0
+,
+T
+x
+]
+.
+t\in[T_{0},T_{x}].
+
+Then 
+T
+x
+≤
+T
+0
++
+θ
+​
+h
+2
+.
+T_{x}\leq T_{0}+\theta h^{2}.
+
+Proof.
+ Indeed, if 
+T
+x
+>
+T
+0
++
+θ
+​
+h
+2
+,
+\ \ \ T_{x}>T_{0}+\theta h^{2},
+ then by lemma
+
+R
+⁡
+(
+x
+,
+T
+0
++
+θ
+​
+h
+2
+)
+≥
+const
+⋅
+(
+1
+−
+θ
+)
+−
+1
+​
+h
+−
+2
+,
+\ \ \ R(x,T_{0}+\theta h^{2})\geq\mathrm{const}\cdot(1-\theta)^{-1}h^{-2},
+ whence
+
+R
+⁡
+(
+x
+,
+T
+x
+)
+≥
+const
+⋅
+Q
+−
+1
+​
+(
+1
+−
+θ
+)
+−
+1
+​
+h
+−
+2
+,
+R(x,T_{x})\geq\mathrm{const}\cdot Q^{-1}(1-\theta)^{-1}h^{-2},
+ and 
+T
+x
+−
+T
+0
+≤
+const
+⋅
+Q
+2
+​
+(
+1
+−
+θ
+)
+​
+h
+2
+<
+θ
+​
+h
+2
+T_{x}-T_{0}\leq\mathrm{const}\cdot Q^{2}(1-\theta)h^{2}<\theta h^{2}
+ if 
+θ
+\theta
+ is close enough to
+one.
+
+5 
+Justification of the a priori assumption
+
+5.1
+ Let us call a riemannian manifold 
+(
+M
+,
+g
+i
+​
+j
+)
+(M,g_{ij})
+
+normalized if 
+M
+M
+ is a closed oriented 3-manifold, the sectional
+curvatures of 
+g
+i
+​
+j
+g_{ij}
+ do not exceed one in absolute value, and
+the volume of every metric ball of radius one is at least half
+the volume of the euclidean unit ball. For smooth Ricci flow with
+normalized initial data we have, by [H 4, 4.1], at any time 
+t
+>
+0
+t>0
+ the pinching
+estimate
+
+R
+​
+m
+≥
+−
+ϕ
+⁡
+(
+R
+⁡
+(
+t
++
+1
+)
+)
+​
+R
+,
+Rm\geq-\phi(R(t+1))R,
+
+(5.1)
+
+where 
+ϕ
+\phi
+ is a decreasing function, which
+behaves at infinity like 
+1
+log
+.
+\frac{1}{\mathrm{log}}.
+
+As explained in 4.4, this pinching estimate can be preserved for
+Ricci flow with 
+δ
+\delta
+-cutoff. Justification of the canonical
+neighborhood assumption requires additional arguments.
+In fact, we are able to construct solutions satisfying this
+assumption only allowing 
+r
+r
+ and 
+δ
+\delta
+ be
+functions of time rather than constants; clearly, the arguments
+of the previous section are valid in this case, if we assume that
+
+r
+⁡
+(
+t
+)
+,
+δ
+⁡
+(
+t
+)
+r(t),\ \delta(t)
+ are non-increasing, and bounded
+away from zero on every finite time interval.
+
+Proposition.
+
+There exist decreasing sequences 
+0
+<
+r
+j
+<
+ϵ
+2
+,
+κ
+j
+>
+0
+,
+0
+<
+δ
+¯
+j
+<
+ϵ
+2
+,
+j
+=
+1
+,
+2
+,
+…
+,
+0<r_{j}<\epsilon^{2},\kappa_{j}>0,0<\bar{\delta}_{j}<\epsilon^{2},j=1,2,...,
+ such that for any
+normalized initial data and any function 
+δ
+⁡
+(
+t
+)
+,
+\delta(t),
+ satisfying
+
+0
+<
+δ
+⁡
+(
+t
+)
+<
+δ
+¯
+j
+0<\delta(t)<\bar{\delta}_{j}
+ for 
+t
+∈
+[
+2
+j
+−
+1
+​
+ϵ
+,
+2
+j
+​
+ϵ
+]
+,
+t\in[2^{j-1}\epsilon,2^{j}\epsilon],
+ the Ricci flow
+with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff is defined for 
+t
+∈
+[
+0
+,
++
+∞
+]
+t\in[0,+\infty]
+ and satisfies
+the 
+κ
+j
+\kappa_{j}
+-noncollapsing assumption and the
+canonical neighborhood assumption with parameter 
+r
+j
+r_{j}
+
+on the time interval 
+[
+2
+j
+−
+1
+​
+ϵ
+,
+2
+j
+​
+ϵ
+]
+.
+[2^{j-1}\epsilon,2^{j}\epsilon].
+( Recall that we have excluded from
+the list of canonical neighborhoods the closed manifolds, 
+ϵ
+\epsilon
+-close to metric
+quotients of the round sphere. Complete extinction of the
+solution
+in finite time is not ruled out.)
+
+The proof of the proposition is by induction: having constructed our sequences
+for 
+1
+≤
+j
+≤
+i
+,
+1\leq j\leq i,
+ we make one more step, defining
+
+r
+i
++
+1
+,
+κ
+i
++
+1
+,
+δ
+¯
+i
++
+1
+,
+r_{i+1},\kappa_{i+1},\bar{\delta}_{i+1},
+ and redefining 
+δ
+¯
+i
+=
+δ
+¯
+i
++
+1
+;
+\bar{\delta}_{i}=\bar{\delta}_{i+1};
+
+each step is analogous to the proof of
+Theorem I.12.1.
+
+First we need to check a 
+κ
+\kappa
+-noncollapsing
+condition.
+
+5.2 Lemma.
+
+Suppose we have constructed the sequences,
+satisfying the proposition for 
+1
+≤
+j
+≤
+i
+.
+1\leq j\leq i.
+ Then there exists 
+κ
+>
+0
+,
+\kappa>0,
+
+such that for any 
+r
+,
+0
+<
+r
+<
+ϵ
+2
+,
+r,0<r<\epsilon^{2},
+ one can find
+
+δ
+¯
+=
+δ
+¯
+​
+(
+r
+)
+>
+0
+,
+\bar{\delta}=\bar{\delta}(r)>0,
+ which may also depend on the already constructed
+sequences, with the following property. Suppose we have a
+solution to the Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff on a time interval
+
+[
+0
+,
+T
+]
+,
+[0,T],
+ with normalized initial data, satisfying the proposition
+on 
+[
+0
+,
+2
+i
+​
+ϵ
+]
+,
+[0,2^{i}\epsilon],
+ and the canonical neighborhood assumption with
+parameter 
+r
+r
+ on 
+[
+2
+i
+​
+ϵ
+,
+T
+]
+,
+[2^{i}\epsilon,T],
+ where 
+2
+i
+ϵ
+≤
+T
+≤
+2
+i
++
+1
+ϵ
+,
+ 0
+<
+δ
+(
+t
+)
+<
+δ
+¯
+f
+o
+r
+t
+∈
+[
+2
+i
+−
+1
+ϵ
+,
+T
+]
+.
+2^{i}\epsilon\leq T\leq 2^{i+1}\epsilon,\ \ 0<\delta(t)<\bar{\delta}\ \ for\ \ t\in[2^{i-1}\epsilon,T].
+ Then it
+is
+
+κ
+\kappa
+-noncollapsed on all scales less than 
+ϵ
+.
+\epsilon.
+
+Proof.
+ Consider a neighborhood
+
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+,
+−
+r
+0
+2
+)
+,
+2
+i
+​
+ϵ
+<
+t
+0
+≤
+T
+,
+0
+<
+r
+0
+<
+ϵ
+,
+P(x_{0},t_{0},r_{0},-r_{0}^{2}),2^{i}\epsilon<t_{0}\leq T,0<r_{0}<\epsilon,
+ where the solution is defined and
+satisfies 
+|
+R
+​
+m
+|
+≤
+r
+0
+−
+2
+.
+|Rm|\leq r_{0}^{-2}.
+ We may assume 
+r
+0
+≥
+r
+,
+r_{0}\geq r,
+
+since otherwise the lower bound for the volume of the ball
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x_{0},t_{0},r_{0})
+ follows from the canonical neighborhood
+assumption. If the solution was smooth
+everywhere, we could estimate from below the volume of the ball
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x_{0},t_{0},r_{0})
+ using the argument from [I.7.3]: define
+
+τ
+⁡
+(
+t
+)
+=
+t
+0
+−
+t
+\tau(t)=t_{0}-t
+ and consider the reduced volume function using
+the 
+ℒ
+\mathcal{L}
+-exponential map from 
+x
+0
+;
+x_{0};
+ take a point
+
+(
+x
+,
+ϵ
+)
+(x,\epsilon)
+ where the reduced distance 
+l
+l
+ attains its minimum for 
+τ
+=
+t
+0
+−
+ϵ
+,
+\tau=t_{0}-\epsilon,
+
+l
+⁡
+(
+x
+,
+τ
+)
+≤
+3
+/
+2
+;
+\ \ l(x,\tau)\leq 3/2;
+ use it to obtain an upper bound for the
+reduced distance to the points of 
+B
+⁡
+(
+x
+,
+0
+,
+1
+)
+,
+B(x,0,1),
+ thus getting a
+lower bound for the reduced volume at 
+τ
+=
+t
+0
+,
+\tau=t_{0},
+ and apply the
+monotonicity formula. Now if the solution undergoes surgeries,
+then we still can measure the 
+ℒ
+\mathcal{L}
+-length, but only for
+admissible curves, which stay in the region, unaffected by
+surgery. An inspection of the constructions in [I,§7] shows
+that the argument would go through if we knew that every barely
+admissible curve, that is a curve on the boundary of the set of
+admissible curves, has reduced length at least 
+3
+/
+2
++
+κ
+′
+3/2+\kappa^{\prime}
+ for
+some fixed 
+κ
+′
+>
+0
+.
+\kappa^{\prime}>0.
+ Unfortunately, at the moment I don’t see
+how to ensure that without imposing new restrictions on
+
+δ
+⁡
+(
+t
+)
+\delta(t)
+ for all 
+t
+∈
+[
+0
+,
+T
+]
+,
+t\in[0,T],
+ so we need some additional arguments.
+
+Recall that for a curve 
+γ
+,
+\gamma,
+ parametrized by 
+t
+,
+t,
+ with
+
+γ
+⁡
+(
+t
+0
+)
+=
+x
+0
+,
+\gamma(t_{0})=x_{0},
+ we have 
+ℒ
+⁡
+(
+γ
+,
+τ
+)
+=
+∫
+t
+0
+−
+τ
+t
+0
+t
+0
+−
+t
+​
+(
+R
+⁡
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
++
+|
+γ
+˙
+​
+(
+t
+)
+|
+2
+)
+​
+𝑑
+t
+.
+\mathcal{L}(\gamma,\tau)=\int_{t_{0}-\tau}^{t_{0}}{\sqrt{t_{0}-t}(R(\gamma(t),t)+|\dot{\gamma}(t)|^{2})dt}.
+
+We can also define 
+ℒ
++
+​
+(
+γ
+,
+τ
+)
+\mathcal{L}_{+}(\gamma,\tau)
+ by replacing in the previous formula 
+R
+R
+
+with 
+R
++
+=
+max
+⁡
+(
+R
+,
+0
+)
+.
+R_{+}=\mathrm{max}(R,0).
+ Then 
+ℒ
++
+≤
+ℒ
++
+4
+​
+T
+​
+T
+\mathcal{L}_{+}\leq\mathcal{L}+4T\sqrt{T}
+ because 
+R
+≥
+−
+6
+R\geq-6
+ by the maximum
+principle and normalization. Now suppose we could show that every
+barely admissible curve with endpoints 
+(
+x
+0
+,
+t
+0
+)
+(x_{0},t_{0})
+ and 
+(
+x
+,
+t
+)
+,
+(x,t),
+
+where 
+t
+∈
+[
+2
+i
+−
+1
+​
+ϵ
+,
+T
+)
+,
+t\in[2^{i-1}\epsilon,T),
+ has 
+ℒ
++
+>
+2
+​
+ϵ
+−
+2
+​
+T
+​
+T
+;
+\mathcal{L}_{+}>2\epsilon^{-2}T\sqrt{T};
+ then we could argue that either there exists a
+point 
+(
+x
+,
+t
+)
+,
+t
+∈
+[
+2
+i
+−
+1
+​
+ϵ
+,
+2
+i
+​
+ϵ
+]
+,
+(x,t),t\in[2^{i-1}\epsilon,2^{i}\epsilon],
+ such that 
+R
+⁡
+(
+x
+,
+t
+)
+≤
+r
+i
+−
+2
+R(x,t)\leq r_{i}^{-2}
+ and 
+ℒ
++
+≤
+ϵ
+−
+2
+​
+T
+​
+T
+,
+\mathcal{L}_{+}\leq\epsilon^{-2}T\sqrt{T},
+ in which case
+we can take this point in place of 
+(
+x
+,
+ϵ
+)
+(x,\epsilon)
+ in the argument of
+the previous paragraph, and obtain (using Claim 1 in 4.2) an estimate for 
+κ
+\kappa
+ in terms
+of 
+r
+i
+,
+κ
+i
+,
+T
+,
+r_{i},\kappa_{i},T,
+ or for any 
+γ
+,
+\gamma,
+ defined on
+
+[
+2
+i
+−
+1
+​
+ϵ
+,
+t
+0
+]
+,
+γ
+⁡
+(
+t
+0
+)
+=
+x
+0
+,
+[2^{i-1}\epsilon,t_{0}],\gamma(t_{0})=x_{0},
+ we have 
+ℒ
++
+≥
+min
+⁡
+(
+ϵ
+−
+2
+​
+T
+​
+T
+,
+2
+3
+​
+(
+2
+i
+−
+1
+​
+ϵ
+)
+3
+2
+​
+r
+i
+−
+2
+)
+>
+ϵ
+−
+2
+​
+T
+​
+T
+,
+\mathcal{L}_{+}\geq\mathrm{min}(\epsilon^{-2}T\sqrt{T},\frac{2}{3}(2^{i-1}\epsilon)^{\frac{3}{2}}r_{i}^{-2})>\epsilon^{-2}T\sqrt{T},
+ which is in contradiction with the
+assumed bound for barely admissible curves and the bound 
+min
+​
+l
+​
+(
+x
+,
+t
+0
+−
+2
+i
+−
+1
+​
+ϵ
+)
+≤
+3
+/
+2
+,
+\mathrm{min}\ l(x,t_{0}-2^{i-1}\epsilon)\leq 3/2,
+ valid in the smooth case.
+Thus, to conclude the proof it is
+sufficient to check the following assertion.
+
+5.3 Lemma.
+
+For any 
+ℒ
+<
+∞
+\mathcal{L}<\infty
+ one can
+find 
+δ
+¯
+=
+δ
+¯
+​
+(
+ℒ
+,
+r
+0
+)
+>
+0
+\bar{\delta}=\bar{\delta}(\mathcal{L},r_{0})>0
+ with the
+following property. Suppose that in the situation of the previous
+lemma we have a curve 
+γ
+,
+\gamma,
+
+parametrized by 
+t
+∈
+[
+T
+0
+,
+t
+0
+]
+,
+2
+i
+−
+1
+​
+ϵ
+≤
+T
+0
+<
+t
+0
+,
+t\in[T_{0},t_{0}],2^{i-1}\epsilon\leq T_{0}<t_{0},
+ such that 
+γ
+⁡
+(
+t
+0
+)
+=
+x
+0
+,
+\gamma(t_{0})=x_{0},
+
+T
+0
+T_{0}
+ is a surgery time, and 
+γ
+⁡
+(
+T
+0
+)
+∈
+B
+⁡
+(
+p
+,
+T
+0
+,
+ϵ
+−
+1
+​
+h
+)
+,
+\gamma(T_{0})\in B(p,T_{0},\epsilon^{-1}h),
+
+where 
+p
+p
+ corresponds to the center of the cap, and 
+h
+h
+ is the
+radius of the 
+δ
+\delta
+-neck. Then we have an estimate
+
+∫
+T
+0
+t
+0
+t
+0
+−
+t
+​
+(
+R
++
+​
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
++
+|
+γ
+˙
+​
+(
+t
+)
+|
+2
+)
+​
+𝑑
+t
+≥
+ℒ
+.
+\int_{T_{0}}^{t_{0}}{\sqrt{t_{0}-t}(R_{+}(\gamma(t),t)+|\dot{\gamma}(t)|^{2})dt}\geq\mathcal{L}.
+
+Proof.
+ It is clear that if we take 
+△
+​
+t
+=
+ϵ
+​
+r
+0
+4
+​
+ℒ
+−
+2
+,
+\triangle t=\epsilon r_{0}^{4}\mathcal{L}^{-2},
+ then either 
+γ
+\gamma
+ satisfies our
+estimate, or 
+γ
+\gamma
+ stays in 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+,
+−
+△
+​
+t
+)
+P(x_{0},t_{0},r_{0},-\triangle t)
+ for
+
+t
+∈
+[
+t
+0
+−
+△
+​
+t
+,
+t
+0
+]
+.
+t\in[t_{0}-\triangle t,t_{0}].
+ In the latter case our estimate
+follows from Corollary 4.6, for 
+l
+=
+ℒ
+​
+(
+△
+​
+t
+)
+−
+1
+2
+,
+l=\mathcal{L}(\triangle t)^{-\frac{1}{2}},
+ since clearly 
+T
+γ
+<
+t
+0
+−
+△
+​
+t
+T_{\gamma}<t_{0}-\triangle t
+
+when 
+δ
+\delta
+ is small enough.
+
+5.4
+
+Proof of proposition.
+ Assume the contrary,
+and let the sequences 
+r
+α
+,
+δ
+¯
+α
+​
+β
+r^{\alpha},\bar{\delta}^{\alpha\beta}
+
+be such that 
+r
+α
+→
+0
+r^{\alpha}\to 0
+ as
+
+α
+→
+∞
+,
+\alpha\to\infty,
+
+δ
+¯
+α
+​
+β
+→
+0
+\ \ \bar{\delta}^{\alpha\beta}\to 0
+ as 
+β
+→
+∞
+\beta\to\infty
+ with
+fixed 
+α
+,
+\alpha,
+ and let 
+(
+M
+α
+​
+β
+,
+g
+i
+​
+j
+α
+​
+β
+)
+(M^{\alpha\beta},g_{ij}^{\alpha\beta})
+ be normalized
+initial data for solutions to the Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff,
+
+δ
+⁡
+(
+t
+)
+<
+δ
+¯
+α
+​
+β
+\delta(t)<\bar{\delta}^{\alpha\beta}
+
+on 
+[
+2
+i
+−
+1
+​
+ϵ
+,
+2
+i
++
+1
+​
+ϵ
+]
+,
+[2^{i-1}\epsilon,2^{i+1}\epsilon],
+ which satisfy
+the statement on 
+[
+0
+,
+2
+i
+​
+ϵ
+]
+,
+[0,2^{i}\epsilon],
+ but
+violate the canonical neighborhood assumption with parameter 
+r
+α
+r^{\alpha}
+
+on 
+[
+2
+i
+​
+ϵ
+,
+2
+i
++
+1
+​
+ϵ
+]
+.
+[2^{i}\epsilon,2^{i+1}\epsilon].
+ Slightly abusing notation,
+we’ll drop the indices 
+α
+,
+β
+\alpha,\beta
+ when we consider an individual
+solution.
+
+Let
+
+t
+¯
+\bar{t}
+ be the first time when the assumption is violated
+at some point 
+x
+¯
+;
+\bar{x};
+ clearly
+such time exists, because it is an open condition. Then by lemma 5.2 we have
+uniform 
+κ
+\kappa
+-noncollapsing on 
+[
+0
+,
+t
+¯
+]
+.
+[0,\bar{t}].
+ Claims
+1,2 in 4.2
+are also valid on 
+[
+0
+,
+t
+¯
+]
+;
+[0,\bar{t}];
+ moreover, since 
+h
+<<
+r
+,
+h<<r,
+ it follows from Claim 1 that
+the solution is defined on the whole parabolic neighborhood indicated there in case
+
+R
+⁡
+(
+x
+0
+,
+t
+0
+)
+≤
+r
+−
+2
+.
+R(x_{0},t_{0})\leq r^{-2}.
+
+Scale
+our solution about 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ with factor 
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+≥
+r
+−
+2
+R(\bar{x},\bar{t})\geq r^{-2}
+ and take a
+limit for subsequences of 
+α
+,
+β
+→
+∞
+.
+\alpha,\beta\to\infty.
+ At time 
+t
+¯
+,
+\bar{t},
+ which we’ll shift
+to zero in the limit, the curvature bounds
+at finite distances from 
+x
+¯
+\bar{x}
+ for the scaled metric are ensured
+by Claim 2 in 4.2. Thus, we get a smooth complete limit of
+nonnegative sectional curvature, at time zero. Moreover, the
+curvature of the limit is uniformly bounded, since otherwise it
+would contain 
+ϵ
+\epsilon
+-necks of arbitrarily small radius.
+
+Let 
+Q
+0
+Q_{0}
+
+denote the curvature bound. Then, if there was no surgery, we
+could, using Claim 1 in 4.2, take a limit on the time interval
+
+[
+−
+ϵ
+​
+η
+−
+1
+​
+Q
+0
+−
+1
+,
+0
+]
+.
+[-\epsilon\eta^{-1}Q_{0}^{-1},0].
+ To prevent this, there must exist
+surgery times 
+T
+0
+∈
+[
+t
+¯
+−
+ϵ
+​
+η
+−
+1
+​
+Q
+0
+−
+1
+​
+R
+−
+1
+​
+(
+x
+¯
+,
+t
+¯
+)
+,
+t
+¯
+]
+T_{0}\in[\bar{t}-\epsilon\eta^{-1}Q_{0}^{-1}R^{-1}(\bar{x},\bar{t}),\bar{t}]
+ and
+points 
+x
+x
+ with
+
+dist
+T
+0
+2
+​
+(
+x
+,
+x
+¯
+)
+​
+R
+−
+1
+​
+(
+x
+¯
+,
+t
+¯
+)
+\mathrm{dist}^{2}_{T_{0}}(x,\bar{x})R^{-1}(\bar{x},\bar{t})
+
+uniformly bounded as 
+α
+,
+β
+→
+∞
+,
+\alpha,\beta\to\infty,
+ such that the solution at 
+x
+x
+ is defined on
+
+[
+T
+0
+,
+t
+¯
+]
+,
+[T_{0},\bar{t}],
+ but not before 
+T
+0
+.
+T_{0}.
+ Using Claim 2 from 4.2 at time 
+T
+0
+,
+T_{0},
+
+we see that 
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+​
+h
+2
+​
+(
+T
+0
+)
+R(\bar{x},\bar{t})h^{2}(T_{0})
+ must be bounded away from zero.
+Therefore, in this case we can apply
+Corollary 4.7, Lemma 4.5 and Claim 5 in section 2 to show that the point
+
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ in
+fact has a canonical neighborhood, contradicting its choice.
+(It is not excluded that the strong 
+ϵ
+\epsilon
+-neck neighborhood extends to times before
+
+T
+0
+,
+T_{0},
+ where it is a part of the strong 
+δ
+\delta
+-neck that existed
+before surgery.)
+
+Thus we have a limit on a certain time interval. Let 
+Q
+1
+Q_{1}
+
+be the curvature bound for this limit. Then we either can
+construct a limit on the time interval
+
+[
+−
+ϵ
+​
+η
+−
+1
+​
+(
+Q
+0
+−
+1
++
+Q
+1
+−
+1
+)
+,
+0
+]
+,
+[-\epsilon\eta^{-1}(Q_{0}^{-1}+Q_{1}^{-1}),0],
+ or there
+is a surgery, and we get a contradiction as before. We can
+continue this procedure indefinitely, and the final part of the
+proof of Theorem I.12.1 shows that the bounds 
+Q
+k
+Q_{k}
+ can not go to
+infinity while the limit is defined on a bounded time interval. Thus we get a limit on
+
+(
+−
+∞
+,
+0
+]
+,
+(-\infty,0],
+ which is 
+κ
+\kappa
+-noncollapsed by Lemma 5.2, and
+this means that 
+(
+x
+¯
+,
+t
+¯
+)
+(\bar{x},\bar{t})
+ has a canonical neighborhood
+by the results of section 1 - a contradiction.
+
+6 
+Long time behavior I
+
+6.1
+ Let us summarize what we have achieved so far.
+We have shown the existence of decreasing (piecewise constant) positive functions
+
+r
+⁡
+(
+t
+)
+r(t)
+ and 
+δ
+¯
+​
+(
+t
+)
+\bar{\delta}(t)
+ (which we may assume converging
+to zero at infinity), such that if 
+(
+M
+,
+g
+i
+​
+j
+)
+(M,g_{ij})
+ is a
+normalized manifold, and 
+0
+<
+δ
+⁡
+(
+t
+)
+<
+δ
+¯
+​
+(
+t
+)
+,
+0<\delta(t)<\bar{\delta}(t),
+ then there exists
+a solution to the Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff on the time interval 
+[
+0
+,
++
+∞
+]
+,
+[0,+\infty],
+
+starting from
+
+(
+M
+,
+g
+i
+​
+j
+)
+(M,g_{ij})
+ and satisfying on each subinterval 
+[
+0
+,
+t
+]
+[0,t]
+ the
+canonical neighborhood assumption with parameter 
+r
+⁡
+(
+t
+)
+,
+r(t),
+ as well
+as the pinching estimate (5.1).
+
+In particular, if the initial
+data has positive scalar curvature, say 
+R
+≥
+a
+>
+0
+,
+R\geq a>0,
+ then the
+solution becomes extinct in time at most 
+3
+2
+​
+a
+,
+\frac{3}{2a},
+ and it
+follows that 
+M
+M
+ in this case is diffeomorphic to a connected sum
+of several copies of 
+𝕊
+2
+×
+𝕊
+1
+\mathbb{S}^{2}\times\mathbb{S}^{1}
+ and metric
+quotients of round 
+𝕊
+3
+.
+\mathbb{S}^{3}.
+ ( The topological description of 3-manifolds with
+positive scalar curvature modulo quotients of homotopy spheres
+was obtained by Schoen-Yau and Gromov-Lawson more than 20 years ago, see [G-L] for
+instance; in particular, it is well known and
+easy to check that every manifold that can be decomposed in a connected sum
+above admits a metric of positive scalar
+curvature.) Moreover, if the scalar
+curvature is only nonnegative, then by the strong maximum
+principle it instantly becomes positive unless the metric is
+(Ricci-)flat; thus in this case, we need to add to our list the
+flat manifolds.
+
+However, if the scalar curvature is negative
+somewhere, then we need to work more in order to understand the
+long tome behavior of the solution. To achieve this we need first
+to prove versions of Theorems I.12.2 and I.12.3 for solutions
+with cutoff.
+
+6.2 Correction to Theorem I.12.2.
+ Unfortunately, the
+statement of Theorem I.12.2 was incorrect. The assertion I had in
+mind is as follows:
+
+Given a function 
+ϕ
+\phi
+ as above, for any 
+A
+<
+∞
+A<\infty
+
+there exist 
+K
+=
+K
+⁡
+(
+A
+)
+<
+∞
+K=K(A)<\infty
+ and 
+ρ
+=
+ρ
+⁡
+(
+A
+)
+>
+0
+\rho=\rho(A)>0
+ with the
+following property. Suppose in dimension three we have a solution
+to the Ricci flow with 
+ϕ
+\phi
+-almost nonnegative curvature, which
+satisfies the assumptions of theorem 8.2 for some 
+x
+0
+,
+r
+0
+x_{0},r_{0}
+ with
+
+ϕ
+⁡
+(
+r
+0
+−
+2
+)
+<
+ρ
+.
+\phi(r_{0}^{-2})<\rho.
+
+Then 
+R
+⁡
+(
+x
+,
+r
+0
+2
+)
+≤
+K
+​
+r
+0
+−
+2
+R(x,r_{0}^{2})\leq Kr_{0}^{-2}
+ whenever
+
+dist
+r
+0
+2
+​
+(
+x
+,
+x
+0
+)
+<
+A
+​
+r
+0
+.
+\mathrm{dist}_{r_{0}^{2}}(x,x_{0})<Ar_{0}.
+
+It is this assertion that was used in the proof of Theorem I.12.3
+and Corollary I.12.4.
+
+6.3 Proposition.
+
+For any 
+A
+<
+∞
+A<\infty
+ one can find
+
+κ
+=
+κ
+⁡
+(
+A
+)
+>
+0
+,
+K
+1
+=
+K
+1
+​
+(
+A
+)
+<
+∞
+,
+K
+2
+=
+K
+2
+​
+(
+A
+)
+<
+∞
+,
+r
+¯
+=
+r
+¯
+​
+(
+A
+)
+>
+0
+,
+\kappa=\kappa(A)>0,K_{1}=K_{1}(A)<\infty,K_{2}=K_{2}(A)<\infty,\bar{r}=\bar{r}(A)>0,
+ such that for any 
+t
+0
+<
+∞
+t_{0}<\infty
+ there exists
+
+δ
+¯
+=
+δ
+¯
+A
+​
+(
+t
+0
+)
+>
+0
+,
+\bar{\delta}=\bar{\delta}_{A}(t_{0})>0,
+ decreasing in 
+t
+0
+,
+t_{0},
+ with the following property. Suppose
+we have a solution to the Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff on time interval
+
+[
+0
+,
+T
+]
+,
+δ
+⁡
+(
+t
+)
+<
+δ
+¯
+​
+(
+t
+)
+[0,T],\ \ \delta(t)<\bar{\delta}(t)
+ on 
+[
+0
+,
+T
+]
+,
+δ
+⁡
+(
+t
+)
+<
+δ
+¯
+[0,T],\ \delta(t)<\bar{\delta}
+ on 
+[
+t
+0
+/
+2
+,
+t
+0
+]
+,
+[t_{0}/2,t_{0}],
+ with
+normalized initial data; assume that the solution is defined
+in the whole parabolic neighborhood 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+,
+−
+r
+0
+2
+)
+,
+ 2
+​
+r
+0
+2
+<
+t
+0
+,
+P(x_{0},t_{0},r_{0},-r_{0}^{2}),\ 2r_{0}^{2}<t_{0},
+ and
+satisfies 
+|
+R
+​
+m
+|
+≤
+r
+0
+−
+2
+|Rm|\leq r_{0}^{-2}
+ there, and that the volume of the
+ball 
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x_{0},t_{0},r_{0})
+ is at least 
+A
+−
+1
+​
+r
+0
+3
+.
+A^{-1}r_{0}^{3}.
+ Then
+
+(a) The solution is 
+κ
+\kappa
+-noncollapsed on the scales less
+than 
+r
+0
+r_{0}
+ in the ball 
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+0
+)
+.
+B(x_{0},t_{0},Ar_{0}).
+
+(b) Every point 
+x
+∈
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+0
+)
+x\in B(x_{0},t_{0},Ar_{0})
+ with 
+R
+⁡
+(
+x
+,
+t
+0
+)
+≥
+K
+1
+​
+r
+0
+−
+2
+R(x,t_{0})\geq K_{1}r_{0}^{-2}
+ has a canonical
+neighborhood as in 4.1.
+
+(c) If 
+r
+0
+≤
+r
+¯
+​
+t
+0
+r_{0}\leq\bar{r}\sqrt{t_{0}}
+ then 
+R
+≤
+K
+2
+​
+r
+0
+−
+2
+R\leq K_{2}r_{0}^{-2}
+ in
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+0
+)
+.
+B(x_{0},t_{0},Ar_{0}).
+
+Proof.
+ (a) This is an analog of Theorem I.8.2.
+Clearly we have 
+κ
+\kappa
+-noncollapsing on the scales less than
+
+r
+⁡
+(
+t
+0
+)
+,
+r(t_{0}),
+ so we may assume 
+r
+⁡
+(
+t
+0
+)
+≤
+r
+0
+≤
+t
+0
+/
+2
+r(t_{0})\leq r_{0}\leq\sqrt{t_{0}/2}
+ , and
+study the scales 
+ρ
+,
+r
+⁡
+(
+t
+0
+)
+≤
+ρ
+≤
+r
+0
+.
+\rho,r(t_{0})\leq\rho\leq r_{0}.
+ In particular, for
+fixed 
+t
+0
+t_{0}
+ we are interested in the scales, uniformly equivalent
+to one.
+
+So assume that 
+x
+∈
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+0
+)
+x\in B(x_{0},t_{0},Ar_{0})
+ and the
+solution is defined in the whole 
+P
+⁡
+(
+x
+,
+t
+0
+,
+ρ
+,
+−
+ρ
+2
+)
+P(x,t_{0},\rho,-\rho^{2})
+ and
+satisfies 
+|
+R
+​
+m
+|
+≤
+ρ
+−
+2
+|Rm|\leq\rho^{-2}
+ there. An inspection of the proof of
+I.8.2 shows that in order to make the argument work it suffices to
+check that for any barely admissible curve 
+γ
+\gamma
+, parametrized
+by 
+t
+∈
+[
+t
+γ
+,
+t
+0
+]
+,
+t
+0
+−
+r
+0
+2
+≤
+t
+γ
+≤
+t
+0
+,
+t\in[t_{\gamma},t_{0}],t_{0}-r_{0}^{2}\leq t_{\gamma}\leq t_{0},
+ such
+that 
+γ
+⁡
+(
+t
+0
+)
+=
+x
+,
+\gamma(t_{0})=x,
+ we have an estimate
+
+2
+​
+t
+0
+−
+t
+γ
+​
+∫
+t
+γ
+t
+0
+t
+0
+−
+t
+​
+(
+R
+⁡
+(
+γ
+⁡
+(
+t
+)
+,
+t
+)
++
+|
+γ
+˙
+​
+(
+t
+)
+|
+2
+)
+​
+𝑑
+t
+≥
+C
+⁡
+(
+A
+)
+​
+r
+0
+2
+2\sqrt{t_{0}-t_{\gamma}}\int_{t_{\gamma}}^{t_{0}}{\sqrt{t_{0}-t}(R(\gamma(t),t)+|\dot{\gamma}(t)|^{2})dt}\geq C(A)r_{0}^{2}
+
+(6.1)
+
+for a certain function 
+C
+⁡
+(
+A
+)
+C(A)
+ that can be
+made explicit. Now we would like to conclude the proof by using
+Lemma 5.3. However, unlike the situation in Lemma 5.2, here Lemma
+5.3 provides the estimate we need only if 
+t
+0
+−
+t
+γ
+t_{0}-t_{\gamma}
+ is
+bounded away from zero, and otherwise we only get an estimate 
+ρ
+2
+\rho^{2}
+ in place of 
+C
+⁡
+(
+A
+)
+​
+r
+0
+2
+.
+C(A)r_{0}^{2}.
+ Therefore we have to return to
+the proof of I.8.2.
+
+Recall that in that proof we scaled the solution to make
+
+r
+0
+=
+1
+r_{0}=1
+ and worked on the time interval 
+[
+1
+/
+2
+,
+1
+]
+.
+[1/2,1].
+ The maximum
+principle for the evolution equation of the scalar curvature
+implies that on this time interval we have 
+R
+≥
+−
+3
+.
+R\geq-3.
+ We
+considered a function of the form
+
+h
+⁡
+(
+y
+,
+t
+)
+=
+ϕ
+⁡
+(
+d
+^
+​
+(
+y
+,
+t
+)
+)
+​
+L
+^
+​
+(
+y
+,
+τ
+)
+,
+h(y,t)=\phi(\hat{d}(y,t))\hat{L}(y,\tau),
+ where 
+ϕ
+\phi
+ is a
+certain cutoff function, 
+τ
+=
+1
+−
+t
+,
+d
+^
+​
+(
+y
+,
+t
+)
+=
+dist
+t
+​
+(
+x
+0
+,
+y
+)
+−
+A
+⁡
+(
+2
+​
+t
+−
+1
+)
+,
+L
+^
+​
+(
+y
+,
+τ
+)
+=
+L
+¯
+​
+(
+y
+,
+τ
+)
++
+7
+,
+\tau=1-t,\hat{d}(y,t)=\mathrm{dist}_{t}(x_{0},y)-A(2t-1),\hat{L}(y,\tau)=\bar{L}(y,\tau)+7,
+ and 
+L
+¯
+\bar{L}
+ was defined in
+[I,(7.15)]. Now we redefine 
+L
+^
+,
+\hat{L},
+ taking
+
+L
+^
+​
+(
+y
+,
+τ
+)
+=
+L
+¯
+​
+(
+y
+,
+τ
+)
++
+2
+​
+τ
+.
+\hat{L}(y,\tau)=\bar{L}(y,\tau)+2\sqrt{\tau}.
+ Clearly,
+
+L
+^
+>
+0
+\hat{L}>0
+ because 
+R
+≥
+−
+3
+R\geq-3
+ and 
+2
+​
+τ
+>
+4
+​
+τ
+2
+2\sqrt{\tau}>4\tau^{2}
+ for
+
+0
+<
+τ
+≤
+1
+/
+2
+.
+0<\tau\leq 1/2.
+ Then the computations and estimates of I.8.2
+yield
+
+□
+​
+h
+≥
+−
+C
+⁡
+(
+A
+)
+​
+h
+−
+(
+6
++
+1
+τ
+)
+​
+ϕ
+\Box h\geq-C(A)h-(6+\frac{1}{\sqrt{\tau}})\phi
+
+Now
+denoting by 
+h
+0
+​
+(
+τ
+)
+h_{0}(\tau)
+ the minimum of 
+h
+⁡
+(
+y
+,
+1
+−
+t
+)
+,
+h(y,1-t),
+ we can estimate
+
+d
+𝑑
+τ
+​
+(
+log
+⁡
+(
+h
+0
+​
+(
+τ
+)
+τ
+)
+)
+≤
+C
+⁡
+(
+A
+)
++
+6
+​
+τ
++
+1
+2
+​
+τ
+−
+4
+​
+τ
+2
+​
+τ
+−
+1
+2
+​
+τ
+≤
+C
+⁡
+(
+A
+)
++
+50
+τ
+,
+\frac{d}{d\tau}(\mathrm{log}(\frac{h_{0}(\tau)}{\sqrt{\tau}}))\leq C(A)+\frac{6\sqrt{\tau}+1}{2\tau-4\tau^{2}\sqrt{\tau}}-\frac{1}{2\tau}\leq C(A)+\frac{50}{\sqrt{\tau}},
+
+(6.2)
+
+whence
+
+h
+0
+​
+(
+τ
+)
+≤
+τ
+​
+exp
+​
+(
+C
+⁡
+(
+A
+)
+​
+τ
++
+100
+​
+τ
+)
+,
+h_{0}(\tau)\leq\sqrt{\tau}\ \mathrm{exp}(C(A)\tau+100\sqrt{\tau}),
+
+(6.3)
+
+because the left hand side of
+(6.2) tends to zero as 
+τ
+→
+0
++
+.
+\tau\to 0+.
+
+Now we can return to our proof, replace the right hand
+side of (6.1) by the right hand side of (6.3) times 
+r
+0
+2
+,
+r_{0}^{2},
+ with
+
+τ
+=
+r
+0
+−
+2
+​
+(
+t
+0
+−
+t
+γ
+)
+,
+\tau=r_{0}^{-2}(t_{0}-t_{\gamma}),
+ and apply Lemma 5.3.
+
+(b) Assume the contrary, take a sequence
+
+K
+1
+α
+→
+∞
+K_{1}^{\alpha}\to\infty
+ and consider the solutions violating the
+statement. Clearly, 
+K
+1
+α
+​
+(
+r
+0
+α
+)
+−
+2
+<
+(
+r
+⁡
+(
+t
+0
+α
+)
+)
+−
+2
+,
+K_{1}^{\alpha}(r_{0}^{\alpha})^{-2}<(r(t_{0}^{\alpha}))^{-2},
+ whence
+
+t
+0
+α
+→
+∞
+;
+t_{0}^{\alpha}\to\infty;
+
+When 
+K
+1
+K_{1}
+ is
+large enough, we can,
+arguing as in the proof
+of Claim 1 in [I.10.1], find a point 
+(
+x
+¯
+,
+t
+¯
+)
+,
+x
+∈
+B
+⁡
+(
+x
+0
+,
+t
+¯
+,
+2
+​
+A
+​
+r
+0
+)
+,
+t
+¯
+∈
+[
+t
+0
+−
+r
+0
+2
+/
+2
+,
+t
+0
+]
+,
+(\bar{x},\bar{t}),x\in B(x_{0},\bar{t},2Ar_{0}),\bar{t}\in[t_{0}-r_{0}^{2}/2,t_{0}],
+ such
+that 
+Q
+¯
+=
+R
+⁡
+(
+x
+¯
+,
+t
+¯
+)
+>
+K
+1
+​
+r
+0
+−
+2
+,
+(
+x
+¯
+,
+t
+¯
+)
+\bar{Q}=R(\bar{x},\bar{t})>K_{1}r_{0}^{-2},\ \ (\bar{x},\bar{t})
+ does
+not satisfy the canonical neighborhood assumption, but each point
+
+(
+x
+,
+t
+)
+∈
+P
+¯
+(x,t)\in\bar{P}
+ with 
+R
+⁡
+(
+x
+,
+t
+)
+≥
+4
+​
+Q
+¯
+R(x,t)\geq 4\bar{Q}
+ does, where 
+P
+¯
+\bar{P}
+
+is the set of all 
+(
+x
+,
+t
+)
+(x,t)
+ satisfying 
+t
+¯
+−
+1
+4
+​
+K
+1
+​
+Q
+¯
+−
+1
+≤
+t
+≤
+t
+¯
+,
+dist
+t
+​
+(
+x
+0
+,
+x
+)
+≤
+dist
+t
+¯
+​
+(
+x
+0
+,
+x
+¯
+)
++
+K
+1
+1
+2
+​
+Q
+¯
+−
+1
+2
+.
+\bar{t}-\frac{1}{4}K_{1}\bar{Q}^{-1}\leq t\leq\bar{t},\ \ \mathrm{dist}_{t}(x_{0},x)\leq\mathrm{dist}_{\bar{t}}(x_{0},\bar{x})+K_{1}^{\frac{1}{2}}\bar{Q}^{-\frac{1}{2}}.
+ (Note that 
+P
+¯
+\bar{P}
+ is not a parabolic
+neighborhood.) Clearly we can use (a) with slightly different
+parameters to ensure 
+κ
+\kappa
+-noncollapsing in 
+P
+¯
+.
+\bar{P}.
+
+Now we apply the argument from 5.4. First, by Claim 2 in 4.2,
+for any 
+A
+¯
+<
+∞
+\bar{A}<\infty
+ we have an estimate 
+R
+≤
+Q
+⁡
+(
+A
+¯
+)
+​
+Q
+¯
+R\leq Q(\bar{A})\bar{Q}
+ in
+
+B
+⁡
+(
+x
+¯
+,
+t
+¯
+,
+A
+¯
+​
+Q
+¯
+−
+1
+2
+)
+B(\bar{x},\bar{t},\bar{A}\bar{Q}^{-\frac{1}{2}})
+ when 
+K
+1
+K_{1}
+ is large enough; therefore we
+can take a limit as 
+α
+→
+∞
+\alpha\to\infty
+ of scalings with factor 
+Q
+¯
+\bar{Q}
+
+about 
+(
+x
+¯
+,
+t
+¯
+)
+,
+(\bar{x},\bar{t}),
+ shifting the time 
+t
+¯
+\bar{t}
+ to zero;
+the limit at time zero would be a smooth complete nonnegatively curved
+manifold. Next we observe that this limit has curvature uniformly
+bounded, say, by 
+Q
+0
+,
+Q_{0},
+ and therefore, for each fixed 
+A
+¯
+\bar{A}
+
+and for sufficiently large 
+K
+1
+,
+K_{1},
+ the parabolic neighborhood
+
+P
+⁡
+(
+x
+¯
+,
+t
+¯
+,
+A
+¯
+​
+Q
+¯
+−
+1
+2
+,
+−
+ϵ
+​
+η
+−
+1
+​
+Q
+0
+−
+1
+​
+Q
+¯
+−
+1
+)
+P(\bar{x},\bar{t},\bar{A}\bar{Q}^{-\frac{1}{2}},-\epsilon\eta^{-1}Q_{0}^{-1}\bar{Q}^{-1})
+
+is contained in 
+P
+¯
+.
+\bar{P}.
+ (Here we use the estimate of distance change,
+given by Lemma I.8.3(a).) Thus we can take a limit on the
+interval 
+[
+−
+ϵ
+​
+η
+−
+1
+​
+Q
+0
+−
+1
+,
+0
+]
+.
+[-\epsilon\eta^{-1}Q_{0}^{-1},0].
+ (The possibility of
+surgeries is ruled out as in 5.4) Then we repeat the procedure
+indefinitely, getting an ancient 
+κ
+\kappa
+-solution in the limit,
+which means a contradiction.
+
+(c) If 
+x
+∈
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+0
+)
+x\in B(x_{0},t_{0},Ar_{0})
+ has very large curvature, then
+on the shortest geodesic 
+γ
+\gamma
+ at time
+
+t
+0
+,
+t_{0},
+ that connects 
+x
+0
+x_{0}
+ and 
+x
+,
+x,
+ we can find a point 
+y
+,
+y,
+ such
+that 
+R
+⁡
+(
+y
+,
+t
+0
+)
+=
+K
+1
+​
+(
+A
+)
+​
+r
+0
+−
+2
+R(y,t_{0})=K_{1}(A)r_{0}^{-2}
+ and the curvature is larger at all
+points of the segment of 
+γ
+\gamma
+ between 
+x
+x
+ and 
+y
+.
+y.
+ Then our
+statement follows from Claim 2 in 4.2, applied to this segment.
+
+From now on we redefine the function 
+δ
+¯
+​
+(
+t
+)
+\bar{\delta}(t)
+ to be
+
+min
+⁡
+(
+δ
+¯
+​
+(
+t
+)
+,
+δ
+¯
+2
+​
+t
+​
+(
+2
+​
+t
+)
+)
+,
+\mathrm{min}(\bar{\delta}(t),\bar{\delta}_{2t}(2t)),
+ so that the
+proposition above always holds for 
+A
+=
+t
+0
+.
+A=t_{0}.
+
+6.4 Proposition.
+
+There exist 
+τ
+>
+0
+,
+r
+¯
+>
+0
+,
+K
+<
+∞
+\tau>0,\bar{r}>0,K<\infty
+ with the following property. Suppose we have a solution
+to the Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff on the time interval 
+[
+0
+,
+t
+0
+]
+,
+[0,t_{0}],
+
+with normalized initial data. Let 
+r
+0
+,
+t
+0
+r_{0},t_{0}
+ satisfy
+
+2
+​
+C
+1
+​
+h
+≤
+r
+0
+≤
+r
+¯
+​
+t
+0
+,
+2C_{1}h\leq r_{0}\leq\bar{r}\sqrt{t_{0}},
+ where 
+h
+h
+ is the maximal cutoff radius
+for surgeries in 
+[
+t
+0
+/
+2
+,
+t
+0
+]
+,
+[t_{0}/2,t_{0}],
+ and assume that
+the ball 
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x_{0},t_{0},r_{0})
+ has sectional curvatures at least
+
+−
+r
+0
+−
+2
+-r_{0}^{-2}
+ at each point, and the volume of any subball
+
+B
+⁡
+(
+x
+,
+t
+0
+,
+r
+)
+⊂
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x,t_{0},r)\subset B(x_{0},t_{0},r_{0})
+ with any radius 
+r
+>
+0
+r>0
+ is at
+least 
+(
+1
+−
+ϵ
+)
+(1-\epsilon)
+ times the volume of the euclidean ball of the
+same radius. Then the solution is defined in
+
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+/
+4
+,
+−
+τ
+​
+r
+0
+2
+)
+P(x_{0},t_{0},r_{0}/4,-\tau r_{0}^{2})
+ and satisfies 
+R
+<
+K
+​
+r
+0
+−
+2
+R<Kr_{0}^{-2}
+ there.
+
+Proof.
+ Let us first consider the case 
+r
+0
+≤
+r
+⁡
+(
+t
+0
+)
+.
+r_{0}\leq r(t_{0}).
+ Then clearly 
+R
+⁡
+(
+x
+0
+,
+t
+0
+)
+≤
+C
+1
+2
+​
+r
+0
+−
+2
+,
+R(x_{0},t_{0})\leq C_{1}^{2}r_{0}^{-2},
+ since an
+
+ϵ
+\epsilon
+-neck of radius 
+r
+r
+ can not contain an almost euclidean
+ball of radius 
+≥
+r
+.
+\geq r.
+ Thus we can take 
+K
+=
+2
+​
+C
+1
+2
+,
+τ
+=
+ϵ
+​
+η
+−
+1
+​
+C
+1
+−
+2
+K=2C_{1}^{2},\tau=\epsilon\eta^{-1}C_{1}^{-2}
+ in this case, and since 
+r
+0
+≥
+2
+​
+C
+1
+​
+h
+,
+r_{0}\geq 2C_{1}h,
+
+the surgeries do not interfere in
+
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+/
+4
+,
+−
+τ
+​
+r
+0
+2
+)
+.
+P(x_{0},t_{0},r_{0}/4,-\tau r_{0}^{2}).
+
+In order to handle the other case
+
+r
+⁡
+(
+t
+0
+)
+<
+r
+0
+≤
+r
+¯
+​
+t
+0
+r(t_{0})<r_{0}\leq\bar{r}\sqrt{t_{0}}
+ we need a couple of lemmas.
+
+6.5 Lemma.
+
+There exist 
+τ
+0
+>
+0
+\tau_{0}>0
+ and 
+K
+0
+<
+∞
+,
+K_{0}<\infty,
+
+such that if we have a smooth solution to the Ricci flow in
+
+P
+⁡
+(
+x
+0
+,
+0
+,
+1
+,
+−
+τ
+)
+,
+τ
+≤
+τ
+0
+,
+P(x_{0},0,1,-\tau),\tau\leq\tau_{0},
+ having sectional curvatures
+at least 
+−
+1
+-1
+, and the volume of the ball 
+B
+⁡
+(
+x
+0
+,
+0
+,
+1
+)
+B(x_{0},0,1)
+ is at
+least 
+(
+1
+−
+ϵ
+)
+(1-\epsilon)
+ times the volume of the euclidean unit ball,
+then
+
+(a) 
+R
+≤
+K
+0
+​
+τ
+−
+1
+R\leq K_{0}\tau^{-1}
+ in 
+P
+⁡
+(
+x
+0
+,
+0
+,
+1
+/
+4
+,
+−
+τ
+/
+2
+)
+,
+P(x_{0},0,1/4,-\tau/2),
+ and
+
+(b) the ball 
+B
+⁡
+(
+x
+0
+,
+1
+/
+4
+,
+−
+τ
+)
+B(x_{0},1/4,-\tau)
+ has volume at least
+
+1
+10
+\frac{1}{10}
+ times the volume of the euclidean ball of the
+same radius.
+
+The proof can be extracted from the proof of Lemma I.11.6.
+
+6.6 Lemma.
+
+For any 
+w
+>
+0
+w>0
+ there exists
+
+θ
+0
+=
+θ
+0
+​
+(
+w
+)
+>
+0
+,
+\theta_{0}=\theta_{0}(w)>0,
+ such that if 
+B
+⁡
+(
+x
+,
+1
+)
+B(x,1)
+ is a metric
+ball of volume at least 
+w
+,
+w,
+ compactly contained in a manifold
+without boundary with sectional curvatures at least 
+−
+1
+,
+-1,
+ then
+there exists a ball 
+B
+⁡
+(
+y
+,
+θ
+0
+)
+⊂
+B
+⁡
+(
+x
+,
+1
+)
+,
+B(y,\theta_{0})\subset B(x,1),
+ such that
+every subball 
+B
+⁡
+(
+z
+,
+r
+)
+⊂
+B
+⁡
+(
+y
+,
+θ
+0
+)
+B(z,r)\subset B(y,\theta_{0})
+ of any radius 
+r
+r
+
+has volume at least 
+(
+1
+−
+ϵ
+)
+(1-\epsilon)
+ times the volume of the euclidean
+ball of the same radius.
+
+This is an elementary fact from the theory of Aleksandrov
+spaces.
+
+6.7
+ Now we continue the proof of the proposition. We claim
+that one can take 
+τ
+=
+min
+⁡
+(
+τ
+0
+/
+2
+,
+ϵ
+​
+η
+−
+1
+​
+C
+1
+−
+2
+)
+,
+K
+=
+max
+⁡
+(
+2
+​
+K
+0
+​
+τ
+−
+1
+,
+2
+​
+C
+1
+2
+)
+.
+\tau=\mathrm{min}(\tau_{0}/2,\epsilon\eta^{-1}C_{1}^{-2}),K=\mathrm{max}(2K_{0}\tau^{-1},2C_{1}^{2}).
+
+Indeed, assume the contrary, and take a sequence of
+
+r
+¯
+α
+→
+0
+\bar{r}^{\alpha}\to 0
+ and solutions, violating our assertion for
+the chosen 
+τ
+,
+K
+.
+\tau,K.
+ Let 
+t
+0
+α
+t_{0}^{\alpha}
+ be the first time when it
+is violated, and let 
+B
+⁡
+(
+x
+0
+α
+,
+t
+0
+α
+,
+r
+0
+α
+)
+B(x_{0}^{\alpha},t_{0}^{\alpha},r_{0}^{\alpha})
+ be the
+counterexample with the smallest radius. Clearly
+
+r
+0
+α
+>
+r
+⁡
+(
+t
+0
+α
+)
+r_{0}^{\alpha}>r(t_{0}^{\alpha})
+ and 
+(
+r
+0
+α
+)
+2
+​
+(
+t
+0
+α
+)
+−
+1
+→
+0
+(r_{0}^{\alpha})^{2}(t_{0}^{\alpha})^{-1}\to 0
+ as 
+α
+→
+∞
+.
+\alpha\to\infty.
+
+Consider any ball 
+B
+⁡
+(
+x
+1
+,
+t
+0
+,
+r
+)
+⊂
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+,
+r
+<
+r
+0
+.
+B(x_{1},t_{0},r)\subset B(x_{0},t_{0},r_{0}),r<r_{0}.
+
+Clearly we can apply our proposition to this ball and get the
+solution in 
+P
+⁡
+(
+x
+1
+,
+t
+0
+,
+r
+/
+4
+,
+−
+τ
+​
+r
+2
+)
+P(x_{1},t_{0},r/4,-\tau r^{2})
+ with the curvature
+bound 
+R
+<
+K
+​
+r
+−
+2
+.
+R<Kr^{-2}.
+ Now if 
+r
+0
+2
+​
+t
+0
+−
+1
+r_{0}^{2}t_{0}^{-1}
+ is small enough,
+then we can apply proposition 6.3(c) to get an estimate 
+R
+⁡
+(
+x
+,
+t
+)
+≤
+K
+′
+​
+(
+A
+)
+​
+r
+−
+2
+R(x,t)\leq K^{\prime}(A)r^{-2}
+ for 
+(
+x
+,
+t
+)
+(x,t)
+ satisfying 
+t
+∈
+[
+t
+0
+−
+τ
+​
+r
+2
+/
+2
+,
+t
+0
+]
+,
+dist
+t
+​
+(
+x
+,
+x
+1
+)
+<
+A
+​
+r
+,
+t\in[t_{0}-\tau r^{2}/2,t_{0}],\mathrm{dist}_{t}(x,x_{1})<Ar,
+ for some function
+
+K
+′
+​
+(
+A
+)
+K^{\prime}(A)
+ that can be made explicit. Let us choose
+
+A
+=
+100
+​
+r
+0
+​
+r
+−
+1
+;
+A=100r_{0}r^{-1};
+ then we get the solution with a curvature
+estimate in 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+,
+−
+△
+​
+t
+)
+,
+P(x_{0},t_{0},r_{0},-\triangle t),
+ where 
+△
+​
+t
+=
+K
+′
+​
+(
+A
+)
+−
+1
+​
+r
+2
+.
+\triangle t=K^{\prime}(A)^{-1}r^{2}.
+ Now the pinching estimate implies 
+R
+​
+m
+≥
+−
+r
+0
+−
+2
+Rm\geq-r_{0}^{-2}
+ on this set, if 
+r
+0
+2
+​
+t
+0
+−
+1
+r_{0}^{2}t_{0}^{-1}
+ is small enough
+while 
+r
+​
+r
+0
+−
+1
+rr_{0}^{-1}
+ is bounded away from zero. Thus we can use
+lemma 6.5(b) to estimate the volume of the ball
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+−
+△
+​
+t
+,
+r
+0
+/
+4
+)
+B(x_{0},t_{0}-\triangle t,r_{0}/4)
+ by at least 
+1
+10
+\frac{1}{10}
+ of
+the volume of
+the euclidean ball of the same radius, and then by lemma 6.6
+we can find a subball 
+B
+⁡
+(
+x
+2
+,
+t
+0
+−
+△
+​
+t
+,
+θ
+0
+​
+(
+1
+10
+)
+​
+r
+0
+/
+4
+)
+,
+B(x_{2},t_{0}-\triangle t,\theta_{0}(\frac{1}{10})r_{0}/4),
+ satisfying the assumptions of
+our proposition. Therefore, if we put
+
+r
+=
+θ
+0
+​
+(
+1
+10
+)
+​
+r
+0
+/
+4
+,
+r=\theta_{0}(\frac{1}{10})r_{0}/4,
+ then we can repeat our
+procedure as many times as we like, until we reach the time
+
+t
+0
+−
+τ
+0
+​
+r
+0
+2
+t_{0}-\tau_{0}r_{0}^{2}
+, when the lemma 6.5(b) stops working. But
+once we reach this time, we can apply lemma 6.5(a) and get the
+required curvature estimate, which is a contradiction.
+
+6.8 Corollary.
+
+For any 
+w
+>
+0
+w>0
+ one can find
+
+τ
+=
+τ
+⁡
+(
+w
+)
+>
+0
+,
+K
+=
+K
+⁡
+(
+w
+)
+<
+∞
+,
+r
+¯
+=
+r
+¯
+​
+(
+w
+)
+>
+0
+,
+θ
+=
+θ
+⁡
+(
+w
+)
+>
+0
+\tau=\tau(w)>0,K=K(w)<\infty,\bar{r}=\bar{r}(w)>0,\theta=\theta(w)>0
+ with the
+following property. Suppose we have a solution to the Ricci
+flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff on the time interval 
+[
+0
+,
+t
+0
+]
+,
+[0,t_{0}],
+ with
+normalized initial data. Let 
+t
+0
+,
+r
+0
+t_{0},r_{0}
+ satisfy
+
+θ
+−
+1
+​
+(
+w
+)
+​
+h
+≤
+r
+0
+≤
+r
+¯
+​
+t
+0
+,
+\theta^{-1}(w)h\leq r_{0}\leq\bar{r}\sqrt{t_{0}},
+ and assume that
+the ball 
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x_{0},t_{0},r_{0})
+ has sectional curvatures at least
+
+−
+r
+0
+2
+-r_{0}^{2}
+ at each point, and volume at least 
+w
+​
+r
+0
+3
+.
+wr_{0}^{3}.
+ Then
+the solution is defined in 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+/
+4
+,
+−
+τ
+​
+r
+0
+2
+)
+P(x_{0},t_{0},r_{0}/4,-\tau r_{0}^{2})
+ and
+satisfies 
+R
+<
+K
+​
+r
+0
+−
+2
+R<Kr_{0}^{-2}
+ there.
+
+Indeed, we can apply proposition 6.4 to a smaller ball,
+provided by lemma 6.6, and then use proposition 6.3(c).
+
+7 
+Long time behavior II
+
+In this section we adapt the arguments of Hamilton [H 4]
+to a more general setting. Hamilton considered smooth Ricci flow
+with bounded normalized curvature; we drop both these assumptions.
+In the end of [I,13.2] I claimed that the volumes of the maximal horns
+can be effectively bounded below, which would imply that the solution must be
+smooth from some time on; however, the argument I had in mind
+seems to be faulty. On the other hand, as we’ll see below, the presence of
+surgeries does not lead to any substantial problems.
+
+From now on we assume that our
+initial manifold does not admit a metric with nonnegative
+scalar curvature, and that once we get a component with
+nonnegative scalar curvature, it is immediately removed.
+
+7.1
+ (cf. [H 4,§2,7]) Recall that for a solution to the smooth Ricci flow the scalar
+curvature satisfies the evolution equation
+
+d
+𝑑
+t
+​
+R
+=
+△
+​
+R
++
+2
+​
+|
+R
+​
+i
+​
+c
+|
+2
+=
+△
+​
+R
++
+2
+​
+|
+R
+​
+i
+​
+c
+∘
+|
+2
++
+2
+3
+​
+R
+2
+,
+\frac{d}{dt}R=\triangle R+2|Ric|^{2}=\triangle R+2|Ric^{\circ}|^{2}+\frac{2}{3}R^{2},
+
+(7.1)
+
+where 
+R
+​
+i
+​
+c
+∘
+Ric^{\circ}
+ is the trace-free part of 
+R
+​
+i
+​
+c
+.
+Ric.
+ Then
+
+R
+min
+​
+(
+t
+)
+R_{\mathrm{min}}(t)
+ satisfies
+
+d
+𝑑
+t
+​
+R
+min
+≥
+2
+3
+​
+R
+min
+2
+,
+\frac{d}{dt}R_{\mathrm{min}}\geq\frac{2}{3}R_{\mathrm{min}}^{2},
+
+whence
+
+R
+min
+​
+(
+t
+)
+≥
+−
+3
+2
+1
+t
++
+1
+/
+4
+R_{\mathrm{min}}(t)\geq-\frac{3}{2}\ \ \frac{1}{t+1/4}
+
+(7.2)
+
+for a solution with
+normalized initial data. The evolution equation for the volume
+is 
+d
+𝑑
+t
+​
+V
+=
+−
+∫
+R
+​
+𝑑
+V
+,
+\frac{d}{dt}V=-\int RdV,
+
+in particular
+
+d
+𝑑
+t
+​
+V
+≤
+−
+R
+min
+​
+V
+,
+\frac{d}{dt}V\leq-R_{\mathrm{min}}V,
+
+(7.3)
+
+whence by (7.2) the function
+
+V
+⁡
+(
+t
+)
+​
+(
+t
++
+1
+/
+4
+)
+−
+3
+2
+V(t)(t+1/4)^{-\frac{3}{2}}
+ is non-increasing in 
+t
+.
+t.
+ Let
+
+V
+¯
+\bar{V}
+ denote its limit as 
+t
+→
+∞
+.
+t\to\infty.
+
+Now the scale invariant quantity
+
+R
+^
+=
+R
+min
+​
+V
+2
+3
+\hat{R}=R_{\mathrm{min}}V^{\frac{2}{3}}
+ satisfies
+
+d
+𝑑
+t
+​
+R
+^
+​
+(
+t
+)
+≥
+2
+3
+R
+^
+​
+V
+−
+1
+​
+∫
+(
+R
+min
+−
+R
+)
+​
+𝑑
+V
+,
+\frac{d}{dt}\hat{R}(t)\geq\frac{2}{3}\ \ \hat{R}V^{-1}\int(R_{\mathrm{min}}-R)dV,
+
+(7.4)
+
+which is nonnegative whenever
+
+R
+min
+≤
+0
+,
+R_{\mathrm{min}}\leq 0,
+ which we have assumed from the beginning of the
+section. Let 
+R
+¯
+\bar{R}
+ denote the limit of 
+R
+^
+​
+(
+t
+)
+\hat{R}(t)
+ as
+
+t
+→
+∞
+.
+t\to\infty.
+
+Assume for a moment that 
+V
+¯
+>
+0
+.
+\bar{V}>0.
+ Then it follows from
+(7.2) and (7.3) that 
+R
+min
+​
+(
+t
+)
+R_{\mathrm{min}}(t)
+ is asymptotic to
+
+−
+3
+2
+​
+t
+;
+-\frac{3}{2t};
+ in other words,
+
+R
+¯
+​
+V
+¯
+−
+2
+3
+=
+−
+3
+2
+.
+\bar{R}\bar{V}^{-\frac{2}{3}}=-\frac{3}{2}.
+ Now the inequality
+(7.4) implies that whenever we have a sequence of parabolic
+neighborhoods 
+P
+⁡
+(
+x
+α
+,
+t
+α
+,
+r
+​
+t
+α
+,
+−
+r
+2
+​
+t
+α
+)
+,
+P(x^{\alpha},t^{\alpha},r\sqrt{t^{\alpha}},-r^{2}t^{\alpha}),
+ for
+
+t
+α
+→
+∞
+t^{\alpha}\to\infty
+ and some fixed small 
+r
+>
+0
+,
+r>0,
+ such that the
+scalings of our solution with factor 
+t
+α
+t^{\alpha}
+ smoothly converge
+to some limit solution, defined in an abstract parabolic neighborhood
+
+P
+⁡
+(
+x
+¯
+,
+1
+,
+r
+,
+−
+r
+2
+)
+,
+P(\bar{x},1,r,-r^{2}),
+ then the scalar curvature of this limit
+solution is independent of the space variables and equals
+
+−
+3
+2
+​
+t
+-\frac{3}{2t}
+ at time 
+t
+∈
+[
+1
+−
+r
+2
+,
+1
+]
+;
+t\in[1-r^{2},1];
+ moreover, the strong
+maximum principle for (7.1) implies that the sectional curvature
+of the limit at time t is constant and equals 
+−
+1
+4
+​
+t
+.
+-\frac{1}{4t}.
+
+This conclusion is also valid without the a priori
+assumption that 
+V
+¯
+>
+0
+,
+\bar{V}>0,
+ since otherwise it is vacuous.
+
+Clearly the inequalities and conclusions above hold for the
+solutions to the Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff, defined in the
+previous sections. From now on we assume that we are given such a
+solution, so the estimates below may depend on it.
+
+7.2 Lemma.
+
+(a) Given 
+w
+>
+0
+,
+r
+>
+0
+,
+ξ
+>
+0
+w>0,r>0,\xi>0
+ one can find
+
+T
+=
+T
+⁡
+(
+w
+,
+r
+,
+ξ
+)
+<
+∞
+,
+T=T(w,r,\xi)<\infty,
+ such that if the ball
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+​
+t
+0
+)
+B(x_{0},t_{0},r\sqrt{t_{0}})
+ at some time 
+t
+0
+≥
+T
+t_{0}\geq T
+ has volume at
+least 
+w
+​
+r
+3
+wr^{3}
+ and sectional curvature at least 
+−
+r
+−
+2
+​
+t
+0
+−
+1
+,
+-r^{-2}t_{0}^{-1},
+
+then curvature at 
+x
+0
+x_{0}
+ at time 
+t
+=
+t
+0
+t=t_{0}
+ satisfies
+
+|
+2
+​
+t
+​
+R
+i
+​
+j
++
+g
+i
+​
+j
+|
+<
+ξ
+.
+|2tR_{ij}+g_{ij}|<\xi.
+
+(7.5)
+
+(b) Given in addition 
+A
+<
+∞
+A<\infty
+ and allowing 
+T
+T
+ to depend
+on 
+A
+,
+A,
+ we can ensure (7.5) for all points in
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+​
+t
+0
+)
+.
+B(x_{0},t_{0},Ar\sqrt{t_{0}}).
+
+(c) The same is true for 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+​
+t
+0
+,
+A
+​
+r
+2
+​
+t
+0
+)
+.
+P(x_{0},t_{0},Ar\sqrt{t_{0}},Ar^{2}t_{0}).
+
+Proof.
+ (a) If 
+T
+T
+ is large enough then we can apply
+corollary 6.8 to the ball 
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+)
+B(x_{0},t_{0},r_{0})
+ for
+
+r
+0
+=
+min
+⁡
+(
+r
+,
+r
+¯
+​
+(
+w
+)
+)
+​
+t
+0
+;
+r_{0}=\mathrm{min}(r,\bar{r}(w))\sqrt{t_{0}};
+ then use the conclusion of 7.1.
+
+(b) The curvature control in 
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+/
+4
+,
+−
+τ
+​
+r
+0
+2
+)
+,
+P(x_{0},t_{0},r_{0}/4,-\tau r_{0}^{2}),
+
+provided by corollary 6.8, allows us to apply proposition 6.3
+(a),(b) to a controllably smaller neighborhood
+
+P
+⁡
+(
+x
+0
+,
+t
+0
+,
+r
+0
+′
+,
+−
+(
+r
+0
+′
+)
+2
+)
+.
+P(x_{0},t_{0},r_{0}^{\prime},-(r_{0}^{\prime})^{2}).
+ Thus by 6.3(b) we know that each
+point in 
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+​
+t
+0
+)
+B(x_{0},t_{0},Ar\sqrt{t_{0}})
+ with scalar curvature at least
+
+Q
+=
+K
+1
+′
+​
+(
+A
+)
+​
+r
+0
+−
+2
+Q=K_{1}^{\prime}(A)r_{0}^{-2}
+ has a canonical neighborhood. This implies
+that for 
+T
+T
+ large enough such points do not exist, since if there
+was a point with 
+R
+R
+ larger than 
+Q
+,
+Q,
+ there would be a point
+having a canonical neighborhood with 
+R
+=
+Q
+R=Q
+ in the same ball, and
+that contradicts the already proved assertion (a). Therefore we
+have curvature control in the ball in question, and applying
+6.3(a) we also get volume control there, so our assertion has been
+reduced to (a).
+
+(c) If 
+ξ
+\xi
+ is small enough, then the solution in the ball
+
+B
+⁡
+(
+x
+0
+,
+t
+0
+,
+A
+​
+r
+​
+t
+0
+)
+B(x_{0},t_{0},Ar\sqrt{t_{0}})
+ would stay almost homothetic to itself
+on the time interval 
+[
+t
+0
+,
+t
+0
++
+A
+​
+r
+2
+​
+t
+0
+]
+[t_{0},t_{0}+Ar^{2}t_{0}]
+ until (7.5) is violated
+at some (first) time 
+t
+′
+t^{\prime}
+ in this interval. However, if 
+T
+T
+ is
+large enough, then this violation could not happen, because we can
+apply the already proved assertion (b) at time 
+t
+′
+t^{\prime}
+ for somewhat
+larger 
+A
+.
+A.
+
+7.3
+ Let 
+ρ
+⁡
+(
+x
+,
+t
+)
+\rho(x,t)
+ denote the radius 
+ρ
+\rho
+ of the
+ball 
+B
+⁡
+(
+x
+,
+t
+,
+ρ
+)
+B(x,t,\rho)
+ where 
+inf
+​
+R
+​
+m
+=
+−
+ρ
+−
+2
+.
+\mathrm{inf}\ Rm=-\rho^{-2}.
+ It follows
+from corollary 6.8, proposition 6.3(c), and the pinching estimate
+(5.1) that for any 
+w
+>
+0
+w>0
+ we can find 
+ρ
+¯
+=
+ρ
+¯
+​
+(
+w
+)
+>
+0
+,
+\bar{\rho}=\bar{\rho}(w)>0,
+
+such that if 
+ρ
+⁡
+(
+x
+,
+t
+)
+<
+ρ
+¯
+​
+t
+,
+\rho(x,t)<\bar{\rho}\sqrt{t},
+ then
+
+V
+​
+o
+​
+l
+​
+B
+​
+(
+x
+,
+t
+,
+ρ
+⁡
+(
+x
+,
+t
+)
+)
+<
+w
+​
+ρ
+3
+​
+(
+x
+,
+t
+)
+,
+Vol\ B(x,t,\rho(x,t))<w\rho^{3}(x,t),
+
+(7.6)
+
+provided that
+
+t
+t
+ is large enough (depending on 
+w
+w
+).
+
+Let 
+M
+−
+​
+(
+w
+,
+t
+)
+M^{-}(w,t)
+ denote the thin part of 
+M
+,
+M,
+ that is the set
+of 
+x
+∈
+M
+x\in M
+ where (7.6) holds at time 
+t
+,
+t,
+ and let 
+M
++
+​
+(
+w
+,
+t
+)
+M^{+}(w,t)
+ be
+its complement. Then for 
+t
+t
+ large enough (depending on 
+w
+w
+) every
+point of 
+M
++
+M^{+}
+ satisfies the assumptions of lemma 7.2.
+
+Assume
+first that for some 
+w
+>
+0
+w>0
+ the set 
+M
++
+​
+(
+w
+,
+t
+)
+M^{+}(w,t)
+ is not empty for a
+sequence of 
+t
+→
+∞
+.
+t\to\infty.
+ Then the arguments of Hamilton [H 4,§8-12] work in our situation. In particular, if we take a sequence
+of points 
+x
+α
+∈
+M
++
+​
+(
+w
+,
+t
+α
+)
+,
+t
+α
+→
+∞
+,
+x^{\alpha}\in M^{+}(w,t^{\alpha}),\ t^{\alpha}\to\infty,
+ then
+the scalings of 
+g
+i
+​
+j
+α
+g_{ij}^{\alpha}
+ about 
+x
+α
+x^{\alpha}
+ with factors
+
+(
+t
+α
+)
+−
+1
+(t^{\alpha})^{-1}
+ converge, along a subsequence of 
+α
+→
+∞
+,
+\alpha\to\infty,
+
+to a complete hyperbolic manifold of finite volume. The limits may
+be different for different choices of 
+(
+x
+α
+,
+t
+α
+)
+.
+(x^{\alpha},t^{\alpha}).
+ If
+none of the limits is closed, and 
+H
+1
+H_{1}
+ is such a limit with the
+least number of cusps, then, by an argument in [H 4,§8-10],
+based on hyperbolic rigidity, for all sufficiently small 
+w
+′
+,
+ 0
+<
+w
+′
+<
+w
+¯
+​
+(
+H
+1
+)
+,
+w^{\prime},\ 0<w^{\prime}<\bar{w}(H_{1}),
+ there exists a standard truncation 
+H
+1
+​
+(
+w
+′
+)
+H_{1}(w^{\prime})
+
+of 
+H
+1
+,
+H_{1},
+ such that, for 
+t
+t
+ large enough, 
+M
++
+​
+(
+w
+′
+/
+2
+,
+t
+)
+M^{+}(w^{\prime}/2,t)
+ contains
+an almost isometric copy of 
+H
+1
+​
+(
+w
+′
+)
+,
+H_{1}(w^{\prime}),
+ which in turn contains a
+component of 
+M
++
+​
+(
+w
+′
+,
+t
+)
+;
+M^{+}(w^{\prime},t);
+ moreover, this embedded copy of
+
+H
+1
+​
+(
+w
+′
+)
+H_{1}(w^{\prime})
+ moves by isotopy as 
+t
+t
+ increases to infinity. If for
+some 
+w
+>
+0
+w>0
+ the complement 
+M
++
+​
+(
+w
+,
+t
+)
+∖
+H
+1
+​
+(
+w
+)
+M^{+}(w,t)\setminus H_{1}(w)
+ is not empty
+for a sequence of 
+t
+→
+∞
+,
+t\to\infty,
+ then we can repeat the argument
+and get another complete hyperbolic manifold 
+H
+2
+,
+H_{2},
+ etc., until we
+find a finite collection of 
+H
+j
+,
+1
+≤
+j
+≤
+i
+,
+H_{j},1\leq j\leq i,
+ such that for each
+sufficiently small 
+w
+>
+0
+w>0
+ the embeddings of 
+H
+j
+​
+(
+w
+)
+H_{j}(w)
+ cover
+
+M
++
+​
+(
+w
+,
+t
+)
+M^{+}(w,t)
+ for all sufficiently large 
+t
+.
+t.
+
+Furthermore, the boundary tori of 
+H
+j
+​
+(
+w
+)
+H_{j}(w)
+ are incompressible
+in 
+M
+.
+M.
+ This is proved [H 4,§11,12] by a minimal surface
+argument, using a result of Meeks and Yau. This argument does not
+use the uniform bound on the normalized curvature, and goes
+through even in the presence of surgeries, because the area of the
+least area disk in question can only decrease when we make a
+surgery.
+
+7.4
+ Let us redefine the thin part in case the thick one
+isn’t empty, 
+M
+−
+​
+(
+w
+,
+t
+)
+=
+M
+∖
+(
+H
+1
+​
+(
+w
+)
+∪
+…
+∪
+H
+i
+​
+(
+w
+)
+)
+.
+\ {M}^{-}(w,t)=M\setminus(H_{1}(w)\cup...\cup H_{i}(w)).
+
+Then, for sufficiently small 
+w
+>
+0
+w>0
+ and sufficiently large 
+t
+,
+t,
+
+M
+−
+​
+(
+w
+,
+t
+)
+\ \ M^{-}(w,t)
+ is diffeomorphic to a graph manifold, as implied by
+the following general result on collapsing with local lower
+curvature bound, applied to the metrics 
+t
+−
+1
+​
+g
+i
+​
+j
+​
+(
+t
+)
+.
+t^{-1}g_{ij}(t).
+
+Theorem.
+
+Suppose 
+(
+M
+α
+,
+g
+i
+​
+j
+α
+)
+(M^{\alpha},g_{ij}^{\alpha})
+ is a
+sequence of compact oriented riemannian 3-manifolds, closed or
+with convex boundary, and 
+w
+α
+→
+0
+.
+w^{\alpha}\to 0.
+ Assume that
+
+(1) for each point 
+x
+∈
+M
+α
+x\in M^{\alpha}
+ there exists a radius
+
+ρ
+=
+ρ
+α
+​
+(
+x
+)
+,
+0
+<
+ρ
+<
+1
+,
+\rho=\rho^{\alpha}(x),0<\rho<1,
+ not exceeding the diameter of the
+manifold, such that the ball 
+B
+⁡
+(
+x
+,
+ρ
+)
+B(x,\rho)
+ in the metric
+
+g
+i
+​
+j
+α
+g_{ij}^{\alpha}
+ has volume at most 
+w
+α
+​
+ρ
+3
+w^{\alpha}\rho^{3}
+ and sectional
+curvatures at least 
+−
+ρ
+−
+2
+;
+-\rho^{-2};
+
+(2) each component of the boundary of 
+M
+α
+M^{\alpha}
+ has diameter at most
+
+w
+α
+,
+w^{\alpha},
+ and has a (topologically trivial) collar of length one,
+where the sectional curvatures are between 
+−
+1
+/
+4
+−
+ϵ
+-1/4-\epsilon
+ and
+
+−
+1
+/
+4
++
+ϵ
+;
+-1/4+\epsilon;
+
+(3) For every 
+w
+′
+>
+0
+w^{\prime}>0
+ there exist 
+r
+¯
+=
+r
+¯
+​
+(
+w
+′
+)
+>
+0
+\bar{r}=\bar{r}(w^{\prime})>0
+ and
+
+K
+m
+=
+K
+m
+​
+(
+w
+′
+)
+<
+∞
+,
+m
+=
+0
+,
+1
+,
+2
+⁣
+…
+,
+K_{m}=K_{m}(w^{\prime})<\infty,\ m=0,1,2...,
+ such that if 
+α
+\alpha
+ is large
+enough, 
+0
+<
+r
+≤
+r
+¯
+,
+0<r\leq\bar{r},
+ and the ball 
+B
+⁡
+(
+x
+,
+r
+)
+B(x,r)
+ in 
+g
+i
+​
+j
+α
+g_{ij}^{\alpha}
+
+has volume at least 
+w
+′
+​
+r
+3
+w^{\prime}r^{3}
+ and sectional curvatures at least
+
+−
+r
+2
+,
+-r^{2},
+ then the curvature and its 
+m
+m
+-th order covariant
+derivatives at 
+x
+,
+m
+=
+1
+,
+2
+⁣
+…
+,
+x,\ m=1,2...,
+ are bounded by 
+K
+0
+​
+r
+−
+2
+K_{0}r^{-2}
+ and
+
+K
+m
+​
+r
+−
+m
+−
+2
+K_{m}r^{-m-2}
+ respectively.
+
+Then 
+M
+α
+M^{\alpha}
+ for sufficiently large 
+α
+{\alpha}
+ are
+diffeomorphic to graph manifolds.
+
+Indeed, there is only one exceptional case, not covered by
+the theorem above, namely, when 
+M
+=
+M
+−
+​
+(
+w
+,
+t
+)
+,
+M=M^{-}(w,t),
+ and 
+ρ
+⁡
+(
+x
+,
+t
+)
+,
+\rho(x,t),
+ for
+some 
+x
+∈
+M
+,
+x\in M,
+ is much larger than the diameter 
+d
+⁡
+(
+t
+)
+d(t)
+ of the
+manifold, whereas the ratio 
+V
+⁡
+(
+t
+)
+/
+d
+3
+​
+(
+t
+)
+V(t)/d^{3}(t)
+ is bounded away from
+zero. In this case, since by the observation after formula (7.3)
+the volume 
+V
+⁡
+(
+t
+)
+V(t)
+ can not grow faster than 
+const
+⋅
+t
+3
+2
+,
+\mathrm{const}\cdot t^{\frac{3}{2}},
+ the diameter does not grow faster than 
+const
+⋅
+t
+,
+\mathrm{const}\cdot\sqrt{t},
+ hence if we scale our metrics 
+g
+i
+​
+j
+​
+(
+t
+)
+g_{ij}(t)
+ to keep
+the diameter equal to one, the scaled metrics would satisfy the
+assumption (3) of the theorem above and have the minimum of
+sectional curvatures tending to zero. Thus we can take a limit and
+get a smooth solution to the Ricci flow with nonnegative sectional
+curvature, but not strictly positive scalar curvature. Therefore,
+in this exceptional case 
+M
+M
+ is diffeomorphic to a flat manifold.
+
+The proof of the theorem above will be given in a separate
+paper; it has nothing to do with the Ricci flow; its main tool is
+the critical point theory for distance functions and maps, see
+[P,§2] and references therein. The assumption (3) is in fact
+redundant; however, it allows to simplify the proof quite a bit,
+by avoiding
+3-dimensional Aleksandrov spaces, and in particular, the
+non-elementary Stability Theorem.
+
+Summarizing, we have shown
+that for large 
+t
+t
+ every component of the solution is either
+diffeomorphic to a graph manifold, or to a closed hyperbolic
+manifold, or can be split by a finite collection of disjoint
+incompressible tori into parts, each being diffeomorphic to either
+a graph manifold or to a complete noncompact hyperbolic manifold
+of finite volume. The topology of graph manifolds is well
+understood [W]; in particular, every graph manifold can be
+decomposed in a connected sum of irreducible graph manifolds, and
+each irreducible one can in turn be split by a finite collection
+of disjoint incompressible tori into Seifert fibered manifolds.
+
+8 
+On the first eigenvalue of the operator 
+−
+4
+​
+△
++
+R
+-4\triangle+R
+
+8.1
+ Recall from [I,§1,2] that Ricci flow is the gradient flow
+for the first eigenvalue 
+λ
+\lambda
+ of the operator 
+−
+4
+​
+△
++
+R
+;
+-4\triangle+R;
+
+moreover, 
+d
+𝑑
+t
+​
+λ
+​
+(
+t
+)
+≥
+2
+3
+​
+λ
+2
+​
+(
+t
+)
+\frac{d}{dt}\lambda(t)\geq\frac{2}{3}\lambda^{2}(t)
+ and
+
+λ
+⁡
+(
+t
+)
+​
+V
+2
+3
+​
+(
+t
+)
+\lambda(t)V^{\frac{2}{3}}(t)
+ is non-decreasing whenever it is
+nonpositive. We would like to extend these inequalities to the
+case of Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff. Recall that we
+immediately remove components with nonnegative scalar curvature.
+
+Lemma.
+
+Given any positive continuous function 
+ξ
+⁡
+(
+t
+)
+\xi(t)
+
+one can chose 
+δ
+⁡
+(
+t
+)
+\delta(t)
+ in such a way that for any solution to the
+Ricci flow with 
+δ
+⁡
+(
+t
+)
+\delta(t)
+-cutoff, with normalized initial data, and
+any surgery time 
+T
+0
+,
+T_{0},
+ after which there is at least one
+component, where the scalar curvature is not strictly positive, we
+have an estimate 
+λ
++
+​
+(
+T
+0
+)
+−
+λ
+−
+​
+(
+T
+0
+)
+≥
+ξ
+⁡
+(
+T
+0
+)
+​
+(
+V
++
+​
+(
+T
+0
+)
+−
+V
+−
+​
+(
+T
+0
+)
+)
+,
+\lambda^{+}(T_{0})-\lambda^{-}(T_{0})\geq\xi(T_{0})(V^{+}(T_{0})-V^{-}(T_{0})),
+ where 
+V
+−
+,
+V
++
+V^{-},V^{+}
+ and 
+λ
+−
+,
+λ
++
+\lambda^{-},\lambda^{+}
+
+are the volumes and the first eigenvalues of 
+−
+4
+​
+△
++
+R
+-4\triangle+R
+
+before and after the surgery respectively.
+
+Proof.
+ Consider the minimizer 
+a
+a
+ for the functional
+
+∫
+(
+4
+​
+|
+∇
+a
+|
+2
++
+R
+​
+a
+2
+)
+\int(4|\nabla a|^{2}+Ra^{2})
+
+(8.1)
+
+under normalization
+
+∫
+a
+2
+=
+1
+,
+\int a^{2}=1,
+ for the metric after the surgery on a component
+where scalar curvature is not strictly positive. Clearly is
+satisfies the equation
+
+4
+​
+△
+​
+a
+=
+R
+​
+a
+−
+λ
+−
+​
+a
+4\triangle a=Ra-\lambda^{-}a
+
+(8.2)
+
+Observe that since the metric contains an 
+ϵ
+\epsilon
+-neck
+of radius about 
+r
+⁡
+(
+T
+0
+)
+,
+r(T_{0}),
+ we can estimate 
+λ
+−
+​
+(
+T
+0
+)
+\lambda^{-}(T_{0})
+ from above
+by about 
+r
+​
+(
+T
+0
+)
+−
+2
+r(T_{0})^{-2}
+.
+
+Let 
+M
+c
+​
+a
+​
+p
+M_{cap}
+ denote the cap, added by the surgery. It is
+attached to a long tube, consisting of 
+ϵ
+\epsilon
+-necks of various
+radii. Let us restrict our attention to a maximal subtube, on
+which the scalar curvature at each point is at least
+
+2
+​
+λ
+−
+​
+(
+T
+0
+)
+.
+2\lambda^{-}(T_{0}).
+ Choose any 
+ϵ
+\epsilon
+-neck in this subtube, say, with
+radius 
+r
+0
+,
+r_{0},
+ and consider the distance function with range
+
+[
+0
+,
+2
+​
+ϵ
+−
+1
+​
+r
+0
+]
+,
+[0,2\epsilon^{-1}r_{0}],
+ whose level sets 
+M
+z
+M_{z}
+ are almost round
+two-spheres; let 
+M
+z
++
+⊃
+M
+c
+​
+a
+​
+p
+M_{z}^{+}\supset M_{cap}
+ be the part of 
+M
+,
+M,
+
+chopped off by 
+M
+z
+.
+M_{z}.
+ Then
+
+∫
+M
+z
+−
+4
+​
+a
+​
+a
+z
+=
+∫
+M
+z
++
+(
+4
+​
+|
+∇
+a
+|
+2
++
+R
+​
+a
+2
+−
+λ
+−
+​
+a
+2
+)
+>
+r
+0
+−
+2
+/
+2
+​
+∫
+M
+z
++
+a
+2
+\int_{M_{z}}-4aa_{z}=\int_{M_{z}^{+}}(4|\nabla a|^{2}+Ra^{2}-\lambda^{-}a^{2})>r_{0}^{-2}/2\int_{M_{z}^{+}}a^{2}
+
+On the other
+hand,
+
+|
+∫
+M
+z
+2
+​
+a
+​
+a
+z
+−
+(
+∫
+M
+z
+a
+2
+)
+z
+|
+≤
+const
+⋅
+∫
+M
+z
+ϵ
+​
+r
+0
+−
+1
+​
+a
+2
+|\int_{M_{z}}2aa_{z}-(\int_{M_{z}}a^{2})_{z}|\leq\mathrm{const}\cdot\int_{M_{z}}\epsilon r_{0}^{-1}a^{2}
+
+These two inequalities easily imply that
+
+∫
+M
+0
++
+a
+2
+≥
+exp
+⁡
+(
+ϵ
+−
+1
+/
+10
+)
+​
+∫
+M
+ϵ
+−
+1
+​
+r
+0
++
+a
+2
+\int_{M_{0}^{+}}a^{2}\geq\mathrm{exp}(\epsilon^{-1}/10)\int_{M_{\epsilon^{-1}r_{0}}^{+}}a^{2}
+
+Now the
+chosen subtube contains at least about
+
+−
+ϵ
+−
+1
+​
+log
+​
+(
+λ
+−
+​
+(
+T
+0
+)
+​
+h
+2
+​
+(
+T
+0
+)
+)
+-\epsilon^{-1}\mathrm{log}(\lambda^{-}(T_{0})h^{2}(T_{0}))
+ disjoint 
+ϵ
+\epsilon
+-necks,
+where 
+h
+h
+ denotes the cutoff radius, as before. Since 
+h
+h
+ tends to
+zero with 
+δ
+,
+\delta,
+ whereas 
+r
+⁡
+(
+T
+0
+)
+,
+r(T_{0}),
+ that occurs in the bound for
+
+λ
+−
+,
+\lambda^{-},
+ is independent of 
+δ
+,
+\delta,
+ we can ensure that the number of
+necks is greater then 
+log
+​
+h
+,
+\mathrm{log}\ h,
+ and therefore,
+
+∫
+M
+c
+​
+a
+​
+p
+a
+2
+<
+h
+6
+,
+\int_{M_{cap}}a^{2}<h^{6},
+ say. Then standard estimates for the
+equation (8.2) show that 
+|
+∇
+a
+|
+2
+|\nabla a|^{2}
+ and 
+R
+​
+a
+2
+Ra^{2}
+ are bounded by
+
+const
+⋅
+h
+\mathrm{const}\cdot h
+ on 
+M
+c
+​
+a
+​
+p
+,
+M_{cap},
+ which makes it possible to extend 
+a
+a
+
+to the metric before surgery in such a way that the functional
+(8.1) is preserved up to 
+const
+⋅
+h
+4
+.
+\mathrm{const}\cdot h^{4}.
+ However, the loss of
+volume in the surgery is at least 
+h
+3
+,
+h^{3},
+ so it suffices to take
+
+δ
+\delta
+ so small that 
+h
+h
+ is much smaller than 
+ξ
+.
+\xi.
+
+8.2
+ The arguments above lead to the following result
+
+(a) If 
+(
+M
+,
+g
+i
+​
+j
+)
+(M,g_{ij})
+ has 
+λ
+>
+0
+,
+\lambda>0,
+ then, for an appropriate choice of the cutoff
+parameter, the solution becomes extinct in finite time. Thus, if 
+M
+M
+ admits
+a metric with 
+λ
+>
+0
+\lambda>0
+ then it is diffeomorphic to a connected sum of a finite collection
+of 
+𝕊
+2
+×
+𝕊
+1
+\mathbb{S}^{2}\times\mathbb{S}^{1}
+ and metric quotients of the round
+
+𝕊
+3
+.
+\mathbb{S}^{3}.
+ Conversely, every such connected sum admits a
+metric with 
+R
+>
+0
+,
+R>0,
+ hence with 
+λ
+>
+0
+.
+\lambda>0.
+
+(b) Suppose 
+M
+M
+ does not admit any metric with
+
+λ
+>
+0
+,
+\lambda>0,
+ and let 
+λ
+¯
+\bar{\lambda}
+ denote the supremum of 
+λ
+​
+V
+2
+3
+\lambda V^{\frac{2}{3}}
+ over all metrics on this manifold. Then
+
+λ
+¯
+=
+0
+\bar{\lambda}=0
+ implies that 
+M
+M
+ is a graph manifold. Conversely,
+a graph manifold can not have 
+λ
+¯
+<
+0
+.
+\bar{\lambda}<0.
+
+(c) Suppose 
+λ
+¯
+<
+0
+\bar{\lambda}<0
+ and let 
+V
+¯
+=
+(
+−
+2
+3
+​
+λ
+¯
+)
+3
+2
+.
+\bar{V}=(-\frac{2}{3}\bar{\lambda})^{\frac{3}{2}}.
+ Then 
+V
+¯
+\bar{V}
+ is the
+minimum of 
+V
+,
+V,
+ such that 
+M
+M
+ can be decomposed in connected sum
+of a finite collection of 
+𝕊
+2
+×
+𝕊
+1
+,
+\mathbb{S}^{2}\times\mathbb{S}^{1},
+ metric
+quotients of the round 
+𝕊
+3
+,
+\mathbb{S}^{3},
+ and some other components,
+the union of which will be denoted by 
+M
+′
+,
+M^{\prime},
+ and there exists a
+(possibly disconnected) complete hyperbolic manifold, with
+sectional curvature 
+−
+1
+/
+4
+-1/4
+ and volume 
+V
+,
+V,
+ which can be embedded
+in 
+M
+′
+M^{\prime}
+ in such a way that the complement (if not empty) is a
+graph manifold. Moreover, if such a hyperbolic manifold has volume
+
+V
+¯
+,
+\bar{V},
+ then its cusps (if any) are incompressible in 
+M
+′
+.
+M^{\prime}.
+
+For the proof one needs in addition easily verifiable statements
+that one can put metrics on connected sums preserving the lower
+bound for scalar curvature [G-L], that one can put metrics on
+graph manifolds with scalar curvature bounded below and volume
+tending to zero [C-G], and that one can close a compressible cusp,
+preserving the lower bound for scalar curvature and reducing the
+volume, cf. [A,5.2]. Notice that using these results we can avoid
+the hyperbolic rigidity and minimal surface arguments, quoted in
+7.3, which, however, have the advantage of not requiring any a
+priori topological information about the complement of the
+hyperbolic piece.
+
+The results above are exact analogs of the conjectures for the
+Sigma constant, formulated by Anderson [A], at least in the
+nonpositive case.
+
+References
+
+[I] G.Perelman The entropy formula for the Ricci flow
+and its geometric applications. arXiv:math.DG/0211159 v1
+
+[A] M.T.Anderson Scalar curvature and geometrization
+conjecture for three-manifolds. Comparison Geometry (Berkeley,
+1993-94), MSRI Publ. 30 (1997), 49-82.
+
+[C-G] J.Cheeger, M.Gromov Collapsing Riemannian manifolds
+while keeping their curvature bounded I. Jour. Diff. Geom. 23
+(1986), 309-346.
+
+[G-L] M.Gromov, H.B.Lawson Positive scalar curvature and the
+Dirac operator on complete Riemannian manifolds. Publ. Math. IHES
+58 (1983), 83-196.
+
+[H 1] R.S.Hamilton Three-manifolds with positive Ricci
+curvature. Jour. Diff. Geom. 17 (1982), 255-306.
+
+[H 2] R.S.Hamilton Formation of singularities in the Ricci
+flow. Surveys in Diff. Geom. 2 (1995), 7-136.
+
+[H 3] R.S.Hamilton The Harnack estimate for the Ricci flow.
+Jour. Diff. Geom. 37 (1993), 225-243.
+
+[H 4] R.S.Hamilton Non-singular solutions of the Ricci flow
+on three-manifolds. Commun. Anal. Geom. 7 (1999), 695-729.
+
+[H 5] R.S.Hamilton Four-manifolds with positive isotropic
+curvature. Commun. Anal. Geom. 5 (1997), 1-92.
+
+G.Perelman Spaces with curvature bounded below. Proceedings
+of ICM-1994, 517-525.
+
+F.Waldhausen Eine Klasse von 3-dimensionalen
+Mannigfaltigkeiten I,II. Invent. Math. 3 (1967), 308-333 and 4
+(1967), 87-117.
+
+◄
+
+Feeling
+lucky?
+
+Conversion
+report
+
+Report
+an issue
+
+View original
+on arXiv
+►
+

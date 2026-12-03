@@ -1,0 +1,137 @@
+[
+ {
+  "id": "math/0211159",
+  "folder": "papers",
+  "name": "perelman1_entropy_formula",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 83801,
+  "html_chars": 128058
+ },
+ {
+  "id": "math/0303109",
+  "folder": "papers",
+  "name": "perelman2_ricci_flow_surgery",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 65495,
+  "html_chars": 94223
+ },
+ {
+  "id": "math/0307245",
+  "folder": "papers",
+  "name": "perelman3_finite_extinction",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 18160,
+  "html_chars": 25639
+ },
+ {
+  "id": "math/0703171",
+  "folder": "papers",
+  "name": "perelman_icm2006_abstract",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 24512,
+  "html_chars": 41502
+ },
+ {
+  "id": "math/0605667",
+  "folder": "expositions",
+  "name": "kleiner_lott_notes_on_perelman",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 567067,
+  "html_chars": 960237
+ },
+ {
+  "id": "math/0507604",
+  "folder": "expositions",
+  "name": "morgan_tian_ricci_flow_poincare",
+  "pdf": false,
+  "html": true,
+  "pdf_chars": 0,
+  "html_chars": 59246
+ },
+ {
+  "id": "math/0809.4040",
+  "folder": "expositions",
+  "name": "morgan_tian_geometrization",
+  "pdf": false,
+  "html": false,
+  "pdf_chars": 0,
+  "html_chars": 0
+ },
+ {
+  "id": "math/0612069",
+  "folder": "expositions",
+  "name": "cao_zhu_complete_proof",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 728121,
+  "html_chars": 1278556
+ },
+ {
+  "id": "math/0604563",
+  "folder": "expositions",
+  "name": "bessieres_conjecture_de_poincare",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 18730,
+  "html_chars": 35254
+ },
+ {
+  "id": "math/0604579",
+  "folder": "expositions",
+  "name": "anderson_geometrization_poincare",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 20055,
+  "html_chars": 33504
+ },
+ {
+  "id": "math/0505545",
+  "folder": "expositions",
+  "name": "leeb_3manifolds_nonnegative_curvature",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 40137,
+  "html_chars": 71109
+ },
+ {
+  "id": "math/0809.3041",
+  "folder": "expositions",
+  "name": "tian_ricci_flow_applications",
+  "pdf": false,
+  "html": false,
+  "pdf_chars": 0,
+  "html_chars": 0
+ },
+ {
+  "id": "2609.33842",
+  "folder": "formalization",
+  "name": "qin_liao_khaitan_chow_lean_formalization",
+  "pdf": true,
+  "html": true,
+  "pdf_chars": 14769,
+  "html_chars": 16842
+ },
+ {
+  "url": "https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf",
+  "folder": "expositions",
+  "name": "clay_poincare_problem_milnor",
+  "chars": 23549
+ },
+ {
+  "url": "https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf",
+  "folder": "papers",
+  "name": "clay_poincare_problem_milnor",
+  "chars": 23549
+ },
+ {
+  "url": "https://arxiv.org/html/2609.33842v1",
+  "folder": "formalization",
+  "name": "qin_liao_khaitan_chow_lean_formalization_html",
+  "chars": 17022
+ }
+]
