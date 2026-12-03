@@ -49,7 +49,7 @@ carrying the external endpoints' signatures **verbatim from the pinned revisions
 3. **Scope/universe fixes** found by these compilations and applied to all adapters:
    `open scoped ContinuousMap Manifold` (`≃ₕ` is ContinuousMap-scoped), ContDiff scope in the
    long-form smooth_implication adapter, universe fixes via ULift (arena session 2).
-4. **Axiom audit** (Addendum 8): `#print axioms OMA.solution` on the unmodified long-form
+4. **Axiom audit** (Addenda 8–10; **all six adapters audited**): `#print axioms OMA.solution` on the unmodified long-form
    adapter with axiom-marked endpoint stand-ins, compiled under the desk pins (exit 0):
    `[propext, Classical.choice, Quot.sound, DifferentialGeometry.Topology.poincare_conjecture]` —
    i.e. **everything inlined contributes only the three accepted axioms**; the sole external

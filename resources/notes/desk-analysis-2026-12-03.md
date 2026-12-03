@@ -387,3 +387,26 @@ Notes:
   exactly the policy-gated external endpoints (one per gated import, as expected).
 * Combined with Addenda 4-8, all six lint-clean adapters are now verbatim-compiled with zero
   errors under the desk pins; four of them also carry local axiom audits.
+
+## Addendum 10 (2026-12-03): axiom audits for the two remaining main-problem adapters - COMPLETE 6/6
+
+`#print axioms OMA.solution` runs (adapter copies + the print line; all other bytes unmodified;
+`lake env lean`, desk pins, axiom-marked stub modules):
+
+| artifact | compile | axioms of OMA.solution |
+|---|---|---|
+| qinz minimal (30 lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + compactSpace_of_homotopyEquiv_sphere + simplyConnectedSpace_sphere_of_two_le + poincare_conjecture |
+| frenzymath variant (6.9k lines) | exit 0, 0 errors | propext, Classical.choice, Quot.sound + topologicalPoincareSkeleton |
+
+The frenzymath run confirms the extra `[SecondCountableTopology M]` bridge
+(`ChartedSpace.secondCountable_of_sigmaCompact`) is pure Mathlib (adds no axioms) and the inlined
+R3/SphereLoops chain again contributes only the standard three.
+
+**Final verification matrix - all six adapters:** lint-clean except their policy-gated import
+lines; verbatim whole-file compilations exit 0 with zero errors under Lean v4.33.1 + Mathlib
+v4.33.1 against the real built FC@9097e2f declarations; every one of them locally axiom-audited
+with only the three accepted axioms plus exactly the gated external endpoints. This is the
+strongest verification achievable in the sandbox; the remaining unknowns are exclusively
+(i) the real library proof bodies behind the stubs (audited upstream: mathdb@9f65eaf native
+axiom log; Zenodo 23288534 leanchecker replay) and (ii) the desk's import policy itself
+(policy-proposal.md + policy/ package).
