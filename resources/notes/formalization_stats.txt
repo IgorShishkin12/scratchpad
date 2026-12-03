@@ -1,0 +1,3 @@
+DG files: 17592 lines: 4711996
+PoincareLib files: 23554 lines: 3061670
+PoincareMT files: 27236 lines: 3520659

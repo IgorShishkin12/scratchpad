@@ -1,0 +1,1184 @@
+[
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u00ac IsZero (((singularHomologyFunctor AddCommGrpCat 3).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "Nonempty (((singularHomologyFunctor AddCommGrpCat 3).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)) \u2245 ((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2203 A B : Set (Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1), IsOpen A \u2227 IsOpen B \u2227 A \u222a B = Set.univ \u2227 ContractibleSpace A \u2227 ContractibleSpace B \u2227 Nonempty (\u21a5(A \u2229 B) \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115) (hn : 2 \u2264 n) {X : Type} [TopologicalSpace X] (A B : Set X) (hAopen : IsOpen A) (hBopen : IsOpen B) (hcover : A \u222a B = Set.univ) [ContractibleSpace A] [ContractibleSpace B], Nonempty ((((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of X)) \u2245 (((singularHomologyFunctor AddCommGrpCat (n - 1)).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(A \u2229 B))))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H2.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A : Set X) [ContractibleSpace A] (n : \u2115), 0 < n \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) IsIso (HomologicalComplex.homologyMap (cokernel.\u03c0 i) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H2.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A B : Set X) (n : \u2115), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let AB : Set B := (Subtype.val : B \u2192 X) \u207b\u00b9' A let iAB := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of AB \u27f6 TopCat.of B) let iA := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) let fA : C(AB, A) := \u27e8fun x => \u27e8x.val, x.property\u27e9, (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\u27e9 let f := C.map (TopCat.ofHom fA) let g := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of B \u27f6 TopCat.of X) IsIso (HomologicalComplex.homologyMap (cokernel.map iAB iA f g (coverSquare A B)) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A B : Set X), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let AB : Set B := (Subtype.val : B \u2192 X) \u207b\u00b9' A let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of AB \u27f6 TopCat.of B) let j := C.map (TopCat.ofHom \u27e8fun x : AB => (\u27e8x.val, x.property\u27e9 : A), (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\u27e9 : TopCat.of AB \u27f6 TopCat.of A) let f := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of B \u27f6 TopCat.of X) let g := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) \u2200 n, IsIso (HomologicalComplex.homologyMap (pushout.desc f g (coverPushoutSquare A B)) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 {K L A : ChainComplex AddCommGrpCat \u2115} (i : A \u27f6 K) (j : A \u27f6 L) (f : K \u27f6 L) (w : CategoryStruct.comp i f = j) [Mono i] [Mono j] (hiso : \u2200 n, IsIso (HomologicalComplex.homologyMap f n)), \u2200 n, IsIso (HomologicalComplex.homologyMap (cokernel.map i j (\ud835\udfd9 A) f (by simpa [w])) n) set_option maxHeartbeats 2000000 in"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H1.R1.H2.R1.H3",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A : Set X) [ContractibleSpace X] (n : \u2115) (hn : 2 \u2264 n), let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) let S := ShortComplex.cokernelSequence i let hS : S.ShortExact := pairSequenceShortExact A IsIso (hS.\u03b4 n (n - 1) (show (n - 1) + 1 = n by omega)) private theorem homotopy_homology_iso (n : \u2115) {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (e : X \u2243\u2095 Y) : Nonempty ((((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of X)) \u2245 (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of Y))) := by let F := (singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124) let f : TopCat.of X \u27f6 TopCat.of Y := TopCat.ofHom e.toFun let g : TopCat.of Y \u27f6 TopCat.of X := TopCat.ofHom e.invFun refine \u27e8\u27e8F.map f, F.map g, ?_, ?_\u27e9\u27e9 \u00b7 rw [\u2190 F.map_comp, \u2190 F.map_id] obtain \u27e8h\u27e9 := e.left_inv have hh : TopCat.Homotopy (f \u226b g) (\ud835\udfd9 (TopCat.of X)) := h exact hh.congr_homologyMap_singularChainComplexFunctor (AddCommGrpCat.of \u2124) n \u00b7 rw [\u2190 F.map_comp, \u2190 F.map_id] obtain \u27e8h\u27e9 := e.right_inv have hh : TopCat.Homotopy (g \u226b f) (\ud835\udfd9 (TopCat.of Y)) := h exact hh.congr_homologyMap_singularChainComplexFunctor (AddCommGrpCat.of \u2124) n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "Nonempty (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1)) \u2245 ((singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2203 A B : Set (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1), IsOpen A \u2227 IsOpen B \u2227 A \u222a B = Set.univ \u2227 ContractibleSpace A \u2227 ContractibleSpace B \u2227 Nonempty (\u21a5(A \u2229 B) \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115) (hn : 2 \u2264 n) {X : Type} [TopologicalSpace X] (A B : Set X) (hAopen : IsOpen A) (hBopen : IsOpen B) (hcover : A \u222a B = Set.univ) [ContractibleSpace A] [ContractibleSpace B], Nonempty ((((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of X)) \u2245 (((singularHomologyFunctor AddCommGrpCat (n - 1)).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(A \u2229 B))))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H2.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A : Set X) [ContractibleSpace A] (n : \u2115), 0 < n \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) IsIso (HomologicalComplex.homologyMap (cokernel.\u03c0 i) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H2.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A B : Set X) (n : \u2115), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let AB : Set B := (Subtype.val : B \u2192 X) \u207b\u00b9' A let iAB := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of AB \u27f6 TopCat.of B) let iA := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) let fA : C(AB, A) := \u27e8fun x => \u27e8x.val, x.property\u27e9, (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\u27e9 let f := C.map (TopCat.ofHom fA) let g := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of B \u27f6 TopCat.of X) IsIso (HomologicalComplex.homologyMap (cokernel.map iAB iA f g (coverSquare A B)) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A B : Set X), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let AB : Set B := (Subtype.val : B \u2192 X) \u207b\u00b9' A let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of AB \u27f6 TopCat.of B) let j := C.map (TopCat.ofHom \u27e8fun x : AB => (\u27e8x.val, x.property\u27e9 : A), (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\u27e9 : TopCat.of AB \u27f6 TopCat.of A) let f := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of B \u27f6 TopCat.of X) let g := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) \u2200 n, IsIso (HomologicalComplex.homologyMap (pushout.desc f g (coverPushoutSquare A B)) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 {K L A : ChainComplex AddCommGrpCat \u2115} (i : A \u27f6 K) (j : A \u27f6 L) (f : K \u27f6 L) (w : CategoryStruct.comp i f = j) [Mono i] [Mono j] (hiso : \u2200 n, IsIso (HomologicalComplex.homologyMap f n)), \u2200 n, IsIso (HomologicalComplex.homologyMap (cokernel.map i j (\ud835\udfd9 A) f (by simpa [w])) n) set_option maxHeartbeats 2000000 in"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H2.R1.H2.R1.H3",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A : Set X) [ContractibleSpace X] (n : \u2115) (hn : 2 \u2264 n), let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) let S := ShortComplex.cokernelSequence i let hS : S.ShortExact := pairSequenceShortExact A IsIso (hS.\u03b4 n (n - 1) (show (n - 1) + 1 = n by omega)) private theorem homotopy_homology_iso (n : \u2115) {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (e : X \u2243\u2095 Y) : Nonempty ((((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of X)) \u2245 (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of Y))) := by let F := (singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124) let f : TopCat.of X \u27f6 TopCat.of Y := TopCat.ofHom e.toFun let g : TopCat.of Y \u27f6 TopCat.of X := TopCat.ofHom e.invFun refine \u27e8\u27e8F.map f, F.map g, ?_, ?_\u27e9\u27e9 \u00b7 rw [\u2190 F.map_comp, \u2190 F.map_id] obtain \u27e8h\u27e9 := e.left_inv have hh : TopCat.Homotopy (f \u226b g) (\ud835\udfd9 (TopCat.of X)) := h exact hh.congr_homologyMap_singularChainComplexFunctor (AddCommGrpCat.of \u2124) n \u00b7 rw [\u2190 F.map_comp, \u2190 F.map_id] obtain \u27e8h\u27e9 := e.right_inv have hh : TopCat.Homotopy (g \u226b f) (\ud835\udfd9 (TopCat.of Y)) := h exact hh.congr_homologyMap_singularChainComplexFunctor (AddCommGrpCat.of \u2124) n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3",
+  "depth": 1,
+  "status": "proved",
+  "statement": "Nonempty (((singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1)) \u2245 AddCommGrpCat.of \u2124)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R1.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (x : Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1), Nonempty <| (((singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1))) \u2245 AddCommGrpCat.of (Additive (Abelianization (FundamentalGroup (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1) x)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (x : Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1), Nonempty <| AddCommGrpCat.of (Additive (Abelianization (FundamentalGroup (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1) x))) \u2245 AddCommGrpCat.of \u2124"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2203 A B : Set (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1), IsOpen A \u2227 IsOpen B \u2227 A \u222a B = Set.univ \u2227 ContractibleSpace A \u2227 ContractibleSpace B \u2227 Nonempty (\u21a5(A \u2229 B) \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 1)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (A B : Set (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1)), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 ContractibleSpace A \u2192 ContractibleSpace B \u2192 Nonempty ((((singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1))) \u2245 (CategoryTheory.Limits.kernel (((singularHomologyFunctor AddCommGrpCat 0).obj (AddCommGrpCat.of \u2124)).map (TopCat.ofHom (\u27e8Subtype.val, continuous_subtype_val\u27e9 : C(((Subtype.val : B \u2192 Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1) \u207b\u00b9' A), B))))))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H2.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A : Set X) [ContractibleSpace A] (n : \u2115), 0 < n \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) IsIso (HomologicalComplex.homologyMap (cokernel.\u03c0 i) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H2.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A B : Set X) (n : \u2115), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let AB : Set B := (Subtype.val : B \u2192 X) \u207b\u00b9' A let iAB := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of AB \u27f6 TopCat.of B) let iA := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) let fA : C(AB, A) := \u27e8fun x => \u27e8x.val, x.property\u27e9, (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\u27e9 let f := C.map (TopCat.ofHom fA) let g := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of B \u27f6 TopCat.of X) IsIso (HomologicalComplex.homologyMap (cokernel.map iAB iA f g (coverSquare A B)) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H2.R1.H2.R1.H1",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 {X : Type} [TopologicalSpace X] (A B : Set X), IsOpen A \u2192 IsOpen B \u2192 A \u222a B = Set.univ \u2192 let C := (AlgebraicTopology.singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let AB : Set B := (Subtype.val : B \u2192 X) \u207b\u00b9' A let i := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of AB \u27f6 TopCat.of B) let j := C.map (TopCat.ofHom \u27e8fun x : AB => (\u27e8x.val, x.property\u27e9 : A), (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _\u27e9 : TopCat.of AB \u27f6 TopCat.of A) let f := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of B \u27f6 TopCat.of X) let g := C.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9 : TopCat.of A \u27f6 TopCat.of X) \u2200 n, IsIso (HomologicalComplex.homologyMap (pushout.desc f g (coverPushoutSquare A B)) n)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H2.R1.H2.R1.H2",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 {K L A : ChainComplex AddCommGrpCat \u2115} (i : A \u27f6 K) (j : A \u27f6 L) (f : K \u27f6 L) (w : CategoryStruct.comp i f = j) [Mono i] [Mono j] (hiso : \u2200 n, IsIso (HomologicalComplex.homologyMap f n)), \u2200 n, IsIso (HomologicalComplex.homologyMap (cokernel.map i j (\ud835\udfd9 A) f (by simpa [w])) n) set_option maxHeartbeats 2000000 in"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H3",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (A B : Set (Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1)), ContractibleSpace B \u2192 Nonempty (\u21a5(A \u2229 B) \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 1)) 1) \u2192 Nonempty ((CategoryTheory.Limits.kernel (((singularHomologyFunctor AddCommGrpCat 0).obj (AddCommGrpCat.of \u2124)).map (TopCat.ofHom (\u27e8Subtype.val, continuous_subtype_val\u27e9 : C(((Subtype.val : B \u2192 Metric.sphere (0 : EuclideanSpace \u211d (Fin 2)) 1) \u207b\u00b9' A), B)))) \u2245 CategoryTheory.Limits.kernel (TopCat.singularHomology\u2080\u03b5 (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 1)) 1)) (AddCommGrpCat.of \u2124))))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H1.R1.H3.R2.H4",
+  "depth": 2,
+  "status": "proved",
+  "statement": "Nonempty (CategoryTheory.Limits.kernel (TopCat.singularHomology\u2080\u03b5 (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 1)) 1)) (AddCommGrpCat.of \u2124)) \u2245 AddCommGrpCat.of \u2124)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [ConnectedSpace M], \u00ac CompactSpace M \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat 3).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M] [ConnectedSpace M], let F := (singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let C := F.obj (TopCat.of M) let \u03b9 (x : M) : F.obj (TopCat.of \u21a5({x}\u1d9c : Set M)) \u27f6 C := F.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9) let localize (x : M) := HomologicalComplex.homologyMap (cokernel.\u03c0 (\u03b9 x)) 3 \u2200 a : C.homology 3, (\u2200 x, localize x a = 0) \u2192 a = 0 /-- Each class has zero local image outside a compact set. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1.R1.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M] [ConnectedSpace M], \u2200 U : Set M, IsOpen U \u2192 IsZero ((cokernel (((singularChainComplexFunctor AddCommGrpCat.{0}).obj (AddCommGrpCat.of \u2124)).map ((TopCat.ofHom \u27e8Subtype.val,continuous_subtype_val\u27e9) : TopCat.of U \u27f6 TopCat.of M))).homology 4) /-- Exactness at the middle term of the degree-three Mayer\u2013Vietoris sequence of two opens. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] (U V : Set M), IsOpen U \u2192 IsOpen V \u2192 let H := ((singularHomologyFunctor AddCommGrpCat.{0} 3).obj (AddCommGrpCat.of \u2124)) let j : TopCat.of U \u27f6 TopCat.of \u21a5(U \u222a V) := (TopCat.ofHom \u27e8Set.inclusion (Set.subset_union_left (s := U) (t := V)),continuous_inclusion (Set.subset_union_left (s := U) (t := V))\u27e9) let k : TopCat.of V \u27f6 TopCat.of \u21a5(U \u222a V) := (TopCat.ofHom \u27e8Set.inclusion (Set.subset_union_right (s := U) (t := V)),continuous_inclusion (Set.subset_union_right (s := U) (t := V))\u27e9) let i : TopCat.of \u21a5(U \u2229 V) \u27f6 TopCat.of U := (TopCat.ofHom \u27e8Set.inclusion (Set.inter_subset_left (s := U) (t := V)),continuous_inclusion (Set.inter_subset_left (s := U) (t := V))\u27e9) \u2200 u v, H.map j u = H.map k v \u2192 \u2203 w, H.map i w = u"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1.R1.H2.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] (U V : Set X), IsOpen U \u2192 IsOpen V \u2192 QuasiIso (pushout.desc (chains.map (leftUnion U V)) (chains.map (rightUnion U V)) (openUnionSquare U V))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] (U V : Set X), IsOpen U \u2192 IsOpen V \u2192 let C := (singularChainComplexFunctor AddCommGrpCat.{0}).obj (AddCommGrpCat.of \u2124) let i : TopCat.of (U \u2229 V : Set X) \u27f6 TopCat.of U := TopCat.ofHom \u27e8Set.inclusion Set.inter_subset_left, continuous_inclusion _\u27e9 let j : TopCat.of (U \u2229 V : Set X) \u27f6 TopCat.of V := TopCat.ofHom \u27e8Set.inclusion Set.inter_subset_right, continuous_inclusion _\u27e9 let l : TopCat.of U \u27f6 TopCat.of (U \u222a V : Set X) := TopCat.ofHom \u27e8Set.inclusion Set.subset_union_left, continuous_inclusion _\u27e9 let r : TopCat.of V \u27f6 TopCat.of (U \u222a V : Set X) := TopCat.ofHom \u27e8Set.inclusion Set.subset_union_right, continuous_inclusion _\u27e9 let h : CategoryStruct.comp (C.map i) (C.map l) = CategoryStruct.comp (C.map j) (C.map r) := by rw [\u2190 C.map_comp, \u2190 C.map_comp] rfl let Q := cokernel (pushout.desc (C.map l) (C.map r) h) \u2203 S : End Q, Nonempty (Homotopy S (\ud835\udfd9 Q)) \u2227 \u2200 n (z : Q.X n), \u2203 k : \u2115, ((S ^ k).f n) z = 0 /-- The chain pushout embeds into the union complex, since its simplices are exactly those contained in one of the two subspaces. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] (U V : Set X), let C := (singularChainComplexFunctor AddCommGrpCat.{0}).obj (AddCommGrpCat.of \u2124) let i : TopCat.of (U \u2229 V : Set X) \u27f6 TopCat.of U := TopCat.ofHom \u27e8Set.inclusion Set.inter_subset_left, continuous_inclusion _\u27e9 let j : TopCat.of (U \u2229 V : Set X) \u27f6 TopCat.of V := TopCat.ofHom \u27e8Set.inclusion Set.inter_subset_right, continuous_inclusion _\u27e9 let l : TopCat.of U \u27f6 TopCat.of (U \u222a V : Set X) := TopCat.ofHom \u27e8Set.inclusion Set.subset_union_left, continuous_inclusion _\u27e9 let r : TopCat.of V \u27f6 TopCat.of (U \u222a V : Set X) := TopCat.ofHom \u27e8Set.inclusion Set.subset_union_right, continuous_inclusion _\u27e9 let h : CategoryStruct.comp (C.map i) (C.map l) = CategoryStruct.comp (C.map j) (C.map r) := by rw [\u2190 C.map_comp, \u2190 C.map_comp] rfl Mono (pushout.desc (C.map l) (C.map r) h)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H1.R1.H2.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] (U V : Set X), let i := chains.map (leftIntersection U V) let j := chains.map (rightIntersection U V) (ShortComplex.mk (biprod.lift i (-j)) (biprod.desc (pushout.inl i j) (pushout.inr i j)) (pushoutSequenceZero U V)).ShortExact"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M], let F := (singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let C := F.obj (TopCat.of M) let \u03b9 (x : M) : F.obj (TopCat.of \u21a5({x}\u1d9c : Set M)) \u27f6 C := F.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9) let localize (x : M) := HomologicalComplex.homologyMap (cokernel.\u03c0 (\u03b9 x)) 3 \u2200 a : C.homology 3, \u2203 K : Set M, IsCompact K \u2227 \u2200 x \u2209 K, localize x a = 0 /-- The vanishing of a local top class propagates on a connected manifold. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M], \u2200 z : (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)).cycles 3, \u2203 K : Set M, IsCompact K \u2227 \u2200 x \u2209 K, \u2203 c : (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5({x}\u1d9c : Set M))).X 3, ((((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9)).f 3) c = (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)).iCycles 3 z /-- A carried ambient cycle lifts to a cycle in the complement with the same class. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] (x : M) (z : (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)).cycles 3) (c : (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5({x}\u1d9c : Set M))).X 3), ((((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9)).f 3) c = (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)).iCycles 3 z \u2192 \u2203 b : (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5({x}\u1d9c : Set M))).cycles 3, HomologicalComplex.homologyMap (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9)) 3 ((((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5({x}\u1d9c : Set M))).homology\u03c0 3 b) = (((singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)).homology\u03c0 3 z"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H2.R1.H3",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M] [ConnectedSpace M], let F := (singularChainComplexFunctor AddCommGrpCat).obj (AddCommGrpCat.of \u2124) let C := F.obj (TopCat.of M) let \u03b9 (x : M) : F.obj (TopCat.of \u21a5({x}\u1d9c : Set M)) \u27f6 C := F.map (TopCat.ofHom \u27e8Subtype.val, continuous_subtype_val\u27e9) let localize (x : M) := HomologicalComplex.homologyMap (cokernel.\u03c0 (\u03b9 x)) 3 \u2200 a : C.homology 3, (\u2203 x, localize x a = 0) \u2192 \u2200 x, localize x a = 0"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M], \u2203 atlas : ChartedSpace (\u211d^3) M, letI := atlas; IsManifold (\ud835\udce1 3) \u221e M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], \u2203 (n : \u2115), let E := EuclideanSpace \u211d (Fin n) letI : DecidableEq E := Classical.decEq E \u2203 (K : SimplicialComplex \u211d E), let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (faces : Set (Finset E)) := \u22c3 t \u2208 faces, convexHull \u211d (t : Set E) K.faces.Finite \u2227 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2227 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2227 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2227 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' (carrier (star p)))).Nonempty) \u2227 Nonempty (M \u2243\u209c K.space)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H1.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M] [ConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], \u2203 n : \u2115, let E := EuclideanSpace \u211d (Fin n) letI : DecidableEq E := Classical.decEq E \u2203 K : SimplicialComplex \u211d E, let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (faces : Set (Finset E)) := \u22c3 t \u2208 faces, convexHull \u211d (t : Set E) K.faces.Finite \u2227 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2227 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2227 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2227 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' carrier (star p))).Nonempty) \u2227 Nonempty (M \u2243\u209c K.space)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H1.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "let Triangulates (X : Type) [TopologicalSpace X] : Prop := \u2203 n : \u2115, let E := EuclideanSpace \u211d (Fin n) letI : DecidableEq E := Classical.decEq E \u2203 K : SimplicialComplex \u211d E, let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (faces : Set (Finset E)) := \u22c3 t \u2208 faces, convexHull \u211d (t : Set E) K.faces.Finite \u2227 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2227 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2227 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2227 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' carrier (star p))).Nonempty) \u2227 Nonempty (X \u2243\u209c K.space) \u2200 (\u03b9 : Type) [Finite \u03b9] (X : \u03b9 \u2192 Type) [\u2200 i, TopologicalSpace (X i)], (\u2200 i, Triangulates (X i)) \u2192 Triangulates (\u03a3 i, X i)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], \u2200 (n : \u2115), let E := EuclideanSpace \u211d (Fin n) letI : DecidableEq E := Classical.decEq E \u2200 (K : SimplicialComplex \u211d E), let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (faces : Set (Finset E)) := \u22c3 t \u2208 faces, convexHull \u211d (t : Set E) K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2192 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2192 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' (carrier (star p)))).Nonempty) \u2192 Nonempty (M \u2243\u209c K.space) \u2192 \u2203 atlas : ChartedSpace (EuclideanSpace \u211d (Fin 3)) M, letI := atlas IsManifold (\ud835\udce1 3) \u221e M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "proved",
+  "statement": "let Good (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))) : Prop := let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (F : Set (Finset E)) := \u22c3 t \u2208 F, convexHull \u211d (t : Set E) K.faces.Finite \u2227 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2227 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2227 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2227 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' carrier (star p))).Nonempty) \u2200 (n : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin n))), Good n K \u2192 \u2203 (m : \u2115) (L : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), AffineIndependent \u211d ((\u2191) : L.vertices \u2192 EuclideanSpace \u211d (Fin m)) \u2227 Good m L \u2227 Nonempty (K.space \u2243\u209c L.space) /-- Cairns' construction of local smooth leaf coordinates for an independent triangulation. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "let Good (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))) : Prop := let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (F : Set (Finset E)) := \u22c3 t \u2208 F, convexHull \u211d (t : Set E) K.faces.Finite \u2227 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2227 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2227 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2227 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' carrier (star p))).Nonempty) \u2200 (m : \u2115) (L : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), AffineIndependent \u211d ((\u2191) : L.vertices \u2192 EuclideanSpace \u211d (Fin m)) \u2192 Good m L \u2192 let E := EuclideanSpace \u211d (Fin m) let V := EuclideanSpace \u211d (Fin 3) \u2200 (M : Type) [TopologicalSpace M] (e : M \u2243\u209c L.space), let v := fun y : M => (e y : E) \u2203 (c : M \u2192 OpenPartialHomeomorph M V) (P : M \u2192 Submodule \u211d E) (b : M \u2192 V \u2192\u1d2c[\u211d] E) (Q : M \u2192 E \u2192 E \u2192L[\u211d] V), (\u2200 y : M, \u2203 i, y \u2208 (c i).source) \u2227 (\u2200 i z, z \u2208 (c i).target \u2192 ContDiffAt \u211d \u221e (Q i) (b i z)) \u2227 (\u2200 i y, y \u2208 (c i).source \u2192 Function.RightInverse (b i).contLinear (Q i (v y)) \u2227 (Q i (v y)).ker = P y \u2227 Q i (b i (c i y)) = Q i (v y) \u2227 b i (c i y) - v y \u2208 P y) /-- Regularity and overlap compatibility of the normalized leaf projections give a smooth atlas. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) let V := EuclideanSpace \u211d (Fin 3) letI : DecidableEq E := Classical.decEq E let C (F : Set (Finset E)) := \u22c3 t \u2208 F, convexHull \u211d (t : Set E) let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (s : Finset E) := {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces} AffineIndependent \u211d ((\u2191) : K.vertices \u2192 E) \u2192 K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 2 \u2192 IsConnected (C (link s))) \u2192 (\u2200 s \u2208 K.faces, s.card = 3 \u2192 ({p : E | {p} \u2208 link s} : Set E).ncard = 2) \u2192 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 V, (\u2200 s \u2208 star {p}, \u2203 a : E \u2192\u1d2c[\u211d] V, EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (C (star {p})) \u2227 (interior (f '' C (star {p}))).Nonempty) \u2192 \u2203 P : E \u2192 Submodule \u211d E, \u2200 a : K.space, \u2203 (s : Finset E) (U : Set E) (J : V \u2192L[\u211d] E) (Q : E \u2192 E \u2192L[\u211d] V), s \u2208 K.faces \u2227 (a : E) \u2208 intrinsicInterior \u211d (convexHull \u211d (s : Set E)) \u2227 IsOpen U \u2227 (a : E) \u2208 U \u2227 ContDiffOn \u211d \u221e Q U \u2227 (\u2203 L : \u211d\u22650, \u2200 x \u2208 C (star s), \u2200 y \u2208 C (star s), \u2016x - y\u2016 \u2264 L * \u2016Q a x - Q a y\u2016) \u2227 \u2200 y \u2208 U, Function.RightInverse J (Q y) \u2227 (Q y).ker = P y \u2227 \u2200\u1da0 z in \ud835\udcdd y, z - y \u2208 P y \u2192 Q z = Q y /-- Turn the normalized projections into local charts on the geometric carrier. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let S (s : Finset E) := \u22c3 t \u2208 {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) let G (s : Finset E) := {P : Submodule \u211d E // Module.finrank \u211d P + 3 = m \u2227 \u2200 x \u2208 S s, \u2200 y \u2208 S s, x - y \u2208 P \u2192 x = y} let topo (s : Finset E) : TopologicalSpace (G s) := TopologicalSpace.induced (fun P : G s => P.val.starProjection) inferInstance let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} AffineIndependent \u211d ((\u2191) : K.vertices \u2192 E) \u2192 K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, s.card \u2264 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 2 \u2192 IsConnected (\u22c3 t \u2208 link s, convexHull \u211d (t : Set E))) \u2192 (\u2200 s \u2208 K.faces, s.card = 3 \u2192 ({p : E | {p} \u2208 link s} : Set E).ncard = 2) \u2192 \u2200 s \u2208 K.faces, 2 \u2264 s.card \u2192 @ContractibleSpace (G s) (topo s)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+  "depth": 5,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let S (s : Finset E) := \u22c3 t \u2208 {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) let G (s : Finset E) := {P : Submodule \u211d E // Module.finrank \u211d P + 3 = m \u2227 \u2200 x \u2208 S s, \u2200 y \u2208 S s, x - y \u2208 P \u2192 x = y} let topo (s : Finset E) : TopologicalSpace (G s) := TopologicalSpace.induced (fun P : G s => P.val.starProjection) inferInstance let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} AffineIndependent \u211d ((\u2191) : K.vertices \u2192 E) \u2192 K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, s.card \u2264 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 3 \u2192 ({p : E | {p} \u2208 link s} : Set E).ncard = 2) \u2192 \u2200 s \u2208 K.faces, s.card = 3 \u2192 @ContractibleSpace (G s) (topo s) /-- Contractibility of secant-free Grassmannians on edges (`s.card = 2`), whose link is connected and locally 2-valent. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+  "depth": 5,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let S (s : Finset E) := \u22c3 t \u2208 {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) let G (s : Finset E) := {P : Submodule \u211d E // Module.finrank \u211d P + 3 = m \u2227 \u2200 x \u2208 S s, \u2200 y \u2208 S s, x - y \u2208 P \u2192 x = y} let topo (s : Finset E) : TopologicalSpace (G s) := TopologicalSpace.induced (fun P : G s => P.val.starProjection) inferInstance let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} AffineIndependent \u211d ((\u2191) : K.vertices \u2192 E) \u2192 K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, s.card \u2264 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 2 \u2192 IsConnected (\u22c3 t \u2208 link s, convexHull \u211d (t : Set E))) \u2192 (\u2200 s \u2208 K.faces, s.card = 3 \u2192 ({p : E | {p} \u2208 link s} : Set E).ncard = 2) \u2192 \u2200 s \u2208 K.faces, s.card = 2 \u2192 @ContractibleSpace (G s) (topo s)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let S (s : Finset E) := \u22c3 t \u2208 {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) let G (s : Finset E) := {P : Submodule \u211d E // Module.finrank \u211d P + 3 = m \u2227 \u2200 x \u2208 S s, \u2200 y \u2208 S s, x - y \u2208 P \u2192 x = y} let topo (s : Finset E) : TopologicalSpace (G s) := TopologicalSpace.induced (fun P : G s => P.val.starProjection) inferInstance let V := EuclideanSpace \u211d (Fin 3) K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 1 \u2192 Nonempty (G s)) \u2192 (\u2200 s \u2208 K.faces, 2 \u2264 s.card \u2192 @ContractibleSpace (G s) (topo s)) \u2192 \u2203 P : E \u2192 Submodule \u211d E, \u2200 a : K.space, \u2203 (U : Set E) (R : E \u2192 E \u2192L[\u211d] V) (r : \u211d), IsOpen U \u2227 (a : E) \u2208 U \u2227 ContDiffOn \u211d \u221e R U \u2227 Function.Surjective (R a) \u2227 0 < r \u2227 InjOn (R a) (K.space \u2229 ball (a : E) r) \u2227 (\u2200 y \u2208 U, (R y).ker = P y) \u2227 (\u2200 y \u2208 U, \u2200\u1da0 z in \ud835\udcdd y, z - y \u2208 P y \u2192 P z = P y)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+  "depth": 5,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let S (s : Finset E) := \u22c3 t \u2208 {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) let G (s : Finset E) := {P : Submodule \u211d E // Module.finrank \u211d P + 3 = m \u2227 \u2200 x \u2208 S s, \u2200 y \u2208 S s, x - y \u2208 P \u2192 x = y} let topo (s : Finset E) : TopologicalSpace (G s) := TopologicalSpace.induced (fun P : G s => P.val.starProjection) inferInstance K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 1 \u2192 Nonempty (G s)) \u2192 (\u2200 s \u2208 K.faces, 2 \u2264 s.card \u2192 @ContractibleSpace (G s) (topo s)) \u2192 \u2203 P\u2080 : K.space \u2192 Submodule \u211d E, Continuous (fun x : K.space => (P\u2080 x).starProjection) \u2227 (\u2200 x : K.space, Module.finrank \u211d (P\u2080 x) + 3 = m) \u2227 (\u2200 x : K.space, \u2200 s \u2208 K.faces, (x : E) \u2208 convexHull \u211d (s : Set E) \u2192 \u2200 u \u2208 S s, \u2200 v \u2208 S s, u - v \u2208 P\u2080 x \u2192 u = v) /-- Ambient smoothing and local leaf-foliation of a continuous star-transverse `(m - 3)`-plane field in a neighborhood of `K.space`. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+  "depth": 5,
+  "status": "open",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) letI : DecidableEq E := Classical.decEq E let S (s : Finset E) := \u22c3 t \u2208 {t | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 \u2200 P\u2080 : K.space \u2192 Submodule \u211d E, Continuous (fun x : K.space => (P\u2080 x).starProjection) \u2192 (\u2200 x : K.space, Module.finrank \u211d (P\u2080 x) + 3 = m) \u2192 (\u2200 x : K.space, \u2200 s \u2208 K.faces, (x : E) \u2208 convexHull \u211d (s : Set E) \u2192 \u2200 u \u2208 S s, \u2200 v \u2208 S s, u - v \u2208 P\u2080 x \u2192 u = v) \u2192 \u2203 (W : Set E) (P : E \u2192 Submodule \u211d E), IsOpen W \u2227 K.space \u2286 W \u2227 ContDiffOn \u211d \u221e (fun y : E => (P y).starProjection) W \u2227 (\u2200 y \u2208 W, Module.finrank \u211d (P y) + 3 = m) \u2227 (\u2200 a : K.space, \u2203 r : \u211d, 0 < r \u2227 \u2200 u \u2208 K.space \u2229 ball (a : E) r, \u2200 v \u2208 K.space \u2229 ball (a : E) r, u - v \u2208 P (a : E) \u2192 u = v) \u2227 (\u2200 y \u2208 W, \u2200\u1da0 z in \ud835\udcdd y, z - y \u2208 P y \u2192 P z = P y)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H2.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (K : SimplicialComplex \u211d (EuclideanSpace \u211d (Fin m))), let E := EuclideanSpace \u211d (Fin m) let V := EuclideanSpace \u211d (Fin 3) letI : DecidableEq E := Classical.decEq E K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 (\u2200 s \u2208 K.faces, s.card = 3 \u2192 ({p : E | {p} \u2208 K.faces \u2227 Disjoint s {p} \u2227 s \u222a {p} \u2208 K.faces} : Set E).ncard = 2) \u2192 \u2200 s \u2208 K.faces, \u2200 a : K.space, (a : E) \u2208 intrinsicInterior \u211d (convexHull \u211d (s : Set E)) \u2192 \u2200 (Q : E \u2192 E \u2192L[\u211d] V) (J : V \u2192L[\u211d] E) (W : Set K.space), ContDiffAt \u211d \u221e Q (a : E) \u2192 Function.RightInverse J (Q a) \u2192 (let S := \u22c3 t \u2208 {t : Finset E | t \u2208 K.faces \u2227 s \u222a t \u2208 K.faces}, convexHull \u211d (t : Set E) \u2203 L : \u211d\u22650, \u2200 x \u2208 S, \u2200 y \u2208 S, \u2016x - y\u2016 \u2264 L * \u2016Q a x - Q a y\u2016) \u2192 W \u2208 \ud835\udcdd a \u2192 \u2203 c : OpenPartialHomeomorph K.space V, a \u2208 c.source \u2227 c.source \u2286 W \u2227 \u2200 y \u2208 c.source, c y = Q y ((y : E) - a)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R1.H2.R1.H3",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (m : \u2115) (M : Type) [TopologicalSpace M], let E := EuclideanSpace \u211d (Fin m) let V := EuclideanSpace \u211d (Fin 3) \u2200 (c : M \u2192 OpenPartialHomeomorph M V) (v : M \u2192 E) (P : M \u2192 Submodule \u211d E) (b : M \u2192 V \u2192\u1d2c[\u211d] E) (Q : M \u2192 E \u2192 E \u2192L[\u211d] V), ((\u2200 y : M, \u2203 i, y \u2208 (c i).source) \u2227 (\u2200 i z, z \u2208 (c i).target \u2192 ContDiffAt \u211d \u221e (Q i) (b i z)) \u2227 (\u2200 i y, y \u2208 (c i).source \u2192 Function.RightInverse (b i).contLinear (Q i (v y)) \u2227 (Q i (v y)).ker = P y \u2227 Q i (b i (c i y)) = Q i (v y) \u2227 b i (c i y) - v y \u2208 P y)) \u2192 \u2203 atlas : ChartedSpace V M, letI := atlas; IsManifold (\ud835\udce1 3) \u221e M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R2.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [SecondCountableTopology M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M] [ConnectedSpace M], \u2203 atlas : ChartedSpace (EuclideanSpace \u211d (Fin 3)) M, letI := atlas IsManifold (\ud835\udce1 3) \u221e M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R2.H1.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [SecondCountableTopology M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M] [ConnectedSpace M], \u2203 n : \u2115, let E := EuclideanSpace \u211d (Fin n) letI : DecidableEq E := Classical.decEq E \u2203 K : SimplicialComplex \u211d E, let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (faces : Set (Finset E)) := \u22c3 t \u2208 faces, convexHull \u211d (t : Set E) K.faces.Finite \u2227 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2227 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2227 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2227 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' carrier (star p))).Nonempty) \u2227 Nonempty (M \u2243\u209c K.space)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R2.H1.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 n : \u2115, let E := EuclideanSpace \u211d (Fin n) letI : DecidableEq E := Classical.decEq E \u2200 K : SimplicialComplex \u211d E, let link (s : Finset E) := {t | t \u2208 K.faces \u2227 Disjoint s t \u2227 s \u222a t \u2208 K.faces} let star (p : E) := {t | t \u2208 K.faces \u2227 {p} \u222a t \u2208 K.faces} let carrier (faces : Set (Finset E)) := \u22c3 t \u2208 faces, convexHull \u211d (t : Set E) K.faces.Finite \u2192 (\u2200 s \u2208 K.faces, \u2203 t \u2208 K.faces, s \u2286 t \u2227 t.card = 4) \u2192 (\u2200 t \u2208 K.faces, t.card = 2 \u2192 IsConnected (carrier (link t))) \u2192 (\u2200 t \u2208 K.faces, t.card = 3 \u2192 ({q : E | {q} \u2208 link t} : Set E).ncard = 2) \u2192 (\u2200 p : E, {p} \u2208 K.faces \u2192 \u2203 f : E \u2192 EuclideanSpace \u211d (Fin 3), (\u2200 s \u2208 star p, \u2203 a : E \u2192\u1d2c[\u211d] EuclideanSpace \u211d (Fin 3), EqOn f a (convexHull \u211d (s : Set E))) \u2227 InjOn f (carrier (star p)) \u2227 (interior (f '' carrier (star p))).Nonempty) \u2192 \u2203 (\u03b9 : Type) (c : \u03b9 \u2192 OpenPartialHomeomorph K.space (EuclideanSpace \u211d (Fin 3))), (\u2200 x : K.space, \u2203 i : \u03b9, x \u2208 (c i).source) \u2227 \u2200 i j : \u03b9, ContDiffOn \u211d \u221e ((c i).symm.trans (c j)) ((c i).symm.trans (c j)).source"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H3.R2.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [LocallyConnectedSpace M], (\u2200 x : M, \u2203 atlas : ChartedSpace (EuclideanSpace \u211d (Fin 3)) (connectedComponent x), letI := atlas IsManifold (\ud835\udce1 3) \u221e (connectedComponent x)) \u2192 \u2203 atlas : ChartedSpace (EuclideanSpace \u211d (Fin 3)) M, letI := atlas IsManifold (\ud835\udce1 3) \u221e M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M] [IsManifold (\ud835\udce1 3) \u221e M], M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1 \u2192 Nonempty (M \u2243\u2098\u27ee\ud835\udce1 3, \ud835\udce1 3\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M] [IsManifold (\ud835\udce1 3) \u221e M] [SimplyConnectedSpace M], Nonempty (M \u2243\u2098\u27ee\ud835\udce1 3, \ud835\udce1 3\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M] [IsManifold (\ud835\udce1 3) \u221e M] [SimplyConnectedSpace M], \u2203 f : Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1 \u2192 M, ContMDiff (\ud835\udce1 3) (\ud835\udce1 3) \u221e f \u2227 \u2200 x, Function.Injective (mfderiv (\ud835\udce1 3) (\ud835\udce1 3) f x) /-- The local inverse function theorem on boundaryless smooth three-manifolds. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2.R1.H1.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [ChartedSpace (\u211d^3) M] [IsManifold (\ud835\udce1 3) \u221e M] [SimplyConnectedSpace M], let V := TangentSpace (\ud835\udce1 3) (M := M) \u2203 o : \u2200 x, Orientation \u211d (V x) (Fin 3), \u2200 x, \u2203 t : Trivialization (\u211d^3) (\u03c0 (\u211d^3) V), \u2203 _ht : MemTrivializationAtlas t, \u2203 U \u2208 \ud835\udcdd x, \u2203 hU : U \u2286 t.baseSet, \u2203 q : Orientation \u211d (\u211d^3) (Fin 3), \u2200 y (hy : y \u2208 U), Orientation.map (Fin 3) (t.continuousLinearEquivAt \u211d y (hU hy)).toLinearEquiv (o y) = q"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2.R1.H1.R1.H2",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M] [IsManifold (\ud835\udce1 3) \u221e M] [SimplyConnectedSpace M], let V := TangentSpace (\ud835\udce1 3) (M := M) \u2200 (o : \u2200 x, Orientation \u211d (V x) (Fin 3)), (\u2200 x, \u2203 t : Trivialization (\u211d^3) (\u03c0 (\u211d^3) V), \u2203 _ht : MemTrivializationAtlas t, \u2203 U \u2208 \ud835\udcdd x, \u2203 hU : U \u2286 t.baseSet, \u2203 q : Orientation \u211d (\u211d^3) (Fin 3), \u2200 y (hy : y \u2208 U), Orientation.map (Fin 3) (t.continuousLinearEquivAt \u211d y (hU hy)).toLinearEquiv (o y) = q) \u2192 \u2203 f : Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1 \u2192 M, ContMDiff (\ud835\udce1 3) (\ud835\udce1 3) \u221e f \u2227 \u2200 x, Function.Injective (mfderiv (\ud835\udce1 3) (\ud835\udce1 3) f x)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2.R1.H1.R2.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "let \u03a6 := fun (w : \u211d \u2192 \u211d) (t : \u211d) => w t * (4 * t + 1) ^ (-(3 / 4) : \u211d) + 2 * Real.pi * (4 * t + 1) ^ (1 / 4 : \u211d) \u2200 (n : \u2115) (t : \u2115 \u2192 \u211d) (w : \u2115 \u2192 \u211d \u2192 \u211d), t 0 = 0 \u2192 Monotone t \u2192 (\u2200 i < n, ContinuousOn (w i) (Icc (t i) (t (i + 1)))) \u2192 (\u2200 i < n, \u2200 x \u2208 Ico (t i) (t (i + 1)), \u2200 r > 0, \u2203\u1da0 y in \ud835\udcdd[>] x, (y - x)\u207b\u00b9 * (\u03a6 (w i) y - \u03a6 (w i) x) < r) \u2192 (\u2200 i < n, w (i + 1) (t (i + 1)) \u2264 w i (t (i + 1))) \u2192 0 \u2264 w 0 0 \u2192 0 \u2264 w n (t n) \u2192 t n \u2264 ((1 + w 0 0 / (2 * Real.pi)) ^ 4 - 1) / 4"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2.R1.H1.R2.H2",
+  "depth": 3,
+  "status": "open",
+  "statement": "let \u03a6 := fun (w : \u211d \u2192 \u211d) (t : \u211d) => w t * (4 * t + 1) ^ (-(3 / 4) : \u211d) + 2 * Real.pi * (4 * t + 1) ^ (1 / 4 : \u211d) \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M] [IsManifold (\ud835\udce1 3) \u221e M] [SimplyConnectedSpace M], \u2203 a : \u211d, 0 \u2264 a \u2227 \u2200 T \u2265 0, (\u2203 f : Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1 \u2192 M, ContMDiff (\ud835\udce1 3) (\ud835\udce1 3) \u221e f \u2227 \u2200 x, Function.Injective (mfderiv (\ud835\udce1 3) (\ud835\udce1 3) f x)) \u2228 \u2203 (n : \u2115) (t : \u2115 \u2192 \u211d) (w : \u2115 \u2192 \u211d \u2192 \u211d), t 0 = 0 \u2227 t n = T \u2227 Monotone t \u2227 w 0 0 = a \u2227 0 \u2264 w n (t n) \u2227 (\u2200 i < n, ContinuousOn (w i) (Icc (t i) (t (i + 1)))) \u2227 (\u2200 i < n, \u2200 x \u2208 Ico (t i) (t (i + 1)), \u2200 r > 0, \u2203\u1da0 y in \ud835\udcdd[>] x, (y - x)\u207b\u00b9 * (\u03a6 (w i) y - \u03a6 (w i) x) < r) \u2227 (\u2200 i < n, w (i + 1) (t (i + 1)) \u2264 w i (t (i + 1)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R1.H4.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "proved",
+  "statement": "\u2200 (A B : Type) [TopologicalSpace A] [TopologicalSpace B] [ChartedSpace (\u211d^3) A] [ChartedSpace (\u211d^3) B] [IsManifold (\ud835\udce1 3) \u221e A] [IsManifold (\ud835\udce1 3) \u221e B] (f : A \u2192 B), ContMDiff (\ud835\udce1 3) (\ud835\udce1 3) \u221e f \u2192 (\u2200 x, Function.Bijective (mfderiv (\ud835\udce1 3) (\ud835\udce1 3) f x)) \u2192 IsLocalDiffeomorph (\ud835\udce1 3) (\ud835\udce1 3) \u221e f"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R2.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], (M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1) \u2192 CompactSpace M /-- Spherical elliptization in covering-space form. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R2.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], (\u2200 x : M, Finite (FundamentalGroup M x)) \u2192 \u2203 p : Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1 \u2192 M, IsCoveringMap p /- The next lemmas specialize the polynomial approximation and stereographic projection proof from PR #4818, based on PRs #3619 and #1958, to dimension three. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R2.H2.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], (\u2200 x : M, Finite (FundamentalGroup M x)) \u2192 \u2203 (E : Type) (t : TopologicalSpace E), letI := t SimplyConnectedSpace E \u2227 \u2203 p : E \u2192 M, IsCoveringMap p \u2227 \u2200 x : M, Finite (p \u207b\u00b9' {x}) /-- The compact simply connected topological Poincar\u00e9 theorem. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R2.H2.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R3.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], (M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1) \u2192 CompactSpace M /-- The standard compact simply connected form of the topological Poincar\u00e9 theorem. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.R3.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [SimplyConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M], Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u00ac IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1))) /-- The top integral homology of a connected noncompact surface vanishes. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H2",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [ConnectedSpace M], \u00ac CompactSpace M \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)) /-- The two-sphere is simply connected. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H3",
+  "depth": 0,
+  "status": "proved",
+  "statement": "SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1) /-- The compact simply connected case of the classification of surfaces. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [SimplyConnectedSpace M] [CompactSpace M], Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [CompactSpace M] [ConnectedSpace M], \u2203 (k : \u2115) (K : Set M), IsClosed K \u2227 Nonempty (K \u2243\u209c OnePoint (Fin k \u00d7 \u211d)) \u2227 Nonempty (\u21a5(K\u1d9c) \u2243\u209c EuclideanSpace \u211d (Fin 2)) /-- The van Kampen presentation read from the two sides of each cut edge. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [CompactSpace M] [ConnectedSpace M] (k : \u2115) (K : Set M), 0 < k \u2192 IsClosed K \u2192 Nonempty (K \u2243\u209c OnePoint (Fin k \u00d7 \u211d)) \u2192 Nonempty (\u21a5(K\u1d9c) \u2243\u209c EuclideanSpace \u211d (Fin 2)) \u2192 \u2203 (p : M) (w : List (Fin k \u00d7 Bool)), w.length = 2 * k \u2227 Nonempty (FundamentalGroup M p \u2243* PresentedGroup ({FreeGroup.mk w} : Set (FreeGroup (Fin k)))) /-- A nonempty collection of generators and an even relator have a nontrivial quotient. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [CompactSpace M] [ConnectedSpace M] (k : \u2115) (K : Set M), 0 < k \u2192 IsClosed K \u2192 Nonempty (K \u2243\u209c OnePoint (Fin k \u00d7 \u211d)) \u2192 Nonempty (\u21a5(K\u1d9c) \u2243\u209c EuclideanSpace \u211d (Fin 2)) \u2192 \u2203 w : List (Fin k \u00d7 Bool), w.length = 2 * k \u2227 (\u2200 g : Fin k, \u2203 e \u2208 w, e.1 = g) \u2227 \u2203 q : \u21a5(Metric.closedBall (0 : \u2102) 1) \u2192 M, Continuous q \u2227 Topology.IsQuotientMap q \u2227 (\u2200 x y, q x = q y \u2194 Relation.EqvGen (fun x y : \u21a5(Metric.closedBall (0 : \u2102) 1) => x = y \u2228 \u2203 (i j : \u2115) (hi : i < w.length) (hj : j < w.length) (t : \u211d), 0 \u2264 t \u2227 t \u2264 1 \u2227 (w.get \u27e8i, hi\u27e9).1 = (w.get \u27e8j, hj\u27e9).1 \u2227 (x : \u2102) = Complex.exp ((2 * Real.pi * (((i : \u211d) + t) / w.length) : \u211d) * Complex.I) \u2227 (y : \u2102) = Complex.exp ((2 * Real.pi * (((j : \u211d) + (if (w.get \u27e8i, hi\u27e9).2 = (w.get \u27e8j, hj\u27e9).2 then t else 1 - t)) / w.length) : \u211d) * Complex.I)) x y) \u2227 (\u2200 (i : \u2115) (x y : \u21a5(Metric.closedBall (0 : \u2102) 1)), i \u2264 w.length \u2192 (x : \u2102) = Complex.exp ((2 * Real.pi * ((i : \u211d) / w.length) : \u211d) * Complex.I) \u2192 (y : \u2102) = 1 \u2192 q x = q y) /-- Hatcher 1.26: \u03c0\u2081 of the one-vertex complex obtained from the disc by the pairing of a word. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (Y : Type) [TopologicalSpace Y] (k : \u2115) (w : List (Fin k \u00d7 Bool)), 0 < k \u2192 (\u2200 g : Fin k, \u2203 e \u2208 w, e.1 = g) \u2192 \u2200 q : \u21a5(Metric.closedBall (0 : \u2102) 1) \u2192 Y, Continuous q \u2192 Topology.IsQuotientMap q \u2192 (\u2200 x y, q x = q y \u2194 Relation.EqvGen (fun x y : \u21a5(Metric.closedBall (0 : \u2102) 1) => x = y \u2228 \u2203 (i j : \u2115) (hi : i < w.length) (hj : j < w.length) (t : \u211d), 0 \u2264 t \u2227 t \u2264 1 \u2227 (w.get \u27e8i, hi\u27e9).1 = (w.get \u27e8j, hj\u27e9).1 \u2227 (x : \u2102) = Complex.exp ((2 * Real.pi * (((i : \u211d) + t) / w.length) : \u211d) * Complex.I) \u2227 (y : \u2102) = Complex.exp ((2 * Real.pi * (((j : \u211d) + (if (w.get \u27e8i, hi\u27e9).2 = (w.get \u27e8j, hj\u27e9).2 then t else 1 - t)) / w.length) : \u211d) * Complex.I)) x y) \u2192 (\u2200 (i : \u2115) (x y : \u21a5(Metric.closedBall (0 : \u2102) 1)), i \u2264 w.length \u2192 (x : \u2102) = Complex.exp ((2 * Real.pi * ((i : \u211d) / w.length) : \u211d) * Complex.I) \u2192 (y : \u2102) = 1 \u2192 q x = q y) \u2192 \u2200 x\u2080 : \u21a5(Metric.closedBall (0 : \u2102) 1), (x\u2080 : \u2102) = 1 \u2192 Nonempty (FundamentalGroup Y (q x\u2080) \u2243* PresentedGroup ({FreeGroup.mk w} : Set (FreeGroup (Fin k))))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R1.H3",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (k : \u2115) (w : List (Fin k \u00d7 Bool)), 0 < k \u2192 w.length = 2 * k \u2192 \u00ac Subsingleton (PresentedGroup ({FreeGroup.mk w} : Set (FreeGroup (Fin k))))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R2.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [SimplyConnectedSpace M] [CompactSpace M], \u2203 atlas : ChartedSpace \u2102 M, letI := atlas; IsManifold \ud835\udcd8(\u2102) \u03c9 M /-- Uniformization realizes a simply connected Riemann surface as a domain in the Riemann sphere. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R2.H1.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [CompactSpace M], \u2203 atlas : ChartedSpace (EuclideanSpace \u211d (Fin 2)) M, letI := atlas; IsManifold (\ud835\udce1 2) \u221e M /-- Isothermal coordinates: a smooth closed simply connected surface admits a holomorphic atlas. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R2.H1.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [IsManifold (\ud835\udce1 2) \u221e M] [SimplyConnectedSpace M] [CompactSpace M], \u2203 atlas : ChartedSpace \u2102 M, letI := atlas; IsManifold \ud835\udcd8(\u2102) \u03c9 M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R2.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [ChartedSpace \u2102 M] [IsManifold \ud835\udcd8(\u2102) \u03c9 M] [SimplyConnectedSpace M], \u2203 f : M \u2192 OnePoint \u2102, Topology.IsOpenEmbedding f"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R3.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M] [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (\ud835\udce1\u2202 2) 0 M] [BoundarylessManifold (\ud835\udce1\u2202 2) M], let disc := Metric.closedBall (0 : \u2102) 1 let b := fun t : \u211d => (\u27e8t.fourierChar, t.fourierChar.2.le\u27e9 : disc) let r := fun (orient : Bool) (p : \u2115) (a c : disc) => \u2203 (i : Fin p) (t : Set.Icc (0:\u211d) 1), if orient then (a = b ((4*i.val+t.val)/(4*p)) \u2227 c = b ((4*i.val+3-t.val)/(4*p))) \u2228 (a = b ((4*i.val+1+t.val)/(4*p)) \u2227 c = b ((4*i.val+4-t.val)/(4*p))) else a = b ((2*i.val+t.val)/(2*p)) \u2227 c = b ((2*i.val+1+t.val)/(2*p)) Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1) \u2228 \u2203 (orient : Bool) (p : \u2115), 0 < p \u2227 Nonempty (M \u2243\u209c Quot (r orient p)) /-- Each positive-genus closed polygon has nontrivial fundamental group. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R3.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "let disc := Metric.closedBall (0 : \u2102) 1 let b := fun t : \u211d => (\u27e8t.fourierChar, t.fourierChar.2.le\u27e9 : disc) let r := fun (orient : Bool) (p : \u2115) (a c : disc) => \u2203 (i : Fin p) (t : Set.Icc (0:\u211d) 1), if orient then (a = b ((4*i.val+t.val)/(4*p)) \u2227 c = b ((4*i.val+3-t.val)/(4*p))) \u2228 (a = b ((4*i.val+1+t.val)/(4*p)) \u2227 c = b ((4*i.val+4-t.val)/(4*p))) else a = b ((2*i.val+t.val)/(2*p)) \u2227 c = b ((2*i.val+1+t.val)/(2*p)) \u2200 (orient : Bool) (p : \u2115), 0 < p \u2192 \u00ac SimplyConnectedSpace (Quot (r orient p)) /-- A Euclidean manifold can be regarded as a manifold with half-space charts all of whose centers are interior. Translation moves each chart center to a fixed interior point, so the construction needs no differentiable structure. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R4.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "let D := Metric.closedBall (0 : \u2102) 1 let z (t : \u211d) : D := \u27e8Real.fourierChar t, (Real.fourierChar t).2.le\u27e9 let R (o : Bool) (p n : \u2115) (u v : D) := let d : \u211d := (if o then 4 else 2) * p + 3 * n let edge (s t : \u211d) := u = z (s / d) \u2227 v = z (t / d) (\u2203 (i : Fin p) (x : Icc (0 : \u211d) 1), if o then edge (4 * i + x) (4 * i + 3 - x) \u2228 edge (4 * i + 1 + x) (4 * i + 4 - x) else edge (2 * i + x) (2 * i + 1 + x)) \u2228 \u2203 (i : Fin n) (x : Icc (0 : \u211d) 1), edge (-(3 * i + x)) (-(3 * i + 3 - x)) \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [CompactSpace M] [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (modelWithCornersEuclideanHalfSpace 2) 0 M], Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1) \u2228 \u2203 (o : Bool) (p n : \u2115), (1 \u2264 p \u2228 o = true \u2227 1 \u2264 n) \u2227 Nonempty (M \u2243\u209c Quot (R o p n)) /-- Positive genus and two or more holes in a genus-zero orientable surface detect a loop. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R4.H1.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [CompactSpace M] [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (modelWithCornersEuclideanHalfSpace 2) 0 M], \u2203 (V : Type) (_ : Fintype V) (_ : DecidableEq V) (F : Finset (Finset V)), (\u2200 t \u2208 F, t.card = 3) \u2227 Nonempty ({x : V \u2192 \u211d | x \u2208 stdSimplex \u211d V \u2227 \u2203 t \u2208 F, \u2200 v \u2209 t, x v = 0} \u2243\u209c M) /-- Every triangulated compact Eval surface has one of the canonical polygon models. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R4.H1.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "let D := Metric.closedBall (0 : \u2102) 1 let z (t : \u211d) : D := \u27e8Real.fourierChar t, (Real.fourierChar t).2.le\u27e9 let R (o : Bool) (p n : \u2115) (u v : D) := let d : \u211d := (if o then 4 else 2) * p + 3 * n let edge (s t : \u211d) := u = z (s / d) \u2227 v = z (t / d) (\u2203 (i : Fin p) (x : Icc (0 : \u211d) 1), if o then edge (4 * i + x) (4 * i + 3 - x) \u2228 edge (4 * i + 1 + x) (4 * i + 4 - x) else edge (2 * i + x) (2 * i + 1 + x)) \u2228 \u2203 (i : Fin n) (x : Icc (0 : \u211d) 1), edge (-(3 * i + x)) (-(3 * i + 3 - x)) \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] [CompactSpace M] [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (modelWithCornersEuclideanHalfSpace 2) 0 M], \u2200 (V : Type) [Fintype V] [DecidableEq V] (F : Finset (Finset V)), (\u2200 t \u2208 F, t.card = 3) \u2192 Nonempty ({x : V \u2192 \u211d | x \u2208 stdSimplex \u211d V \u2227 \u2203 t \u2208 F, \u2200 v \u2209 t, x v = 0} \u2243\u209c M) \u2192 Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1) \u2228 \u2203 (o : Bool) (p n : \u2115), (1 \u2264 p \u2228 o = true \u2227 1 \u2264 n) \u2227 Nonempty (M \u2243\u209c Quot (R o p n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R4.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "let D := Metric.closedBall (0 : \u2102) 1 let z (t : \u211d) : D := \u27e8Real.fourierChar t, (Real.fourierChar t).2.le\u27e9 let R (o : Bool) (p n : \u2115) (u v : D) := let d : \u211d := (if o then 4 else 2) * p + 3 * n let edge (s t : \u211d) := u = z (s / d) \u2227 v = z (t / d) (\u2203 (i : Fin p) (x : Icc (0 : \u211d) 1), if o then edge (4 * i + x) (4 * i + 3 - x) \u2228 edge (4 * i + 1 + x) (4 * i + 4 - x) else edge (2 * i + x) (2 * i + 1 + x)) \u2228 \u2203 (i : Fin n) (x : Icc (0 : \u211d) 1), edge (-(3 * i + x)) (-(3 * i + 3 - x)) \u2200 (o : Bool) (p n : \u2115), (1 \u2264 p \u2228 o = true \u2227 2 \u2264 n) \u2192 \u00ac SimplyConnectedSpace (Quot (R o p n)) /-- The remaining polygon, a single disk, admits no atlas modeled on the whole plane. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R1.H4.R4.H3",
+  "depth": 1,
+  "status": "proved",
+  "statement": "let D := Metric.closedBall (0 : \u2102) 1 let z (t : \u211d) : D := \u27e8Real.fourierChar t, (Real.fourierChar t).2.le\u27e9 let R (o : Bool) (p n : \u2115) (u v : D) := let d : \u211d := (if o then 4 else 2) * p + 3 * n let edge (s t : \u211d) := u = z (s / d) \u2227 v = z (t / d) (\u2203 (i : Fin p) (x : Icc (0 : \u211d) 1), if o then edge (4 * i + x) (4 * i + 3 - x) \u2228 edge (4 * i + 1 + x) (4 * i + 4 - x) else edge (2 * i + x) (2 * i + 1 + x)) \u2228 \u2203 (i : Fin n) (x : Icc (0 : \u211d) 1), edge (-(3 * i + x)) (-(3 * i + 3 - x)) \u00ac Nonempty (ChartedSpace (EuclideanSpace \u211d (Fin 2)) (Quot (R true 0 1)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R2.H1",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] [SimplyConnectedSpace M] [CompactSpace M], \u2203 p : (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1) \u2192 M, IsLocalHomeomorph p /-- The two-sphere is simply connected. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R2.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1) /-- A surface homotopy equivalent to the two-sphere is compact. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_two.R2.H3",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 2)) M] (h : M \u2243\u2095 (Metric.sphere (0 : EuclideanSpace \u211d (Fin 3)) 1)), CompactSpace M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u00ac IsZero (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1))) /-- For `n \u2265 5`, the top integral homology of a connected noncompact `n`-manifold vanishes. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H2",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [ConnectedSpace M], \u00ac CompactSpace M \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)) /-- For `n \u2265 5`, the `n`-sphere is simply connected. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H2.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [ConnectedSpace M], \u2200 U : Set M, IsOpen U \u2192 IsZero ((cokernel (((singularChainComplexFunctor AddCommGrpCat.{0}).obj (AddCommGrpCat.of \u2124)).map ((TopCat.ofHom \u27e8Subtype.val,continuous_subtype_val\u27e9) : TopCat.of U \u27f6 TopCat.of M))).homology (n+1)) /-- Exactness at the middle term of the degree-n Mayer\u2013Vietoris sequence of two opens. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H2.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] (U V : Set M), IsOpen U \u2192 IsOpen V \u2192 let H := ((singularHomologyFunctor AddCommGrpCat.{0} n).obj (AddCommGrpCat.of \u2124)) let j : TopCat.of U \u27f6 TopCat.of \u21a5(U \u222a V) := (TopCat.ofHom \u27e8Set.inclusion (Set.subset_union_left (s := U) (t := V)),continuous_inclusion (Set.subset_union_left (s := U) (t := V))\u27e9) let k : TopCat.of V \u27f6 TopCat.of \u21a5(U \u222a V) := (TopCat.ofHom \u27e8Set.inclusion (Set.subset_union_right (s := U) (t := V)),continuous_inclusion (Set.subset_union_right (s := U) (t := V))\u27e9) let i : TopCat.of \u21a5(U \u2229 V) \u27f6 TopCat.of U := (TopCat.ofHom \u27e8Set.inclusion (Set.inter_subset_left (s := U) (t := V)),continuous_inclusion (Set.inter_subset_left (s := U) (t := V))\u27e9) \u2200 u v, H.map j u = H.map k v \u2192 \u2203 w, H.map i w = u"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H3",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1) /-- Newman's topological generalized Poincar\u00e9 conjecture in dimensions `n \u2265 5`: a compact simply connected Hausdorff `n`-manifold homotopy equivalent to the `n`-sphere is homeomorphic to the `n`-sphere. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [SimplyConnectedSpace M] [CompactSpace M], M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 \u2192 Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [SimplyConnectedSpace M] [CompactSpace M], M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 \u2192 \u2203 p : M, \u2200 K : Set \u21a5(({p} : Set M)\u1d9c), IsCompact K \u2192 \u2203 f : EuclideanSpace \u211d (Fin n) \u2192 \u21a5(({p} : Set M)\u1d9c), IsOpenEmbedding f \u2227 K \u2286 range f /-- Shrink an engulfing cell around a compact set while retaining Euclidean coordinates. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2203 p : M, ContractibleSpace \u21a5(({p} : Set M)\u1d9c) /-- Euclidean recognition for a contractible open manifold with punctured-ball neighbourhoods at infinity. These neighbourhoods are simply connected for n \u2265 3. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H1.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2200 p : M, SimplyConnectedSpace \u21a5(({p} : Set M)\u1d9c) /-- The punctured closed homotopy sphere is acyclic in positive degrees. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H1.R1.H2",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2200 p : M, \u2200 k : \u2115, 1 \u2264 k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(({p} : Set M)\u1d9c))) /-- A second countable simply connected manifold with trivial positive-degree integral homology is contractible. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H1.R1.H3",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (N : Type) [TopologicalSpace N] [T2Space N] [SecondCountableTopology N] [ChartedSpace (EuclideanSpace \u211d (Fin n)) N] [SimplyConnectedSpace N], (\u2200 k : \u2115, 1 \u2264 k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of N))) \u2192 ContractibleSpace N"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H1.R1.H3.R1.H1",
+  "depth": 4,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (N : Type) [TopologicalSpace N] [T2Space N] [SecondCountableTopology N] [ChartedSpace (EuclideanSpace \u211d (Fin n)) N], \u2203 (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (C : Set X) (_ : Topology.CWComplex C), Nonempty (ContinuousMap.HomotopyEquiv N \u21a5C) /-- A simply connected CW complex with zero integral homology in positive degrees is contractible (Hatcher, Theorem 4.32, Corollary 4.33 and Theorem 4.5). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H1.R1.H3.R1.H2",
+  "depth": 4,
+  "status": "open",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] [T2Space X] (C : Set X) [Topology.CWComplex C], SimplyConnectedSpace \u21a5C \u2192 (\u2200 k : \u2115, 0 < k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5C))) \u2192 ContractibleSpace \u21a5C"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (X : Type) [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ChartedSpace (EuclideanSpace \u211d (Fin n)) X] [ContractibleSpace X], (\u2200 K : Set X, IsCompact K \u2192 \u2203 U : Set X, IsOpen U \u2227 IsCompact U\u1d9c \u2227 Disjoint K U \u2227 \u2203 (c : EuclideanSpace \u211d (Fin n)) (r : \u211d), 0 < r \u2227 Nonempty (U \u2243\u209c \u21a5(ball c r \\ {c}))) \u2192 Nonempty (X \u2243\u209c EuclideanSpace \u211d (Fin n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H2.R1.H1",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (X : Type) [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ChartedSpace (EuclideanSpace \u211d (Fin n)) X] [ContractibleSpace X], (\u2200 K : Set X, IsCompact K \u2192 \u2203 U : Set X, IsOpen U \u2227 IsCompact U\u1d9c \u2227 Disjoint K U \u2227 \u2203 (c : EuclideanSpace \u211d (Fin n)) (r : \u211d), 0 < r \u2227 Nonempty (U \u2243\u209c \u21a5(ball c r \\ {c}))) \u2192 \u2203 V : \u2115 \u2192 Set X, (\u2200 i, IsOpen (V i)) \u2227 (\u2200 i, Nonempty (V i \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2227 (\u2200 i, V i \u2286 V (i+1)) \u2227 (\u22c3 i, V i) = univ /-- Brown's monotone union theorem: an increasing union of open Euclidean balls is homeomorphic to Euclidean space. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H1.R1.H2.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 n : \u2115, \u2200 (X : Type) [TopologicalSpace X], (\u2203 V : \u2115 \u2192 Set X, (\u2200 i, IsOpen (V i)) \u2227 (\u2200 i, Nonempty (V i \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2227 (\u2200 i, V i \u2286 V (i+1)) \u2227 (\u22c3 i, V i) = univ) \u2192 Nonempty (X \u2243\u209c EuclideanSpace \u211d (Fin n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115) (N : Type) [TopologicalSpace N] [T2Space N] (K : Set N), IsCompact K \u2192 \u2200 f : EuclideanSpace \u211d (Fin n) \u2192 N, IsOpenEmbedding f \u2192 K \u2286 range f \u2192 \u2203 U : Set N, K \u2286 U \u2227 IsOpen U \u2227 IsCompact (closure U) \u2227 Nonempty (U \u2243\u209c EuclideanSpace \u211d (Fin n)) /-- Countable selection for a cofinal family of relatively compact cells. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H3",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115) (N : Type) [TopologicalSpace N] [SigmaCompactSpace N], (\u2200 K : Set N, IsCompact K \u2192 \u2203 U : Set N, K \u2286 U \u2227 IsOpen U \u2227 IsCompact (closure U) \u2227 Nonempty (U \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2192 \u2203 U : \u2115 \u2192 Set N, (\u2200 j, IsOpen (U j) \u2227 Nonempty (\u21a5(U j) \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2227 (\u2200 j, closure (U j) \u2286 U (j+1)) \u2227 \u22c3 j, U j = univ /-- Brown's monotone union theorem for open n-cells. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R1.H4",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115) (N : Type) [TopologicalSpace N] [T2Space N] (U : \u2115 \u2192 Set N), (\u2200 j, IsOpen (U j) \u2227 Nonempty (\u21a5(U j) \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2192 (\u2200 j, U j \u2286 U (j+1)) \u2192 (\u22c3 j, U j) = univ \u2192 Nonempty (N \u2243\u209c EuclideanSpace \u211d (Fin n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R2.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [SimplyConnectedSpace M] [CompactSpace M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2200 (A B C : Set M) (u v w : EuclideanSpace \u211d (Fin n) \u2192 M), IsCompact A \u2192 IsCompact B \u2192 IsCompact C \u2192 IsOpenEmbedding u \u2192 IsOpenEmbedding v \u2192 IsOpenEmbedding w \u2192 A \u2286 range u \u2192 B \u2286 range v \u2192 C \u2286 range w \u2192 \u2203 u' v' : EuclideanSpace \u211d (Fin n) \u2192 M, IsOpenEmbedding u' \u2227 IsOpenEmbedding v' \u2227 A \u222a B \u222a C \u2286 range u' \u222a range v' /-- Brown's recognition theorem for a compact metric space covered by two open cells. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R1.H4.R2.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (X : Type) [MetricSpace X] [CompactSpace X] (u v : EuclideanSpace \u211d (Fin n) \u2192 X), IsOpenEmbedding u \u2192 IsOpenEmbedding v \u2192 range u \u222a range v = univ \u2192 Nonempty (X \u2243\u209c sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 CompactSpace M /-- Deleting a point from a closed homotopy sphere can give a contractible manifold. This is a homotopy statement about an open manifold. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2203 p : M, ContractibleSpace \u21a5(({p} : Set M)\u1d9c) /-- Euclidean recognition for a contractible open manifold with punctured-ball neighbourhoods at infinity. These neighbourhoods are simply connected for n \u2265 3. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2200 p : M, SimplyConnectedSpace \u21a5(({p} : Set M)\u1d9c) /-- The punctured closed homotopy sphere is acyclic in positive degrees. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1) \u2192 \u2200 p : M, \u2200 k : \u2115, 1 \u2264 k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(({p} : Set M)\u1d9c))) /-- A second countable simply connected manifold with trivial positive-degree integral homology is contractible. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H3",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (N : Type) [TopologicalSpace N] [T2Space N] [SecondCountableTopology N] [ChartedSpace (EuclideanSpace \u211d (Fin n)) N] [SimplyConnectedSpace N], (\u2200 k : \u2115, 1 \u2264 k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of N))) \u2192 ContractibleSpace N"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H3.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (N : Type) [TopologicalSpace N] [T2Space N] [SecondCountableTopology N] [ChartedSpace (EuclideanSpace \u211d (Fin n)) N], \u2203 (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (C : Set X) (_ : Topology.CWComplex C), Nonempty (ContinuousMap.HomotopyEquiv N \u21a5C) /-- A simply connected CW complex with zero integral homology in positive degrees is contractible (Hatcher, Theorem 4.32, Corollary 4.33 and Theorem 4.5). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H3.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] [T2Space X] (C : Set X) [Topology.CWComplex C], SimplyConnectedSpace \u21a5C \u2192 (\u2200 k : \u2115, 0 < k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5C))) \u2192 ContractibleSpace \u21a5C"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H3",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (X : Type) [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ChartedSpace (EuclideanSpace \u211d (Fin n)) X] [ContractibleSpace X], (\u2200 K : Set X, IsCompact K \u2192 \u2203 U : Set X, IsOpen U \u2227 IsCompact U\u1d9c \u2227 Disjoint K U \u2227 \u2203 (c : EuclideanSpace \u211d (Fin n)) (r : \u211d), 0 < r \u2227 Nonempty (U \u2243\u209c \u21a5(ball c r \\ {c}))) \u2192 Nonempty (X \u2243\u209c EuclideanSpace \u211d (Fin n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H3.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 5 \u2264 n \u2192 \u2200 (X : Type) [TopologicalSpace X] [T2Space X] [SecondCountableTopology X] [ChartedSpace (EuclideanSpace \u211d (Fin n)) X] [ContractibleSpace X], (\u2200 K : Set X, IsCompact K \u2192 \u2203 U : Set X, IsOpen U \u2227 IsCompact U\u1d9c \u2227 Disjoint K U \u2227 \u2203 (c : EuclideanSpace \u211d (Fin n)) (r : \u211d), 0 < r \u2227 Nonempty (U \u2243\u209c \u21a5(ball c r \\ {c}))) \u2192 \u2203 V : \u2115 \u2192 Set X, (\u2200 i, IsOpen (V i)) \u2227 (\u2200 i, Nonempty (V i \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2227 (\u2200 i, V i \u2286 V (i+1)) \u2227 (\u22c3 i, V i) = univ /-- Brown's monotone union theorem: an increasing union of open Euclidean balls is homeomorphic to Euclidean space. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H3.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 n : \u2115, \u2200 (X : Type) [TopologicalSpace X], (\u2203 V : \u2115 \u2192 Set X, (\u2200 i, IsOpen (V i)) \u2227 (\u2200 i, Nonempty (V i \u2243\u209c EuclideanSpace \u211d (Fin n))) \u2227 (\u2200 i, V i \u2286 V (i+1)) \u2227 (\u22c3 i, V i) = univ) \u2192 Nonempty (X \u2243\u209c EuclideanSpace \u211d (Fin n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1 \u2192 \u2203 \u03c7 : EuclideanSpace \u211d (Fin n) \u2192 M, IsOpenEmbedding \u03c7 \u2227 IsCompact (\u03c7 '' ball 0 1)\u1d9c \u2227 ContractibleSpace \u21a5((\u03c7 '' ball 0 1)\u1d9c) /-- Relative disk recognition. A compact contractible exterior of a round chart ball admits a closed-disk parametrization carrying boundary onto boundary. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 \u2192 CompactSpace M /-- Puncture contractibility for a compact homotopy sphere. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 \u2192 \u2203 p : M, ContractibleSpace \u21a5(({p} : Set M)\u1d9c)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 \u2192 \u2200 p : M, SimplyConnectedSpace \u21a5(({p} : Set M)\u1d9c) \u2227 \u2200 k : \u2115, 0 < k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(({p} : Set M)\u1d9c))) /-- A simply connected acyclic open subset of a compact manifold is contractible (Milnor 1959, Corollary 1; Whitehead, Hatcher 4.5 and 4.33). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H1",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 2 \u2264 n \u2192 SimplyConnectedSpace (sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1) /-- A punctured simply connected manifold of dimension at least 3 is simply connected (van Kampen, Hatcher, Theorem 1.20). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H2",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 3 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [SimplyConnectedSpace M] (p : M), SimplyConnectedSpace \u21a5(({p} : Set M)\u1d9c) /-- A space homotopy equivalent to the n-sphere has the integral homology of the n-sphere (Hatcher, Corollaries 2.11 and 2.14). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H3",
+  "depth": 3,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M], M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 \u2192 (\u2200 k : \u2115, 0 < k \u2192 k < n \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M))) \u2227 Nonempty (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M) \u2245 AddCommGrpCat.of \u2124) /-- A compact manifold with the integral homology of the n-sphere becomes acyclic when a point is removed (Hatcher, Theorem 3.26, Proposition 3.29, and the long exact sequence of the pair). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H4",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (\u2200 k : \u2115, 0 < k \u2192 k < n \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M))) \u2192 Nonempty (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M) \u2245 AddCommGrpCat.of \u2124) \u2192 \u2200 p : M, \u2200 k : \u2115, 0 < k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(({p} : Set M)\u1d9c)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H4.R1.H1",
+  "depth": 4,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], (\u2200 k : \u2115, 0 < k \u2192 k < n \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M))) \u2192 Nonempty (((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M) \u2245 AddCommGrpCat.of \u2124) \u2192 ConnectedSpace M /-- A manifold without compact components has no homology in degrees at least its dimension (Hatcher, Proposition 3.29). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H4.R1.H2",
+  "depth": 4,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 1 \u2264 n \u2192 \u2200 (N : Type) [TopologicalSpace N] [T2Space N] [ChartedSpace (EuclideanSpace \u211d (Fin n)) N], (\u2200 x : N, \u00ac IsCompact (connectedComponent x)) \u2192 \u2200 k : \u2115, n \u2264 k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of N)) /-- For a closed connected manifold with infinite cyclic top homology, the homology of the complement of a point embeds in that of the manifold one degree below the top (Hatcher, Theorem 3.26 (a)). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H4.R1.H3",
+  "depth": 4,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115) (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin (n + 1))) M], Nonempty (((singularHomologyFunctor AddCommGrpCat (n + 1)).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M) \u2245 AddCommGrpCat.of \u2124) \u2192 \u2200 p : M, \u2203 f : ((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(({p} : Set M)\u1d9c)) \u27f6 ((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M), Mono f /-- Removing a point from an n-manifold does not change homology in positive degrees at most n - 2 (excision, Hatcher, Proposition 2.21). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H1.R1.H4.R1.H4",
+  "depth": 4,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] (p : M) (k : \u2115), 0 < k \u2192 k + 2 \u2264 n \u2192 Nonempty (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5(({p} : Set M)\u1d9c)) \u2245 ((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)) /-- In a connected manifold no connected component of the complement of a point is compact. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] (U : Set M), IsOpen U \u2192 SimplyConnectedSpace \u21a5U \u2192 (\u2200 k : \u2115, 0 < k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5U))) \u2192 ContractibleSpace \u21a5U"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H2.R1.H1",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] (U : Set M), IsOpen U \u2192 \u2203 (X : Type) (_ : TopologicalSpace X) (_ : T2Space X) (C : Set X) (_ : Topology.CWComplex C), Nonempty (ContinuousMap.HomotopyEquiv \u21a5U \u21a5C) /-- A simply connected CW complex with zero integral homology in positive degrees is contractible (Hatcher, Theorem 4.32, Corollary 4.33 and Theorem 4.5). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H1.R1.H2.R1.H2.R1.H2",
+  "depth": 3,
+  "status": "open",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] [T2Space X] (C : Set X) [Topology.CWComplex C], SimplyConnectedSpace \u21a5C \u2192 (\u2200 k : \u2115, 0 < k \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of \u21a5C))) \u2192 ContractibleSpace \u21a5C"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R3.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), 5 \u2264 n \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M], \u2200 \u03c7 : EuclideanSpace \u211d (Fin n) \u2192 M, IsOpenEmbedding \u03c7 \u2192 IsCompact (\u03c7 '' ball 0 1)\u1d9c \u2192 ContractibleSpace \u21a5((\u03c7 '' ball 0 1)\u1d9c) \u2192 \u2203 g : closedBall (0 : EuclideanSpace \u211d (Fin n)) 1 \u2192 M, Continuous g \u2227 Injective g \u2227 range g = (\u03c7 '' ball 0 1)\u1d9c \u2227 g '' {x | \u2016x.val\u2016 = 1} = \u03c7 '' sphere 0 1"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M], M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1 \u2192 CompactSpace M"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H2",
+  "depth": 0,
+  "status": "proved",
+  "statement": "SimplyConnectedSpace (Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H3",
+  "depth": 0,
+  "status": "proved",
+  "statement": "IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1))) /-- The zero-form case of the topological classification, stated for a puncture. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M] [CompactSpace M] [SecondCountableTopology M] [SimplyConnectedSpace M], IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)) \u2192 \u2203 p : M, Nonempty (\u21a5({p}\u1d9c : Set M) \u2243\u209c EuclideanSpace \u211d (Fin 4))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M] [SimplyConnectedSpace M] (p : M), SimplyConnectedSpace (\u21a5(({p} : Set M)\u1d9c)) /-- In degree two a puncture preserves vanishing of integral homology. Excision reduces the relative groups in degrees two and three to a punctured ball. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M] (p : M), IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M)) \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (\u21a5(({p} : Set M)\u1d9c)))) /-- Open four-manifold recognition with a standard end. The displayed end condition gives cofinal connected, simply connected neighborhoods of infinity. Together with the fundamental group and homology hypotheses, this is the standard-end case of Freedman (1982), Corollary 1.2, p. 366. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4.R1.H3",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) X] [SecondCountableTopology X] [SimplyConnectedSpace X], IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of X)) \u2192 (\u2200 K : Set X, IsCompact K \u2192 \u2203 g : \u21a5(({0} : Set (EuclideanSpace \u211d (Fin 4)))\u1d9c) \u2192 X, IsOpenEmbedding g \u2227 Disjoint K (range g) \u2227 IsCompact (range g)\u1d9c) \u2192 Nonempty (X \u2243\u209c EuclideanSpace \u211d (Fin 4))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4.R1.H3.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) X] [SecondCountableTopology X] [SimplyConnectedSpace X], IsZero (((singularHomologyFunctor AddCommGrpCat 2).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of X)) \u2192 (\u2200 K : Set X, IsCompact K \u2192 \u2203 g : \u21a5(({0} : Set (EuclideanSpace \u211d (Fin 4)))\u1d9c) \u2192 X, IsOpenEmbedding g \u2227 Disjoint K (range g) \u2227 IsCompact (range g)\u1d9c) \u2192 ContractibleSpace X /-- Compact engulfing for a contractible four-manifold with a standard end. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4.R1.H3.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (X : Type) [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) X] [SecondCountableTopology X] [ContractibleSpace X], (\u2200 K : Set X, IsCompact K \u2192 \u2203 g : \u21a5(({0} : Set (EuclideanSpace \u211d (Fin 4)))\u1d9c) \u2192 X, IsOpenEmbedding g \u2227 Disjoint K (range g) \u2227 IsCompact (range g)\u1d9c) \u2192 \u2200 K : Set X, IsCompact K \u2192 \u2203 f : EuclideanSpace \u211d (Fin 4) \u2192 X, IsOpenEmbedding f \u2227 K \u2286 range f /-- A space is Euclidean if each compact set lies in some open Euclidean cell of the same dimension. The cells can first be organized into a countable exhaustion and then identified using Brown's monotone union theorem. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.dimension_four.R1.H4.R1.H3.R1.H3",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (X : Type) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [SecondCountableTopology X], (\u2200 K : Set X, IsCompact K \u2192 \u2203 f : EuclideanSpace \u211d (Fin n) \u2192 X, IsOpenEmbedding f \u2227 K \u2286 range f) \u2192 Nonempty (X \u2243\u209c EuclideanSpace \u211d (Fin n))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_for_three.R1.H1",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M], (M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1) \u2192 Nonempty (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_for_three.R1.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [IsManifold (\ud835\udce1 3) \u221e M] [CompactSpace M] [SecondCountableTopology M], (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1) \u2192 Nonempty (M \u2243\u2098\u27ee\ud835\udce1 3, \ud835\udce1 3\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1) /-- Encode the inverse homotopy path of each point by its starting coordinate in K and the coordinates of each point on the path in every chart centered on the path. Paths with identical codes agree on a closed and open subset of the unit interval. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_for_three.R1.H2.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "let S := sphere (0 : EuclideanSpace \u211d (Fin 4)) 1 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 3)) M] [IsManifold (\ud835\udce1 3) \u221e M] [CompactSpace M] [SecondCountableTopology M] (e : M \u2243\u209c S), \u2203 f : M \u2192 S, IsLocalDiffeomorph (\ud835\udce1 3) (\ud835\udce1 3) \u221e f \u2227 \u2200 x, dist (f x) (e x) < 1 /-- A covering with connected total space and a homotopy section has one sheet. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_for_three.R1.H2.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (E Y : Type) [TopologicalSpace E] [TopologicalSpace Y] [PreconnectedSpace E] [Nonempty Y] (f : E \u2192 Y), IsCoveringMap f \u2192 \u2200 (s\u2080 : C(Y,E)) (H : C(I \u00d7 Y,Y)), (\u2200 y, H (0,y) = f (s\u2080 y)) \u2192 (\u2200 y, H (1,y) = y) \u2192 Function.Bijective f"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_implication.R1.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M], (M \u2243\u2095 Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1) \u2192 CompactSpace M -- Moise smoothing for compact second-countable Hausdorff three-manifolds. -- A separate Lean formalization is described in Qin et al., arXiv:2609.33842. -- The smooth atlas can differ from the initial topological atlas."
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_implication.R1.H1.R1.H1",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u00ac IsZero (((singularHomologyFunctor AddCommGrpCat 3).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of (Metric.sphere (0 : EuclideanSpace \u211d (Fin 4)) 1)))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_implication.R1.H1.R1.H2",
+  "depth": 1,
+  "status": "proved",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [ConnectedSpace M], \u00ac CompactSpace M \u2192 IsZero (((singularHomologyFunctor AddCommGrpCat 3).obj (AddCommGrpCat.of \u2124)).obj (TopCat.of M))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_implication.R1.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (\u211d^3) M] [CompactSpace M] [SecondCountableTopology M], \u2203 atlas : ChartedSpace (\u211d^3) M, letI := atlas IsManifold (\ud835\udce1 3) \u221e M -- Pulling the atlas back along a homeomorphism preserves its transition maps."
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H1",
+  "depth": 0,
+  "status": "proved",
+  "statement": "\u2200 (n : \u2115), n \u2208 SmoothTrueValues \u2192 \u2200 (N : Type) [TopologicalSpace N] [T2Space N] [ChartedSpace (EuclideanSpace \u211d (Fin n)) N] [PathConnectedSpace N] [SecondCountableTopology N], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 (\u2203 (g : C(S, N)) (r : C(N, S)), (r.comp g).Homotopic (ContinuousMap.id S)) \u2192 CompactSpace N -- Topological recognition with the usual compactness and countability assumptions. -- Use the classification of compact manifolds in dimensions one and two, -- Perelman in dimension three, and Smale in the listed dimensions at least five."
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), n \u2208 SmoothTrueValues \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [IsManifold (\ud835\udce1 n) \u221e M] [PathConnectedSpace M] [CompactSpace M] [SecondCountableTopology M], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 M \u2243\u2095 S \u2192 Nonempty (M \u2243\u209c S) -- On a topological sphere, construct a smooth local model with a homotopy right inverse. -- Smooth classification in dimensions one through three and Wang and Xu, -- Corollary 1.15, for the listed dimensions at least five give such maps."
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H2.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), n \u2208 ({1, 2} : Set \u2115) \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [IsManifold (\ud835\udce1 n) \u221e M] [PathConnectedSpace M] [CompactSpace M] [SecondCountableTopology M], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 M \u2243\u2095 S \u2192 Nonempty (M \u2243\u209c S) /-- Recognition in dimension three: Perelman plus Moise smoothing uniqueness. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H2.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), n \u2208 ({3} : Set \u2115) \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [IsManifold (\ud835\udce1 n) \u221e M] [PathConnectedSpace M] [CompactSpace M] [SecondCountableTopology M], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 M \u2243\u2095 S \u2192 Nonempty (M \u2243\u209c S) /-- Recognition in dimensions five and six: Smale's h-cobordism theorem. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H2.R1.H3",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), n \u2208 ({5, 6} : Set \u2115) \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [IsManifold (\ud835\udce1 n) \u221e M] [PathConnectedSpace M] [CompactSpace M] [SecondCountableTopology M], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 M \u2243\u2095 S \u2192 Nonempty (M \u2243\u209c S) /-- Recognition in dimensions twelve, fifty-six and sixty-one: Wang and Xu, Corollary 1.15 (Kervaire-Milnor exotic spheres). -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H2.R1.H4",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), n \u2208 ({12, 56, 61} : Set \u2115) \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [IsManifold (\ud835\udce1 n) \u221e M] [PathConnectedSpace M] [CompactSpace M] [SecondCountableTopology M], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 M \u2243\u2095 S \u2192 Nonempty (M \u2243\u209c S)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H3",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115), n \u2208 SmoothTrueValues \u2192 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin n)) M] [IsManifold (\ud835\udce1 n) \u221e M] [CompactSpace M] [SecondCountableTopology M], let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 Nonempty (M \u2243\u209c S) \u2192 \u2203 (p : C(S, M)) (q : C(M, S)), IsLocalDiffeomorph (\ud835\udce1 n) (\ud835\udce1 n) \u221e p \u2227 (p.comp q).Homotopic (ContinuousMap.id M)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H3.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n \u2208 ({1, 3, 5, 61} : Set \u2115), let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 let standard : ChartedSpace (EuclideanSpace \u211d (Fin n)) S := inferInstance \u2200 c : ChartedSpace (EuclideanSpace \u211d (Fin n)) S, (letI := c; IsManifold (\ud835\udce1 n) \u221e S) \u2192 Nonempty (@Diffeomorph \u211d _ _ _ _ _ _ _ _ _ _ _ (\ud835\udce1 n) (\ud835\udce1 n) S _ c S _ standard \u221e)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H3.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n \u2208 ({2, 6, 12, 56} : Set \u2115), let S := sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1 let standard : ChartedSpace (EuclideanSpace \u211d (Fin n)) S := inferInstance \u2200 c : ChartedSpace (EuclideanSpace \u211d (Fin n)) S, (letI := c; IsManifold (\ud835\udce1 n) \u221e S) \u2192 Nonempty (@Diffeomorph \u211d _ _ _ _ _ _ _ _ _ _ _ (\ud835\udce1 n) (\ud835\udce1 n) S _ c S _ standard \u221e) /-- Use an explicit intermediate atlas, since its carrier can also appear as the target with a different atlas. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R3.H1",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n \u2208 ({1, 2, 3, 5} : Set \u2115) \u2192 SmoothConjectureFor.{0} n /-- A two-disk presentation of a homotopy sphere, expressed in a stereographic chart. The transition is the positively homogeneous extension of a smooth diffeomorphism of its single unit sphere. The two smooth regions overlap. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R3.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n \u2208 ({6, 12, 56, 61} : Set \u2115) \u2192 let E := EuclideanSpace \u211d (Fin n) let S := sphere (0 : EuclideanSpace \u211d (Fin (n+1))) 1 \u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace E M] [IsManifold (\ud835\udce1 n) \u221e M], M \u2243\u2095 S \u2192 \u2200 h : OnePoint E \u2243\u209c S, let j := fun z : E => h (z : OnePoint E) (\u2200 x, IsLocalDiffeomorphAt (\ud835\udce1 n) (\ud835\udce1 n) \u221e j x) \u2192 \u2203 (f : S \u2243\u209c M) (t : E \u2243\u209c E), (\u2200 (r : \u211d), 0 \u2264 r \u2192 \u2200 x, t (r \u2022 x) = r \u2022 t x) \u2227 (\u2200 x, \u2016t x\u2016 = \u2016x\u2016) \u2227 (\u2200 u, \u2016u\u2016 = 1 \u2192 ContDiffAt \u211d \u221e t u \u2227 ContDiffAt \u211d \u221e t.symm u) \u2227 (\u2200 x, \u2016x\u2016 < 1 \u2192 IsLocalDiffeomorphAt (\ud835\udce1 n) (\ud835\udce1 n) \u221e (fun z => f (j (t.symm z))) x) \u2227 (\u2200 y, y \u2209 j '' closedBall 0 (1/2) \u2192 ContMDiffAt (\ud835\udce1 n) (\ud835\udce1 n) \u221e f y \u2227 ContMDiffAt (\ud835\udce1 n) (\ud835\udce1 n) \u221e f.symm (f y)) /-- Angular isotopy in dimensions with trivial group of homotopy spheres. A homogeneous map records its action on unit directions. All endpoint, smoothness and norm tests for the isotopy are on that one sphere. Angular changes induced by invertible linear maps already have an explicit filling. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R3.H3",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n \u2208 ({6, 12, 56, 61} : Set \u2115) \u2192 let E := EuclideanSpace \u211d (Fin n) \u2200 t : E \u2243\u209c E, (\u2200 (r : \u211d), 0 \u2264 r \u2192 \u2200 x, t (r \u2022 x) = r \u2022 t x) \u2192 (\u2200 x, \u2016t x\u2016 = \u2016x\u2016) \u2192 (\u2200 u, \u2016u\u2016 = 1 \u2192 ContDiffAt \u211d \u221e t u \u2227 ContDiffAt \u211d \u221e t.symm u) \u2192 (\u00ac\u2203 B : E \u2243L[\u211d] E, \u2200 u, \u2016u\u2016 = 1 \u2192 t u = \u2016B u\u2016\u207b\u00b9 \u2022 B u) \u2192 \u2203 (a : E \u2243\u2097\u1d62[\u211d] E) (A : \u211d \u2192 E \u2243 E), (\u2200 s (r : \u211d), 0 \u2264 r \u2192 \u2200 x, A s (r \u2022 x) = r \u2022 A s x) \u2227 (\u2200 s \u2208 Icc (0:\u211d) 1, \u2200 u, \u2016u\u2016 = 1 \u2192 \u2016A s u\u2016 = 1) \u2227 (\u2200 u, \u2016u\u2016 = 1 \u2192 A 0 u = a u \u2227 A 1 u = t u) \u2227 (\u2200 s \u2208 Icc (0:\u211d) 1, \u2200 u, \u2016u\u2016 = 1 \u2192 ContDiffAt \u211d \u221e (fun z : \u211d \u00d7 E => A z.1 z.2) (s,u) \u2227 ContDiffAt \u211d \u221e (fun z : \u211d \u00d7 E => (A z.1).symm z.2) (s,u))"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H1",
+  "depth": 0,
+  "status": "open",
+  "statement": "ConjectureFor 4 /-- No exotic four-sphere: a smooth four-manifold homeomorphic to S\u2074 is diffeomorphic to it. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H1.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M], (M \u2243\u2095 sphere (0 : EuclideanSpace \u211d (Fin 5)) 1) \u2192 \u2203 (W : Type) (_ : TopologicalSpace W) (_ : T2Space W) (_ : CompactSpace W) (_ : ChartedSpace (EuclideanHalfSpace 5) W) (i : M \u2192 W) (j : sphere (0 : EuclideanSpace \u211d (Fin 5)) 1 \u2192 W), IsClosedEmbedding i \u2227 IsClosedEmbedding j \u2227 Disjoint (range i) (range j) \u2227 range i \u222a range j = (\ud835\udce1\u2202 5).boundary W \u2227 (\u2203 e : M \u2243\u2095 W, \u21d1e.toFun = i) \u2227 (\u2203 e : sphere (0 : EuclideanSpace \u211d (Fin 5)) 1 \u2243\u2095 W, \u21d1e.toFun = j) /-- The five-dimensional topological h-cobordism theorem, simply connected case (Freedman 1982; Freedman and Quinn, Theorem 7.1A): let `W` be a compact, Hausdorff, simply connected topological five-manifold whose boundary is the disjoint union of the images of closed embeddings `i : A \u2192 W` and `j : B \u2192 W` that are homotopy equivalences. Then `W` is homeomorphic to `A \u00d7 [0,1]` by a homeomorphism sending `i a` to `(a, 0)` and the image of `j` onto `A \u00d7 {1}`. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H1.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (A B W : Type) [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace W] [T2Space W] [CompactSpace W] [ChartedSpace (EuclideanHalfSpace 5) W] [SimplyConnectedSpace W] (i : A \u2192 W) (j : B \u2192 W), IsClosedEmbedding i \u2192 IsClosedEmbedding j \u2192 Disjoint (range i) (range j) \u2192 range i \u222a range j = (\ud835\udce1\u2202 5).boundary W \u2192 (\u2203 e : A \u2243\u2095 W, \u21d1e.toFun = i) \u2192 (\u2203 e : B \u2243\u2095 W, \u21d1e.toFun = j) \u2192 \u2203 \u03a6 : W \u2243\u209c A \u00d7 I, (\u2200 a, \u03a6 (i a) = (a, 0)) \u2227 \u03a6 '' range j = univ \u00d7\u02e2 {1}"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M] [IsManifold (\ud835\udce1 4) \u221e M] [CompactSpace M] [SecondCountableTopology M], (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1) \u2192 Nonempty (M \u2243\u2098\u27ee\ud835\udce1 4, \ud835\udce1 4\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1) /-- Encode the inverse homotopy path of each point by its starting coordinate in K and the coordinates of each point on the path in every chart centered on the path. Paths with identical codes agree on a closed and open subset of the unit interval. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H2.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (k : \u2115) (M N : Type) [TopologicalSpace M] [TopologicalSpace N] [ChartedSpace (EuclideanSpace \u211d (Fin k)) M] [ChartedSpace (EuclideanSpace \u211d (Fin k)) N] [IsManifold (\ud835\udce1 k) \u221e M] [IsManifold (\ud835\udce1 k) \u221e N] (f : M \u2192 N), ContMDiff (\ud835\udce1 k) (\ud835\udce1 k) \u221e f \u2192 (\u2200 x, Injective (mfderiv (\ud835\udce1 k) (\ud835\udce1 k) f x)) \u2192 IsLocalDiffeomorph (\ud835\udce1 k) (\ud835\udce1 k) \u221e f /-- A local homeomorphism from a compact connected Hausdorff space to a sphere of dimension at least two consists of a single sheet. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H2.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (n : \u2115) (E : Type) [TopologicalSpace E] [T2Space E] [ConnectedSpace E] [CompactSpace E] (p : E \u2192 Metric.sphere (0 : EuclideanSpace \u211d (Fin (n+3))) 1), IsLocalHomeomorph p \u2192 Bijective p /-- The geometric existence problem for the given smooth atlas. -/"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_dimension_four.R1.H2.R1.H3",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 (M : Type) [TopologicalSpace M] [T2Space M] [ChartedSpace (EuclideanSpace \u211d (Fin 4)) M] [IsManifold (\ud835\udce1 4) \u221e M] [CompactSpace M] [SecondCountableTopology M], (M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1) \u2192 \u2203 f : M \u2192 Metric.sphere (0 : EuclideanSpace \u211d (Fin 5)) 1, ContMDiff (\ud835\udce1 4) (\ud835\udce1 4) \u221e f \u2227 \u2200 x, Injective (mfderiv (\ud835\udce1 4) (\ud835\udce1 4) f x)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n > 4 \u2192 n \u2209 SmoothTrueValues \u2192 n % 2 = 1 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 4 < n \u2192 n % 4 = 3 \u2192 \u2203 (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace \u211d (Fin n)) M) (_ : IsManifold (\ud835\udce1 n) \u221e M) (_ : M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1), IsEmpty (M \u2243\u2098\u27ee\ud835\udce1 n, \ud835\udce1 n\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1) -- For n = 4k + 1, vanishing of the Kervaire invariant in dimension n+1 -- gives a subgroup of order two. The exceptional stems above 4 are omitted."
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 4 < n \u2192 n % 4 = 1 \u2192 n + 1 \u2260 6 \u2192 n + 1 \u2260 14 \u2192 n + 1 \u2260 30 \u2192 n + 1 \u2260 62 \u2192 n + 1 \u2260 126 \u2192 \u2203 (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace \u211d (Fin n)) M) (_ : IsManifold (\ud835\udce1 n) \u221e M) (_ : M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1), IsEmpty (M \u2243\u2098\u27ee\ud835\udce1 n, \ud835\udce1 n\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1) -- Of the exceptional stems, 5 and 61 are outside the target. In dimensions -- 13 and 29 use May's 3-primary classes, and in 125 use Wang\u2013Xu Prop. 1.12."
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H3",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n = 13 \u2228 n = 29 \u2228 n = 125 \u2192 \u2203 (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace (EuclideanSpace \u211d (Fin n)) M) (_ : IsManifold (\ud835\udce1 n) \u221e M) (_ : M \u2243\u209c Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1), IsEmpty (M \u2243\u2098\u27ee\ud835\udce1 n, \ud835\udce1 n\u27ef Metric.sphere (0 : EuclideanSpace \u211d (Fin (n + 1))) 1)"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n > 4 \u2192 n \u2209 SmoothTrueValues \u2192 n % 2 = 0 \u2192 n \u2264 200 \u2192 n \u2260 176 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 4 < n \u2192 n < 140 \u2192 n % 2 = 0 \u2192 n \u2260 6 \u2192 n \u2260 12 \u2192 n \u2260 56 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2.R1.H1.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 4 < n \u2192 n \u2264 100 \u2192 n % 2 = 0 \u2192 n \u2260 6 \u2192 n \u2260 12 \u2192 n \u2260 56 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2.R1.H1.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 100 < n \u2192 n < 140 \u2192 n % 2 = 0 \u2192 n \u2260 6 \u2192 n \u2260 12 \u2192 n \u2260 56 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 140 \u2264 n \u2192 n \u2264 200 \u2192 n % 2 = 0 \u2192 n \u2260 176 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2.R1.H2.R1.H1",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 140 \u2264 n \u2192 n \u2264 170 \u2192 n % 2 = 0 \u2192 n \u2260 176 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H2.R1.H2.R1.H2",
+  "depth": 2,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, 170 < n \u2192 n \u2264 200 \u2192 n % 2 = 0 \u2192 n \u2260 176 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H3",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u00ac SmoothConjectureFor.{0} 176"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H4",
+  "depth": 0,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n > 200 \u2192 n % 2 = 0 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H4.R1.H1",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, (n % 192 = 72 \u2228 n % 192 = 144 \u2228 n % 192 = 168) \u2192 \u00ac SmoothConjectureFor.{0} n"
+ },
+ {
+  "step": "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H4.R1.H2",
+  "depth": 1,
+  "status": "open",
+  "statement": "\u2200 n : \u2115, n > 200 \u2192 n % 2 = 0 \u2192 n % 192 \u2260 72 \u2192 n % 192 \u2260 144 \u2192 n % 192 \u2260 168 \u2192 \u00ac SmoothConjectureFor.{0} n"
+ }
+]

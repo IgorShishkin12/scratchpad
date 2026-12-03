@@ -1,0 +1,1255 @@
+285G, Lecture 16: Classification of asymptotic gradient shrinking solitons | What's new
+What's new
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics.  By Terence Tao
+Home
+About
+Career advice
+On writing
+Books
+Mastodon+
+Applets
+Subscribe to feed
+285G, Lecture 16: Classification of asymptotic gradient shrinking solitons
+30 May, 2008 in
+285G - poincare conjecture
+,
+math.DG
+| Tags:
+Cheeger-Gromoll splitting theorem
+,
+geometric limits
+,
+gradient shrinking solitons
+,
+Hamilton's rounding theorem
+,
+Toponogov theory
+| by
+Terence Tao
+In the
+previous lecture
+, we showed that every
+-solution generated at least one asymptotic gradient shrinking soliton
+. This soliton is known to have the following properties:
+It is ancient: t ranges over
+.
+It is a Ricci flow.
+M is complete and connected.
+The Riemann curvature is non-negative (though it could theoretically be unbounded).
+is non-negative.
+M is
+-noncollapsed.
+M is not flat.
+It obeys the gradient shrinking soliton equation
+(1)
+for some smooth f.
+The main result of this lecture is to classify all such solutions in low dimension:
+Theorem 1.
+(Classification of asymptotic gradient shrinking solitons) Let
+be as above, and suppose that the dimension d is at most 3. Then one of the following is true (up to isometry and rescaling):
+d=2,3 and M is a round shrinking spherical space form (i.e. a round shrinking
+,
+,
+, or
+for some finite group
+acting freely on
+).
+d=3 and M is the round shrinking cylinder
+or the oriented or unoriented quotient of this cylinder by an involution.
+The case d=2 of this theorem is due to Hamilton; the compact d=3 case is due to  Ivey; and the full d=3 case was sketched out by Perelman.  In higher dimension, partial results towards the full classification (and also relaxing many of the hypotheses 1-8) have been established
+by Petersen-Wylie,
+by Ni-Wallach
+, and
+by Naber
+; these papers also give alternate proofs of Perelman’s classification.
+To prove this theorem, we induct on dimension.  In 1 dimension, all manifolds are flat and so the claim is trivial.  We will thus take d=2 or d=3, and assume that the result has already been established for dimension d-1.  We will then split into several cases:
+Case 1: Ricci curvature has a zero eigenvector at some point.  In this case we can use Hamilton’s splitting theorem to reduce the dimension by one, at which point we can use the induction hypothesis.
+Case 2: Manifold noncompact, and Ricci curvature is positive and unbounded.  In this case we can take a further geometric limit (using some Toponogov theory on the asymptotics of rays in a positively curved manifold) which is a round cylinder (or quotient thereof), and also a gradient steady soliton.  One can easily rule out such an object by studying the potential function of that soliton on a closed loop.
+Case 3: Manifold noncompact, and Ricci curvature is positive and bounded.  Here we shall follow the gradient curves of f using some identities arising from the gradient shrinking soliton equation to get a contradiction.
+Case 4: Manifold compact, and curvature positive.  Here we shall use Hamilton’s rounding theorem to show that one is a round shrinking sphere or spherical space form.
+We will follow
+Morgan-Tian
+‘s treatment of
+Perelman’s argument
+; see also the
+notes of Kleiner-Lott
+, the paper of
+Cao-Zhu
+, and the
+book of Chow-Lu-Ni
+for other treatments of this argument.
+— Case 1: Ricci curvature degenerates at some point —
+This case cannot happen in two dimensions.  Indeed, since the Ricci curvature is conformal in this case, the only way that the Ricci curvature can degenerate is if the scalar curvature vanishes also.  But then the strong maximum principle (Exercise 7 from
+Lecture 13
+) forces the gradient shrinking soliton to be flat at all sufficiently early times (and hence at all times), a contradiction.  (It turns out that this application of strong maximum principle can be extended to cover the case in which one does not have bounded curvature.)
+So now suppose that we are in three dimensions with bounded Ricci curvature, and a point where the Ricci curvature vanishes.  Then by Hamilton’s splitting theorem (Proposition 1 from
+Lecture 13
+) the gradient shrinking soliton locally splits into the product of a two-dimensional flow and a line (for sufficiently early times, at least), with the Ricci curvature being degenerate along these lines that foliate the flow.  (Again, one has to extend the strong maximum principle argument to cover the case of unbounded curvature, but this can be done.) In particular, from (1) we see that
+is constant and strictly positive along these lines; in other words, f is strictly convex (and quadratic) along these lines.  As a consequence, the lines cannot loop back upon themselves.
+By lifting to a double cover if necessary, we can find a global unit vector field X along these lines, thus
+and
+.  If we set
+, we conclude from (1) that
+, thus the level sets of F have X as a unit normal.  Thus, at any fixed time, we use F to
+globally
+split the manifold M (or a double cover thereof) as the product of a line and a two-dimensional manifold (given by the level sets of F).  Applying the induction hypothesis, we conclude that M (or a double cover) is a product of a line and a round shrinking
+or
+(as these are the only two-dimensional spherical space forms), at which point we end up in alternative 2 of Theorem 1.  (We initially establish this fact only for sufficiently early times, but then by uniqueness of Ricci flow one obtains it for late times also.)
+Remark 1.
+We can also proceed here using the global splitting theorem from Lemma 9.1 of
+Hamilton’s paper
+.
+— Case 2: Manifold non-compact, curvature positive and unbounded —
+Now we handle the case in which M is non-compact (and in particular has a meaningful notion of convergence to spatial infinity) with Ricci curvature strictly positive and unbounded.  In particular one has a sequence of points
+in M such that
+(2)
+at some time (which we can normalise to t=-1), where we arbitrarily pick an origin
+.  Thus the curvature is not decaying as fast as
+at infinity, and may even be unbounded.  Henceforth we normalise t as t=-1 and write g for g(-1).
+The basic idea here is to look at the rescaled pointed manifolds
+and extract a limit in which the original base point
+has now been sent off to infinity (thanks to (2)).  There is a technical obstacle to doing this, though, which is that the rescaled manifolds have bounded curvature at
+(indeed, it has been normalised to equal 1) but might have unbounded curvature at nearby points
+with respect to the rescaled metric (i.e. points
+within distance
+in the original metric) because such points may have significantly higher curvature than
+(e.g.
+).  But it is easy to resolve this: simply pick
+instead of
+.  Now
+may itself be close to another point of even higher curvature, but we can then move that point instead.  We can continue in this manner, moving in a geometrically decreasing sequence of distances, until we stop (which we must, since the manifold is smooth and so curvature is locally bounded).  The precise result of this “point-picking argument”, originally due to Hamilton, that we will need is as follows:
+Exercise 1.
+(Point picking lemma) Assuming that (2) holds for some sequence
+, show that there exists another sequence
+also obeying (2), and such that for any
+, and for all n sufficiently large depending on A, we have
+for all
+. If the original manifold had unbounded curvature, show that we can also ensure that
+.
+We now let
+be as above, and consider the rescaled manifolds
+.  Using Hamilton’s compactness theorem (Theorem 2 from
+Lecture 15
+) we may assume that these manifolds converge geometrically to a limit
+of nonnegative Riemann curvature whose scalar curvature is at most 4 (and is equal to 1 at
+); in particular the limit has bounded curvature.  From the analogue of (2) for
+we have
+, and so
+has “escaped to infinity” in the limit
+(this shows in particular that
+is non-compact).
+Let
+, thus
+.  By refining this sequence we may assume that we have rapid growth in the sense that
+.  Let
+be a minimising geodesic from
+to
+; by compactness we may assume that the direction of
+at
+is convergent.  In particular, the angle subtended between
+and
+is
+.  If we let
+be a minimising geodesic from
+to
+, we thus see from the triangle inequality and the cosine rule (Lemma 2) that
+. (3)
+Using the cosine rule again, we see that the angle subtended between
+and
+is
+.  Using relative Toponogov comparison (Exercise 3) we see that the rays
+and
+asymptotically form a minimising geodesic, in the sense that
+for any z, w at a bounded distance away from
+on
+and
+respectively.  From this, we see in the limit
+that there exists a minimising geodesic line through
+.  But by the Cheeger-Gromoll splitting theorem (Theorem 2) we see that
+splits into the product of a line and a manifold
+of one dimension less.  This cannot happen in the two-dimensional case d=2, since
+becomes one-dimensional and thus flat, and
+has non-zero curvature at
+(indeed, its scalar curvature is equal to 1).  So we can now assume d=3.
+We have only taken limits at time t=-1.  But we can use Hamilton’s compactness theorem (Theorem 2 from
+Lecture 15
+) again (using the property
+) and extend
+to a Ricci flow backwards in time from t=-1; this is a limit of rescaled versions of
+by
+.  Since M was originally a gradient shrinking soliton, and
+is going to infinity, the limit
+can be shown to be a gradient steady soliton:
+for some
+.
+Since
+had bounded curvature at time t=-1, it had bounded curvature for all previous times also.  Since the Ricci curvature is vanishing along one direction, we can now apply the Case 1 argument and show that
+is the product of a line and a round shrinking
+or
+.  In particular,
+contains closed geodesic loops
+on which the Ricci curvature
+is strictly positive.  From the gradient steady equation, this means that
+is strictly concave on this loop, which is absurd.  Thus this situation does not occur.
+Remark 2.
+In
+Morgan-Tian
+, the contradiction was obtained using the
+soul theorem
+, and a rather non-trivial result asserting that complete manifolds of non-negative sectional curvature cannot contain arbitrarily small necks, but the above argument seems to be somewhat shorter.  An even simpler argument (avoiding the use of the splitting theorem altogether) was given
+by Naber
+, based on the observation (from (1)) that the normalised gradient vector field
+of the potential function becomes increasingly parallel to the connection if
+goes to infinity.  We thank Peter Petersen for pointing out Naber’s argument to us.
+— Case 3: M noncompact, curvature positive and bounded —
+Now we assume that M is compact, with Ricci curvature strictly positive but also bounded.  By Lemma 1 of
+Lecture 15
+, we conclude in particular that
+(4)
+for some C and all minimising geodesics (thus the Ricci curvature must decay along long geodesics).  On the other hand, along such a geodesic, we see from (1) that
+. (5)
+From (4) and (5) we see that
+increases like
+as
+.  Similarly, if E is any vector field orthogonal to X and transported by parallel transport along
+, an application of Cauchy-Schwarz, (4), and the bounded curvature hypothesis gives
+(6)
+while (1) gives
+(7)
+and so
+grows like at most
+as
+.  These bounds ensure that f goes to
+at infinity (in particular, it is
+proper
+), and that there exist curves following the gradient
+of f which go to infinity.
+On the other hand, using the identity
+(8)
+(see (27) from
+Lecture 13
+) we see that
+, thus R is increasing along gradient flow curves.  In particular,
+is strictly positive (and finite, since curvature is bounded).
+As a consequence, we can repeat the point-picking arguments from Case 2 and extract a sequence of points
+for which
+converges geometrically to a limit
+, which has scalar curvature
+at
+.  Since M is a gradient shrinking soliton on
+, one can show that
+is also.  By repeating the Case 2 analysis one can show that
+is also a round shrinking
+or
+.  Since these solitons have scalar curvature 1 at time -1, we thus have
+.
+For sake of argument let us take M to be the round shrinking cylinder
+; the other case is similar but with all areas divided by a factor of two.  (One can also eliminate this case by appealing to the
+soul theorem
+, or by adding an additional hypothesis throughout the argument that the manifolds being studied do not contain embedded
+‘s with trivial normal bundle.)
+Now we return to the original gradient shrinking soliton M.  Since R is strictly increasing along gradient flow curves, we conclude that
+near infinity. Since M has non-negative Riemann curvature, this implies
+near infinity.  From (1) this implies that f is strictly convex (i.e.
+) near infinity.  Thus the level sets of f have increasing area.  On the other hand, on any region of M that approaches
+(e.g. in the neighbourhoods of
+) one easily sees (e.g. from (1), or from the analysis from Case 2) that the level sets of f converge to the sections
+of the cylinder, which have area
+(note we are normalising the scalar curvature here to be 1, rather than the sectional curvature, which is 1/2).    Thus the level sets
+of f have area strictly less than
+.
+On the other hand, from the Gauss-Codazzi formula (equation (4) from Lecture 4), the Gaussian curvature K of
+is given by the formula
+(9)
+where
+is the sectional curvature of
+, and
+is the second fundamental form.  Applying (1) we eventually compute
+. (10)
+Following the gradient flow lines of f, we see from previous analysis that
+goes to infinity (while curvature stays bounded and strictly positive), and so it is not hard to see that the right-hand side must be strictly less than 1 near infinity.  But this means that
+, contradicting the
+Gauss-Bonnet formula
+(Proposition 1 from
+Lecture 4
+).  Thus Case 3 cannot in fact occur.
+— Case 4: M compact, strictly positive curvature —
+Let us first deal with the two-dimensional case.  Here one could use
+Hamilton’s results on Ricci flow for surfaces
+to show that this gradient shrinking soliton must be a round shrinking
+or
+, but we give here an argument adapted from the book of
+Chow and Knopf
+.  It relies on the following identity, that provides an additional global constraint on the curvature R beyond that provided by the
+Gauss-Bonnet theorem
+:
+Lemma 1
+(
+Kazhdan-Warner
+type identity)  Let (M,g) be a compact surface, and let X be a conformal
+Killing vector field
+(thus
+is a scalar multiple of g).  Then
+.
+Proof.
+When M has constant curvature, the claim is clear by integration by parts.  On the other hand, by the
+uniformization theorem
+, any metric g can be conformally deformed to a constant curvature metric.  Note also from definition that a conformal Killing vector field remains conformal after any conformal change of metric.  Thus it suffices to show that
+is constant under any conformal change
+of g, keeping X static.
+From the variation formulae from
+Lecture 1
+, we have
+and
+.  Inserting these formulae and integrating by parts to isolate u, we see that it suffices to show that
+.  On the other hand, since
+is conformal, we have the identity
+.  Taking divergences of this identity twice and rearranging derivatives repeatedly, we eventually obtain this claim.
+[
+Aside
+: I do not know of any proof of the Kazhdan-Warner identity that does not require the uniformisation theorem; the result seems to have an irreducibly “global” nature to it.]
+Now we apply this lemma to the vector field
+, which is conformal thanks to (1).  We conclude that
+.  On the other hand, from the trace of (1) we have
+.  Integrating this against
+we conclude that
+, thus f is harmonic; and so
+.  M is now constant curvature and is therefore either a round shrinking
+or
+as required.
+Now we turn to three dimensions. The result in this case follows immediately from
+Hamilton’s rounding theorem
+, but we will take advantage of the gradient shrinking soliton structure to extract just the key components of that theorem here.  Let
+denote the eigenvalues of the Riemann curvature.  Note that as the Ricci curvature is positive,
+is strictly greater than zero.
+The quantity
+ranges between 0 and 2 and reaches a minimum value
+at some point x.   If we rewrite things in terms of the tensor
+from
+Lecture 3
+, the gradient shrinking soliton structure means that
+(11)
+But the region
+is fibrewise convex and parallel, and at x,
+and
+are tangential to this region and
+is tangential or inward.  On the other hand, a computation shows that
+is strictly inward unless
+, in which case it is tangential.  So we must have
+, which implies that
+.  In other words, the Ricci tensor is conformal:
+.  Comparing this with the
+Bianchi identity
+(equation (28) from
+Lecture 0
+) we conclude that
+, and thus
+.  Thus M has constant sectional curvature and is therefore a round shrinking spherical space form, as required.
+— Appendix: Toponogov theory —
+Roughly speaking,
+Toponogov
+comparison theory is to triangle geometry as Bishop-Gromov theory is to volumes of balls: in both cases, lower bounds on curvature are used to bound the geometry of Riemannian manifolds by model geometries such as Euclidean space.  This theory links modern Riemannian geometry with the more classical approach to curved space (or non-Euclidean geometries) which often proceeded via analysing the angles formed by a triangle.  The material here is loosely drawn from
+Petersen’s book
+.
+Lemma 2.
+(Toponogov cosine rule) Let
+be a complete Riemannian manifold of non-negative sectional curvature, and let
+be three distinct points in M.  Let
+be the angle formed at
+by the minimising geodesics from
+to
+.  Then
+(12).
+Of course, when M is flat we have equality in (12), by the classical
+cosine rule
+.
+Proof.
+Let f be the function
+, and let
+be the unit speed geodesic from
+to
+.  Our task is to show that
+(13)
+for t = d(x_2,x_1).  From the Gauss lemma we know that
+.  On the other hand, from the second variation formula for distance (or more precisely, equation (21) of
+Lecture 10
+) and the non-negative sectional curvature assumption we have
+.  (Actually one has to justify this in a suitable barrier sense when one is in the cut locus, but let us ignore this issue here for simplicity.)  The claim follows.
+There is an appealing reformulation of this lemma.  Define a
+triangle
+to be three points A, B, C connected by three minimising geodesics AB, BC, CA.
+Exercise 2.
+(Positive curvature increases angles) Let ABC be a triangle in a Riemannian manifold of non-negative sectional curvature, and let A’B’C’ be a triangle in Euclidean space with the same side lengths as ABC.  Show that the angle subtended at A is larger than or equal to that subtended at A’ (and similarly of course for B and B’, and C and C’).  In particular, the sum of the angles of ABC is at least
+.
+There is also a relative version of this result:
+Exercise 3.
+(Relative Toponogov comparison) Let the notation and assumptions be as in the previous exercise.  Let X, Y be points on AB, AC respectively, and let X’, Y’ be the corresponding points on A’B’ and A’C’.  Show that the length of XY is greater than or equal to the length of X’Y’. (Hint: it suffices to do this in the case X=B (or Y=C), since the general case follows by two applications of this special case.  Now repeat the argument used to prove Lemma 2.)
+Remark 3.
+Similar statements hold when one assumes that the sectional curvatures are bounded below by some number K other than zero.  In this case, one replaces Euclidean space with the model geometry of constant curvature K, much as in the discussion of the Bishop-Gromov inequality in
+Lecture 9
+.  See
+Petersen’s book
+for details.
+— The Cheeger-Gromoll splitting theorem —
+When a manifold has positive curvature, it is difficult for long geodesics to be minimising; see for example
+Myers’ theorem
+for one instance of this phenomenon.
+Another important example of this is the
+Cheeger-Gromoll splitting theorem
+.
+Theorem 2
+(splitting theorem).  Let
+be a complete Riemannian manifold of nonnegative Ricci curvature that contains a minimising geodesic line
+.  Then M splits as the product of
+with a manifold of one lower dimension.
+Remark 4.
+If one strengthens the non-negative Ricci curvature assumption to non-negative sectional curvature, this is a result
+of Toponogov
+; if one strengthens further to have a uniform positive lower bound on sectional curvature, then this follows from
+Myers’ theorem
+.
+Proof.
+We can parameterise
+to be unit speed.  Consider the
+Busemann functions
+defined by
+(13)
+One can show that the limits exist (because, by the triangle inequality, the expressions in the limits are bounded and monotone), and that
+are both Lipschitz.  From the non-negative curvature we have the upper bound
+for any distance function
+(see e.g. equation (21) from
+Lecture 10
+); applying this with
+and letting
+we obtain the concavity
+.  In particular,
+is concave.  On the other hand, from the triangle inequality we see that
+is non-negative and vanishes on
+.  Applying the (elliptic) strong maximum principle (which can be viewed as the static case of the parabolic strong maximum principle, Exercise 5 from
+Lecture 13
+, though in the static case the bounded curvature hypothesis is not needed) we conclude that
+vanishes identically.  Since
+and
+were both concave, they now must flat in the sense that
+.  In particular they are smooth, and the gradient vector field
+is parallel to the Levi-Civita connection.  On the other hand, by applying the
+Gauss lemma
+carefully we see that X is a unit vector field.  Thus X splits M into a line and the level sets of
+(cf. Proposition 1 from
+Lecture 13
+) as desired.
+Share this:
+Print (Opens in new window)
+Print
+Email a link to a friend (Opens in new window)
+Email
+More
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Bluesky (Opens in new window)
+Bluesky
+Share on Nextdoor (Opens in new window)
+Nextdoor
+Share on Threads (Opens in new window)
+Threads
+Share on Tumblr (Opens in new window)
+Tumblr
+Share on Telegram (Opens in new window)
+Telegram
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on Reddit (Opens in new window)
+Reddit
+Share on Mastodon (Opens in new window)
+Mastodon
+Share on Pinterest (Opens in new window)
+Pinterest
+Like
+Loading...
+Recent Comments
+Mousam Mallik on
+On a Physicist’s Version…
+Anonymous on
+G.R.H. Polymath
+twinheterodox on
+On a Physicist’s Version…
+Terence Tao
+on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+G.R.H. Polymath
+Anonymous on
+On a Physicist’s Version…
+Anonymous on
+On a Physicist’s Version…
+jpolak on
+On a Physicist’s Version…
+Dwight Walsh on
+Localisation and compactness p…
+klingermeec5c5e8a0 on
+On a Physicist’s Version…
+Hazel on
+A Severe Misalignment of AI in…
+Bob on
+On a Physicist’s Version…
+twinheterodox on
+G.R.H. Polymath
+Top Posts
+On a Physicist's Version of Proofs and Prompts
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+A Severe Misalignment of AI in Mathematics
+Why are we even doing all this?
+Math 2.0
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Mathematics has changed. Let's act like it
+Career advice
+About
+Archives
+December 2026
+(1)
+November 2026
+(19)
+October 2026
+(43)
+September 2026
+(39)
+August 2026
+(6)
+July 2026
+(9)
+June 2026
+(3)
+May 2026
+(1)
+March 2026
+(4)
+February 2026
+(3)
+January 2026
+(4)
+December 2025
+(5)
+November 2025
+(5)
+September 2025
+(1)
+August 2025
+(3)
+July 2025
+(1)
+June 2025
+(2)
+May 2025
+(5)
+April 2025
+(2)
+March 2025
+(1)
+February 2025
+(3)
+January 2025
+(1)
+December 2024
+(3)
+November 2024
+(4)
+October 2024
+(1)
+September 2024
+(4)
+August 2024
+(3)
+July 2024
+(3)
+June 2024
+(1)
+May 2024
+(1)
+April 2024
+(5)
+March 2024
+(1)
+December 2023
+(2)
+November 2023
+(2)
+October 2023
+(1)
+September 2023
+(3)
+August 2023
+(3)
+June 2023
+(8)
+May 2023
+(1)
+April 2023
+(1)
+March 2023
+(2)
+February 2023
+(1)
+January 2023
+(2)
+December 2022
+(3)
+November 2022
+(3)
+October 2022
+(3)
+September 2022
+(1)
+July 2022
+(3)
+June 2022
+(1)
+May 2022
+(2)
+April 2022
+(2)
+March 2022
+(5)
+February 2022
+(3)
+January 2022
+(1)
+December 2021
+(2)
+November 2021
+(2)
+October 2021
+(1)
+September 2021
+(2)
+August 2021
+(1)
+July 2021
+(3)
+June 2021
+(1)
+May 2021
+(2)
+February 2021
+(6)
+January 2021
+(2)
+December 2020
+(4)
+November 2020
+(2)
+October 2020
+(4)
+September 2020
+(5)
+August 2020
+(2)
+July 2020
+(2)
+June 2020
+(1)
+May 2020
+(2)
+April 2020
+(3)
+March 2020
+(9)
+February 2020
+(1)
+January 2020
+(3)
+December 2019
+(4)
+November 2019
+(2)
+September 2019
+(2)
+August 2019
+(3)
+July 2019
+(2)
+June 2019
+(4)
+May 2019
+(6)
+April 2019
+(4)
+March 2019
+(2)
+February 2019
+(5)
+January 2019
+(1)
+December 2018
+(6)
+November 2018
+(2)
+October 2018
+(2)
+September 2018
+(5)
+August 2018
+(3)
+July 2018
+(3)
+June 2018
+(1)
+May 2018
+(4)
+April 2018
+(4)
+March 2018
+(5)
+February 2018
+(4)
+January 2018
+(5)
+December 2017
+(5)
+November 2017
+(3)
+October 2017
+(4)
+September 2017
+(4)
+August 2017
+(5)
+July 2017
+(5)
+June 2017
+(1)
+May 2017
+(3)
+April 2017
+(2)
+March 2017
+(3)
+February 2017
+(1)
+January 2017
+(2)
+December 2016
+(2)
+November 2016
+(2)
+October 2016
+(5)
+September 2016
+(4)
+August 2016
+(4)
+July 2016
+(1)
+June 2016
+(3)
+May 2016
+(5)
+April 2016
+(2)
+March 2016
+(6)
+February 2016
+(2)
+January 2016
+(1)
+December 2015
+(4)
+November 2015
+(6)
+October 2015
+(5)
+September 2015
+(5)
+August 2015
+(4)
+July 2015
+(7)
+June 2015
+(1)
+May 2015
+(5)
+April 2015
+(4)
+March 2015
+(3)
+February 2015
+(4)
+January 2015
+(4)
+December 2014
+(6)
+November 2014
+(5)
+October 2014
+(4)
+September 2014
+(3)
+August 2014
+(4)
+July 2014
+(5)
+June 2014
+(5)
+May 2014
+(5)
+April 2014
+(2)
+March 2014
+(4)
+February 2014
+(5)
+January 2014
+(4)
+December 2013
+(4)
+November 2013
+(5)
+October 2013
+(4)
+September 2013
+(5)
+August 2013
+(1)
+July 2013
+(7)
+June 2013
+(12)
+May 2013
+(4)
+April 2013
+(2)
+March 2013
+(2)
+February 2013
+(6)
+January 2013
+(1)
+December 2012
+(4)
+November 2012
+(7)
+October 2012
+(6)
+September 2012
+(4)
+August 2012
+(3)
+July 2012
+(4)
+June 2012
+(3)
+May 2012
+(3)
+April 2012
+(4)
+March 2012
+(5)
+February 2012
+(5)
+January 2012
+(4)
+December 2011
+(8)
+November 2011
+(8)
+October 2011
+(7)
+September 2011
+(6)
+August 2011
+(8)
+July 2011
+(9)
+June 2011
+(8)
+May 2011
+(11)
+April 2011
+(3)
+March 2011
+(10)
+February 2011
+(3)
+January 2011
+(5)
+December 2010
+(5)
+November 2010
+(6)
+October 2010
+(9)
+September 2010
+(9)
+August 2010
+(3)
+July 2010
+(4)
+June 2010
+(8)
+May 2010
+(8)
+April 2010
+(8)
+March 2010
+(8)
+February 2010
+(10)
+January 2010
+(12)
+December 2009
+(11)
+November 2009
+(8)
+October 2009
+(15)
+September 2009
+(6)
+August 2009
+(13)
+July 2009
+(10)
+June 2009
+(11)
+May 2009
+(9)
+April 2009
+(11)
+March 2009
+(14)
+February 2009
+(13)
+January 2009
+(18)
+December 2008
+(8)
+November 2008
+(9)
+October 2008
+(10)
+September 2008
+(5)
+August 2008
+(6)
+July 2008
+(7)
+June 2008
+(8)
+May 2008
+(11)
+April 2008
+(12)
+March 2008
+(12)
+February 2008
+(13)
+January 2008
+(17)
+December 2007
+(10)
+November 2007
+(9)
+October 2007
+(9)
+September 2007
+(7)
+August 2007
+(9)
+July 2007
+(9)
+June 2007
+(6)
+May 2007
+(10)
+April 2007
+(11)
+March 2007
+(9)
+February 2007
+(4)
+Categories
+expository
+(334)
+tricks
+(13)
+guest blog
+(70)
+Mathematics
+(988)
+math.AC
+(9)
+math.AG
+(45)
+math.AP
+(123)
+math.AT
+(17)
+math.CA
+(203)
+math.CO
+(208)
+math.CT
+(9)
+math.CV
+(40)
+math.DG
+(37)
+math.DS
+(90)
+math.FA
+(24)
+math.GM
+(52)
+math.GN
+(21)
+math.GR
+(92)
+math.GT
+(17)
+math.HO
+(17)
+math.IT
+(13)
+math.LO
+(55)
+math.MG
+(48)
+math.MP
+(32)
+math.NA
+(27)
+math.NT
+(220)
+math.OA
+(22)
+math.PR
+(114)
+math.QA
+(6)
+math.RA
+(49)
+math.RT
+(21)
+math.SG
+(4)
+math.SP
+(48)
+math.ST
+(11)
+non-technical
+(250)
+admin
+(49)
+advertising
+(109)
+diversions
+(8)
+media
+(25)
+journals
+(5)
+obituary
+(15)
+opinion
+(74)
+paper
+(278)
+book
+(24)
+Companion
+(13)
+update
+(27)
+question
+(130)
+polymath
+(89)
+talk
+(73)
+DLS
+(20)
+teaching
+(194)
+245A – Real analysis
+(11)
+245B – Real analysis
+(22)
+245C – Real analysis
+(6)
+246A – complex analysis
+(11)
+246B – complex analysis
+(5)
+246C – complex analysis
+(5)
+247A – Classical Fourier Analysis
+(4)
+247B – Classical Fourier Analysis
+(5)
+254A – analytic prime number theory
+(19)
+254A – ergodic theory
+(18)
+254A – Hilbert's fifth problem
+(12)
+254A – Incompressible fluid equations
+(5)
+254A – random matrices
+(14)
+254B – expansion in groups
+(8)
+254B – Higher order Fourier analysis
+(9)
+255B – incompressible Euler equations
+(2)
+275A – probability theory
+(6)
+285G – poincare conjecture
+(20)
+Logic reading seminar
+(8)
+The sciences
+(1)
+travel
+(26)
+additive combinatorics
+AI
+approximate groups
+arithmetic progressions
+Artificial Intelligence
+Ben Green
+Cauchy-Schwarz
+Cayley graphs
+central limit theorem
+Chowla conjecture
+compressed sensing
+correspondence principle
+distributions
+divisor function
+eigenvalues
+Elias Stein
+Emmanuel Breuillard
+entropy
+equidistribution
+Erdos
+ergodic theory
+Euler equations
+exponential sums
+finite fields
+Fourier transform
+Freiman's theorem
+Gowers uniformity norm
+Gowers uniformity norms
+graph theory
+Gromov's theorem
+GUE
+Hilbert's fifth problem
+ICM
+incompressible Euler equations
+inverse conjecture
+Joni Teravainen
+Kaisa Matomaki
+Kakeya conjecture
+Lie algebras
+Lie groups
+Liouville function
+Littlewood-Offord problem
+Maksym Radziwill
+Mobius function
+Navier-Stokes equations
+nilpotent groups
+nilsequences
+nonstandard analysis
+Paul Erdos
+politics
+polymath1
+polymath8
+Polymath15
+polynomial method
+polynomials
+prime gaps
+prime numbers
+prime number theorem
+random matrices
+randomness
+Ratner's theorem
+regularity lemma
+Ricci flow
+Riemann zeta function
+Schrodinger equation
+Shannon entropy
+sieve theory
+structure
+Szemeredi's theorem
+Tamar Ziegler
+UCLA
+ultrafilters
+universality
+Van Vu
+Yitang Zhang
+The Polymath Blog
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+2 comments
+Comments feed for this article
+2 June, 2008 at 1:14 pm
+285G, Lecture 17: The structure of κ-solutions « What’s new
+[…]   Having classified all asymptotic gradient shrinking solitons in three and fewer dimensions in the previous lecture, we now use this classification, combined with extensive use of compactness and contradiction […]
+Reply
+2 March, 2014 at 11:08 pm
+Noether’s theorem, and the conservation laws for the Euler equations | What's new
+[…] non-trivial” integral identities of a topological nature, such as the Gauss-Bonnet or Kazhdan-Warner identities, but is quite reliable for “local” or “cohomologically trivial” identities, […]
+Reply
+Leave a Reply
+Cancel reply
+Name
+Email
+Website
+Turn on JavaScript to leave a comment.
+Δ
+For commenters
+To enter in LaTeX in comments, use $latex
+<Your LaTeX code>
+$ (without the < and > signs, of course; in fact, these signs should be avoided as they can cause formatting errors). Also, backslashes \ need to be doubled as \\.  See the
+about page
+for details and for other commenting policy.
+«
+285G, Lecture 15: Geometric limits of Ricci flows, and asymptotic gradient shrinking solitons
+Global regularity of wave maps III.  Large energy from R^{1+2} to hyperbolic spaces
+»
+Blog at WordPress.com.
+Ben Eastaugh and Chris Sternal-Johnson.
+Subscribe to feed.
+Comment
+Reblog
+Subscribe
+Subscribed
+What's new
+Join 12,790 other subscribers
+Sign me up
+Have a WordPress.com account?
+Log in now.
+What's new
+Copy shortlink
+View post in Reader
+Manage subscriptions
+Sign up
+Log in
+Report this content
+Collapse this bar
+%d
