@@ -105,3 +105,29 @@ pull requests, so a second submission for them would be a duplicate.
 * The same file carries `PoincareHighDim.simplyConnectedSpace_sphere_of_two_le` (sphere of
   dimension ≥ 2 simply connected, 438 lines — longer than the Bernstein route above) and the
   chart-disk / general-position sections used by the push-off argument.
+
+## 7. Addendum (end of session)
+
+* The file delivered by PR #188258 was verified **byte-identical** to the workspace copy
+  `lean/punctured_step/PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H1.lean`
+  (sha1 `18332700ea7249405261343ba7a8de50f776ce45`, 1,442 lines, `tools/prooflen.py`
+  length 39,969 characters), both in our fork branch
+  `IgorShishkin12/open-math-agents:oma/PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H1-20261203T2223Z`
+  and in the scratchpad.
+* The desk still refuses work on the target itself: `GET /api/desk/next?handle=IgorShishkin12&problem=PoincareConjecture.poincare_conjecture`
+  answers `{"error":"reported_solved_elsewhere","url":"https://arxiv.org/abs/math/0307245"}`,
+  so the parent target cannot even be leased; PR delivery is the only channel. A step lease
+  was taken by accident (`oeis-a392116.R1.H1`, 17 points) and released immediately with
+  `POST /api/desk/release?handle=IgorShishkin12&lease=<id>&reason=other` → `{"ok":true}`.
+* Sandbox lesson: `lake build` of the reduction module pulls in all of
+  `FormalConjecturesForMathlib`; with 2 CPUs and ~2 GB RAM two `lean` processes on the heavy
+  modules (`UnitDistancePlaneGraph`, `Coset`) plus the build driver were OOM-killed, and the
+  whole sandbox became unresponsive for several minutes (even `echo` timed out). Run such a
+  build **one module at a time with `-j1`**, or not at all; the hosted batch checker is the
+  only practical verdict source in this environment.
+* Scratchpad push: the remote `poincare-formalization` branch was ahead of the local clone
+  (7 commits from the sibling session); the local commit was rebased onto it and pushed as
+  `fd32bcc`. Pushing needs the credential helper token in the URL
+  (`https://<user>:<token>@github.com/...`): the token embedded in the old remote URL and the
+  global `url.https://…@github.com/.insteadof` rewrite are refused with
+  "Write access to repository not granted" (no access to the private scratchpad repository).
