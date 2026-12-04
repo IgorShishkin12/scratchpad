@@ -18,7 +18,7 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - name: Download the DifferentialGeometry olean archive from the build run
@@ -80,22 +80,46 @@ jobs:
           cat >> tools/external_libs.txt <<EOF
           library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb $DG_COMMIT https://github.com/IgorShishkin12/differential-geometry-mathdb/releases/download/dg-5ddc0d9b/dg-oleans.tar.zst $SHA leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
           allow PoincareConjecture.poincare_conjecture PoincareLib
+          allow PoincareConjecture.poincare_conjecture.variants.smooth_for_three PoincareLib
+          allow PoincareConjecture.poincare_conjecture.variants.smooth_implication PoincareLib
           EOF
           cp ../lean/adapter/ready/PoincareConjecture.poincare_conjecture.minimal.extlib.lean proofs/PoincareConjecture.poincare_conjecture.lean
-          python3 -I tools/lint.py proofs/PoincareConjecture.poincare_conjecture.lean data/catalog.json | tee /tmp/lint.json
-      - name: Run the real checker (build, statement guard, axiom audit)
+          python3 - <<'PY2'
+          from pathlib import Path
+          for short in ("smooth_for_three", "smooth_implication"):
+              src = Path(f"../lean/adapter/minimal/PoincareConjecture.poincare_conjecture.variants.{short}.lean").read_text()
+              kept = []
+              for line in src.splitlines():
+                  if line.startswith("import DifferentialGeometry."):
+                      continue
+                  kept.append(line)
+                  if line.startswith("import FormalConjectures.Millennium.Poincare"):
+                      kept.append("import PoincareLib")
+              Path(f"proofs/PoincareConjecture.poincare_conjecture.variants.{short}.lean").write_text("\n".join(kept) + "\n")
+          PY2
+          for id in PoincareConjecture.poincare_conjecture PoincareConjecture.poincare_conjecture.variants.smooth_for_three PoincareConjecture.poincare_conjecture.variants.smooth_implication; do
+            python3 -I tools/lint.py "proofs/$id.lean" data/catalog.json | tee "/tmp/lint-$id.json"
+          done
+      - name: Run the real checker on all three consumers (build, statement guard, axiom audit)
         run: |
           cd oma
-          OMA_FC="$PWD/../fc" timeout 3500 bash tools/check.sh proofs/PoincareConjecture.poincare_conjecture.lean /tmp/verdict.json; RC=$?
-          echo "check rc=$RC"
-          cat /tmp/verdict.json 2>/dev/null || true
+          set +e
+          RC=0
+          for id in PoincareConjecture.poincare_conjecture PoincareConjecture.poincare_conjecture.variants.smooth_for_three PoincareConjecture.poincare_conjecture.variants.smooth_implication; do
+            echo "===== checking $id"
+            OMA_FC="$PWD/../fc" timeout 3500 bash tools/check.sh "proofs/$id.lean" "/tmp/verdict-$id.json"
+            rc=$?
+            echo "$id check rc=$rc"
+            cat "/tmp/verdict-$id.json" 2>/dev/null || true
+            if [ $rc -ne 0 ]; then RC=1; fi
+          done
           exit "$RC"
-      - name: Upload verdict
+      - name: Upload verdicts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: poincare-verdict-${{ github.run_id }}
           path: |
-            /tmp/verdict.json
-            /tmp/lint.json
+            /tmp/verdict-*.json
+            /tmp/lint-*.json
           if-no-files-found: warn
