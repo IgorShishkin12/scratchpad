@@ -1,13 +1,18 @@
 # Append to tools/external_libs.txt once lefttosolve2/open-math-agents#170553 is merged.
-# Archive: MUST be built for the desk pin (formal-conjectures@9097e2f9 toolchain+mathlib).
-# qinz v0.1.3 tag = 7a48598d35109aa99d1cc678e2724c213cdf4ff3 is ALREADY on that pin
-# (lean-toolchain v4.33.1; manifest mathlib 0df444a360eaa60ab8c11dca51a86af692955474;
-#  batteries 4488d40d070b, aesop 3448c0bcc5ce, Qq 92c15be17b7c, proofwidgets 4be2e3d5087e,
-#  Cli 6130a47896ce — all identical to the desk pin). Its root module imports
-#  DifferentialGeometry.Topology.ThreeManifold.Poincare, so the single root import line suffices.
-# Fallback revision: liao9yuan/differential-geometry-mathdb@9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
-#  (= v0.1.3 + HomotopySphereCompactness/SphereSimplyConnected bridges, same pin) for the 2 KB
-#  minimal adapter — but then the fork's root module must also import the two bridge modules
-#  (one-line fork commit), since at 9f65eaf the root does NOT import them yet.
-library DifferentialGeometry https://github.com/qinz1yang/differential-geometry 7a48598d35109aa99d1cc678e2724c213cdf4ff3 <ARCHIVE-URL> <SHA256> leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
-allow PoincareConjecture.poincare_conjecture DifferentialGeometry
+#
+# DESIGN B (primary — matches fleet CI ci/poincare-full-verify build-dg-oleans.yml):
+#   wrapper module PoincareLib (top-level, re-exports the 3 endpoint modules) on branch
+#   poincare-lib-v4.33.1 of IgorShishkin12/differential-geometry-mathdb (fork of
+#   liao9yuan/differential-geometry-mathdb @ 9f65eaf = qinz v0.1.3 + bridges),
+#   lean-toolchain v4.33.1, manifest mathlib 0df444a360eaa60ab8c11dca51a86af692955474 = desk pin.
+#   Archive: dg-oleans.tar.zst (+ sha256) produced by that workflow; host as a release asset
+#   (PR #170553 hosting option b/c: mirrored archive in a controlled repo is explicitly supported).
+library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb 8ff7c4782de5ce740f32625560436bfb7b8fa4aa <ARCHIVE-URL> <SHA256> leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
+allow PoincareConjecture.poincare_conjecture PoincareLib
+#
+# DESIGN A (alternative — upstream provenance; needs a FULL root-closure archive, ~17.5k modules):
+# requested from the authors in qinz1yang/differential-geometry#88 (their self-hosted build.yml
+# already does `lake --no-cache build DifferentialGeometry` on v0.1.3 = 7a48598d, on the desk pin).
+# With that archive, use import line `import DifferentialGeometry` (see *.rootimport.extlib.lean):
+# library DifferentialGeometry https://github.com/qinz1yang/differential-geometry 7a48598d35109aa99d1cc678e2724c213cdf4ff3 <ARCHIVE-URL> <SHA256> leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
+# allow PoincareConjecture.poincare_conjecture DifferentialGeometry

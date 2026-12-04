@@ -21,9 +21,24 @@ Two gates, both external to the proof file:
    Requested from the authors; fallback = build it ourselves (qinz v0.1.3 tag is already on the
    desk pin; their build.yml uses self-hosted runners).
 
-## The files
+## The files (2026-12-04 afternoon update: fleet CI settled on Design B)
 
-- `PoincareConjecture.poincare_conjecture.extlib.lean` — the submission. = the turnkey 325,099-byte
+- **Design B (primary)** — wrapper module `PoincareLib` (top-level, re-exports the three endpoint
+  modules) at `IgorShishkin12/differential-geometry-mathdb@8ff7c4782de5ce740f32625560436bfb7b8fa4aa`
+  (branch `poincare-lib-v4.33.1`, base = liao9yuan@9f65eaf = qinz v0.1.3 + bridges, desk pin).
+  Fleet CI `ci/poincare-full-verify` (.github/workflows/build-dg-oleans.yml) builds
+  `TARGET: PoincareLib` with resumable cache and uploads `dg-oleans.tar.zst` + sha256.
+  - `PoincareConjecture.poincare_conjecture.minimal.extlib.lean` — 2,474-byte submission:
+    the Dec-3 stub-verified minimal proof with the three dotted imports replaced by the single
+    allowed line `import PoincareLib`. Lint: exactly one error (the gated import line) — verified
+    2026-12-04 against the real tools/lint.py + catalog.
+  - `PoincareConjecture.poincare_conjecture.big.extlib.lean` — 325,820-byte fallback (needs only
+    the endpoint; compactness/simple-connectivity inlined from desk-merged proofs).
+- **Design A (alternative)** — full umbrella root archive from upstream v0.1.3 (requested in
+  qinz1yang/differential-geometry#88):
+  - `PoincareConjecture.poincare_conjecture.rootimport.extlib.lean` — 325,593 bytes,
+    `import DifferentialGeometry` (root imports the endpoint; transitive resolution).
+    Lint: exactly one error (the gated import line) — verified 2026-12-04. = the turnkey 325,099-byte
   adapter (inlined desk-merged R3.H1 compactness + R3 SphereLoops simple connectivity, Apache-2.0
   credits retained) with the single change: `import DifferentialGeometry.Topology.ThreeManifold.Poincare`
   → `import DifferentialGeometry` (root module imports the endpoint; transitive resolution).
