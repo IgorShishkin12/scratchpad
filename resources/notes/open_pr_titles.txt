@@ -1,0 +1,300 @@
+Erdos1044.erdos_1044.variants.fixed_degree.R1.H1
+Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H2.R1.H2.R1.H2.R3.H2
+Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H2.R1.H1.R1.H3
+Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R3.H3.R3.H2
+Erdos396.erdos_396.R2.H2.R1.H2.R1.H2.R1.H1
+Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R2.H2.R2.H2.R3.H1
+Erdos396.erdos_396.R3.H2.R2.H2.R3.H3.R2.H3.R3.H4.R1.H1
+Erdos87.erdos_87.parts.i.R1.H2.R1.H1
+Green70.green_70.R1.H2.R1.H1
+OeisA238585.conjecture_1.R1.H1
+PoincareConjecture.poincare_conjecture.variants.dimension_ge_five.R2.H2.R1.H1
+Reduction: OeisA212844.conjecture.R1.H2.R1.H2.R2
+[batch] 1 file: arxiv-2609.30853
+[batch] 1 file: arxiv-2611.18946
+[batch] 1 file: mo-124612
+[batch] 1 file: mo-138630
+[batch] 1 file: mo-141603
+[batch] 1 file: mo-149436
+[batch] 1 file: mo-203850
+[batch] 1 file: mo-205953
+[batch] 1 file: mo-218929
+[batch] 1 file: mo-219262
+[batch] 1 file: mo-228713
+[batch] 1 file: mo-236278
+[batch] 1 file: mo-237860
+[batch] 1 file: mo-238793
+[batch] 1 file: mo-423566
+[batch] 1 file: mo-446424
+[batch] 1 file: mo-450112
+[batch] 1 file: mo-466305
+[batch] 1 file: mo-69588
+[batch] 1 file: mo-76592
+[batch] 1 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R2.H3.R1.H1.R1.H2.R1.H2
+[batch] 1 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R3.H2.R1.H2.R1.H4.R1.H2.R1.H1
+[batch] 1 files: Erdos287.erdos_287.R1.H2.R1.H1.R1.H2.R1.H1.R1
+[batch] 1 files: LonelyRunnerConjecture.lonely_runner_conjecture.R1.H4.R1.H2.R1
+[batch] 1 files: arxiv-1805.12261
+[batch] 1 files: arxiv-2509.07792.R1.H2.R1.H4.R1.H3
+[batch] 1 files: erdos-122
+[batch] 1 files: mo-119910
+[batch] 1 files: mo-406391
+[batch] 1 files: mo-413077
+[batch] 1 files: mo-436232
+[batch] 1 files: mo-514678.R2.H2
+[batch] 1 files: mo-89044
+[batch] 1 files: opg-matchings-extends-to-hamilton-cycles-in-hypercubes.R1.H1
+[batch] 1 files: wp-de-polignac-s-conjecture.R1.H1
+[batch] 1 files: wp-find-the-value-of-the-de-bruijn-newman-constant.R1.H1
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proof
+[batch] 1 proofs for merged statements (20261203-204739-S01)
+[batch] 1 proofs for merged statements (20261203-205312-S01)
+[batch] 1 proofs for merged statements (20261203-212432-S01)
+[batch] 1 proofs for merged statements (20261203-214117-S01)
+[batch] 1 proofs for merged statements (20261203-225733-S01)
+[batch] 1 proofs for merged statements (20261203-235636-S01)
+[batch] 1 proofs for merged statements (20261204-000206-S01)
+[batch] 1 proofs of statements and steps on main
+[batch] 1 proofs of statements and steps on main
+[batch] 1 statements with their proofs
+[batch] 1 step proof from jhkchan
+[batch] 10 files: BusyBeaver.BB_3, BusyBeaver.sanity_check, Erdos1114.erdos_1114.variants.rolle, Erdos282.erdos_282.variants.fibonacci, Erdos91.erdos_91.test.wheelSeven_optimal, Mathoverflow34145...
+[batch] 10 files: arxiv-2405.09134, arxiv-2403.04101, arxiv-2210.05851, arxiv-2402.17255, arxiv-2403.05364 (R1 + R1.H1)
+[batch] 10 files: arxiv-2412.03863, arxiv-2407.18800, arxiv-2407.01198, arxiv-2502.10147, arxiv-2502.18065 (R1 + R1.H1)
+[batch] 10 files: mo-180380, mo-239017, mo-250647, mo-295630, mo-360441, mo-371999, mo-387097, mo-417927, mo-440002, mo-83482
+[batch] 10 files: mo-203822, mo-230847, mo-238476, mo-330387, mo-331472, mo-334058, mo-341758, mo-423769, mo-424176, mo-92455
+[batch] 10 files: mo-219014, mo-230986, mo-260332, mo-321915, mo-360940, mse-4937560, oeis-a097602, oeis-a267879, oeis-a323013, oeis-a337500
+[batch] 10 files: mo-232628, mo-239063, mo-243301, mo-298082, mo-330466, mo-337585, mo-364423, mo-446179, mo-457020, mo-53739
+[batch] 10 files: mo-235103, mo-237401, mo-238688, mo-298284, mo-31560, mo-322073, mo-323880, mo-347610, mo-371425, mo-387001
+[batch] 10 proofs of statements and steps on main
+[batch] 10 proofs of statements and steps on main
+[batch] 10 statements: MathOverflow formalizations (batch 2)
+[batch] 11 files: arxiv-1809.08921, arxiv-1911.12994, arxiv-2201.11146, arxiv-2405.00947, arxiv-2512.16500, arxiv-2608.01446, mo-119910, mo-245086, mo-354302, mo-513950, mo-60829
+[batch] 11 files: arxiv-1810.00915, mo-353534, mo-357871, mo-359456, mo-473788, mo-485041, mo-495340, mse-5011183, oeis-a142591, oeis-a277684, oeis-a349958
+[batch] 11 files: arxiv-2604.00124, arxiv-2312.15521, arxiv-2601.00674, mo-55147, mo-415792, arxiv-1905.06602, arxiv-2307.06733, arxiv-2103.07411, arxiv-2105.06043, arxiv-1901.03555, mo-259177
+[batch] 11 files: mo-218745, mo-233885, mo-249560, mo-477224, oeis-a218225, oeis-a333331, oeis-a378944
+[batch] 11 files: mo-96597, mo-458307, arxiv-1806.09209, arxiv-2304.11368, oeis-a218851, arxiv-2111.11970, mo-369965, mo-239319, mo-421938, arxiv-2401.14927, mo-260021
+[batch] 11 proofs of statements and steps on main
+[batch] 12 files: Erdos408.erdos_408.parts.ii.R1.H2.R1.H2.R1.H1, OeisA247824.conjecture_1.R1.H1.R1.H2, mo-114646.R2.H1, oeis-a001101.R1.H4.R1.H1, oeis-a046747.R1.H2.R1.H1.R1.H1, ...
+[batch] 12 files: arxiv-1912.10365, arxiv-2610.35319, arxiv-2004.09860, arxiv-2010.01458, mo-288894, arxiv-2405.16179, mo-237257, mo-229297, mo-432513, mo-261275, arxiv-2610.33897, mo-476361
+[batch] 127 files: arxiv-1901.03451, arxiv-1903.05527, arxiv-1903.08625, arxiv-1905.07554, arxiv-1908.00806, arxiv-2003.01415, arxiv-2003.06676, arxiv-2003.13651, arxiv-2006.13083, arxiv...
+[batch] 13 files: arxiv-1807.09640, arxiv-1901.08393, arxiv-2111.04401, arxiv-2201.03978, arxiv-2203.06713, arxiv-2208.05630, arxiv-2309.15654, arxiv-2609.10178, arxiv-2610.15234, mo-194849, mo-2...
+[batch] 13 files: arxiv-1908.06041, arxiv-2008.02761, arxiv-2010.14600, arxiv-2103.07435, arxiv-2308.16306, arxiv-2310.06742, arxiv-2502.09072, arxiv-2510.27319, arxiv-2610.30139, mo-119311, mo-2...
+[batch] 13 files: arxiv-2106.04818, arxiv-2505.01633, mo-382577, mo-485549, mo-352712, arxiv-1805.04219, mo-478017, oeis-a120890, arxiv-2012....
+[batch] 14 files: Erdos213.erdos_213.R1.H2.R1.H1, Erdos50.erdos_50.R2.H2.R2.H1, mo-181683.R2.H1, mo-37529.R1.H2, mo-440308.R1.H2, oeis-a072669.R1.H2, oeis-a151800.R1.H2, oeis-a240775.R1.H1, oeis-...
+[batch] 14 proofs of statements and steps on main
+[batch] 142 files: 71 statements and 71 proofs (solves 08)
+[batch] 16 files: mo-158976, mo-332884, mo-356934, mo-359583, mo-392118, mo-409718, mo-411925, mo-426884
+[batch] 16 files: mo-199986, mo-266148, mo-290976, mo-370465, mo-373983, mo-386836, mo-391316, mo-403723
+[batch] 16 proofs of statements and steps on main
+[batch] 166 files: mo-102819, mo-105598, mo-115928, mo-129961, mo-141027, mo-151337, mo-159235, mo-180183, mo-184657, mo-187981, mo-194146, mo-197867, mo-221562, mo-225259, mo-227779, mo-235776, m...
+[batch] 2 files: BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud.R1.H2.R1, BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud.R1.H2.R1.H1
+[batch] 2 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.R1.H4.R1.H1, Erdos128.erdos_128.R2.H2.R2.H1.R1.H1
+[batch] 2 files: arxiv-1908.08481, arxiv-2610.35567
+[batch] 2 files: arxiv-2010.12058, mo-412187
+[batch] 2 files: arxiv-2305.01814, mo-341608
+[batch] 2 files: arxiv-2507.22381, mo-401426
+[batch] 2 files: mo-153994
+[batch] 2 files: mo-155953, mo-361019
+[batch] 2 files: mo-194849, mo-412187
+[batch] 2 files: mo-210237, mo-387120
+[batch] 2 files: mo-212568
+[batch] 2 files: mo-258440, mo-420295
+[batch] 2 files: mo-264315, mo-506883
+[batch] 2 files: mo-98278
+[batch] 2 files: mse-3043380, mse-5133875.R2.H1
+[batch] 2 files: oeis-a073226.R1, oeis-a085331.R1
+[batch] 2 files: oeis-a088104.R1.H1, oeis-a103674.R1.H1
+[batch] 2 files: oeis-a090698.R1.H2.R1, oeis-a374911.R1.H2.R1
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs
+[batch] 2 proofs for merged statements (20261203-210804-S01)
+[batch] 2 proofs for merged statements (20261203-212006-S01)
+[batch] 2 proofs for merged statements (20261203-212734-S01)
+[batch] 2 proofs for merged statements (20261203-220040-S01)
+[batch] 2 proofs for merged statements (20261204-001108-S01)
+[batch] 2 proofs of statements and steps on main
+[batch] 2 proofs of statements and steps on main
+[batch] 2 statements with their proofs
+[batch] 20 checked proofs and reductions
+[batch] 20 files: arxiv-1905.12123, arxiv-2106.08084, arxiv-2408.09910, arxiv-2503.04255, arxiv-2509.03065, arxiv-2611.05576, mo-109175, mo-176134, mo-184948, mo-230455, mo-253068, mo-257538, mo-...
+[batch] 20 files: arxiv-1907.10868, arxiv-2012.02751, arxiv-2111.02285, arxiv-2309.09918, arxiv-2311.13071, arxiv-2403.03754, arxiv-2609.00777, mo-207083, mo-220018, mo-269516, mo-306904, mo-3134...
+[batch] 20 files: mo-110960, mo-157536, mo-197878, mo-200811, mo-215296, mo-226692, mo-231561, mo-240464, mo-264814, mo-269498, mo-279695, mo-299405, mo-301313, mo-352320, mo-355549, mo-423906, m...
+[batch] 20 files: mo-16303, mo-199848, mo-211839, mo-212236, mo-220107, mo-228056, mo-254138, mo-260021, mo-284164, mo-286160, mo-296087, mo-303926, mo-328337, mo-343379, mo-348003, mo-380342, mo...
+[batch] 20 proofs of statements and steps on main
+[batch] 21 files: arxiv-1802.08796, arxiv-2106.02111, arxiv-2512.02641, mo-102080, mo-107876, mo-126439, mo-169091, mo-195212, mo-206864, mo-215798, mo-219837, mo-230176, mo-233632, mo-249702, mo...
+[batch] 21 files: arxiv-1803.08918, arxiv-1905.05723, arxiv-2102.06085, mo-148836, mo-159654, mo-168669, mo-200408, mo-204519, mo-209918, mo-231738, mo-294682, mo-32173, mo-323713, mo-348458, mo-...
+[batch] 21 files: arxiv-2012.08999, arxiv-2101.02199, arxiv-2106.11441, arxiv-2501.15978, arxiv-2502.02143, arxiv-2607.06773, arxiv-2608.16737, arxiv-2608.22730, mo-261275, mo-275775, mo-277648, ...
+[batch] 22 files: arxiv-1812.10742, arxiv-2405.11725, arxiv-2408.06470, arxiv-2412.17385, arxiv-2501.06045, arxiv-2509.24252, mo-207466, mo-304817, mo-314348, mo-317678, mo-323164, mo-443835, mo-...
+[batch] 23 files: arxiv-1803.01082, arxiv-1910.02916, arxiv-2008.02761, arxiv-2307.16794, arxiv-2310.20245, arxiv-2312.17577, arxiv-2502.05152, arxiv-2502.09072, mo-186126, mo-201108, mo-237823, ...
+[batch] 24 files: arxiv-1901.08393, arxiv-2008.13149, arxiv-2010.12058, arxiv-2208.05630, arxiv-2304.12869, arxiv-2608.15856, mo-154710, mo-178545, mo-210237, mo-289930, mo-292725, mo-312483, mo-...
+[batch] 24 files: arxiv-1909.03531, mo-138353, mo-172342, mo-179002, mo-184400, mo-204369, mo-259177, mo-267356, mo-275077, mo-324627, mo-325603, mo-331644, mo-344658, mo-351785, mo-354503, mo-37...
+[batch] 25 files: arxiv-2006.10539, arxiv-2108.11612, arxiv-2204.13202, arxiv-2304.08346, arxiv-2504.01151, arxiv-2610.35760, mo-138682, mo-156682, mo-162758, mo-167379, mo-208109, mo-260431, mo-...
+[batch] 25 proofs of statements and steps on main
+[batch] 28 files: arxiv-1805.12261, arxiv-2011.03268, arxiv-2406.17619, arxiv-2411.10276, arxiv-2501.00716, arxiv-2506.03692, arxiv-2506.20239, arxiv-2510.23430, arxiv-2602.18215, arxiv-2604.0402...
+[batch] 28 files: arxiv-1809.02116, arxiv-1809.10090, arxiv-1902.01766, arxiv-1905.03369, arxiv-1907.03271, arxiv-2002.01790, arxiv-2103.05618, arxiv-2212.00534, arxiv-2301.06318, arxiv-2306.0861...
+[batch] 3 files: Arxiv.2406.10319.pittel_hyperbola_threshold.R1.H1.R1.H2, Bugeaud07.problem_10_7.R1.H2, oeis-a088643.R1.H1.R2.H1
+[batch] 3 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R4.H2.R3.H3, Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R1.H1.R3.H3, Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R1.H2.R2.H2
+[batch] 3 files: arxiv-1806.02060, arxiv-2302.02839, mo-334129
+[batch] 3 files: arxiv-1905.12123, arxiv-2107.09775, arxiv-2503.04255
+[batch] 3 files: arxiv-2012.08999, mo-356892, mo-449985
+[batch] 3 files: arxiv-2106.11441, mo-436232, mo-454325
+[batch] 3 files: mo-358978, mo-434721, mo-424660
+[batch] 3 files: oeis-a006560.R1, oeis-a164338.R1, oeis-a179210.R1
+[batch] 3 files: oeis-a087666.R1.H3.R1.H1, oeis-a339929.R1.H2.R1.H1, oeis-a366274.R1.H1.R1.H2.R1.H1
+[batch] 3 files: oeis-a329105, oeis-a003016.R3.H2.R1, oeis-a347928.R1.H4.R1
+[batch] 3 proofs
+[batch] 3 proofs
+[batch] 3 proofs
+[batch] 3 proofs
+[batch] 3 proofs
+[batch] 3 proofs for merged statements (20261203-222818-S01)
+[batch] 3 statements with their proofs
+[batch] 30 files: arxiv-1809.07191, arxiv-1809.08921, arxiv-1909.02546, arxiv-1911.12994, arxiv-2101.01674, arxiv-2101.06276, arxiv-2103.15204, arxiv-2111.05162, arxiv-2204.10924, arxiv-2405.1909...
+[batch] 31 first solves
+[batch] 32 proofs of statements and steps on main
+[batch] 33 files: arxiv-1902.01766, arxiv-2004.12025, mo-14253, mo-150125, mo-153154, mo-164803, mo-182360, mo-184377, mo-208168, mo-212259, mo-212657, mo-218827, mo-237252, mo-243301, mo-252607,...
+[batch] 36 files: mo-125213, mo-181336, mo-192327, mo-223510, mo-278863, mo-351327, mo-351847, mo-369607, mo-369902, mo-430816, mo-436156, mo-443105, mo-448422, mo-452617, mo-467031, mo-487128, m...
+[batch] 4 files: arxiv-1809.10090, arxiv-2301.06318, arxiv-2410.13168, mo-164751
+[batch] 4 files: arxiv-2609.28556, mo-406597, mo-412000, mo-513979
+[batch] 4 files: mo-148467, mo-391224
+[batch] 4 files: mse-548549.R1.H2.R1.H1, oeis-a254680.R1.H1, oeis-a401045.R1, oeis-a401609.R1
+[batch] 4 files: oeis-a253647.R1.H1, oeis-a343950.R1.H1, oeis-a398183.R1.H1, oeis-a261306.R1.H1
+[batch] 4 proofs
+[batch] 4 proofs
+[batch] 4 proofs
+[batch] 4 proofs
+[batch] 4 proofs
+[batch] 4 proofs for merged statements (20261203-211423-S01)
+[batch] 4 proofs for merged statements (20261203-215513-S01)
+[batch] 4 proofs of statements and steps on main
+[batch] 40 proofs of statements and steps on main
+[batch] 43 files: oeis-a037020.R1.H1, oeis-a059917.R1.H1, oeis-a061358.R1.H1, oeis-a071558.R1.H1, oeis-a081978.R1.H1, oeis-a089348.R1.H1, oeis-a103674.R1.H1, oeis-a141832.R1.H1, oeis-a154263.R1.H...
+[batch] 49 files: arxiv-2506.03692, arxiv-2604.00124, mo-110960, mo-128231, mo-166303, mo-180297, mo-203850, mo-204702, mo-207929, mo-212623, mo-219194, mo-228056, mo-228713, mo-236590, mo-239063...
+[batch] 49 proofs of statements and steps on main
+[batch] 5 files: AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H2, Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R3.H1, Erdos1052.erdos_1052.R4.H2.R1.H2.R1.H1.R2.H1, oeis-...
+[batch] 5 files: Erdos396.erdos_396.R1.H2.R3.H2.R1.H2.R2.H3.R1.H1, Erdos396.erdos_396.R1.H2.R3.H2.R1.H2.R3.H3.R1.H1, Erdos396.erdos_396.R1.H2.R3.H2.R2.H2.R2.H3.R1.H1, Erdos396.erdos_396.R1.H2.R3...
+[batch] 5 files: arxiv-2509.07792.R1.H2.R1.H4.R1.H1.R1, PartitionParity.bellaiche_nicolas.even.R1.H1.R1.H2, oeis-a352813.R1, mo-284091, oeis-a238736
+[batch] 5 files: mo-171633, mo-188241, mo-253815, mo-427362, mo-511764
+[batch] 5 files: mo-200356, mo-230187, mo-231753, mo-330111, mse-4238053
+[batch] 5 proofs
+[batch] 5 proofs
+[batch] 5 proofs
+[batch] 5 proofs
+[batch] 6 files: arxiv-1908.03714, arxiv-2104.11686, arxiv-2205.03760, arxiv-2405.12836, arxiv-2512.02641, arxiv-2611.05576
+[batch] 6 files: arxiv-2608.22635, mo-206832, mo-413904, mo-506363, oeis-a121750, oeis-a352446
+[batch] 6 files: mo-162858, mo-302344, mo-332407
+[batch] 6 files: mo-230541, mo-324388, mo-495534
+[batch] 6 files: mo-236468, mo-365502, mo-404902
+[batch] 6 files: mo-245300, mo-296523, mo-343614
+[batch] 6 files: mo-280371, mo-374075, mo-474501
+[batch] 6 files: mo-331890, mo-339483, mo-365192
+[batch] 6 proofs of statements and steps on main
+[batch] 6: mo-467091, mo-423399, mo-247882, mo-267209, arxiv-1809.02116, arxiv-2405.09741
+[batch] 7 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R2.H2.R1.H1.R1, Erdos151.erdos_151.R1.H1.R3, OeisA104320.conjecture.R1.H2.R1.H1.R1, OeisA104320.conjecture.R1.H2.R1.H2.R1, OeisA1821...
+[batch] 7 files: Erdos1052.erdos_1052.R1.H2.R1.H1.R2.H2.R4.H2.R3.H3, Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H1.R1.H1.R3.H3, Erdos1052.erdos_1052.R2.H2.R1.H3.R2.H2.R1.H2.R2.H2, Erdos142.erdos_142.varia...
+[batch] 7 files: arxiv-1803.01082, arxiv-1809.03380, arxiv-2008.11470, arxiv-2307.16794, arxiv-2312.17577, arxiv-2502.05152, mo-237823
+[batch] 7 files: mo-425806,mo-437201,mo-444702,mo-455721,mo-457010,mo-46692,mo-90624
+[batch] 7 proofs
+[batch] 7 statement+proof pairs and 1 proofs
+[batch] 8 files: arxiv-2611.03427, arxiv-2609.34958, arxiv-2409.03687, arxiv-2310.04609 (R1 + R1.H1)
+[batch] 8 files: oeis-a233793.R1.H1, oeis-a236552.R1.H1, oeis-a244290.R1.H1, oeis-a210642.R1.H1.R1.H1, oeis-a237706.R1.H1, oeis-a237769.R1.H1, oeis-a235613.R1.H1, oeis-a095849.R1.H1
+[batch] 8 files: oeis-a308644.R1.H1, oeis-a271076.R1.H1, oeis-a280356.R1.H1, oeis-a276415.R1.H1, oeis-a282161.R1.H1, oeis-a263992.R1.H1, oeis-a103960.R1.H1, oeis-a103783.R1.H1
+[batch] 8 proofs
+[batch] 9 files: Erdos743.erdos_743.variants.bounded_degree.R2.H3.R1, Erdos743.erdos_743.variants.bounded_degree.R2.H3.R1.H1, LinearArboricityConjecture.linear_arboricity_conjecture.R3.H2.R1, Li...
+[batch] 9 proofs
+[batch] 9 proofs of statements and steps on main
+[batch] OEIS A402155 rotor-walk proofs and reductions
+[batch] Practical-number root limit, discrete sine process, and graph dimension groups
+[batch] Three OEIS reduction steps
+[batch] Unit polygon parity theorem and 43 checked files
+[batch] proofs: 6 verified solutions (oeis-a237614.R1.H1, oeis-a237597.R1.H1, OeisA247824.conjecture_1.R1.H1.R1.H2, mo-114646.R2.H1, oeis-a046747.R1.H2.R1.H2.R1.H1, oeis-a373323.R1.H2)
+[batch] seventeen reduction-step proofs (re-exports of lemmas already proven in the merged reductions)
+arxiv-1806.02060
+arxiv-1806.09209
+arxiv-1905.04761
+arxiv-1908.08481
+arxiv-2006.15033
+arxiv-2212.08797
+arxiv-2212.14590
+arxiv-2309.15654
+arxiv-2405.19090
+arxiv-2512.02641
+arxiv-2606.17366
+arxiv-2607.06808
+mo-132793
+mo-181713
+mo-194849
+mo-194849
+mo-214596
+mo-214596
+mo-225438
+mo-251560
+mo-259331
+mo-262957
+mo-264127.R2
+mo-284101
+mo-286136
+mo-337585
+mo-337760
+mo-352044
+mo-353006
+mo-368178
+mo-396056
+mo-401495
+mo-407247
+mo-409299
+mo-446647
+mo-449985
+mo-449985
+mo-474708
+mo-474708
+mo-514280
+mo-61309
+mo-72039
+oeis-a000166.R1.H2.R1
+oeis-a088104.R1.H2.R1
+oeis-a103783.R1.H1
+oeis-a171870
+oeis-a178916.R1.H1
+oeis-a179777
+oeis-a276830.R1.H1
+oeis-a306471.R1.H1
+oeis-a308838
+oeis-a319018
+oeis-a347928.R1.H1
+oeis-a347928.R1.H2
+oeis-a347928.R1.H3.R1
+oeis-a361826.R1.H1
+oeis-a401737.R1.H1
+proof(arxiv-1909.13736): asymptotics of L^2 n-widths of H^r(a, b)
