@@ -1,7 +1,7 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R3_H2_R3_H3_R1_H4_R2
 import Mathlib
 
--- Step Erdos1052.erdos_1052.R1.H2.R1.H2.R2.H2.R1.H3.R2.H2
+-- Step Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R2.H1.R2.H3
 -- Credit: @quenzburn
 
 open Finset
@@ -657,6 +657,6 @@ theorem v2pe (p e : ℕ) :
 end T3
 
 theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R3_H2_R3_H3_R1_H4_R2.H2 := by
-  unfold OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R2_H2_R1_H3_R2.H2
+  unfold OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R2_H1_R2.H3
   intro n h
   exact (T3.iup_iff n).1 h
