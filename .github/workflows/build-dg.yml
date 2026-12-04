@@ -1,0 +1,48 @@
+name: build-dg-oleans
+on:
+  push:
+    branches: ['ci/build-dg']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Install Lean
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          nproc; free -g | head -2; df -h / | tail -1
+      - name: Fetch DifferentialGeometry (MathDB fork, pinned)
+        run: |
+          git clone --quiet https://github.com/liao9yuan/differential-geometry-mathdb dg
+          git -C dg checkout --quiet 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
+          git -C dg rev-parse HEAD
+          cat dg/lean-toolchain
+          grep -o '"mathlib"[^}]*' dg/lake-manifest.json | head -c 500; echo
+      - name: Mathlib oleans
+        run: cd dg && time lake exe cache get 2>&1 | tail -5
+      - name: Build endpoint closure
+        run: |
+          cd dg
+          time lake build DifferentialGeometry.Topology.ThreeManifold.Poincare 2>&1 | tail -20
+      - name: Package oleans
+        run: |
+          cd dg
+          mkdir -p /tmp/pkg
+          find .lake/build/lib -name '*.olean' -print0 | tar --null --no-recursion -cf - -T - | tar -xf - -C /tmp/pkg
+          ls /tmp/pkg/DifferentialGeometry.olean 2>/dev/null || ls /tmp/pkg | head
+          find /tmp/pkg -name '*.olean' | wc -l
+          tar --zstd -cf dg-oleans.tar.zst -C /tmp/pkg .
+          sha256sum dg-oleans.tar.zst
+          ls -lh dg-oleans.tar.zst
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dg-oleans
+          path: dg/dg-oleans.tar.zst
+          retention-days: 90
