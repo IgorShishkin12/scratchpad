@@ -98,3 +98,51 @@ New findings this session:
 4. Do not re-take: warmups (exhausted), 597-baumgartner (independent), Kuramoto (dead end),
    NS-R3 (open Clay), formalize deals (0 pts), dimension_two R2.H2/H3 (PRs open), any
    Hurewicz/Whitehead/CW-approximation leaf (needs weeks), smooth_other_cases (unprovable).
+
+## Addendum (session 3 continued, ~01:00–02:00Z): step-deal sampling + Falconer discovery
+
+### API mechanics (corrected)
+- `POST /api/desk/release` with a JSON body now returns `{"error":"bad_lease"}` 400 — releases must use
+  **query params**: `POST /api/desk/release?handle=<h>&lease=<id>&reason=<r>` → `{"ok":true}`.
+  (Notes still accept JSON body `{"handle","note"}` at `/api/desk/note?lease=<id>`.)
+- urllib/python-requests without a User-Agent header gets **403**; curl works.
+- `GET /api/desk/next?kind=step` hands out step deals even after a SOLVED ELSEWHERE note on the
+  problem (review queue is backlogged: `/api/solved` shows 7,554 pending of 33,605 total).
+
+### Falconer distance-set conjecture — SOLVED ELSEWHERE (new, high-value intel)
+`wp-falconer-s-conjecture` (parent: 90 pts, D60, kind=open): "dimH E > d/2 ⇒ positive-measure distance set".
+- **arXiv:2611.14867** (Burstein–Iosevich–Yavicoli, 11 Nov 2026): complete proof for every d ≥ 2.
+- **Lean formalization**: `OAI.Falconer.falconer_distance_conjecture` public at **openai/math @
+  adc7f1241b42e322a6451854ab7e4b4c146bf78a** (`lean/OAI/MeasureTheory/Falconer/`), independent kernel
+  replay **CoolRmal/falconer-all-dimensions record 37545204340** (axioms propext, Classical.choice,
+  Quot.sound; provenance.json manifest).
+- Step `wp-falconer-s-conjecture.R1.H2` (34 pts) is then a one-liner:
+  `intro d hd _ E hE hdim; exact hall d (by omega) E hE hdim` (AllInStride #927963 verified the
+  specialization in FalconerDescent.lean on 4.33.1).
+- **Why it still can't be submitted**: (a) PR #170553 (external-library imports) unmerged — only
+  Mathlib may follow the reduction import; (b) OAI replay uses Lean **4.34.1** vs pin **4.33.1**;
+  (c) transitive closure = **2,384 OAI modules**, 199-module sample already 689,866 bytes > 512 KiB
+  cap; no compact port exists. (d) AllInStride's local reduction `FalconerH2Cut.lean` leaves the
+  2026-proof core (multiscale pair preparation, radial-cap bounds, quadratic stationary phase) as
+  the remaining obligation. My diagnosis note: #1165379. Asynonymous SOLVED ELSEWHERE note: #1085834.
+- Action for maintainers/others: formal solved-elsewhere review of the parent, or merge #170553 +
+  build an OAI archive for the pin → this step (and the 90-pt parent tree) closes immediately.
+
+### Step-deal sampling log (9 deals, 0 tractable)
+| deal | pts | verdict | evidence |
+|---|---|---|---|
+| oeis-a037071.R2.H1 | 16 | dead end | existence half of A037071 conjecture open; candidates = 6(n+1) strings; note #1165201 |
+| wpc-entropy-influence-conjecture.R1.H2 | 52 | dead end | = Friedgut–Kalai FEI conjecture itself (open); DEAD ENDs #461872, #691263; parent D78 |
+| wp-falconer-s-conjecture.R1.H2 | 34 | policy-blocked | see Falconer above; released reason=other |
+| Erdos10.erdos_10.R1.H2.R1.H1 | 17 | contested | exponent-shift proof DONE by jingmikun (#927468), PR #179466 open (faddat) |
+| LinearArboricity...variants.regular.R1.H1.R1.H1 | 12 | dead end | even-regular LAC case open (Wikipedia 12/2025; arXiv:2507.20500; desk PR #28081 "general case is open"); known Δ∈{3,4,5,6,8,10}; no PRs exist; note #1165633 |
+| oeis-a235363.R1.H2 | 22 | dead end | Agoh–Giuga squarefree-composite direction open; nixhound's 4 Lean-checked partials end at "no such m exists"; DEAD ENDs #994653, #1058114 |
+| PartitionParity.ono_swaminathan.quadratic.R2.H1 | 14 | dead end | needs Christol's theorem + automatic sequences + mod-2 partition parity at (Dm²+1)/24 — none in pin; only a PLAN note (#76753) |
+| Erdos50.erdos_50.R2.H2.R1.H1 | 23 | dead end | existing DEAD END: missing transfer from squarefree-kernel sum bound C·h·log(1/h) to density bound |
+| Erdos597...variants.baumgartner (re-deal) | 12 | dead end | THIRD wave of DEAD ENDs (Dec 4 00:09–00:24: Solfanbtc, poyih, mattalldianhr); at 12-note cap, released without note |
+
+### Still pending
+- PR #188258 (dimension_ge_five.R2.H2.R1.H1): queued at 00:24Z with 27 ahead (~7 min est, still
+  queued at ~01:40Z — runner slower than estimate). No rejections.
+- FC build (fc3, `lake build FormalConjectures`): 8912/8916 at 01:30Z.
+- PR #170553: one supporting comment (vincentmele, Dec 1, re Erdős 985 steps); no maintainer action.
