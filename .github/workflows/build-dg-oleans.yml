@@ -12,9 +12,10 @@ concurrency:
   group: dg-oleans-${{ github.ref }}
   cancel-in-progress: false
 env:
-  DG_REPO: https://github.com/liao9yuan/differential-geometry-mathdb
-  DG_REV: 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
-  TARGET: DifferentialGeometry.Topology.ThreeManifold.Poincare
+  DG_REPO: https://github.com/IgorShishkin12/differential-geometry-mathdb
+  DG_REV: 8ff7c4782de5ce740f32625560436bfb7b8fa4aa
+  CACHE_BASE: 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
+  TARGET: PoincareLib
   LOG_BRANCH: ci/dg-build-log
 jobs:
   build:
@@ -45,9 +46,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: dg/.lake/build
-          key: dg-build-${{ env.DG_REV }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: dg-build-${{ env.CACHE_BASE }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            dg-build-${{ env.DG_REV }}-
+            dg-build-${{ env.CACHE_BASE }}-
       - name: Mathlib oleans
         run: |
           cd dg
@@ -111,7 +112,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: dg/.lake/build
-          key: dg-build-${{ env.DG_REV }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: dg-build-${{ env.CACHE_BASE }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Audit and package oleans
         if: always()
         run: |
