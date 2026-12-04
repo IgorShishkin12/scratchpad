@@ -115,11 +115,11 @@ def kw : Nat -> Nat
   | 254 => 2
   | 256 => 2  | _ => 1
 
-private theorem mem_Icc_iff_range (x d : Nat) : d ∈ Finset.Icc 1 x ↔ d ∈ Finset.range (x + 1) := by
+theorem mem_Icc_iff_range (x d : Nat) : d ∈ Finset.Icc 1 x ↔ d ∈ Finset.range (x + 1) := by
   simp only [mem_Icc, mem_range, Nat.succ_le_iff]
   exact ⟨fun ⟨h1, h2⟩ => by omega, fun h => ⟨by omega, by omega⟩⟩
 
-private theorem sigma_one_eq_range (x : Nat) :
+theorem sigma_one_eq_range (x : Nat) :
     σ 1 x = ∑ d ∈ Finset.range (x + 1), if d ∣ x then d else 0 := by
   have h1 : σ 1 x = ∑ d ∈ x.divisors, d := ArithmeticFunction.sigma_one_apply x
   have h2 : ∑ d ∈ x.divisors, d = ∑ d ∈ Finset.Icc 1 x, if d ∣ x then d else 0 := by
@@ -130,14 +130,14 @@ private theorem sigma_one_eq_range (x : Nat) :
   rw [h1, h2, h3]
 
 /-- The totient as an explicit count over `range m`. -/
-private theorem btot_eq (m : Nat) :
+theorem btot_eq (m : Nat) :
     (∑ i ∈ Finset.range m, if m.Coprime i then 1 else 0) = m.totient := by
   have h1 : ∑ i ∈ Finset.range m, (if m.Coprime i then 1 else 0) =
       ((Finset.range m).filter (fun i => m.Coprime i)).card := by
     rw [Finset.sum_boole]
   rw [h1, Nat.totient_eq_card_coprime]
 
-private theorem sum_pos {s : Finset Nat} {f : Nat -> Nat} (k : Nat) (hk : k ∈ s) (hf : 1 ≤ f k) :
+theorem sum_pos {s : Finset Nat} {f : Nat -> Nat} (k : Nat) (hk : k ∈ s) (hf : 1 ≤ f k) :
     0 < ∑ i ∈ s, f i := by
   have h1 : ∑ i ∈ s, f i = ∑ i ∈ s.erase k, f i + f k := Finset.sum_erase_add _ _ hk
   have h2 : 0 ≤ ∑ i ∈ s.erase k, f i := Finset.sum_nonneg fun _ _ => Nat.zero_le _
