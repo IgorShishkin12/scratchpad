@@ -31,5 +31,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verdicts-shard-${{ matrix.shard }}
+          name: verdicts-poincare-r2h2
           path: verdicts/
