@@ -23,6 +23,12 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          echo "before:"; df -h / | tail -1
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache             /usr/local/.ghcup /usr/local/share/boost /usr/local/graalvm /usr/share/swift             /usr/local/julia* /usr/local/aws-cli /usr/local/share/powershell /opt/az || true
+          sudo apt-get clean || true
+          echo "after:"; df -h / | tail -1
       - name: Install Lean
         run: |
           curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
