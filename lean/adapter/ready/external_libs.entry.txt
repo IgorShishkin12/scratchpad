@@ -7,7 +7,7 @@
 #   lean-toolchain v4.33.1, manifest mathlib 0df444a360eaa60ab8c11dca51a86af692955474 = desk pin.
 #   Archive: dg-oleans.tar.zst (+ sha256) produced by that workflow; host as a release asset
 #   (PR #170553 hosting option b/c: mirrored archive in a controlled repo is explicitly supported).
-library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb 8ff7c4782de5ce740f32625560436bfb7b8fa4aa <ARCHIVE-URL> <SHA256> leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
+library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb 5ddc0d9b4567ef04734bb6110441f7fb4969e090 <ARCHIVE-URL> <SHA256> leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
 allow PoincareConjecture.poincare_conjecture PoincareLib
 #
 # DESIGN A (alternative — upstream provenance; needs a FULL root-closure archive, ~17.5k modules):

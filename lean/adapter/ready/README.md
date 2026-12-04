@@ -24,7 +24,7 @@ Two gates, both external to the proof file:
 ## The files (2026-12-04 afternoon update: fleet CI settled on Design B)
 
 - **Design B (primary)** — wrapper module `PoincareLib` (top-level, re-exports the three endpoint
-  modules) at `IgorShishkin12/differential-geometry-mathdb@8ff7c4782de5ce740f32625560436bfb7b8fa4aa`
+  modules) at `IgorShishkin12/differential-geometry-mathdb@5ddc0d9b4567ef04734bb6110441f7fb4969e090`
   (branch `poincare-lib-v4.33.1`, base = liao9yuan@9f65eaf = qinz v0.1.3 + bridges, desk pin).
   Fleet CI `ci/poincare-full-verify` (.github/workflows/build-dg-oleans.yml) builds
   `TARGET: PoincareLib` with resumable cache and uploads `dg-oleans.tar.zst` + sha256.
