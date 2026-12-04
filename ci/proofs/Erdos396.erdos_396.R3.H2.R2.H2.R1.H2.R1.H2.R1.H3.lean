@@ -1,0 +1,25 @@
+import OMAReductions.R_Erdos396_erdos_396_R3_H2_R2_H2_R1_H2_R1_H2_R1
+import Mathlib
+
+/-!
+Step `Erdos396.erdos_396.R3.H2.R2.H2.R1.H2.R1.H2.R1.H3`.
+
+A closed arithmetic side-condition of its reduction: proved directly from the
+division-with-remainder identities for `p ^ j`.
+-/
+
+theorem OMA.solution : OMA.R_Erdos396_erdos_396_R3_H2_R2_H2_R1_H2_R1_H2_R1.H3 := by
+  intro n p j hp
+  have hd : 0 < p ^ j := pow_pos hp j
+  have hr : n % p ^ j < p ^ j := Nat.mod_lt n hd
+  have hsum : n % p ^ j + p ^ j * (n / p ^ j) = n := Nat.mod_add_div n (p ^ j)
+  constructor
+  · intro h
+    have h1 : (2 * (n / p ^ j) + 1) * p ^ j ≤ 2 * n := by nlinarith
+    exact (Nat.le_div_iff_mul_le hd).mpr h1
+  · intro h
+    by_contra hc
+    rw [Nat.not_le] at hc
+    have h2 : 2 * n < (2 * (n / p ^ j) + 1) * p ^ j := by nlinarith
+    have h3 : (2 * n) / p ^ j < 2 * (n / p ^ j) + 1 := (Nat.div_lt_iff_lt_mul hd).mpr h2
+    omega
