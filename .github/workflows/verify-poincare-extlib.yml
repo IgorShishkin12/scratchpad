@@ -1,0 +1,101 @@
+name: verify-poincare-extlib
+on:
+  push:
+    branches: ['ci/poincare-e2e']
+    paths:
+      - '.github/workflows/verify-poincare-extlib.yml'
+      - 'lean/adapter/ready/PoincareConjecture.poincare_conjecture.minimal.extlib.lean'
+permissions:
+  contents: read
+  actions: read
+env:
+  DG_RUN_ID: '47345387420'
+  DG_COMMIT: 5ddc0d9b4567ef04734bb6110441f7fb4969e090
+  FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  OMA_REPO: https://github.com/luizfneves404/open-math-agents
+  OMA_REV: 509dbb44df9ab9a875fd5e15043be92c9c1e5db6
+  EXTLIB_NAME: PoincareLib
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the DifferentialGeometry olean archive from the build run
+        uses: actions/download-artifact@v4
+        with:
+          name: dg-build-${{ env.DG_RUN_ID }}-1
+          run-id: ${{ env.DG_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/dg-artifact
+      - name: List downloaded artifact
+        run: ls -lh /tmp/dg-artifact
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache /usr/local/.ghcup /usr/local/share/boost /usr/share/swift /usr/local/julia* /usr/local/aws-cli /usr/local/share/powershell /opt/az || true
+          sudo apt-get clean || true
+          df -h / | tail -1
+      - name: Install Lean
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the checker (external-library infrastructure PR head)
+        run: |
+          git clone -q --filter=blob:none --no-checkout "$OMA_REPO" oma
+          cd oma
+          git fetch -q origin "$OMA_REV"
+          git checkout -q "$OMA_REV"
+          git sparse-checkout init --cone
+          git sparse-checkout set tools data
+          git checkout -q --force "$OMA_REV"
+          ls -lh data/catalog.json
+      - name: Fetch formal-conjectures at the desk pin
+        run: |
+          git clone -q --filter=blob:none --no-checkout https://github.com/google-deepmind/formal-conjectures fc
+          cd fc
+          git fetch -q origin "$FC_REV"
+          git checkout -q "$FC_REV"
+          cat lean-toolchain
+      - name: Install the Mathlib olean cache
+        run: |
+          cd fc
+          timeout 1200 "$HOME/.elan/bin/lake" exe cache get > /tmp/cache-get.log 2>&1 || { tail -80 /tmp/cache-get.log; exit 1; }
+          tail -5 /tmp/cache-get.log
+      - name: Install PoincareLib where tools/check.sh expects it
+        run: |
+          set -e
+          DEST="$PWD/fc/.lake/packages/.oma-extlib/$EXTLIB_NAME"
+          mkdir -p "$DEST/lib"
+          zstd -dc /tmp/dg-artifact/dg-olean.tar.zst 2>/dev/null | tar -xf - -C "$DEST/lib" || zstd -dc /tmp/dg-artifact/dg-oleans.tar.zst | tar -xf - -C "$DEST/lib"
+          printf '%s\n' "$DG_COMMIT" > "$DEST/COMMIT"
+          printf '%s\n' 'leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474' > "$DEST/PIN"
+          test -f "$DEST/lib/$EXTLIB_NAME.olean"
+          find "$DEST/lib" -name '*.olean' | wc -l
+          du -sh "$DEST/lib"
+      - name: Register the allow-listed library and stage the proof
+        run: |
+          cd oma
+          SHA=$(sha256sum /tmp/dg-artifact/dg-oleans.tar.zst | cut -d' ' -f1)
+          cat >> tools/external_libs.txt <<EOF
+          library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb $DG_COMMIT https://github.com/IgorShishkin12/differential-geometry-mathdb/releases/download/dg-5ddc0d9b/dg-oleans.tar.zst $SHA leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
+          allow PoincareConjecture.poincare_conjecture PoincareLib
+          EOF
+          cp ../lean/adapter/ready/PoincareConjecture.poincare_conjecture.minimal.extlib.lean proofs/PoincareConjecture.poincare_conjecture.lean
+          python3 -I tools/lint.py proofs/PoincareConjecture.poincare_conjecture.lean data/catalog.json | tee /tmp/lint.json
+      - name: Run the real checker (build, statement guard, axiom audit)
+        run: |
+          cd oma
+          OMA_FC="$PWD/../fc" timeout 3500 bash tools/check.sh proofs/PoincareConjecture.poincare_conjecture.lean /tmp/verdict.json; RC=$?
+          echo "check rc=$RC"
+          cat /tmp/verdict.json 2>/dev/null || true
+          exit "$RC"
+      - name: Upload verdict
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poincare-verdict-${{ github.run_id }}
+          path: |
+            /tmp/verdict.json
+            /tmp/lint.json
+          if-no-files-found: warn
