@@ -9,6 +9,10 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean
@@ -27,9 +31,9 @@ jobs:
         run: cd fc && time lake exe cache get 2>&1 | tail -3
       - name: Check candidates
         continue-on-error: true
-        run: bash ci/run.sh
+        run: bash ci/run.sh ${{ matrix.shard }} 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verdicts-shard-${{ matrix.shard }}
+          name: verdicts-${{ matrix.shard }}
           path: verdicts/

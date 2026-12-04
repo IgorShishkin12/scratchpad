@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
+SHARD="${1:-0}"; TOTAL="${2:-1}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$ROOT/verdicts"
 export OMA_FC="$ROOT/fc"
@@ -7,9 +8,12 @@ echo "### resources before trim"; df -h / | tail -1; free -m | sed -n 2p; du -sh
 python3 "$ROOT/ci/trim.py" "$ROOT"
 echo "### resources after trim"; df -h / | tail -1; du -sh "$ROOT/oma" 2>/dev/null
 cd "$ROOT/oma" || exit 2
-SUM="$ROOT/verdicts/SUMMARY.txt"; : > "$SUM"
+SUM="$ROOT/verdicts/SUMMARY-$SHARD.txt"; : > "$SUM"
 shopt -s nullglob
+i=0
 for f in $(ls -S -r "$ROOT"/ci/proofs/*.lean); do
+  if [ $((i % TOTAL)) -ne "$SHARD" ]; then i=$((i+1)); continue; fi
+  i=$((i+1))
   b="$(basename "$f")"; sz=$(stat -c%s "$f")
   echo "===== CHECK $b size=$sz $(date -u) ====="
   df -h / | tail -1; free -m | sed -n 2p
