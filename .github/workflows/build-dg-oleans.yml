@@ -1,0 +1,142 @@
+name: build-dg-oleans
+on:
+  push:
+    branches: ['ci/poincare-full-verify']
+    paths:
+      - '.github/workflows/build-dg-oleans.yml'
+      - 'PoincareConjecture.lean'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: dg-oleans-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  DG_REPO: https://github.com/liao9yuan/differential-geometry-mathdb
+  DG_REV: 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
+  TARGET: DifferentialGeometry.Topology.ThreeManifold.Poincare
+  LOG_BRANCH: ci/dg-build-log
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          nproc; free -h; df -h / | tail -1
+      - name: Fetch DifferentialGeometry (pinned MathDB revision)
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -e
+          mkdir -p dg && cd dg
+          git init -q .
+          git remote add origin "$DG_REPO"
+          git fetch -q --depth 1 origin "$DG_REV"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$DG_REV"
+          cat lean-toolchain
+      - name: Restore partial DG build
+        uses: actions/cache/restore@v4
+        with:
+          path: dg/.lake/build
+          key: dg-build-${{ env.DG_REV }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            dg-build-${{ env.DG_REV }}-
+      - name: Mathlib oleans
+        run: |
+          cd dg
+          timeout 1200 lake exe cache get > /tmp/cache-get.log 2>&1 || { tail -50 /tmp/cache-get.log; exit 1; }
+          tail -3 /tmp/cache-get.log
+      - name: Build endpoint closure with live diagnosis log
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          cat > /tmp/push-dg-log.sh <<'SH'
+          #!/bin/bash
+          set -u
+          WS="$GITHUB_WORKSPACE"
+          BR="$LOG_BRANCH"
+          export GIT_AUTHOR_NAME=github-actions GIT_AUTHOR_EMAIL=github-actions@users.noreply.github.com
+          export GIT_COMMITTER_NAME=github-actions GIT_COMMITTER_EMAIL=github-actions@users.noreply.github.com
+          while true; do
+            sleep 90
+            cd "$WS" || exit 0
+            mkdir -p ci-logs
+            {
+              date -u; echo "run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ID"
+              uptime; free -h; df -h / | tail -1
+              ps -eo pid,pcpu,pmem,rss,comm --sort=-pcpu | head -12
+            } > ci-logs/status.txt 2>&1
+            for f in build.log cache-get.log; do
+              if [ -f "dg/$f" ]; then tail -c 400000 "dg/$f" > "ci-logs/dg-$f.tail"; fi
+              if [ -f "/tmp/$f" ]; then tail -c 20000 "/tmp/$f" > "ci-logs/$f.tail"; fi
+            done
+            cp dg/build.rc ci-logs/build.rc 2>/dev/null || true
+            # Commit the logs without touching the build working tree.
+            export GIT_INDEX_FILE=/tmp/dg-log-index
+            rm -f "$GIT_INDEX_FILE"
+            PARENT=$(git ls-remote origin "refs/heads/$BR" | cut -f1)
+            if [ -n "$PARENT" ]; then git read-tree "$PARENT"; else git read-tree --empty; fi
+            git add -f ci-logs
+            TREE=$(git write-tree)
+            if [ -n "$PARENT" ]; then
+              C=$(echo "DG build log $(date -u +%FT%TZ)" | git commit-tree "$TREE" -p "$PARENT")
+            else
+              C=$(echo "DG build log $(date -u +%FT%TZ)" | git commit-tree "$TREE")
+            fi
+            git push -q -f origin "$C:refs/heads/$BR" 2>/dev/null || true
+            unset GIT_INDEX_FILE
+          done
+          SH
+          chmod +x /tmp/push-dg-log.sh
+          /tmp/push-dg-log.sh &
+          LOGGER=$!
+          cd dg
+          set +e
+          timeout 15600 lake build --no-cache "$TARGET" > build.log 2>&1
+          RC=$?
+          echo "$RC" > build.rc
+          echo "lake build exit=$RC" | tee -a build.log
+          kill "$LOGGER" 2>/dev/null || true
+          wait "$LOGGER" 2>/dev/null || true
+          tail -30 build.log
+          exit "$RC"
+      - name: Save partial DG build
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: dg/.lake/build
+          key: dg-build-${{ env.DG_REV }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Audit and package oleans
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/dg"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp build.log build.rc /tmp/cache-get.log "$GITHUB_WORKSPACE/out/" 2>/dev/null || true
+          if [ -f ".lake/build/lib/lean/DifferentialGeometry/Topology/ThreeManifold/Poincare.olean" ]; then
+            cat > Verify.lean <<'EOF'
+          import DifferentialGeometry.Topology.ThreeManifold.Poincare
+          #print axioms DifferentialGeometry.Topology.poincare_conjecture
+          EOF
+            lake env lean Verify.lean 2>&1 | tee "$GITHUB_WORKSPACE/out/endpoint-axioms.txt"
+            cd .lake/build/lib/lean
+            find . -name '*.olean' -type f -print0 | tar --null --no-recursion -cf - -T - | zstd -T2 -10 -o "$GITHUB_WORKSPACE/out/dg-oleans.tar.zst"
+            cd "$GITHUB_WORKSPACE/out"
+            sha256sum dg-oleans.tar.zst | tee dg-oleans.sha256
+            ls -lh dg-oleans.tar.zst
+          else
+            echo "endpoint olean not built" | tee "$GITHUB_WORKSPACE/out/endpoint-missing.txt"
+          fi
+      - name: Upload logs and oleans
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dg-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out/
+          retention-days: 90
+          if-no-files-found: warn
