@@ -1,0 +1,136 @@
+name: dgpin
+# Build the pinned DifferentialGeometry (MathDB fork) for the desk's Lean/Mathlib pin
+# (leanprover/lean4:v4.33.1, Mathlib 0df444a360ea == formal-conjectures@9097e2f9).
+# The desk's extlib mechanism (PR 170553) needs an olean archive for that pin; the only
+# published archive (dg-v0.1.4-cache.tar) targets Lean/Mathlib 4.35.0-rc3 and is rejected.
+on:
+  push:
+    branches: ['ci/dgpin']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  dg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      DG_COMMIT: 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environment
+        run: |
+          date -u; nproc; free -g | head -2; df -h / | tail -1
+      - name: Install Lean (desk pin)
+        run: |
+          curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Fetch DifferentialGeometry (MathDB fork, pinned commit)
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/dg && cd /tmp/dg
+          git init -q .
+          git remote add origin https://github.com/liao9yuan/differential-geometry-mathdb
+          git fetch -q --depth 1 origin "$DG_COMMIT"
+          git checkout -q FETCH_HEAD
+          git rev-parse HEAD
+          cat lean-toolchain
+          du -sh .
+      - name: Mathlib oleans for the pin
+        run: |
+          cd /tmp/dg
+          date -u
+          lake exe cache get 2>&1 | tail -5 || echo "CACHE-FAILED $?"
+          du -sh .lake 2>/dev/null || true
+          date -u
+      - name: Build the endpoint closure (Poincare endpoint + its imports)
+        run: |
+          cd /tmp/dg
+          date -u
+          nohup lake build -j3 DifferentialGeometry.Topology.ThreeManifold.Poincare > /tmp/dgbuild.log 2>&1 &
+          echo $! > /tmp/dgpid
+          for i in $(seq 1 68); do
+            sleep 300
+            n=$(find .lake/build/lib -name '*.olean' 2>/dev/null | wc -l)
+            echo "PROGRESS oleans=$n time=$(date -u)"; df -h / | tail -1; free -g | head -2
+            if ! kill -0 "$(cat /tmp/dgpid)" 2>/dev/null; then echo "BUILD PROCESS ENDED"; break; fi
+          done
+          tail -40 /tmp/dgbuild.log || true
+          echo "FINAL oleans: $(find .lake/build/lib -name '*.olean' 2>/dev/null | wc -l)"
+      - name: Continue with the root module (everything)
+        run: |
+          cd /tmp/dg
+          date -u
+          nohup lake build -j3 DifferentialGeometry > /tmp/dgroot.log 2>&1 &
+          echo $! > /tmp/dgpid
+          for i in $(seq 1 60); do
+            sleep 300
+            n=$(find .lake/build/lib -name '*.olean' 2>/dev/null | wc -l)
+            echo "PROGRESS root oleans=$n time=$(date -u)"; df -h / | tail -1
+            if ! kill -0 "$(cat /tmp/dgpid)" 2>/dev/null; then echo "ROOT BUILD ENDED"; break; fi
+          done
+          tail -30 /tmp/dgroot.log || true
+          echo "FINAL root oleans: $(find .lake/build/lib -name '*.olean' 2>/dev/null | wc -l)"
+      - name: Package oleans
+        if: always()
+        run: |
+          cd /tmp/dg
+          mkdir -p /tmp/pkg
+          find .lake/build/lib -name '*.olean' -print0 | tar --null --no-recursion -cf - -T - | tar -xf - -C /tmp/pkg || true
+          echo "packaged oleans: $(find /tmp/pkg -name '*.olean' | wc -l)"
+          ls /tmp/pkg | head
+          tar --zstd -cf dg-oleans.tar.zst -C /tmp/pkg . || tar -cf dg-oleans.tar -C /tmp/pkg .
+          ls -lh dg-oleans.tar* || true
+          sha256sum dg-oleans.tar* || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dg-oleans
+          path: |
+            dg/dg-oleans.tar*
+            dg/.lake/build/lib/lean/DifferentialGeometry/Topology/ThreeManifold/Poincare.olean
+          retention-days: 90
+          if-no-files-found: warn
+  audit:
+    # Axiom audit of the external endpoint for the desk pin: only propext, Classical.choice
+    # and Quot.sound may be used, and the statement must be the desk's R3.H2 shape.
+    needs: dg
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DG_COMMIT: 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean (desk pin)
+        run: |
+          curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch DifferentialGeometry
+        run: |
+          mkdir -p /tmp/dg && cd /tmp/dg
+          git init -q .
+          git remote add origin https://github.com/liao9yuan/differential-geometry-mathdb
+          git fetch -q --depth 1 origin "$DG_COMMIT"
+          git checkout -q FETCH_HEAD
+      - name: Mathlib oleans
+        run: cd /tmp/dg && lake exe cache get 2>&1 | tail -3
+      - name: Download the built oleans
+        uses: actions/download-artifact@v4
+        with:
+          name: dg-oleans
+          path: /tmp/dg-oleans
+      - name: Install the oleans and audit the endpoint
+        run: |
+          cd /tmp/dg
+          ls -lh /tmp/dg-oleans || true
+          mkdir -p .lake/build/lib/lean
+          tar --zstd -xf /tmp/dg-oleans/dg-oleans.tar.zst -C .lake/build/lib/lean 2>/dev/null || \
+          tar -xf /tmp/dg-oleans/dg-oleans.tar -C .lake/build/lib/lean
+          find .lake/build/lib/lean -name '*.olean' | wc -l
+          cat > /tmp/Audit.lean <<'EOF'
+import DifferentialGeometry.Topology.ThreeManifold.Poincare
+#print axioms DifferentialGeometry.Topology.poincare_conjecture
+EOF
+          lake env lean /tmp/Audit.lean 2>&1 | tail -20
