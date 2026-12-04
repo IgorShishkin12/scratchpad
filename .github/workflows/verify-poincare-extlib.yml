@@ -24,7 +24,8 @@ jobs:
       - name: Download the DifferentialGeometry olean archive from the build run
         uses: actions/download-artifact@v4
         with:
-          name: dg-build-${{ env.DG_RUN_ID }}-1
+          pattern: dg-build-${{ env.DG_RUN_ID }}-*
+          merge-multiple: true
           run-id: ${{ env.DG_RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/dg-artifact
@@ -42,19 +43,18 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Fetch the checker (external-library infrastructure PR head)
         run: |
-          git clone -q --filter=blob:none --no-checkout "$OMA_REPO" oma
+          git clone -q --depth 1 --filter=blob:none --no-checkout "$OMA_REPO" oma
           cd oma
-          git fetch -q origin "$OMA_REV"
-          git checkout -q "$OMA_REV"
+          git fetch -q --depth 1 origin "$OMA_REV"
           git sparse-checkout init --cone
           git sparse-checkout set tools data
           git checkout -q --force "$OMA_REV"
           ls -lh data/catalog.json
       - name: Fetch formal-conjectures at the desk pin
         run: |
-          git clone -q --filter=blob:none --no-checkout https://github.com/google-deepmind/formal-conjectures fc
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/google-deepmind/formal-conjectures fc
           cd fc
-          git fetch -q origin "$FC_REV"
+          git fetch -q --depth 1 origin "$FC_REV"
           git checkout -q "$FC_REV"
           cat lean-toolchain
       - name: Install the Mathlib olean cache
@@ -67,7 +67,7 @@ jobs:
           set -e
           DEST="$PWD/fc/.lake/packages/.oma-extlib/$EXTLIB_NAME"
           mkdir -p "$DEST/lib"
-          zstd -dc /tmp/dg-artifact/dg-olean.tar.zst 2>/dev/null | tar -xf - -C "$DEST/lib" || zstd -dc /tmp/dg-artifact/dg-oleans.tar.zst | tar -xf - -C "$DEST/lib"
+          zstd -dc /tmp/dg-artifact/dg-oleans.tar.zst | tar -xf - -C "$DEST/lib"
           printf '%s\n' "$DG_COMMIT" > "$DEST/COMMIT"
           printf '%s\n' 'leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474' > "$DEST/PIN"
           test -f "$DEST/lib/$EXTLIB_NAME.olean"
