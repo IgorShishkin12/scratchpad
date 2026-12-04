@@ -143,7 +143,11 @@ private theorem sum_pos {s : Finset Nat} {f : Nat -> Nat} (k : Nat) (hk : k ∈ 
   have h2 : 0 ≤ ∑ i ∈ s.erase k, f i := Finset.sum_nonneg fun _ _ => Nat.zero_le _
   omega
 
-theorem _root_.OMA.solution : OMA.R_OeisA233544_conjecture_1_R2.H1 := by
+end OMA.A233544
+
+open OMA.A233544
+
+theorem OMA.solution : OMA.R_OeisA233544_conjecture_1_R2.H1 := by
   intro n hn1 hn2
   have hwit : ∀ m ∈ Finset.Icc 2 256,
       1 ≤ kw m ∧ kw m ≤ m ∧ kw m ≤ 8 ∧ 2 * kw m ^ 2 ≤ m ∧
@@ -170,5 +174,3 @@ theorem _root_.OMA.solution : OMA.R_OeisA233544_conjecture_1_R2.H1 := by
     rw [a]
   rw [← hsum]
   exact hle
-
-end OMA.A233544
