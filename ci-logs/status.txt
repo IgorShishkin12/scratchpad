@@ -1,19 +1,19 @@
-Fri Dec  4 15:52:28 UTC 2026
+Fri Dec  4 15:54:00 UTC 2026
 run=47345387420 attempt=47345387420
- 15:52:28 up  2:18,  0 users,  load average: 2.97, 3.26, 3.53
+ 15:54:00 up  2:19,  0 users,  load average: 2.78, 3.12, 3.45
                total        used        free      shared  buff/cache   available
-Mem:           7.7Gi       1.4Gi       636Mi        32Mi       6.0Gi       6.3Gi
+Mem:           7.7Gi       1.8Gi       330Mi        32Mi       5.9Gi       5.9Gi
 Swap:          3.0Gi       281Mi       2.7Gi
-/dev/root        72G   45G   28G  63% /
+/dev/root        72G   45G   27G  63% /
     PID %CPU %MEM   RSS COMMAND
-  27365 95.6 44.4 3612144 lean
-  27371 89.1 15.2 1241864 lean
-   1873  5.2  1.4 118544 provjobd1970227
-   2719  4.0 10.1 820588 lake
+  27710  100 48.4 3938496 lean
+  27719 87.3 50.2 4084276 lean
+   1873  5.2  1.3 112896 provjobd1970227
+   2719  4.0 10.3 840276 lake
     292  0.3  0.0  4648 hv_kvp_daemon
-   1945  0.2  1.3 111980 Runner.Worker
+   1945  0.2  1.3 112600 Runner.Worker
    1271  0.0  0.4 33004 ExtHandler
     908  0.0  0.2 18780 containerd
-   1926  0.0  0.8 66272 Runner.Listener
+   1926  0.0  0.8 66348 Runner.Listener
      60  0.0  0.0     0 kswapd0
      16  0.0  0.0     0 rcu_sched
