@@ -1,0 +1,5 @@
+# External-library manifest lines for lefttosolve2/open-math-agents once PR #170553
+# (pinned external Lean libraries) is available.  The archive is built by
+# .github/workflows/build-dg-oleans.yml from the source commit below.
+library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb 4c30e899af97e97f5a8882134cd4b60f26ffcd6f ARCHIVE_URL ARCHIVE_SHA256 leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
+allow PoincareConjecture.poincare_conjecture PoincareLib
