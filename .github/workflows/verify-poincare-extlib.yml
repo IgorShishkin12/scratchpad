@@ -5,12 +5,24 @@ on:
     paths:
       - '.github/workflows/verify-poincare-extlib.yml'
       - 'lean/adapter/ready/PoincareConjecture.poincare_conjecture.minimal.extlib.lean'
+  workflow_dispatch:
+    inputs:
+      dg_run_id:
+        description: 'build-dg-oleans run whose dg-build-* artifact to verify'
+        required: true
+        default: '47345387420'
+        type: string
+      dg_commit:
+        description: 'DG revision the artifact oleans were built from (full 40-char sha)'
+        required: true
+        default: '4c30e899af97e97f5a8882134cd4b60f26ffcd6f'
+        type: string
 permissions:
   contents: read
   actions: read
 env:
-  DG_RUN_ID: '47345387420'
-  DG_COMMIT: 5ddc0d9b4567ef04734bb6110441f7fb4969e090
+  DG_RUN_ID: ${{ github.event.inputs.dg_run_id || '47345387420' }}
+  DG_COMMIT: ${{ github.event.inputs.dg_commit || '4c30e899af97e97f5a8882134cd4b60f26ffcd6f' }}
   FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
   OMA_REPO: https://github.com/luizfneves404/open-math-agents
   OMA_REV: 509dbb44df9ab9a875fd5e15043be92c9c1e5db6
@@ -62,6 +74,11 @@ jobs:
           cd fc
           timeout 1200 "$HOME/.elan/bin/lake" exe cache get > /tmp/cache-get.log 2>&1 || { tail -80 /tmp/cache-get.log; exit 1; }
           tail -5 /tmp/cache-get.log
+      - name: Prebuild the formal-conjectures target once (shared by all three checks)
+        # tools/check.sh runs `lake build FormalConjectures.Millennium.Poincare` with a 1200s
+        # internal timeout; building it once here makes that internal call a no-op instead of
+        # failing for lack of time on a cold project.
+        run: cd fc && "$HOME/.elan/bin/lake" build FormalConjectures.Millennium.Poincare
       - name: Install PoincareLib where tools/check.sh expects it
         run: |
           set -e
@@ -78,7 +95,7 @@ jobs:
           cd oma
           SHA=$(sha256sum /tmp/dg-artifact/dg-oleans.tar.zst | cut -d' ' -f1)
           cat >> tools/external_libs.txt <<EOF
-          library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb $DG_COMMIT https://github.com/IgorShishkin12/differential-geometry-mathdb/releases/download/dg-5ddc0d9b/dg-oleans.tar.zst $SHA leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
+          library PoincareLib https://github.com/IgorShishkin12/differential-geometry-mathdb $DG_COMMIT https://github.com/IgorShishkin12/differential-geometry-mathdb/releases/download/dg-${DG_COMMIT:0:7}/dg-oleans.tar.zst $SHA leanprover/lean4:v4.33.1 0df444a360eaa60ab8c11dca51a86af692955474
           allow PoincareConjecture.poincare_conjecture PoincareLib
           allow PoincareConjecture.poincare_conjecture.variants.smooth_for_three PoincareLib
           allow PoincareConjecture.poincare_conjecture.variants.smooth_implication PoincareLib
