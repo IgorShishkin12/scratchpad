@@ -2,7 +2,7 @@
 # READY-FIRE SUBMISSION (external-lib variant, Design B: PoincareLib wrapper)
 #
 # Design-A alternative (full umbrella root `import DifferentialGeometry`) is in git history of this
-# directory; Design B matches the fleet CI (build-dg-oleans.yml TARGET: PoincareLib, DG_REV 8ff7c478). — requires lefttosolve2/open-math-agents#170553
+# directory; Design B matches the fleet CI (build-dg-oleans.yml TARGET: PoincareLib, DG_REV 5ddc0d9b). — requires lefttosolve2/open-math-agents#170553
 #
 # merged AND a DifferentialGeometry archive built for the desk pin to be listed in
 # tools/external_libs.txt (see ready/README.md and ready/external_libs.entry.txt).

@@ -3,7 +3,7 @@
 #
 # merged AND the PoincareLib archive listed in tools/external_libs.txt (see README.md).
 # The three dotted DG imports became the single allowed external line `import PoincareLib`
-# (wrapper module at IgorShishkin12/differential-geometry-mathdb@8ff7c4782de5ce740f32625560436bfb7b8fa4aa,
+# (wrapper module at IgorShishkin12/differential-geometry-mathdb@5ddc0d9b4567ef04734bb6110441f7fb4969e090,
 # branch poincare-lib-v4.33.1, on the desk-pin base 9f65eaf); it re-exports exactly the three
 # endpoint modules this proof uses. Proof body UNCHANGED from the Dec-3 stub-verified minimal adapter.
 #
