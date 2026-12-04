@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 env:
   DG_REPO: https://github.com/IgorShishkin12/differential-geometry-mathdb
-  DG_REV: 4c30e899af97e97f5a8882134cd4b60f26ffcd6f
+  DG_REV: 5ddc0d9b4567ef04734bb6110441f7fb4969e090
   CACHE_BASE: 9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568
   TARGET: PoincareLib
   LOG_BRANCH: ci/dg-build-log
