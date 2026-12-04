@@ -1,0 +1,38 @@
+name: verify
+on:
+  push:
+    branches: ['ci/**']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version; nproc; free -g | head -2
+      - name: Fetch sources
+        run: |
+          git clone --quiet https://github.com/google-deepmind/formal-conjectures fc
+          git -C fc checkout --quiet 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git clone --quiet --depth 1 https://github.com/lefttosolve2/open-math-agents oma
+          git -C oma rev-parse HEAD
+      - name: Mathlib oleans
+        run: cd fc && time lake exe cache get 2>&1 | tail -3
+      - name: Check candidates
+        run: bash ci/run.sh ${{ matrix.shard }} 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdicts-shard-${{ matrix.shard }}
+          path: verdicts/
